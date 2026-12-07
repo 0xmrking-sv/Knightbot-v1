@@ -196,10 +196,65 @@ async function recoverLocal(accountFile, localRaw) {
         return true;
 }
 
+function gitFileInfo() {
+        try {
+                const { execFileSync } = require("child_process");
+                const ct = execFileSync("git", ["log", "-1", "--format=%ct", "--", "account.txt"], { cwd: ROOT, timeout: 3000, encoding: "utf8" }).trim();
+                const headRaw = execFileSync("git", ["show", "HEAD:account.txt"], { cwd: ROOT, timeout: 3000, encoding: "utf8" });
+                const commitMs = Number(ct) * 1000;
+                return commitMs > 0 ? { commitMs, headRaw } : null;
+        }
+        catch (_e) {
+                return null;
+        }
+}
+
+/**
+ * Should the saved MongoDB session be used BEFORE the first login attempt,
+ * instead of presenting the local file and only recovering after Facebook
+ * rejects it? Presenting a stale committed xs can get the whole session
+ * revoked by Facebook, after which even the good saved copy is dead
+ * (observed 2026-12-07: both the committed copy and the 16:38 rotated copy
+ * were rejected after deploy logins presented the old xs at 16:53/16:55).
+ *
+ * Decision: when git is available and the local file is byte-for-byte the
+ * committed version (a deploy checkout), the MongoDB copy wins exactly
+ * when it was saved after that commit — i.e. it is the rotation Facebook
+ * issued for a login that used this very file. A locally edited/pasted
+ * file (differs from HEAD) always wins, and a fresh paste committed by the
+ * owner after the save also wins. Without git, fall back to the xs stamp.
+ */
+function shouldPreferRemote(localState, remote) {
+        if (!remote || !Array.isArray(remote.state) || !remote.state.length) return false;
+        if (sameCookies(localState, remote.state)) return false;
+        const localId = userIdOf(localState);
+        const remoteId = userIdOf(remote.state);
+        if (!localId || !remoteId || localId !== remoteId) return false;
+        const savedAt = remote.savedAt ? new Date(remote.savedAt).getTime() : 0;
+        const git = gitFileInfo();
+        if (git && savedAt) {
+                let headState = [];
+                try { headState = JSON.parse(git.headRaw || "[]"); } catch (_e) { headState = []; }
+                if (sameCookies(localState, headState)) return savedAt > git.commitMs;
+                return false;
+        }
+        return xsStamp(remote.state) > xsStamp(localState);
+}
+
+async function loadPreferredLocal(localRaw) {
+        const remote = await load();
+        if (!remote) return null;
+        let localState = [];
+        try { localState = JSON.parse(localRaw || "[]"); } catch (_e) { localState = []; }
+        return shouldPreferRemote(localState, remote) ? remote : null;
+}
+
 module.exports = {
         load,
         save,
         recoverLocal,
+        loadPreferredLocal,
+        shouldPreferRemote,
         userIdOf,
         sameCookies,
         mongoUri

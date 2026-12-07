@@ -1017,6 +1017,22 @@ async function startBot(loginWithEmail) {
 		// Persistent login guard (survives restarts): the same cookies cannot
 	// login-hammer Facebook. A freshly pasted state has a new stamp and
 	// bypasses the guard immediately.
+	// Proactive session choice: on a deploy the local account.txt is the old
+	// committed copy, and presenting its stale xs makes Facebook reject the
+	// login (and can revoke the rotated copy saved in MongoDB too). When
+	// the saved copy is provably newer than the committed file, use it for
+	// this very first login instead of recovering only after a rejection.
+	if (!loginWithEmail) {
+		try {
+			const preferred = await remoteState.loadPreferredLocal(JSON.stringify(appState));
+			if (preferred && preferred.state && preferred.state.length) {
+				log.warn("LOGIN FACEBOOK", "Using the newer saved MongoDB session instead of the deploy-reset account.txt copy.");
+				appState = filterKeysAppState(preferred.state);
+				try { writeOwnAppState(appState, "startup restore"); } catch (_e) { /* the login below still uses it */ }
+			}
+		}
+		catch (_e) { /* session store is best effort; local state remains the fallback */ }
+	}
 	const stampKeyNow = loginStampKey(appState);
 	// Reset the live-session stamp for this attempt. A previous startBot may
 	// have left the rotated post-login stamp behind.
