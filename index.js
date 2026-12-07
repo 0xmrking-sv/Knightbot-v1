@@ -404,7 +404,7 @@ function serveDashboardAsset(req, res, cleanUrl) {
 	// folder is called "images", so map it there instead of 404ing.
 	if (cleanUrl.startsWith("/css/")) { base = path.join(ROOT, "dashboard", "css"); rel = cleanUrl.slice(5); }
 	else if (cleanUrl.startsWith("/js/")) { base = path.join(ROOT, "dashboard", "js"); rel = cleanUrl.slice(4); }
-	else if (cleanUrl.startsWith("/images/")) { base = path.join(ROOT, "dashboard", "images"); rel = cleanUrl.slice(9); }
+	else if (cleanUrl.startsWith("/images/")) { base = path.join(ROOT, "dashboard", "images"); rel = cleanUrl.slice(8); }
 	else if (cleanUrl.startsWith("/img/")) { base = path.join(ROOT, "dashboard", "images"); rel = cleanUrl.slice(5); }
 	else return false;
 	let decoded;
