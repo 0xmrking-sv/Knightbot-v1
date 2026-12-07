@@ -1529,12 +1529,20 @@ async function startBot(loginWithEmail) {
 				// While a block is active the exponential backoff must not be
 				// stacked on top of the pause: a 30 minute block became a 1 hour
 				// retry (3599s) and the bot sat offline long after Facebook had
-				// lifted it. Retry shortly after the pause ends; the timer
-				// re-checks the block and defers again if it was extended.
+				// lifted it. Retry shortly after the pause ends (10s, not 90s);
+				// the timer re-checks the block and defers again if it was
+				// extended. A send block is not a dead session, so the extra
+				// 90 seconds only made the owner paste a new state unnecessarily.
 				const delay = blockedNow
-					? Math.min(blockGuard.remainingMs() + 90 * 1000, cap)
+					? Math.min(blockGuard.remainingMs() + 10 * 1000, cap)
 					: Math.min(base * Math.pow(2, listenerRetryAttempt), Math.max(cap, base));
 				listenerRetryAttempt++;
+				if (blockedNow) {
+					log.warn(
+						"LISTEN_MQTT",
+						`Listener is down because of Facebook's temporary send block; the saved session is still valid (no new account.txt needed). Retrying in ${Math.round(delay / 1000)}s.`
+					);
+				}
 				log.warn("LISTEN_MQTT", `Listener retry #${listenerRetryAttempt} in ${Math.round(delay / 1000)}s (${reason}).`);
 				try { writeLoginGuard({ listenerAttempt: listenerRetryAttempt, listenerNextAt: Date.now() + delay, listenerStampKey: sessionStamp() }); } catch (_) {}
 				global.__aliyaListenerRetryTimer = setTimeout(() => {

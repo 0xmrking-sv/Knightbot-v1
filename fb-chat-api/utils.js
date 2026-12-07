@@ -403,8 +403,11 @@ function _formatAttachment(attachment1, attachment2) {
                 largePreviewWidth: attachment1.large_preview_width,
                 largePreviewHeight: attachment1.large_preview_height,
                 url: attachment1.metadata.url,
-                width: attachment1.metadata.dimensions.split(",")[0],
-                height: attachment1.metadata.dimensions.split(",")[1],
+                // Some photo deltas omit metadata.dimensions. Calling
+                // .split() on undefined threw and turned a normal image
+                // message into a parse_error.
+                width: attachment1.metadata.dimensions ? String(attachment1.metadata.dimensions).split(",")[0] : undefined,
+                height: attachment1.metadata.dimensions ? String(attachment1.metadata.dimensions).split(",")[1] : undefined,
                 name: fullFileName
             };
         case "animated_image":
@@ -991,12 +994,23 @@ function parseAndCheckLogin(ctx, http, retryCount) {
                 }
                 retryCount++;
                 const retryTime = Math.floor(Math.random() * 5000);
-                const url = data.request.uri.protocol + "//" + data.request.uri.hostname + data.request.uri.pathname;
-                if (data.request.headers["content-type"].split(";")[0] === "multipart/form-data") {
-                    return delay(retryTime).then(() => http.postFormData(url, ctx.jar, data.request.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
-                } else {
-                    return delay(retryTime).then(() => http.post(url, ctx.jar, data.request.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
+                const req = data.request || {};
+                const reqHeaders = req.headers || {};
+                const reqMethod = String(req.method || "POST").toUpperCase();
+                const reqType = String(reqHeaders["content-type"] || "").split(";")[0].trim().toLowerCase();
+                const url = (req.uri && req.uri.protocol ? req.uri.protocol : "https:") + "//" +
+                    (req.uri && req.uri.hostname ? req.uri.hostname : "www.facebook.com") +
+                    (req.uri && req.uri.pathname ? req.uri.pathname : "/");
+                if (reqType === "multipart/form-data") {
+                    return delay(retryTime).then(() => http.postFormData(url, ctx.jar, req.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
                 }
+                // A GET retried as a POST used to send the request body to the
+                // wrong endpoint (and crashed on a missing content-type header),
+                // turning a one-off Facebook 5xx into an unhandled rejection.
+                if (reqMethod === "GET") {
+                    return delay(retryTime).then(() => http.get(url, ctx.jar)).then(parseAndCheckLogin(ctx, http, retryCount));
+                }
+                return delay(retryTime).then(() => http.post(url, ctx.jar, req.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
             }
             if (data.statusCode === 404) {
                 // Returning undefined here made callers do resData.length on

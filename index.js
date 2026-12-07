@@ -282,6 +282,14 @@ function renderPage({ heading, color, message, rows = [], refresh = 10 }) {
 
 function currentPage() {
 	if (offline && !ready) {
+		if (offline.temporary) {
+			return renderPage({
+				heading: "Aliya is reconnecting",
+				color: "#ffd166",
+				message: "Facebook dropped the live listener. The saved session in account.txt is still valid — you do NOT need a new state. The bot reconnects automatically.",
+				rows: [`Reason: ${lastOfflineReason || "listener reconnecting"}`]
+			});
+		}
 		return renderPage({
 			heading: "Aliya Bot Server Restarting / Offline",
 			color: "#ff4d6d",
@@ -293,7 +301,7 @@ function currentPage() {
 }
 
 function stateName() {
-	if (offline && !ready) return "offline";
+	if (offline && !ready) return offline.temporary ? "recovering" : "offline";
 	if (!botPort && useProxy) return "starting";
 	if (!ready) return "starting";
 	return "online";
@@ -322,6 +330,7 @@ function handleHealth(res) {
 		engine: MAIN_FILE,
 		account: "account.txt",
 		offlineReason: offline && !ready ? (lastOfflineReason || "single account unavailable") : undefined,
+		sessionValid: offline && !ready ? !!offline.temporary : true,
 		nextRetryInSec: nextRestartAt ? Math.max(0, Math.ceil((nextRestartAt - Date.now()) / 1000)) : 0,
 		restartPending: nextRestartAt > Date.now(),
 		launches: launchCount,
@@ -575,6 +584,13 @@ function handleChildMessage(m) {
 			// session, so the public page must not keep saying "online".
 			ready = false;
 			if (!offline) offline = { since: Date.now(), attempt: -1, snapshot: accountSnapshot() };
+			// A dropped MQTT listener is not a dead session. Distinguish it so
+			// the public page says "reconnecting" instead of telling the owner
+			// to paste a new account.txt (which caused needless state resets).
+			// Checkpoint/suspension/state-rejected always mean a real dead
+			// session, even when the reason string also mentions "listener".
+			const deadSession = /checkpoint|suspension|state rejected|expired|invalid/i.test(lastOfflineReason);
+			offline.temporary = !deadSession && /listener|reconnect|temporarily blocked|send block/i.test(lastOfflineReason);
 			break;
 		case "ACCOUNT_SWITCH_REQUEST":
 			log("ACCOUNT", "State reload requested. Restarting the same single account...");

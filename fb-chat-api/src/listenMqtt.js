@@ -255,14 +255,22 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     utils.warn("MQTT socket error: " + (err && (err.message || err.code) || err));
     failureReported = true;
     ctx.__aliyaMqttFailures = Number(ctx.__aliyaMqttFailures || 0) + 1;
-    try { stopListening(true); }
-    catch (e) { utils.error("listenMqtt stopListening", e); }
-    if (ctx.globalOptions.autoReconnect) {
-      try { getSeqID(); }
-      catch (e) { utils.error("listenMqtt getSeqID", e); }
-    } else {
-      try { globalCallback({ type: "stop_listen", error: String((err && (err.message || err.code)) || "Connection refused: Server unavailable") }, null); }
-      catch (e) { utils.error("listenMqtt callback", e); }
+    const afterStop = () => {
+      if (ctx.globalOptions.autoReconnect) {
+        try { getSeqID(); }
+        catch (e) { utils.error("listenMqtt getSeqID", e); }
+      } else {
+        try { globalCallback({ type: "stop_listen", error: String((err && (err.message || err.code)) || "Connection refused: Server unavailable") }, null); }
+        catch (e) { utils.error("listenMqtt callback", e); }
+      }
+    };
+    // Wait for end() to finish before opening the replacement. Starting the
+    // new socket while the old one is still closing makes Facebook reset the
+    // replacement and answer the next CONNACK with "Server unavailable".
+    try { stopListening(true, afterStop); }
+    catch (e) {
+      utils.error("listenMqtt stopListening", e);
+      afterStop();
     }
     // Never call ws3.relogin() here. A Facebook socket drop is not a failed
     // login; a full relogin reuses the same cookies, gets rejected and can

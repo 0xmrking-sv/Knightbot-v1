@@ -138,7 +138,10 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
         log.error('login', err.message);
         throw err;
     }
-    userID = (tiktikCookie || userCookie).cookieString().split("=")[1];
+    // c_user is the logged-in account. i_user can belong to a page or a stale
+    // session and must never override it, otherwise the listener connects as
+    // the wrong identity and Facebook refuses the MQTT queue.
+    userID = (userCookie || tiktikCookie).cookieString().replace(/^[^=]*=/, "");
     //logger.log(`${cra(`[ CONNECT ]`)} Logged in as ${userID}`, "DATABASE");
     try { clearInterval(checkVerified); } catch (_) { }
     const clientID = (Math.random() * 2147483648 | 0).toString(16);
