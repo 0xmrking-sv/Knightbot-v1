@@ -374,6 +374,65 @@ function handleHealth(res) {
 	}));
 }
 
+// Dashboard assets are served by the supervisor itself. Previously every
+// /css, /js and /images request was proxied to the bot child, and whenever
+// the bot was starting, reconnecting its MQTT listener or briefly down the
+// proxy answered 503 JSON — so the dashboard (and the fallback page assets)
+// rendered unstyled with broken images exactly during those windows. That
+// is why the public link kept looking broken even though the files exist.
+const DASHBOARD_STATIC_MIME = {
+	".css": "text/css; charset=utf-8",
+	".js": "application/javascript; charset=utf-8",
+	".svg": "image/svg+xml",
+	".png": "image/png",
+	".jpg": "image/jpeg",
+	".jpeg": "image/jpeg",
+	".gif": "image/gif",
+	".webp": "image/webp",
+	".ico": "image/x-icon",
+	".woff": "font/woff",
+	".woff2": "font/woff2",
+	".ttf": "font/ttf",
+	".map": "application/json; charset=utf-8",
+	".json": "application/json; charset=utf-8"
+};
+function serveDashboardAsset(req, res, cleanUrl) {
+	if (req.method !== "GET" && req.method !== "HEAD") return false;
+	let base = null;
+	let rel = null;
+	// /img/ is what phoenix.css asks for ("../img/icons/..."); the shipped
+	// folder is called "images", so map it there instead of 404ing.
+	if (cleanUrl.startsWith("/css/")) { base = path.join(ROOT, "dashboard", "css"); rel = cleanUrl.slice(5); }
+	else if (cleanUrl.startsWith("/js/")) { base = path.join(ROOT, "dashboard", "js"); rel = cleanUrl.slice(4); }
+	else if (cleanUrl.startsWith("/images/")) { base = path.join(ROOT, "dashboard", "images"); rel = cleanUrl.slice(9); }
+	else if (cleanUrl.startsWith("/img/")) { base = path.join(ROOT, "dashboard", "images"); rel = cleanUrl.slice(5); }
+	else return false;
+	let decoded;
+	try { decoded = decodeURIComponent(rel); } catch (_) { return false; }
+	const filePath = path.resolve(base, decoded.replace(/^\/+/, ""));
+	if (filePath !== base && !filePath.startsWith(base + path.sep)) {
+		res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+		res.end("Forbidden");
+		return true;
+	}
+	fs.stat(filePath, (err, stat) => {
+		if (err || !stat.isFile()) {
+			res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+			return res.end("Aliya Official V4");
+		}
+		const type = DASHBOARD_STATIC_MIME[path.extname(filePath).toLowerCase()] || "application/octet-stream";
+		res.writeHead(200, {
+			"Content-Type": type,
+			"Content-Length": stat.size,
+			"Cache-Control": "no-cache",
+			"Last-Modified": stat.mtime.toUTCString()
+		});
+		if (req.method === "HEAD") return res.end();
+		fs.createReadStream(filePath).pipe(res);
+	});
+	return true;
+}
+
 function proxyHttp(req, res) {
 	// While the single account is unavailable the engine's own pages mean nothing: show ours.
 	if ((offline && !ready) && isPageRequest(req)) return sendFallback(req, res);
@@ -421,6 +480,9 @@ async function openPublicServer() {
 	publicServer = http.createServer((req, res) => {
 		const cleanUrl = String(req.url || "").split("?")[0];
 		if (["/health", "/healthz", "/status.json", "/api/status"].includes(cleanUrl)) return handleHealth(res);
+		// Static assets first: they must load even while the bot child is
+		// starting or its listener is reconnecting (see serveDashboardAsset).
+		if (serveDashboardAsset(req, res, cleanUrl)) return;
 		proxyHttp(req, res);
 	});
 	publicServer.keepAliveTimeout = 65000;
