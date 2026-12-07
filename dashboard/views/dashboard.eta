@@ -15,7 +15,7 @@
 
 <div class="container">
 
-  <h3>Danh sách nhóm mà bạn quản lý</h3>
+  <h3>Groups you manage</h3>
 
   <div class="d-sm-flex d-block align-items-center my-3">
     <div class="search-box me-2">

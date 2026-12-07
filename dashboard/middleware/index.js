@@ -14,7 +14,7 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 				return res.status(401).send({
 					status: "error",
 					error: "PERMISSION_DENIED",
-					message: "Bạn chưa đăng nhập"
+					message: "You are not logged in"
 				});
 
 			req.flash("errors", { msg: "You must be logged in" });
@@ -29,7 +29,7 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 				return res.status(401).send({
 					status: "error",
 					error: "PERMISSION_DENIED",
-					message: "Đã xảy ra lỗi"
+					message: "Something went wrong"
 				});
 
 			res.redirect("/");
@@ -43,10 +43,10 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 				return res.status(401).send({
 					status: "error",
 					error: "PERMISSION_DENIED",
-					message: "Bạn chưa xác thực id Facebook"
+					message: "You have not verified your Facebook ID"
 				});
 
-			req.flash("errors", { msg: "Bạn cần phải xác thực id facebook trước khi thực hiện hành động này" });
+			req.flash("errors", { msg: "You must verify your Facebook ID before doing this" });
 			res.redirect(`/verifyfbid?redirect=${req.originalUrl}`);
 		},
 
@@ -58,7 +58,7 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 				return res.status(401).send({
 					status: "error",
 					error: "PERMISSION_DENIED",
-					message: "Đã xảy ra lỗi, vui lòng thử lại"
+					message: "Something went wrong, please try again"
 				});
 
 			res.redirect("/register");
@@ -74,7 +74,7 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 					return res.status(401).send({
 						status: "error",
 						error: "PERMISSION_DENIED",
-						message: "Không tìm thấy nhóm này"
+						message: "This group was not found"
 					});
 
 				req.flash("errors", { msg: "Thread not found" });
@@ -87,10 +87,10 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 					return res.status(401).send({
 						status: "error",
 						error: "PERMISSION_DENIED",
-						message: "Bạn không phải là thành viên nhóm này"
+						message: "You are not a member of this group"
 					});
 
-				req.flash("errors", { msg: "Bạn không ở trong nhóm chat này" });
+				req.flash("errors", { msg: "You are not in this group chat" });
 				return res.redirect("/dashboard");
 			}
 			req.threadData = threadData;
@@ -106,11 +106,11 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 				return res.status(401).send({
 					status: "error",
 					error: "PERMISSION_DENIED",
-					message: "Bạn không có quyền chinh sửa nhóm này"
+					message: "You do not have permission to edit this group"
 				});
 
 			req.flash("errors", {
-				msg: "[!] Chỉ quản trị viên của nhóm chat hoặc những thành viên được cho phép mới có thể chỉnh sửa dashboard"
+				msg: "[!] Only group admins or allowed members can edit the dashboard"
 			});
 			return res.redirect("/dashboard");
 		},
@@ -122,10 +122,10 @@ module.exports = function (checkAuthConfigDashboardOfThread) {
 					return res.status(401).send({
 						status: "error",
 						error: "PERMISSION_DENIED",
-						message: "Bạn không phải là admin của bot"
+						message: "You are not an admin of this bot"
 					});
 
-				req.flash("errors", { msg: "Bạn không phải là admin của bot" });
+				req.flash("errors", { msg: "You are not an admin of this bot" });
 				return res.redirect("/dashboard");
 			}
 			next();

@@ -839,13 +839,25 @@ module.exports = function(defaultFuncs, api, ctx) {
         // socket anyway with the sequence id we already have.
         const sendBlocked = err && (err.code === 1357001 || err.isSendBlock);
         if (sendBlocked) {
-          utils.warn("getSeqID: Facebook blocked the sync lookup (1357001); connecting MQTT with the last known sequence id.");
-          ctx.loggedIn = true;
-          try {
-            listenMqtt(defaultFuncs, api, ctx, globalCallback);
+          if (ctx.lastSeqId) {
+            utils.warn("getSeqID: Facebook blocked the sync lookup (1357001); connecting MQTT with the last known sequence id.");
+            ctx.loggedIn = true;
+            try {
+              listenMqtt(defaultFuncs, api, ctx, globalCallback);
+            }
+            catch (e) { utils.error("getSeqID fallback", e); }
+            return;
           }
-          catch (e) { utils.error("getSeqID fallback", e); }
-          return;
+          // No known sequence id: a stale connect can only be refused
+          // (CONNACK "Server unavailable"), which used to follow the
+          // 16:19 outage (retry #2 in 390s) and made a 5-minute send
+          // block look like a dead account. Park the listener for the
+          // shared block pause instead; the bot retries with a fresh
+          // sequence id when Facebook lifts it. The error text must say
+          // "temporarily blocked" (not 1357001) so the bot schedules
+          // that retry instead of keeping a dead listener "online".
+          utils.warn("getSeqID: Facebook blocked the sync lookup (1357001) and no sequence id is known; parking the listener until the block lifts.");
+          return globalCallback({ type: "facebook-blocked", error: "Facebook temporarily blocked" });
         }
         if (utils.getType(err) == "Object" && err.error === "Not logged in") {
           ctx.loggedIn = false;

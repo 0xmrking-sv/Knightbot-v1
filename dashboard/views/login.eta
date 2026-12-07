@@ -59,7 +59,7 @@
         return $.createToast({
           type: "error",
           title: "Error",
-          message: "Vui lòng xác nhận captcha",
+          message: "Please confirm the captcha",
           time: 5000
         });
       const btnLogin = this;

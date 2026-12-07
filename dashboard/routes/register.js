@@ -22,22 +22,22 @@ module.exports = function ({
 			if (!await isVerifyRecaptcha(req.body["g-recaptcha-response"]))
 				return res.status(400).send({
 					status: "error",
-					message: "Captcha không hợp lệ"
+					message: "Invalid captcha"
 				});
 			const { name, email, password, password_confirmation } = req.body;
 			const errors = [];
 			if (!name || !email || !password || !password_confirmation)
-				errors.push({ msg: "Bạn chưa điền đủ thông tin" });
+				errors.push({ msg: "Please fill in all fields" });
 			if (!validateEmail(email))
-				errors.push({ msg: "Địa chỉ email không hợp lệ" });
+				errors.push({ msg: "Invalid email address" });
 			if (email.length > 100 || email.length < 5)
-				errors.push({ msg: "Địa chỉ email phải có độ dài từ 5 đến 100 ký tự" });
+				errors.push({ msg: "Email address must be between 5 and 100 characters" });
 			if (await dashBoardData.get(email))
-				errors.push({ msg: `Địa chỉ email ${email} đã được sử dụng` });
+				errors.push({ msg: `Email address ${email} is already in use` });
 			if (password !== password_confirmation)
-				errors.push({ msg: "Mật khẩu không khớp" });
+				errors.push({ msg: "Passwords do not match" });
 			if (password.length < 6)
-				errors.push({ msg: "Mật khẩu phải có ít nhất 6 ký tự" });
+				errors.push({ msg: "Password must be at least 6 characters" });
 			if (errors.length > 0) {
 				return res.status(400).send({
 					status: "error",
@@ -47,7 +47,7 @@ module.exports = function ({
 
 			const code = randomNumberApikey(6);
 			await transporter.sendMail({
-				from: "Goat-Bot",
+				from: "Aliya Official V4",
 				to: email,
 				subject: "Verify your account",
 				html: generateEmailVerificationCode(code)
@@ -70,12 +70,12 @@ module.exports = function ({
 		.post("/resend-code", [unAuthenticated, isWaitVerifyAccount], async (req, res) => {
 			const email = req.body.email;
 			if (!validateEmail(email)) {
-				req.flash("errors", { msg: "Địa chỉ email không hợp lệ" });
-				return res.status(400).send({ status: "error", message: "Địa chỉ email không hợp lệ" });
+				req.flash("errors", { msg: "Invalid email address" });
+				return res.status(400).send({ status: "error", message: "Invalid email address" });
 			}
 
 			if (dashBoardData.get(email)) {
-				req.flash("errors", { msg: "Địa chỉ email này đã được sử dụng" });
+				req.flash("errors", { msg: "This email address is already in use" });
 				return res.redirect("/register/resend-code");
 			}
 
@@ -84,14 +84,14 @@ module.exports = function ({
 
 			try {
 				await transporter.sendMail({
-					from: "Goat-Bot",
+					from: "Aliya Official V4",
 					to: email,
 					subject: "Verify your account",
 					html: generateEmailVerificationCode(code)
 				});
 			}
 			catch (err) {
-				req.flash("errors", { msg: "Có lỗi xảy ra, vui lòng thử lại sau" });
+				req.flash("errors", { msg: "Something went wrong, please try again later" });
 				return res.redirect("/register/resend-code");
 			}
 
@@ -116,7 +116,7 @@ module.exports = function ({
 					return next(err);
 				}
 				delete req.session.redirectTo;
-				req.flash("success", { msg: "Bạn đã đăng ký thành công" });
+				req.flash("success", { msg: "You have registered successfully" });
 				res.redirect(redirectLink);
 			});
 		});

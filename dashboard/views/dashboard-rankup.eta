@@ -22,7 +22,7 @@
   (function() {
     $.createToast({
       title: "Comming soon",
-      message: "Tính năng này đang được phát triển. Vui lòng quay lại sau.",
+      message: "This feature is under development. Please check back later.",
       type: "warning",
       time: 10000
     });

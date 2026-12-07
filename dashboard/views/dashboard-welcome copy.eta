@@ -19,15 +19,15 @@
     <h3 class="text-center">Welcome Message 👋</h3>
 
     <ul class="list" id="list-shortcut">
-      <h4 class="mb-3">Danh sách các shortcut có sẵn:</h4>
+      <h4 class="mb-3">Available shortcuts:</h4>
     </ul>
 
-    <h4>Tin nhắn chào mừng thành viên mới:</h4>
+    <h4>Welcome message for new members:</h4>
     <textarea class="textarea" id="message" spellcheck="false"><%=threadData.data.welcomeMessage || defaultWelcomeMessage%></textarea>
 
     <!-- button save -->
     <div class="jwvIwx" style="gap: 2px">
-      <button type="button" class="btn btn-primary" id="save-message">Lưu</button>
+      <button type="button" class="btn btn-primary" id="save-message">Save</button>
       <button type="button" class="btn btn-warning" id="reset-message" value="<%=defaultWelcomeMessage%>">Reset</button>
     </div>
 
@@ -35,7 +35,7 @@
 
   <hr>
 
-  <p>Những tệp được gửi kèm tin nhắn chào mừng trong nhóm bạn:</p>
+  <p>Files sent with the welcome message in your group:</p>
 
   <br>
 
@@ -56,7 +56,7 @@
             Your browser does not support the audio tag.
           </audio>
           <% } else { %>
-          <img src="https://www.pngrepo.com/png/332374/180/file-unknown.png" style="object-fit: contain; width: 100%; height: 150px;">
+          <img src="/images/placeholder.svg" style="object-fit: contain; width: 100%; height: 150px;">
           <% } %>
           <div class="card-body">
             <p class="card-text"><%=file.name%></p>
@@ -65,7 +65,7 @@
             <div class="form-check">
               <input class="form-check-input" type="checkbox" value="<%=file.id%>" name="myCheckboxes">
               <label class="form-check-label" for="checkbox-<%=file.id%>">
-                Chọn để xóa
+                Select to delete
               </label>
             </div>
           </div>
@@ -96,22 +96,22 @@
   (function() {
     const shortcuts = [{
       name: "{userName}",
-      desc: "tên thành viên mới vào nhóm"
+      desc: "new member name"
     }, {
       name: "{userNameTag}",
-      desc: "tên thành viên mới vào nhóm (tag trong tin nhắn)"
+      desc: "new member name (tag in message)"
     }, {
       name: "{threadName}",
-      desc: "tên nhóm chat của bạn"
+      desc: "your group chat name"
     }, {
       name: "{boxName}",
-      desc: "tên nhóm chat của bạn"
+      desc: "your group chat name"
     }, {
       name: "{session}",
-      desc: "buổi trong ngày"
+      desc: "time of day"
     }, {
       name: "{multiple}",
-      desc: "bạn | các bạn"
+      desc: "you | everyone"
     }];
 
 
@@ -150,14 +150,14 @@
         success: function(data) {
           $.createToast({
             title: "Success",
-            message: "Lưu thành công",
+            message: "Saved successfully",
             type: "success"
           })
         },
         error: function(err) {
           $.createToast({
             title: "Error",
-            message: "Đã xảy ra lỗi, vui lòng thử lại",
+            message: "Something went wrong, please try again",
             type: "error"
           })
         }
@@ -213,7 +213,7 @@
 										Your browser does not support the audio tag.
 									</audio>`;
                 else
-                  card = `<img src="https://www.pngrepo.com/png/332374/180/file-unknown.png" style="object-fit: contain; width: 100%; height: 150px;">`;
+                  card = `<img src="/images/placeholder.svg" style="object-fit: contain; width: 100%; height: 150px;">`;
 
                 previewMediaWelcome.innerHTML += `<div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-2" file-name="${file.newFileName}" file-id="${file.id}">
 									<div class="card preview">
@@ -224,7 +224,7 @@
 												<div class="form-check">
 													<input class="form-check-input" type="checkbox" value="${file.id}" id="checkbox-${file.id}" name="myCheckboxes">
 													<label class="form-check-label" for="checkbox-${file.id}">
-														Chọn để xóa
+														Select to delete
 													</label>
 												</div>
 											</div>
@@ -235,7 +235,7 @@
 
               $.createToast({
                 title: "Success",
-                message: `Upload ${data.success.length} file thành công`,
+                message: `Uploaded ${data.success.length} files successfully`,
                 type: "success",
               });
 
@@ -246,7 +246,7 @@
               for (const file of data.failed) {
                 $.createToast({
                   title: "Error",
-                  message: `Xảy ra lỗi khi upload file "${file.rootName}": ${file.message}`,
+                  message: `Error while uploading file "${file.rootName}": ${file.message}`,
                   type: "error"
                 });
               }
@@ -260,7 +260,7 @@
               for (let i = 0; i < list.length; i++) list[i].appendChild(div);
               $.createToast({
                 title: "Error",
-                message: "Đã xảy ra lỗi, vui lòng thử lại sau",
+                message: "Something went wrong, please try again later",
                 type: "error"
               });
             },
@@ -376,7 +376,7 @@
           if (data.status == 'error')
             return $.createToast({
               title: "Error",
-              message: "Đã xảy ra lỗi, vui lòng thử lại",
+              message: "Something went wrong, please try again",
               type: "error"
             });
 
@@ -385,14 +385,14 @@
 
           $.createToast({
             title: "Success",
-            message: `Xóa ${data.success.length} file thành công`,
+            message: `Deleted ${data.success.length} files successfully`,
             type: "success"
           });
 
           if (data.failed.length)
             $.createToast({
               title: "Success",
-              message: `Xóa ${data.failed.length} file thất bại`,
+              message: `Failed to delete ${data.failed.length} files`,
               type: "error"
             });
           btnDelete.disabled = false;
@@ -400,7 +400,7 @@
         error: function() {
           $.createToast({
             title: "Error",
-            message: `Xóa file thất bại, vui lòng thử lại sau`,
+            message: `Failed to delete files, please try again later`,
             type: "error"
           });
           btnDelete.disabled = false;

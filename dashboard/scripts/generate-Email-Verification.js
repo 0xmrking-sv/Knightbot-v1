@@ -18,7 +18,7 @@ module.exports = (code, text) => `<body class="main full-padding" style="margin:
                         <div style="Margin-left: 20px;Margin-right: 20px;">
                             <div style="mso-line-height-rule: exactly;mso-text-raise: 11px;vertical-align: middle;">
                                 <h2 style="Margin-top: 0;Margin-bottom: 16px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 20px;line-height: 28px;text-align: center;">Your Verification Code</h2>
-                                <h2 style="Margin-top: 0;Margin-bottom: 16px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 20px;line-height: 28px;text-align: center;">Mã xác thực này có hiệu lực trong ${config.dashBoard.expireVerifyCode / 60000} phút</h2>
+                                <h2 style="Margin-top: 0;Margin-bottom: 16px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 20px;line-height: 28px;text-align: center;">This verification code is valid for ${config.dashBoard.expireVerifyCode / 60000} minutes</h2>
                             </div>
                         </div>
 
@@ -41,7 +41,7 @@ module.exports = (code, text) => `<body class="main full-padding" style="margin:
                             <div style="mso-line-height-rule: exactly;mso-text-raise: 11px;vertical-align: middle;">
                                 <h3
                                     style="Margin-top: 0;Margin-bottom: 12px;font-style: normal;font-weight: normal;color: #3d3b3d;font-size: 17px;line-height: 26px;text-align: center;">
-                                    Nếu bạn không thực hiện hành động trên hãy bỏ qua email này</h3>
+                                    If you did not request this, you can ignore this email</h3>
                             </div>
                         </div>
 

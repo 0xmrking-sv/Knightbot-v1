@@ -1,5 +1,5 @@
 <% /* <!-- NOTE: DO NOT EDIT/DELETE ANY CONTENTS HERE!! --> */ %>
-<% /* <!-- LƯU Ý: KHÔNG SỬA / XÓA BẤT KỲ NỘI DUNG NÀO TẠI ĐÂY!! --> */ %>
+<% /* <!-- NOTE: DO NOT EDIT / DELETE ANY CONTENT HERE!! --> */ %>
 </div>
 
 <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 mt-4 border-top mx-4">
@@ -7,7 +7,7 @@
 
 	<ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
 		
-		<li class="ms-3"><a class="text-muted" href="https://github.com/masterjiraya890-svg/Aliya-Official--v4">
+		<li class="ms-3"><a class="text-muted" href="https://github.com/mrking-svg/Aliya-Bot">
 			<i class="fs-3 fa-brands fa-github"></i>
 		</a></li>
 	</ul>

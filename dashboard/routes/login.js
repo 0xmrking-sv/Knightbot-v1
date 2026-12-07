@@ -11,7 +11,7 @@ module.exports = function ({ unAuthenticated, isVerifyRecaptcha, Passport }) {
 			if (!await isVerifyRecaptcha(req.body["g-recaptcha-response"]))
 				return res.status(400).send({
 					status: "error",
-					errors: [{ msg: "Captcha không hợp lệ" }]
+					errors: [{ msg: "Invalid captcha" }]
 				});
 
 			Passport.authenticate("local", function (err, user, info) {

@@ -20,17 +20,17 @@ module.exports = function ({ isAuthenticated, randomNumberApikey, expireVerifyCo
 			if (!await isVerifyRecaptcha(req.body["g-recaptcha-response"]))
 				return res.status(400).json({ errors: [{ msg: "Recaptcha is not correct" }] });
 			if (!api)
-				return res.status(400).send({ errors: [{ msg: "Hiện tại bot không hoạt động, vui lòng quay lại sau" }] });
+				return res.status(400).send({ errors: [{ msg: "The bot is currently offline, please check back later" }] });
 			let { fbid } = req.body;
 			const code = randomNumberApikey(6);
 			if (!fbid)
-				return res.status(400).send({ errors: [{ msg: "Vui lòng nhập facebook id" }] });
+				return res.status(400).send({ errors: [{ msg: "Please enter a Facebook ID" }] });
 			try {
 				if (isNaN(fbid))
 					fbid = await findUid(fbid);
 			}
 			catch (e) {
-				return res.status(400).send({ errors: [{ msg: "Facebook id hoặc url profile không tồn tại" }] });
+				return res.status(400).send({ errors: [{ msg: "Facebook ID or profile URL does not exist" }] });
 			}
 			req.session.waitVerify = {
 				fbid,
@@ -48,9 +48,9 @@ module.exports = function ({ isAuthenticated, randomNumberApikey, expireVerifyCo
 			catch (e) {
 				const errors = [];
 				if (e.blockedAction)
-					errors.push({ msg: "Hiện tại bot bị chặn tính năng và không thể gửi tin nhắn, vui lòng thử lại sau" });
+					errors.push({ msg: "The bot is currently restricted from sending messages, please try again later" });
 				else
-					errors.push({ msg: `Không thể gửi mã xác nhận tới id facebook "${fbid}", bạn đã bật nhận tin nhắn chờ từ người lạ chưa?` });
+					errors.push({ msg: `Could not send the verification code to Facebook ID "${fbid}". Have you enabled message requests from strangers?` });
 
 				req.flash("errors", errors);
 				return res.status(400).send({
@@ -59,10 +59,10 @@ module.exports = function ({ isAuthenticated, randomNumberApikey, expireVerifyCo
 					message: errors[0].msg
 				});
 			}
-			req.flash("success", { msg: "Mã xác nhận đã được gửi tới id facebook của bạn, nếu không thấy hãy kiểm tra tin nhăn chờ" });
+			req.flash("success", { msg: "The verification code was sent to your Facebook ID. If you do not see it, check your message requests" });
 			res.send({
 				status: "success",
-				message: "Mã xác nhận đã được gửi tới id facebook của bạn, nếu không thấy hãy kiểm tra tin nhăn chờ"
+				message: "The verification code was sent to your Facebook ID. If you do not see it, check your message requests"
 			});
 		})
 		.post("/submit-code", [isAuthenticated, function (req, res, next) {
@@ -77,15 +77,15 @@ module.exports = function ({ isAuthenticated, randomNumberApikey, expireVerifyCo
 				console.log(`User ${user.email} verify fbid ${fbid}`);
 				delete req.session.waitVerify;
 				await dashBoardData.set(user.email, { facebookUserID: fbid });
-				req.flash("success", { msg: "Đã xác nhận user id facebook thành công" });
+				req.flash("success", { msg: "Facebook user ID verified successfully" });
 				res.send({
 					status: "success",
-					message: "Đã xác nhận user id facebook thành công",
+					message: "Facebook user ID verified successfully",
 					redirectLink: req.session.redirectTo || "/dashboard"
 				});
 			}
 			else {
-				return res.status(400).send({ msg: "Mã xác nhận không đúng" });
+				return res.status(400).send({ msg: "Verification code is incorrect" });
 			}
 		});
 

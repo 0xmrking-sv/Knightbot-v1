@@ -17,11 +17,11 @@ module.exports = function (Passport, db, bcrypt) {
 	}, async function (req, email, password, done) {
 		const user = await db.get(email);
 		if (!user)
-			return done(null, false, { message: "Email không tồn tại" });
+			return done(null, false, { message: "Email does not exist" });
 
 		const isMatch = await bcrypt.compare(password, user.password);
 		if (!isMatch)
-			return done(null, false, { message: "Địa chỉ email hoặc mật khẩu không đúng" });
+			return done(null, false, { message: "Email or password is incorrect" });
 
 		const remeber = req.body.remeber;
 		if (remeber)

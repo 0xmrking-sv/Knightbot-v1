@@ -275,9 +275,25 @@ function sanitize(v, depth = 0) {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
 
 function renderPage({ heading, color, message, rows = [], refresh = 10 }) {
+	const rowHtml = rows.length
+		? `<div class="rows">${rows.map(r => `<div class="row">${esc(r)}</div>`).join("")}</div>`
+		: "";
 	return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="${refresh}"><title>Aliya Official V4</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 20%,#3a0ca3,#10002b 45%,#000);font-family:system-ui,sans-serif;color:#fff;text-align:center}.card{width:min(92vw,520px);padding:32px 24px}h1{margin:0 0 12px;color:${color}}p{opacity:.85;line-height:1.5}.row{font-size:13px;opacity:.75;padding:6px 0;border-top:1px solid rgba(255,255,255,.12)}</style></head>
-<body><div class="card"><h1>${esc(heading)}</h1><p>${esc(message)}</p>${rows.map(r => `<div class="row">${esc(r)}</div>`).join("")}<p style="font-size:12px;opacity:.5">This page refreshes by itself.</p></div></body></html>`;
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% -10%,rgba(67,97,238,.35),transparent 45%),radial-gradient(circle at 90% 0%,rgba(123,47,247,.28),transparent 40%),#0b0614;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+.card{width:min(92vw,560px);padding:40px 30px;text-align:center;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:0 24px 80px rgba(0,0,0,.5);backdrop-filter:blur(14px)}
+.logo{width:72px;height:72px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#4cc9f0,#4361ee 55%,#7b2ff7);font-size:38px;font-weight:800;box-shadow:0 10px 30px rgba(67,97,238,.45)}
+h1{margin:0 0 12px;font-size:clamp(22px,4vw,30px);color:${color}}
+p{margin:0 auto 18px;max-width:44ch;opacity:.85;line-height:1.6;font-size:15px}
+.rows{display:grid;gap:8px;margin:18px 0 6px}
+.row{font-size:13px;opacity:.8;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);word-break:break-word}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:${color};box-shadow:0 0 12px ${color}}
+.brand{font-size:12px;opacity:.45;margin-top:16px;letter-spacing:.12em;text-transform:uppercase}
+</style></head>
+<body><main class="card"><div class="logo">A</div><h1>${esc(heading)}</h1><p>${esc(message)}</p>${rowHtml}<div class="pill"><span class="dot"></span>auto-refresh every ${refresh}s</div><div class="brand">Aliya Official V4</div></main></body></html>`;
 }
 
 function currentPage() {
@@ -287,17 +303,29 @@ function currentPage() {
 				heading: "Aliya is reconnecting",
 				color: "#ffd166",
 				message: "Facebook dropped the live listener. The saved session in account.txt is still valid — you do NOT need a new state. The bot reconnects automatically.",
-				rows: [`Reason: ${lastOfflineReason || "listener reconnecting"}`]
+				rows: [
+					`Reason: ${lastOfflineReason || "listener reconnecting"}`,
+					"Session: valid"
+				]
 			});
 		}
 		return renderPage({
 			heading: "Aliya Bot Server Restarting / Offline",
 			color: "#ff4d6d",
 			message: "The single Facebook account in account.txt is not available. The bot retries automatically, and immediately after you update the state file.",
-			rows: ["State file: account.txt"]
+			rows: [
+				`Reason: ${lastOfflineReason || "single account unavailable"}`,
+				"State file: account.txt"
+			]
 		});
 	}
-	return renderPage({ heading: "ALIYA V4", color: "#4cc9f0", message: "Bot is starting. This page refreshes by itself.", refresh: 5 });
+	return renderPage({
+		heading: "ALIYA V4",
+		color: "#4cc9f0",
+		message: "Bot is starting. This page refreshes by itself.",
+		rows: [`Version: ${PKG_VERSION}`],
+		refresh: 5
+	});
 }
 
 function stateName() {

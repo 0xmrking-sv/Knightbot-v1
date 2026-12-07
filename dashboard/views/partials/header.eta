@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-bs-theme="dark" lang="vi">
+<html data-bs-theme="dark" lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta content="width=device-width, initial-scale=1" name="viewport" />
@@ -11,8 +11,8 @@
 	<link rel="stylesheet" href="/css/dropzone.css">
 	<link rel="stylesheet" href="/css/custom.css">
 
-	<title>Goat Bot</title>
-	<link rel="icon" href="/images/logo.png" type="image/icon type">
+	<title>Aliya Official V4</title>
+	<link rel="icon" href="/images/aliya-logo.svg" type="image/svg+xml">
 	
 	<!-- <script src="/js/bootstrap.min.js"></script> -->
 	<!-- <script src="/js/bootstrap.bundle.min.js"></script> -->

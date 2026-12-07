@@ -20,7 +20,7 @@
 
 		changeFbstate.addEventListener("click", function() {
 			changeFbstate.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-    		<span class="visually-hidden">Đang tải...</span>`;
+    		<span class="visually-hidden">Loading...</span>`;
 			changeFbstate.disabled = true;
 
 			$.ajax({
@@ -33,14 +33,14 @@
 					if (data.status == "success") {
 						$.createToast({
 							title: "Success",
-							message: "Đã thay đổi fbstate thành công, bắt đầu khởi động lại bot",
+							message: "Facebook state changed successfully. Restarting the bot...",
 							type: "success",
 							time: 3000
 						})
 					} else {
 						$.createToast({
 							title: "Error",
-							message: "Đã có lỗi xảy ra, vui lòng thử lại sau",
+							message: "Something went wrong, please try again later",
 							type: "error",
 							time: 3000
 						})
@@ -49,7 +49,7 @@
 				error: function(err) {
 					$.createToast({
 						title: "Error",
-						message: "Đã có lỗi xảy ra, vui lòng thử lại sau",
+						message: "Something went wrong, please try again later",
 						type: "error",
 						time: 3000
 					})
