@@ -49,6 +49,19 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   //TODO: Move to ctx when implemented
   var chatOn = ctx.globalOptions.online;
   var foreground = false;
+  // Only ONE MQTT client may exist per session. Since mqtt.js auto-reconnects
+  // (Sakura parity), an abandoned client would keep reconnecting forever in
+  // the background, so Facebook would see two live sockets for the same
+  // session and close one after a few minutes ("socket closed without an
+  // error" 4-5 min after every login on 2026-12-07). Mark it abandoned (its
+  // handlers check the flag on the client object itself) and end it before
+  // creating the replacement.
+  if (ctx.mqttClient) {
+    const previous = ctx.mqttClient;
+    ctx.mqttClient = null;
+    try { previous.__aliyaAbandoned = true; } catch (_e) { /* frozen object */ }
+    try { previous.end(true); } catch (_e) { /* already closed */ }
+  }
   // Stable per-login MQTT identity: FB ties a session to sid/GUID/device.
   // Recreating the listener with a fresh random sid/GUID every time looks
   // like a new device joining repeatedly, which gets the session reset.
@@ -251,10 +264,12 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   // window can never become a 1-second hammer loop.
   let connectCount = 0;
   function scheduleCloseGrace(message) {
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
     if (transportTimer) clearTimeout(transportTimer);
     transportTimer = setTimeout(() => {
       transportTimer = null;
       if (reconnecting || failureReported) return;
+      if (mqttClient && mqttClient.__aliyaAbandoned) return;
       utils.warn("MQTT socket did not resume within 20s; requesting a fresh listener.");
       reportFailure(message);
       try { stopListening(true); }
@@ -274,6 +289,8 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   }
 
   mqttClient.on('error', function(err) {
+    // A replaced client must never report anything to the bot.
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
     // Controlled reconnect: this socket is already being replaced.
     if (reconnecting) return;
     if (scheduleTransportReconnect(String((err && (err.message || err.code)) || err || ""))) return;
@@ -421,8 +438,10 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     }
   });
   mqttClient.on('close', () => {
-    // Controlled stop (stopListening/end) or already reported by 'error'.
+    // Controlled stop (stopListening/end), already reported by 'error', or a
+    // client replaced by a newer listener.
     if (reconnecting || failureReported) return;
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
     // Clean server-side close (Facebook closes idle sync sockets every few
     // minutes): mqtt.js reconnects this same client after reconnectPeriod
     // and resumes the queue with the kept sync token — no GraphQL lookup,
@@ -434,6 +453,7 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   mqttClient.on('disconnect', () => {
     // Broker-sent DISCONNECT is also a silent stop: same resume grace.
     if (reconnecting || failureReported) return;
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
     utils.warn("MQTT broker sent DISCONNECT; resuming the same session.");
     scheduleCloseGrace("Connection closed unexpectedly");
   });
