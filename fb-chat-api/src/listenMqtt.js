@@ -125,10 +125,14 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     keepalive: 10,
     reschedulePings: true,
     connectTimeout: 10 * 1000,
-    // MQTT.js auto-reconnects every second by default. On a CONNACK refusal
-    // that hammers Facebook and turns a temporary drop into a blocked login.
-    // The bot's own backoff owns all reconnects.
-    reconnectPeriod: 0,
+    // Sakura-proven resume: mqtt.js reconnects the SAME client (same
+    // clientId, sync token kept) after a clean server-side close, which
+    // Facebook closes idle sync sockets with every few minutes. Resuming
+    // needs no GraphQL lookup, so it cannot hit a 1357001 block. A real
+    // CONNACK refusal still goes through the 'error' handler below, which
+    // ends this client at once — so the 1s period never becomes a
+    // hammering loop; the bot's own backoff owns refused reconnects.
+    reconnectPeriod: 1000,
   };
   if (typeof ctx.globalOptions.proxy != "undefined") {
     var agent = new HttpsProxyAgent(ctx.globalOptions.proxy);
@@ -237,6 +241,27 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     // listen function below), which is the Sakura-proven recovery path.
     return false;
   }
+  // Clean-close resume (Sakura parity): mqtt.js reconnects this same client
+  // after reconnectPeriod. Give it a grace window to resume its queue with
+  // the kept sync token — no GraphQL lookup, so no 1357001 knock. Only when
+  // the socket does not come back within 20s do we report the failure and
+  // let the bot recreate the listener with a fresh sequence id. A CONNACK
+  // refusal during the resume arrives as an 'error' event instead, which
+  // ends the client immediately (see the error handler), so this grace
+  // window can never become a 1-second hammer loop.
+  let connectCount = 0;
+  function scheduleCloseGrace(message) {
+    if (transportTimer) clearTimeout(transportTimer);
+    transportTimer = setTimeout(() => {
+      transportTimer = null;
+      if (reconnecting || failureReported) return;
+      utils.warn("MQTT socket did not resume within 20s; requesting a fresh listener.");
+      reportFailure(message);
+      try { stopListening(true); }
+      catch (e) { utils.error("listenMqtt stopListening", e); }
+    }, 20000);
+    if (typeof transportTimer.unref === "function") transportTimer.unref();
+  }
   function reportFailure(message) {
     if (failureReported || reconnecting) return;
     failureReported = true;
@@ -279,6 +304,11 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   });
 
   mqttClient.on('connect', () => {
+    connectCount++;
+    if (transportTimer) {
+      clearTimeout(transportTimer);
+      transportTimer = null;
+    }
     transportRetries = 0;
     topics.forEach(topicsub => mqttClient.subscribe(topicsub));
     var topic;
@@ -307,17 +337,23 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     // but never answers the create_queue publish with /t_ms, the listener is
     // a silent half-open zombie (Sakura recreates it after 3s for the same
     // reason). Ask the bot for a fresh listener with a fresh sequence id.
+    // Only the FIRST connect of this listener gets the timeout: a resumed
+    // socket reuses the kept sync token and Facebook may not answer with a
+    // fresh /t_ms when nothing changed, so killing resumed sockets at 12s
+    // (Sakura has no such timer) would recreate healthy listeners forever.
     tmsSeen = false;
     if (tmsTimer) clearTimeout(tmsTimer);
-    tmsTimer = setTimeout(() => {
-      tmsTimer = null;
-      if (tmsSeen || reconnecting || failureReported) return;
-      utils.warn("MQTT sync timeout: no /t_ms queue answer within 12s; requesting a fresh listener.");
-      reportFailure("MQTT sync timeout");
-      try { stopListening(true); }
-      catch (e) { utils.error("listenMqtt stopListening", e); }
-    }, 12000);
-    if (typeof tmsTimer.unref === "function") tmsTimer.unref();
+    if (connectCount === 1) {
+      tmsTimer = setTimeout(() => {
+        tmsTimer = null;
+        if (tmsSeen || reconnecting || failureReported) return;
+        utils.warn("MQTT sync timeout: no /t_ms queue answer within 12s; requesting a fresh listener.");
+        reportFailure("MQTT sync timeout");
+        try { stopListening(true); }
+        catch (e) { utils.error("listenMqtt stopListening", e); }
+      }, 12000);
+      if (typeof tmsTimer.unref === "function") tmsTimer.unref();
+    }
     // Old code closed this socket and opened a brand-new MQTT connection every
     // 3 seconds. Facebook treats that as session abuse (CONNACK "Server
     // unavailable", then "blocked login"). One long-lived socket is enough;
@@ -387,23 +423,19 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   mqttClient.on('close', () => {
     // Controlled stop (stopListening/end) or already reported by 'error'.
     if (reconnecting || failureReported) return;
-    if (scheduleTransportReconnect("Connection closed unexpectedly")) return;
-    // Clean server-side close with reconnectPeriod disabled: nothing would
-    // ever reopen this socket. Tell the bot so its own backoff reconnects the
-    // listener with the same cookies instead of leaving the bot silent.
-    utils.warn("MQTT socket closed without an error; requesting a listener reconnect.");
-    reportFailure("Connection closed unexpectedly");
-    try { stopListening(true); }
-    catch (e) { utils.error("listenMqtt stopListening", e); }
+    // Clean server-side close (Facebook closes idle sync sockets every few
+    // minutes): mqtt.js reconnects this same client after reconnectPeriod
+    // and resumes the queue with the kept sync token — no GraphQL lookup,
+    // so no 1357001 knock. Give it 20s (scheduleCloseGrace); only a socket
+    // that never comes back is reported to the bot for a fresh listener.
+    utils.warn("MQTT socket closed without an error; resuming the same session.");
+    scheduleCloseGrace("Connection closed unexpectedly");
   });
   mqttClient.on('disconnect', () => {
-    // Broker-sent DISCONNECT is also a silent stop: same recovery as 'close'.
+    // Broker-sent DISCONNECT is also a silent stop: same resume grace.
     if (reconnecting || failureReported) return;
-    if (scheduleTransportReconnect("Connection closed unexpectedly")) return;
-    utils.warn("MQTT broker sent DISCONNECT; requesting a listener reconnect.");
-    reportFailure("Connection closed unexpectedly");
-    try { stopListening(true); }
-    catch (e) { utils.error("listenMqtt stopListening", e); }
+    utils.warn("MQTT broker sent DISCONNECT; resuming the same session.");
+    scheduleCloseGrace("Connection closed unexpectedly");
   });
 }
 
