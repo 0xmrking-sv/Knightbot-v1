@@ -169,18 +169,18 @@ async function recoverLocal(accountFile, localRaw) {
                 return false;
         }
         if (sameCookies(localState, remote.state)) return false;
-        // Never replace a state written AFTER the saved copy. That is either
-        // a fresh paste by the owner or a deploy checkout, and pulling the
-        // older session back is exactly what kept a dead login alive (and the
-        // account restricted). Recover only when the local file is older than
-        // the saved session.
-        let localMtime = 0;
-        try { localMtime = fs.statSync(accountFile).mtimeMs; } catch (_e) { localMtime = 0; }
-        const savedAt = remote.savedAt ? new Date(remote.savedAt).getTime() : 0;
-        if (savedAt && localMtime > savedAt + 60000) {
-                console.warn("[SESSION_STORE] Local state is newer than the saved session; keeping the local state.");
-                return false;
-        }
+        // Deliberately NO mtime guard here. This function runs only after
+        // Facebook has just rejected the local state, so the local copy is
+        // dead by definition. The old "local file newer than savedAt" guard
+        // blocked every restore on Render: a deploy checkout stamps
+        // account.txt with the deploy time, which is always newer than the
+        // last saved session. Render logs proved it twice on 2026-12-07
+        // (16:53:41 and 16:55:26: "Local state is newer than the saved
+        // session; keeping the local state") while the bot sat offline
+        // retrying the rejected committed copy every 30 minutes. The
+        // same-account and different-cookies checks above are the real
+        // safety conditions; one restore attempt is then made with a state
+        // Facebook itself rotated at the last successful login.
         // NOTE: no xs-stamp comparison here. This runs only AFTER Facebook
         // has just rejected the local state, so the local copy is dead by
         // definition. The stamp heuristic (largest number inside xs) is not
