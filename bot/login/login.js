@@ -1545,12 +1545,14 @@ async function startBot(loginWithEmail) {
 				// While a block is active the exponential backoff must not be
 				// stacked on top of the pause: a 30 minute block became a 1 hour
 				// retry (3599s) and the bot sat offline long after Facebook had
-				// lifted it. Retry shortly after the pause ends (10s, not 90s);
-				// the timer re-checks the block and defers again if it was
-				// extended. A send block is not a dead session, so the extra
-				// 90 seconds only made the owner paste a new state unnecessarily.
+				// lifted it. Retry 60s after the pause ends — not 10s: on
+				// 2026-12-07 a retry at block+5m10s found Facebook still
+				// blocking, and that knock escalated the pause to 15m. The
+				// timer re-checks the block and defers again if it was
+				// extended. A send block is not a dead session, so no new
+				// account.txt is needed when it lifts.
 				const delay = blockedNow
-					? Math.min(blockGuard.remainingMs() + 10 * 1000, cap)
+					? Math.min(blockGuard.remainingMs() + 60 * 1000, cap)
 					: Math.min(base * Math.pow(2, listenerRetryAttempt), Math.max(cap, base));
 				listenerRetryAttempt++;
 				if (blockedNow) {

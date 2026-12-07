@@ -834,41 +834,35 @@ module.exports = function(defaultFuncs, api, ctx) {
       .catch((err) => {
         // 1357001 is "blocked from SENDING", not a dead session. The sync
         // sequence lookup posts to /api/graphqlbatch/, so a send-restricted
-        // account fails it and the listener would never start - the bot then
-        // looked offline for hours while the process was healthy. Connect the
-        // socket anyway with the sequence id we already have.
+        // account fails it. Park the listener for the shared block pause
+        // below instead of connecting with a stale sequence id.
         const sendBlocked = err && (err.code === 1357001 || err.isSendBlock);
         if (sendBlocked) {
-          if (ctx.lastSeqId) {
-            utils.warn("getSeqID: Facebook blocked the sync lookup (1357001); connecting MQTT with the last known sequence id.");
-            ctx.loggedIn = true;
-            try {
-              listenMqtt(defaultFuncs, api, ctx, globalCallback);
-            }
-            catch (e) { utils.error("getSeqID fallback", e); }
-            return;
-          }
-          // No known sequence id: a stale connect can only be refused
-          // (CONNACK "Server unavailable"), which used to follow the
-          // 16:19 outage (retry #2 in 390s) and made a 5-minute send
-          // block look like a dead account. Park the listener for the
-          // shared block pause instead; the bot retries with a fresh
-          // sequence id when Facebook lifts it. The error text must say
-          // "temporarily blocked" (not 1357001) so the bot schedules
-          // that retry instead of keeping a dead listener "online".
-          utils.warn("getSeqID: Facebook blocked the sync lookup (1357001) and no sequence id is known; parking the listener until the block lifts.");
+          // Park the listener instead of connecting with the last known
+          // sequence id. Logs on 2026-12-07 (16:19, 17:09 and 17:15) show
+          // the stale connect always died with CONNACK "Connection
+          // refused" while the GraphQL lookup was blocked, and each such
+          // knock risks extending Facebook's block. The bot's
+          // facebook-blocked handler waits out the shared pause and
+          // retries later with a fresh sequence id. (An already-open
+          // socket is unaffected: this path only runs when a listener is
+          // being (re)created.) The error text must say "temporarily
+          // blocked" (not 1357001) so the bot schedules that retry
+          // instead of keeping a dead listener "online".
+          utils.warn("getSeqID: Facebook blocked the sync lookup (1357001); parking the listener until the block lifts (no stale connect).");
           return globalCallback({ type: "facebook-blocked", error: "Facebook temporarily blocked" });
         }
         if (utils.getType(err) == "Object" && err.error === "Not logged in") {
           ctx.loggedIn = false;
         }
-        // A 1357001 "blocked login" only affects the GraphQL lookup. If we
-        // already have a sequence id, resume the MQTT socket instead of
-        // failing the whole listener.
+        // A 1357001 "blocked login" only affects the GraphQL lookup. Park
+        // the listener for the shared pause (same reasoning as the
+        // sendBlocked branch above) instead of connecting with a stale
+        // sequence id that Facebook refuses while blocked.
         const text = String(err && (err.message || err.error) || err);
         if (ctx.lastSeqId && /1357001|blocked login|temporarily blocked/i.test(text)) {
-          utils.warn("getSeqID: GraphQL blocked; reusing the last known sequence id.");
-          return listenMqtt(defaultFuncs, api, ctx, globalCallback);
+          utils.warn("getSeqID: GraphQL blocked; parking the listener until the block lifts.");
+          return globalCallback({ type: "facebook-blocked", error: "Facebook temporarily blocked" });
         }
         return globalCallback(err);
       });

@@ -5,9 +5,14 @@
  * alive and looks like the bot logs out again and again.
  *
  * One block is recorded per burst. Repeated failures inside the same burst
- * grow the wait: 5m, 15m, 30m, 1h, 2h, 4h, 8h. A successful send clears the
+ * grow the wait: 15m, 30m, 1h, 2h, 4h, 8h. A successful send clears the
  * counter. The state is also written to a small temp file, so a child process
  * restart during the block does not immediately knock on Facebook again.
+ *
+ * The first step is 15m, not 5m: logs on 2026-12-07 showed a retry at
+ * block+5m10s still blocked by Facebook, and that extra knock escalated
+ * the pause to 15m anyway. Starting at 15m wastes one cycle less and
+ * knocks on Facebook's GraphQL endpoint less often while restricted.
  */
 "use strict";
 
@@ -15,7 +20,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const STEPS_MS = [5, 15, 30, 60, 120, 240, 480].map(min => min * 60 * 1000);
+const STEPS_MS = [15, 30, 60, 120, 240, 480].map(min => min * 60 * 1000);
 const BURST_MS = 45 * 1000;
 const RESET_AFTER_MS = 6 * 60 * 60 * 1000;
 const MAX_BLOCK_MS = 12 * 60 * 60 * 1000;
