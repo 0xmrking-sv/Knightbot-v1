@@ -407,8 +407,9 @@ function writeOwnAppState(state, why) {
 		writeFileSync(dirAccount, raw);
 		lastWrittenStateRaw = raw;
 		stateBackup.save(clean);
-		// Keep a durable copy for hosts whose disk is reset on deploy/restart.
-		Promise.resolve().then(() => remoteState.save(clean)).catch(() => { });
+		// No MongoDB save here: the durable copy is written once per login
+		// (awaited, with the origin stamp) in the login success path, so a
+		// fire-and-forget save here cannot clobber that stamp.
 		latestChangeContentAccount = fs.statSync(dirAccount).mtimeMs;
 		return true;
 	}
@@ -1017,6 +1018,11 @@ async function startBot(loginWithEmail) {
 		// Persistent login guard (survives restarts): the same cookies cannot
 	// login-hammer Facebook. A freshly pasted state has a new stamp and
 	// bypasses the guard immediately.
+	// Stamp of the account.txt state as loaded from disk, before any
+	// proactive replacement. The post-login MongoDB save records this as
+	// the origin stamp, so the NEXT deploy can recognise its committed
+	// file and present the saved rotation instead of the stale copy.
+	const deployFileStamp = loginStampKey(appState);
 	// Proactive session choice: on a deploy the local account.txt is the old
 	// committed copy, and presenting its stale xs makes Facebook reject the
 	// login (and can revoke the rotated copy saved in MongoDB too). When
@@ -1151,6 +1157,7 @@ async function startBot(loginWithEmail) {
 						if (await remoteState.recoverLocal(dirAccount, currentRaw)) {
 							latestChangeContentAccount = fs.statSync(dirAccount).mtimeMs;
 							global.__aliyaStartBusy = false;
+							try { const restoredDoc = await remoteState.load(); global.__aliyaSessionOriginStamp = restoredDoc && restoredDoc.sourceStamp ? restoredDoc.sourceStamp : null; } catch (_e) { global.__aliyaSessionOriginStamp = null; }
 							log.warn("LOGIN FACEBOOK", "Restored the last session saved in MongoDB. Retrying in this process.");
 							return startBot().catch(err => {
 								log.err("LOGIN FACEBOOK", "Saved-session retry failed", err);
@@ -1243,7 +1250,8 @@ async function startBot(loginWithEmail) {
 				// Awaited on purpose: this durable copy is the only thing that
 				// survives a Render redeploy (account.txt resets to the committed
 				// copy). Fire-and-forget lost the race against fast deploys.
-				if (liveState && liveState.length) await remoteState.save(liveState).catch(() => { });
+				if (liveState && liveState.length) await remoteState.save(liveState, global.__aliyaSessionOriginStamp || deployFileStamp).catch(() => { });
+				global.__aliyaSessionOriginStamp = null;
 			}
 			catch (_e) { /* the session store is best effort */ }
 			// Commands call getThreadInfo on every use. Cache it for 5 minutes so

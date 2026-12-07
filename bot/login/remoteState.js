@@ -90,6 +90,19 @@ function xsStamp(state) {
         return numbers ? Math.max(...numbers.map(Number)) : 0;
 }
 
+// Same identity hash login.js uses for a state (loginStampKey): sha1 over
+// the six session cookies. The saved MongoDB doc records the stamp of the
+// account.txt state present when its session was produced, so a later
+// deploy can tell "this file is the paste my saved copy rotated from"
+// apart from "the owner has pasted a newer state".
+function stampKeyOf(state) {
+        const basis = ALLOWED_KEYS.map(k => {
+                const hit = (Array.isArray(state) ? state : []).find(item => item && item.key === k);
+                return `${k}=${hit && hit.value != null ? hit.value : ""}`;
+        }).join(";");
+        return require("crypto").createHash("sha1").update(basis).digest("hex").slice(0, 16);
+}
+
 function withTimeout(promise, ms) {
         return Promise.race([
                 promise,
@@ -124,7 +137,7 @@ async function load() {
                 const doc = await withTimeout(col.findOne({ _id: DOC_ID }), CONNECT_TIMEOUT_MS);
                 const state = cleanState(doc && doc.state);
                 if (!state.length) return null;
-                return { state, savedAt: doc.savedAt || null };
+                return { state, savedAt: doc.savedAt || null, sourceStamp: doc.sourceStamp || null };
         }
         catch (err) {
                 warnOnce("[SESSION_STORE] Could not read the saved session: " + (err && err.message ? err.message : err));
@@ -132,7 +145,7 @@ async function load() {
         }
 }
 
-async function save(state) {
+async function save(state, sourceStamp) {
         const clean = cleanState(state);
         if (!clean.length) return false;
         try {
@@ -140,7 +153,7 @@ async function save(state) {
                 if (!col) return false;
                 await withTimeout(col.updateOne(
                         { _id: DOC_ID },
-                        { $set: { state: clean, cUser: userIdOf(clean), savedAt: new Date() } },
+                        { $set: { state: clean, cUser: userIdOf(clean), savedAt: new Date(), sourceStamp: sourceStamp || null } },
                         { upsert: true }
                 ), CONNECT_TIMEOUT_MS);
                 return true;
@@ -230,6 +243,17 @@ function shouldPreferRemote(localState, remote) {
         const localId = userIdOf(localState);
         const remoteId = userIdOf(remote.state);
         if (!localId || !remoteId || localId !== remoteId) return false;
+        // Precise path: the saved doc remembers the stamp of the account.txt
+        // state present when it was produced. A match means this deploy's
+        // file is exactly that state, so the saved copy is its rotation and
+        // must be presented instead of the (now stale) file. A mismatch
+        // means the owner has since pasted/committed a newer state, which
+        // always wins. Logged either way so Render logs show the decision.
+        if (remote.sourceStamp) {
+                const prefer = remote.sourceStamp === stampKeyOf(localState);
+                console.warn(`[SESSION_STORE] sourceStamp ${prefer ? "matches" : "differs from"} local state; preferRemote=${prefer}`);
+                return prefer;
+        }
         const savedAt = remote.savedAt ? new Date(remote.savedAt).getTime() : 0;
         const git = gitFileInfo();
         if (git && savedAt) {
@@ -255,6 +279,7 @@ module.exports = {
         recoverLocal,
         loadPreferredLocal,
         shouldPreferRemote,
+        stampKeyOf,
         userIdOf,
         sameCookies,
         mongoUri
