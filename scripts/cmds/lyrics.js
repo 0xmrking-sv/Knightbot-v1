@@ -23,7 +23,7 @@ module.exports = {
       if (!query) return message.reply({ body: "⚠️ গানের নাম লিখে সার্চ করো! যেমন: `/lyrics Nadaaniyan`" });
 
       if (api && typeof api.sendTypingIndicator === "function") {
-        try { api.sendTypingIndicator(event.threadID, () => {}); } catch (e) {}
+        try { api.sendTypingIndicator(true, event.threadID, () => {}); } catch (e) {}
       }
 
       const res = await axios.get(`${API_URL}?song=${encodeURIComponent(query)}`, HTTP);
