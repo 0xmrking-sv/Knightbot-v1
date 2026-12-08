@@ -1,14 +1,15 @@
 [
   {
-    "version": "5.2.2",
-    "date": "2026-12-08T11:47:50.041Z",
+    "version": "5.2.3",
+    "date": "2026-12-08T15:39:40.805Z",
     "bot": "Aliya Official",
     "base": "SakuraBot_V2 login flow verbatim (getAppStateToLogin -> login({appState}) -> loadData -> listenMqtt -> handlerAction) on the Aliya engine (index.js supervisor + Aliya.js) with the Aliya fb-chat-api.",
     "changes": [
       "Login simplified back to the SakuraBot_V2 login function. Removed Aliya layers that knocked Facebook repeatedly: MongoDB session store (remoteState.js), login cooldown/stamp guards, state-rejected recovery chain, periodic session saves, and the message dedupe wrapper. Session state now lives only in account.txt exactly like Sakura (written at login and on the optional email refresh). Deleted bot/login/remoteState.js and bot/login/messageDedupe.js.",
       "Every process.exit() in the Sakura login path neutralized (remote version list removed entirely; GBAN/notification fetch failures warn and continue; login failure stays alive and retries the same account after 30 minutes; listener failure recreates the listener with simple backoff, waiting out the shared 1357001 pause when Facebook blocks sending). The supervisor READY handshake and startupDone flag are set at the same points as before.",
       "Kept from Aliya: typing indicator (typingSend wrap + typingIndicator, silent during 1357001 blocks), 5-minute getThreadInfo cache, single-socket MQTT listener with clean-close resume (no ws3.relogin), and Aliya-only branding in logs, banner, dashboard and package metadata.",
-      "Long-uptime durability (two hooks only, no retry layers): the rotated session jar is saved to MongoDB at login and every 10 minutes (per-account doc), and startup prefers that saved rotation when it is provably newer than the deploy-reset account.txt; autoRefreshFbstate is now enabled so the rotated jar is also written back to account.txt after login. A platform restart or deploy therefore presents the latest xs instead of a stale committed copy. Ready pseudo-events are no longer dumped to the log."
+      "Long-uptime durability (two hooks only, no retry layers): the rotated session jar is saved to MongoDB at login and every 10 minutes (per-account doc), and startup prefers that saved rotation when it is provably newer than the deploy-reset account.txt; autoRefreshFbstate is now enabled so the rotated jar is also written back to account.txt after login. A platform restart or deploy therefore presents the latest xs instead of a stale committed copy. Ready pseudo-events are no longer dumped to the log.",
+      "Command fixes: (1) handlerEvents now invokes onReply/handleReply as a method (command[replyHandlerName](...)) instead of an extracted reference - commands using this.config inside onReply (e.g. album category selection) crashed with TypeError before this fix. (2) data clear balance all / setbalance all and shell dbclear balance skip invalid user records instead of aborting on the first one (a leftover selftest_* record in MongoDB made every all-users operation fail with INVALID_USER_ID); cleared/updated counts now report skipped records. The junk selftest record was also removed from the database."
     ],
     "commands": {
       "count": 483,

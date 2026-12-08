@@ -129,9 +129,14 @@ module.exports = {
 				const rest = args.slice(2);
 				if (rest.some(t => String(t).toLowerCase() === "all")) {
 					const allUsers = await usersData.getAll();
-					for (const user of allUsers)
-						await usersData.set(user.userID, { money: 0, data: clearedData(user) });
-					return reply(`✅ | Cleared wallet + bank balance of all ${allUsers.length} users (balance = 0).`);
+					let cleared = 0, skipped = 0;
+					for (const user of allUsers) {
+						// One junk record (e.g. an old self-test user) must never abort the whole clear.
+						if (!user || isNaN(user.userID)) { skipped++; continue; }
+						try { await usersData.set(user.userID, { money: 0, data: clearedData(user) }); cleared++; }
+						catch (_e) { skipped++; }
+					}
+					return reply(`✅ | Cleared wallet + bank balance of ${cleared} users (balance = 0).${skipped ? `\n⚠️ Skipped ${skipped} invalid record(s).` : ""}`);
 				}
 				const targetID = resolveTargetID(event, rest);
 				const target = await usersData.get(targetID);
@@ -150,9 +155,13 @@ module.exports = {
 				const targetTokens = rest.slice(0, -1);
 				if (targetTokens.some(t => String(t).toLowerCase() === "all")) {
 					const allUsers = await usersData.getAll();
-					for (const user of allUsers)
-						await usersData.set(user.userID, { money: amount });
-					return reply(`✅ | Set wallet balance of all ${allUsers.length} users to $${compact(amount)}.`);
+					let updated = 0, skipped = 0;
+					for (const user of allUsers) {
+						if (!user || isNaN(user.userID)) { skipped++; continue; }
+						try { await usersData.set(user.userID, { money: amount }); updated++; }
+						catch (_e) { skipped++; }
+					}
+					return reply(`✅ | Set wallet balance of ${updated} users to $${compact(amount)}.${skipped ? `\n⚠️ Skipped ${skipped} invalid record(s).` : ""}`);
 				}
 				const targetID = resolveTargetID(event, targetTokens);
 				const target = await usersData.get(targetID);

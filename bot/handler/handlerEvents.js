@@ -893,10 +893,10 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 			const command = GoatBot.commands.get(commandName);
 			if (!command) return;
 
-			const replyHandler = typeof command.onReply === "function"
-				? command.onReply
-				: (typeof command.handleReply === "function" ? command.handleReply : null);
-			if (typeof replyHandler !== "function") return;
+			const replyHandlerName = typeof command.onReply === "function"
+				? "onReply"
+				: (typeof command.handleReply === "function" ? "handleReply" : null);
+			if (!replyHandlerName) return;
 
 			const roleConfig = getRoleConfig(utils, command, isGroup, threadData, commandName);
 			const needRole = roleConfig.onReply;
@@ -909,7 +909,9 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				createMessageSyntaxError(commandName);
 				if (isBannedOrOnlyAdmin(userData, threadData, senderID, threadID, isGroup, commandName, message, langCode))
 					return;
-				await replyHandler({
+				// Method invocation (not an extracted reference): commands whose
+				// onReply uses `this.config` crash when called unbound.
+				await command[replyHandlerName]({
 					...parameters,
 					Reply,
 					handleReply: Reply,

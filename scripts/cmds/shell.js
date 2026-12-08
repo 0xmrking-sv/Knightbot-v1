@@ -62,11 +62,14 @@ async function clearBalanceForEveryone() {
 		throw new Error("The user database is not ready yet. Wait for the bot to finish starting.");
 
 	const users = await usersData.getAll();
+	let updated = 0, skipped = 0;
 	for (const user of users) {
-		if (user && user.userID != null)
-			await usersData.set(user.userID, { money: STARTING_BALANCE });
+		// Skip junk records (non-numeric IDs) instead of aborting the whole reset.
+		if (!user || user.userID == null || isNaN(user.userID)) { skipped++; continue; }
+		try { await usersData.set(user.userID, { money: STARTING_BALANCE }); updated++; }
+		catch (_e) { skipped++; }
 	}
-	return users.length;
+	return { total: updated, skipped };
 }
 
 async function clearActiveDatabase() {
@@ -432,9 +435,9 @@ module.exports = {
 			try {
 				api.setMessageReaction("⏳", messageID, () => {}, true);
 				if (what === "balance") {
-					const total = await clearBalanceForEveryone();
+					const { total, skipped } = await clearBalanceForEveryone();
 					api.setMessageReaction("✅", messageID, () => {}, true);
-					return api.sendMessage({ body: `✅ 𝐁𝐀𝐋𝐀𝐍𝐂𝐄 𝐑𝐄𝐒𝐄𝐓\n━━━━━━━━━━━━━━━━━━\n👥 𝐔𝐬𝐞𝐫𝐬 𝐮𝐩𝐝𝐚𝐭𝐞𝐝: ${total}\n💰 𝐍𝐞𝐰 𝐛𝐚𝐥𝐚𝐧𝐜𝐞: $${STARTING_BALANCE.toLocaleString()}\n🗄️ 𝐃𝐚𝐭𝐚𝐛𝐚𝐬𝐞: ${databaseType}` }, threadID, messageID);
+					return api.sendMessage({ body: `✅ 𝐁𝐀𝐋𝐀𝐍𝐂𝐄 𝐑𝐄𝐒𝐄𝐓\n━━━━━━━━━━━━━━━━━━\n👥 𝐔𝐬𝐞𝐫𝐬 𝐮𝐩𝐝𝐚𝐭𝐞𝐝: ${total}${skipped ? `\n⚠️ Skipped ${skipped} invalid record(s)` : ""}\n💰 𝐍𝐞𝐰 𝐛𝐚𝐥𝐚𝐧𝐜𝐞: $${STARTING_BALANCE.toLocaleString()}\n🗄️ 𝐃𝐚𝐭𝐚𝐛𝐚𝐬𝐞: ${databaseType}` }, threadID, messageID);
 				}
 				const clearedType = await clearActiveDatabase();
 				api.setMessageReaction("✅", messageID, () => {}, true);
