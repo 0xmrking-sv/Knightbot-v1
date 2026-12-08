@@ -1054,6 +1054,7 @@ async function startBot(loginWithEmail) {
 					global.__aliyaReadySent = true;
 					if (process.send) { try { process.send({ type: "READY" }); } catch (_e) { /* no supervisor */ } }
 				}
+				if (event && event.type == "ready") return;
 				const configLog = global.GoatBot.config.logEvents;
 				if (isSendNotiErrorMessage == true)
 					isSendNotiErrorMessage = false;
