@@ -959,16 +959,15 @@ module.exports = function(defaultFuncs, api, ctx) {
         }
       })
     };
-    // Sakura-proven behaviour: every recreation fetches a fresh sync
-    // sequence id from GraphQL before connecting (only the very first
-    // connect may reuse the irisSeqId parsed from the login page).
-    // Reusing the previous socket's lastSeqId made Facebook close the new
-    // sync socket minutes after READY and then refuse the next connect
-    // with CONNACK "Server unavailable", because that queue/sequence was
-    // already consumed. If the GraphQL lookup itself is refused with
-    // 1357001, getSeqID falls back to the last known id instead of
-    // failing the listener.
-    if (!ctx.firstListen || !ctx.lastSeqId) getSeqID();
+    // Recreations reuse the last known sequence id (creating a fresh queue
+    // from it needs no GraphQL lookup). Fetching a fresh id via getSeqID on
+    // every recreation turned each idle socket close (~25 min) into a
+    // GraphQL knock that re-triggered the 1357001 send block and parked the
+    // listener for 15-30 minutes at a time (observed 2026-12-08: close ->
+    // refused resume -> getSeqID blocked -> park -> repeat). getSeqID is
+    // only needed when no sequence id was ever received (first connect
+    // without an irisSeqId from the login page).
+    if (!ctx.lastSeqId) getSeqID();
     else listenMqtt(defaultFuncs, api, ctx, globalCallback);
     ctx.firstListen = false;
     return msgEmitter;

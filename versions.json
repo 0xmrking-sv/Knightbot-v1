@@ -1,7 +1,7 @@
 [
   {
-    "version": "5.2.4",
-    "date": "2026-12-08T15:41:37.710Z",
+    "version": "5.2.5",
+    "date": "2026-12-08T16:47:26.000Z",
     "bot": "Aliya Official",
     "base": "SakuraBot_V2 login flow verbatim (getAppStateToLogin -> login({appState}) -> loadData -> listenMqtt -> handlerAction) on the Aliya engine (index.js supervisor + Aliya.js) with the Aliya fb-chat-api.",
     "changes": [
@@ -10,7 +10,8 @@
       "Kept from Aliya: typing indicator (typingSend wrap + typingIndicator, silent during 1357001 blocks), 5-minute getThreadInfo cache, single-socket MQTT listener with clean-close resume (no ws3.relogin), and Aliya-only branding in logs, banner, dashboard and package metadata.",
       "Long-uptime durability (two hooks only, no retry layers): the rotated session jar is saved to MongoDB at login and every 10 minutes (per-account doc), and startup prefers that saved rotation when it is provably newer than the deploy-reset account.txt; autoRefreshFbstate is now enabled so the rotated jar is also written back to account.txt after login. A platform restart or deploy therefore presents the latest xs instead of a stale committed copy. Ready pseudo-events are no longer dumped to the log.",
       "Command fixes: (1) handlerEvents now invokes onReply/handleReply as a method (command[replyHandlerName](...)) instead of an extracted reference - commands using this.config inside onReply (e.g. album category selection) crashed with TypeError before this fix. (2) data clear balance all / setbalance all and shell dbclear balance skip invalid user records instead of aborting on the first one (a leftover selftest_* record in MongoDB made every all-users operation fail with INVALID_USER_ID); cleared/updated counts now report skipped records. The junk selftest record was also removed from the database.",
-      "Saved-session fallback: when the preferred MongoDB rotation is rejected by Facebook (deploy overlap supersedes it), the login now falls back to the account.txt state once (bypassing the saved copy for that attempt) instead of waiting 30 minutes with the same dead cookies. A successful login resets the fallback and overwrites the saved copy with the live jar."
+      "Saved-session fallback: when the preferred MongoDB rotation is rejected by Facebook (deploy overlap supersedes it), the login now falls back to the account.txt state once (bypassing the saved copy for that attempt) instead of waiting 30 minutes with the same dead cookies. A successful login resets the fallback and overwrites the saved copy with the live jar.",
+      "Break the relisten knock loop: listener recreations now reuse ctx.lastSeqId (fresh queue via MQTT create_queue) instead of fetching a fresh sequence id through the GraphQL getSeqID lookup on every recreation. Each idle socket close (~25 min) previously became a graphqlbatch knock that re-triggered the 1357001 send block and parked the listener for 15-30 minutes per cycle. getSeqID now runs only when no sequence id was ever received."
     ],
     "commands": {
       "count": 483,
