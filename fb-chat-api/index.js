@@ -64,7 +64,7 @@ function setOptions(globalOptions, options) {
     });
 }
 
-function buildAPI(globalOptions, html, jar, diagnostics = {}) {
+function buildAPI(globalOptions, html, jar) {
     let fb_dtsg = null;
     let irisSeqID = null;
     function extractFromHTML() {
@@ -114,10 +114,10 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
                 }
             } catch { }
             if (fb_dtsg) {
-                console.log("[Aliya Official] Facebook session token found.");
+                console.log("Đã tìm thấy fb_dtsg");
             }
         } catch (e) {
-            console.log("[Aliya Official] Could not read the Facebook session token:", e);
+            console.log("Lỗi khi tìm fb_dtsg:", e);
         }
     }
     extractFromHTML();
@@ -126,22 +126,12 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
     var userCookie = cookies.find(cookie => cookie.cookieString().startsWith("c_user="));
     var tiktikCookie = cookies.find(cookie => cookie.cookieString().startsWith("i_user="));
     if (!userCookie && !tiktikCookie) {
-        const expiredHint = diagnostics.appStateHadUserCookie
-            ? " Facebook deleted c_user/xs in the login response, so the cookies in account.txt are expired or invalid. Replace account.txt with a fresh appState/cookie array."
-            : " Check the cookies in account.txt / appState.";
-        const err = new Error("[Aliya Official] No user cookie was found in the saved Facebook session. Check account.txt and log in again." + expiredHint);
-        log.error('login', err.message);
-        throw err;
+        return log.error('login', "Không tìm thấy cookie cho người dùng, vui lòng kiểm tra lại thông tin đăng nhập");
     }
     if (html.includes("/checkpoint/block/?next")) {
-        const err = new Error("[Aliya Official] Facebook checkpoint/blocked: this saved session is no longer valid. Please provide a fresh account.txt appState.");
-        log.error('login', err.message);
-        throw err;
+        return log.error('login', "Appstate die, vui lòng thay cái mới!", 'error');
     }
-    // c_user is the logged-in account. i_user can belong to a page or a stale
-    // session and must never override it, otherwise the listener connects as
-    // the wrong identity and Facebook refuses the MQTT queue.
-    userID = (userCookie || tiktikCookie).cookieString().replace(/^[^=]*=/, "");
+    userID = (tiktikCookie || userCookie).cookieString().split("=")[1];
     //logger.log(`${cra(`[ CONNECT ]`)} Logged in as ${userID}`, "DATABASE");
     try { clearInterval(checkVerified); } catch (_) { }
     const clientID = (Math.random() * 2147483648 | 0).toString(16);
@@ -150,8 +140,8 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
 
     try {
         const endpointMatch = html.match(/"endpoint":"([^"]+)"/);
-        if (endpointMatch && endpointMatch.input.includes("601051028565049")) {
-          console.log("[Aliya Official] Facebook flagged this account as automated. Using the safer login path.");
+        if (endpointMatch.input.includes("601051028565049")) {
+          console.log(`lỗi login vì dính tài khoản tự động`);
           ditconmemay = true;
         }
         if (endpointMatch) {
@@ -162,7 +152,7 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
     } catch (e) {
         console.log('Using default MQTT endpoint');
     }
-    log.info('login', 'Aliya Official - Made By Mr.king');
+    log.info('login', 'Fix fca by DongDev x Satoru, published By Team Calyx');
     var ctx = {
         userID: userID,
         jar: jar,
@@ -231,21 +221,6 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
     //if (noMqttData) api.htmlData = noMqttData;
     require('fs').readdirSync(__dirname + '/src/').filter(v => v.endsWith('.js')).forEach(v => { api[v.replace('.js', '')] = require(`./src/${v}`)(utils.makeDefaults(html, userID, ctx), api, ctx); });
     api.listen = api.listenMqtt;
-    // Real listener shutdown. Without this the bot's stopListening() helper
-    // was a no-op, so every retry/hourly restart left the old socket alive.
-    api.stopListening = function (cb) {
-        if (ctx && typeof ctx.stopListenMqtt === "function") {
-            try {
-                // Wait for the MQTT socket to really close before the caller
-                // starts its replacement. Overlapping sockets make Facebook
-                // reset the new one (the "hourly logout" symptom).
-                ctx.stopListenMqtt(false, typeof cb === "function" ? cb : undefined);
-                return;
-            }
-            catch (e) { /* fall through to the immediate callback */ }
-        }
-        if (typeof cb === "function") { try { cb(); } catch (e) { /* ignore */ } }
-    };
     return {
         ctx,
         defaultFuncs,
@@ -364,24 +339,14 @@ function loginHelper(appState, email, password, globalOptions, callback, prCallb
 
         try {
             appState.forEach(c => {
-                const key = c.key || c.name;
-                const value = c.value;
-                const domain = c.domain || ".facebook.com";
-                const cookiePath = c.path || "/";
-                const expires = c.expires || c.expirationDate;
-                if (!key || value === undefined || value === null) return;
-                let str = `${key}=${value}; domain=${domain}; path=${cookiePath};`;
-                if (expires && expires !== "undefined" && expires !== "null") {
-                    const date = Number(expires) ? new Date(Number(expires) * (Number(expires) < 1e12 ? 1000 : 1)) : new Date(expires);
-                    if (!isNaN(date.getTime())) str += ` expires=${date.toUTCString()};`;
-                }
-                jar.setCookie(str, "http://" + String(domain).replace(/^\./, ""));
+                const str = `${c.key}=${c.value}; expires=${c.expires}; domain=${c.domain}; path=${c.path};`;
+                jar.setCookie(str, "http://" + c.domain);
             });
 
             mainPromise = utils.get('https://www.facebook.com/', jar, null, globalOptions, { noRef: true })
                 .then(utils.saveCookies(jar));
         } catch (e) {
-            return callback(e);
+            process.exit(0);
         }
     } else {
         mainPromise = utils
@@ -406,24 +371,15 @@ function loginHelper(appState, email, password, globalOptions, callback, prCallb
         .then(res => {
             const mobileAgentRegex = /MPageLoadClientMetrics/gs;
             if (!mobileAgentRegex.test(res.body)) {
-                // Use a desktop user agent for this one HTML fetch only. Changing
-                // globalOptions here used to switch the whole live session from
-                // the configured mobile browser to desktop, which makes Facebook
-                // treat the same cookies as a new/suspicious device.
-                const desktopOptions = {
-                    ...globalOptions,
-                    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
-                };
-                return utils.get('https://www.facebook.com/', jar, null, desktopOptions, { noRef: true }).then(utils.saveCookies(jar));
+                globalOptions.userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36";
+                return utils.get('https://www.facebook.com/', jar, null, globalOptions, { noRef: true }).then(utils.saveCookies(jar));
             }
             return res;
         })
         .then(handleRedirect)
         .then(res => {
             const html = res.body;
-            const appStateHadUserCookie = Array.isArray(appState) &&
-                appState.some(c => (c.key || c.name) === "c_user" || (c.key || c.name) === "i_user");
-            const Obj = buildAPI(globalOptions, html, jar, { appStateHadUserCookie });
+            const Obj = buildAPI(globalOptions, html, jar);
             ctx = Obj.ctx;
             api = Obj.api;
             return res;
@@ -441,7 +397,7 @@ function loginHelper(appState, email, password, globalOptions, callback, prCallb
 
     mainPromise
         .then(async () => {
-            log.info('Aliya Official', 'Login successful');
+            log.info('Đăng nhập thành công');
             callback(null, api);
         })
         .catch(e => {

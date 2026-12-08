@@ -4,7 +4,7 @@
 const chalk = require("chalk");
 const gradient = require("gradient-string");
 const echaceb = gradient(["#0061ff", "#681297"]);
-const ws = echaceb("Aliya Official");
+const ws = echaceb("ws3-fca");
 const getRandom = arr => arr[Math.floor(Math.random() * arr.length)];
 const defaultUserAgent = "facebookexternalhit/1.1";
 const windowsUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3";
@@ -403,11 +403,8 @@ function _formatAttachment(attachment1, attachment2) {
                 largePreviewWidth: attachment1.large_preview_width,
                 largePreviewHeight: attachment1.large_preview_height,
                 url: attachment1.metadata.url,
-                // Some photo deltas omit metadata.dimensions. Calling
-                // .split() on undefined threw and turned a normal image
-                // message into a parse_error.
-                width: attachment1.metadata.dimensions ? String(attachment1.metadata.dimensions).split(",")[0] : undefined,
-                height: attachment1.metadata.dimensions ? String(attachment1.metadata.dimensions).split(",")[1] : undefined,
+                width: attachment1.metadata.dimensions.split(",")[0],
+                height: attachment1.metadata.dimensions.split(",")[1],
                 name: fullFileName
             };
         case "animated_image":
@@ -994,31 +991,14 @@ function parseAndCheckLogin(ctx, http, retryCount) {
                 }
                 retryCount++;
                 const retryTime = Math.floor(Math.random() * 5000);
-                const req = data.request || {};
-                const reqHeaders = req.headers || {};
-                const reqMethod = String(req.method || "POST").toUpperCase();
-                const reqType = String(reqHeaders["content-type"] || "").split(";")[0].trim().toLowerCase();
-                const url = (req.uri && req.uri.protocol ? req.uri.protocol : "https:") + "//" +
-                    (req.uri && req.uri.hostname ? req.uri.hostname : "www.facebook.com") +
-                    (req.uri && req.uri.pathname ? req.uri.pathname : "/");
-                if (reqType === "multipart/form-data") {
-                    return delay(retryTime).then(() => http.postFormData(url, ctx.jar, req.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
+                const url = data.request.uri.protocol + "//" + data.request.uri.hostname + data.request.uri.pathname;
+                if (data.request.headers["content-type"].split(";")[0] === "multipart/form-data") {
+                    return delay(retryTime).then(() => http.postFormData(url, ctx.jar, data.request.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
+                } else {
+                    return delay(retryTime).then(() => http.post(url, ctx.jar, data.request.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
                 }
-                // A GET retried as a POST used to send the request body to the
-                // wrong endpoint (and crashed on a missing content-type header),
-                // turning a one-off Facebook 5xx into an unhandled rejection.
-                if (reqMethod === "GET") {
-                    return delay(retryTime).then(() => http.get(url, ctx.jar)).then(parseAndCheckLogin(ctx, http, retryCount));
-                }
-                return delay(retryTime).then(() => http.post(url, ctx.jar, req.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
             }
-            if (data.statusCode === 404) {
-                // Returning undefined here made callers do resData.length on
-                // undefined and throw an unrelated TypeError.
-                const err = new Error("Facebook returned 404 Not Found");
-                err.statusCode = 404;
-                throw err;
-            }
+            if (data.statusCode === 404) return;
             if (data.statusCode !== 200) throw new Error("Status code: " + data.statusCode);
             let res = null;
             try { res = JSON.parse(makeParsable(data.body)); } catch (e) { throw e; }
@@ -1039,22 +1019,7 @@ function parseAndCheckLogin(ctx, http, retryCount) {
                     }
                 }
             }
-            if (String(res.error) === "1357001" || Number(res.error) === 1357001) {
-                // 1357001 means Facebook temporarily blocked this session from
-                // SENDING. It is not a dead session: the listener must stay up.
-                // Tag the error so callers can tell it apart from a real login
-                // block instead of tearing the listener down.
-                const method = data.request && data.request.method ? data.request.method : "request";
-                const pathname = data.request && data.request.uri && data.request.uri.pathname ? data.request.uri.pathname : "unknown";
-                try {
-                    process.emit('aliyaFacebookBlocked', method + ' ' + pathname);
-                } catch (e) { /* no listener */ }
-                const blockedErr = new Error('Facebook blocked login');
-                blockedErr.code = 1357001;
-                blockedErr.isSendBlock = true;
-                blockedErr.blockedRequest = method + ' ' + pathname;
-                throw blockedErr;
-            }
+            if (res.error === 1357001) throw new Error('Facebook blocked login');
             return res;
         }
         return _try(any);
