@@ -46,6 +46,7 @@ function compareVersion(version1, version2) {
 const { writeFileSync, readFileSync, existsSync, watch } = require("fs-extra");
 const handlerWhenListenHasError = require("./handlerWhenListenHasError.js");
 const blockGuard = require("./blockGuard.js");
+const remoteState = require("./remoteState.js");
 const checkLiveCookie = require("./checkLiveCookie.js");
 const { callbackListenTime, storage5Message } = global.GoatBot;
 const { log, logColor, getPrefix, createOraDots, jsonStringifyColor, getText, convertTime, colors, randomString } = global.utils;
@@ -655,6 +656,21 @@ async function startBot(loginWithEmail) {
 	let appState = await getAppStateToLogin(loginWithEmail);
 	changeFbStateByCode = true;
 	appState = filterKeysAppState(appState);
+	// Durable session first: after a Render restart/deploy account.txt resets
+	// to the committed copy, whose xs Facebook rotated away long ago. Prefer
+	// the last saved rotation for THIS account when it is provably newer;
+	// otherwise the file state wins (a fresh paste always wins).
+	if (!loginWithEmail) {
+		try {
+			const preferred = await remoteState.loadPreferredLocal(JSON.stringify(appState));
+			if (preferred && preferred.state && preferred.state.length) {
+				log.warn("LOGIN FACEBOOK", "Using the newer saved session instead of the reset account.txt copy.");
+				appState = filterKeysAppState(preferred.state);
+			}
+		}
+		catch (_e) { /* session store is best effort; file state remains the fallback */ }
+	}
+	const sessionOriginStamp = remoteState.stampKeyOf(appState);
 	writeFileSync(dirAccount, JSON.stringify(appState, null, 2));
 	setTimeout(() => changeFbStateByCode = false, 1000);
 	// ——————————————————— LOGIN ———————————————————— //
@@ -736,6 +752,24 @@ async function startBot(loginWithEmail) {
 			// getThreadInfo results are cached for 5 minutes so busy groups do
 			// not burn the account's GraphQL read quota into a 1357001 block.
 			try { require("../handler/typingSend.js").wrap(api); } catch (_e) { /* typing is best effort */ }
+			// Durable session: save the rotated jar now and every 10 minutes so
+			// a restart (deploy or platform) presents the latest xs instead of
+			// the stale committed copy. Keyed by c_user; best effort only.
+			try {
+				if (global.intervalRefreshFbstate) clearInterval(global.intervalRefreshFbstate);
+				const originStamp = sessionOriginStamp;
+				const saveLiveSession = async () => {
+					try {
+						const live = typeof api.getAppState === "function" ? api.getAppState() : null;
+						if (live && live.length) await remoteState.save(live, originStamp).catch(() => { });
+					}
+					catch (_e) { /* best effort */ }
+				};
+				await saveLiveSession();
+				global.intervalRefreshFbstate = setInterval(saveLiveSession, 10 * 60 * 1000);
+				if (typeof global.intervalRefreshFbstate.unref === "function") global.intervalRefreshFbstate.unref();
+			}
+			catch (_e) { /* session store is best effort */ }
 			try {
 				const originalGetThreadInfo = api.getThreadInfo.bind(api);
 				const threadInfoCache = new Map();
