@@ -1,14 +1,13 @@
 [
   {
-    "version": "5.2.0",
-    "date": "2026-12-08T10:58:13.356Z",
+    "version": "5.2.1",
+    "date": "2026-12-08T11:09:00.658Z",
     "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow (appState login, loadData, handlerAction) on the Aliya stable engine: index.js supervisor + Aliya.js error-proof core, per-account MongoDB session store, blockGuard 1357001 parking, single-socket MQTT listener.",
+    "base": "SakuraBot_V2 login flow verbatim (getAppStateToLogin -> login({appState}) -> loadData -> listenMqtt -> handlerAction) on the Aliya engine (index.js supervisor + Aliya.js) with the Aliya fb-chat-api.",
     "changes": [
-      "Fresh Aliya-Bot build on the SakuraBot_V2 skeleton. Login keeps the Sakura flow (getAppStateToLogin -> filterKeysAppState -> login({appState}) -> loadData -> listenMqtt -> handlerAction) with the Aliya stability layer on top: MongoDB per-account session restore on deploys, login cooldown guard, 1357001 send-block parking (no stale connects, no ws3.relogin, no process.exit on Facebook errors).",
-      "fb-chat-api matched to SakuraBot_V2 (74/77 src files identical; index.js/utils.js/listenMqtt.js audited) with crash-proofing: per-delta try/catch in the MQTT handler, attachment/delta parse guards so one malformed message cannot drop a batch, chunked ClientPayload decoding, stopListenMqtt utils require, revision-safe makeDefaults, 5xx retry query preservation.",
-      "Typing indicator verified end to end: bot/handler/typingIndicator.js detect() matches fb-chat-api sendTypingIndicatorV2(sendTyping, threadID, callback); sendTypingIndicator now tolerates the legacy (threadID, callback) call shape, reports a disconnected MQTT client through the callback instead of throwing, and always invokes a supplied callback. lyrics.js direct typing call fixed to (true, threadID, callback) argument order. Typing stays silent during a 1357001 block and while the socket is reconnecting.",
-      "Fresh package.json (all runtime deps the kept code actually requires, no Sakura-only ws3-fca/sqlite3/native bcrypt) and a fresh single-entry version.json/versions.json history starting at 5.2.0. Stale artifacts removed from the tree: scripts/cmds/cache contents and the duplicate account.backup.txt state copy."
+      "Login simplified back to the SakuraBot_V2 login function. Removed Aliya layers that knocked Facebook repeatedly: MongoDB session store (remoteState.js), login cooldown/stamp guards, state-rejected recovery chain, periodic session saves, and the message dedupe wrapper. Session state now lives only in account.txt exactly like Sakura (written at login and on the optional email refresh). Deleted bot/login/remoteState.js and bot/login/messageDedupe.js.",
+      "Every process.exit() in the Sakura login path neutralized (remote version list removed entirely; GBAN/notification fetch failures warn and continue; login failure stays alive and retries the same account after 30 minutes; listener failure recreates the listener with simple backoff, waiting out the shared 1357001 pause when Facebook blocks sending). The supervisor READY handshake and startupDone flag are set at the same points as before.",
+      "Kept from Aliya: typing indicator (typingSend wrap + typingIndicator, silent during 1357001 blocks), 5-minute getThreadInfo cache, single-socket MQTT listener with clean-close resume (no ws3.relogin), and Aliya-only branding in logs, banner, dashboard and package metadata."
     ],
     "commands": {
       "count": 483,
