@@ -130,11 +130,33 @@ async function collection() {
         return mongoose.connection.db.collection(COLLECTION);
 }
 
-async function load() {
+// One document per Facebook account. The old single "fbstate" document was
+// overwritten by whichever account logged in last, so a second account (the
+// owner testing on Termux while Render ran the main account) destroyed the
+// rotated session of the first one. The next deploy then presented the stale
+// committed copy, Facebook rejected it, and the bot sat offline although a
+// perfectly good session had existed minutes earlier.
+function docId(cUser) {
+        return cUser ? `${DOC_ID}:${cUser}` : DOC_ID;
+}
+
+async function load(cUser) {
         try {
                 const col = await collection();
                 if (!col) return null;
-                const doc = await withTimeout(col.findOne({ _id: DOC_ID }), CONNECT_TIMEOUT_MS);
+                let doc = await withTimeout(col.findOne({ _id: docId(cUser) }), CONNECT_TIMEOUT_MS);
+                if (!doc && cUser) {
+                        // Backwards compatibility with the single shared document.
+                        // It is accepted ONLY when it really belongs to this
+                        // account; handing another account's cookies to the login
+                        // would get the real one rejected.
+                        const legacy = await withTimeout(col.findOne({ _id: DOC_ID }), CONNECT_TIMEOUT_MS);
+                        if (legacy && userIdOf(legacy.state) === cUser) doc = legacy;
+                        else if (legacy) {
+                                const other = userIdOf(legacy.state) || "unknown";
+                                if (other !== cUser) console.warn(`[SESSION_STORE] Ignoring the shared session doc: it belongs to account ${other}, not ${cUser}.`);
+                        }
+                }
                 const state = cleanState(doc && doc.state);
                 if (!state.length) return null;
                 return { state, savedAt: doc.savedAt || null, sourceStamp: doc.sourceStamp || null };
@@ -151,9 +173,10 @@ async function save(state, sourceStamp) {
         try {
                 const col = await collection();
                 if (!col) return false;
+                const cUser = userIdOf(clean);
                 await withTimeout(col.updateOne(
-                        { _id: DOC_ID },
-                        { $set: { state: clean, cUser: userIdOf(clean), savedAt: new Date(), sourceStamp: sourceStamp || null } },
+                        { _id: docId(cUser) },
+                        { $set: { state: clean, cUser, savedAt: new Date(), sourceStamp: sourceStamp || null } },
                         { upsert: true }
                 ), CONNECT_TIMEOUT_MS);
                 return true;
@@ -171,11 +194,13 @@ async function save(state, sourceStamp) {
  * A different c_user is never applied: the bot must not switch accounts.
  */
 async function recoverLocal(accountFile, localRaw) {
-        const remote = await load();
-        if (!remote) return false;
         let localState = [];
         try { localState = JSON.parse(localRaw || "[]"); } catch (_e) { localState = []; }
         const localId = userIdOf(localState);
+        // Read the document for THIS account only. A shared document could
+        // belong to a second account and must never be written into account.txt.
+        const remote = await load(localId);
+        if (!remote) return false;
         const remoteId = userIdOf(remote.state);
         if (localId && remoteId && localId !== remoteId) {
                 console.warn("[SESSION_STORE] Saved session belongs to another account; ignoring it.");
@@ -247,18 +272,32 @@ function shouldPreferRemote(localState, remote) {
         // state present when it was produced. A match means this deploy's
         // file is exactly that state, so the saved copy is its rotation and
         // must be presented instead of the (now stale) file. A mismatch
-        // means the owner has since pasted/committed a newer state, which
-        // always wins. Logged either way so Render logs show the decision.
-        if (remote.sourceStamp) {
-                const prefer = remote.sourceStamp === stampKeyOf(localState);
-                console.warn(`[SESSION_STORE] sourceStamp ${prefer ? "matches" : "differs from"} local state; preferRemote=${prefer}`);
-                return prefer;
-        }
+        // usually means the owner pasted/committed a newer state, which wins.
         const savedAt = remote.savedAt ? new Date(remote.savedAt).getTime() : 0;
         const git = gitFileInfo();
-        if (git && savedAt) {
-                let headState = [];
+        let headState = null;
+        if (git) {
+                headState = [];
                 try { headState = JSON.parse(git.headRaw || "[]"); } catch (_e) { headState = []; }
+        }
+        if (remote.sourceStamp) {
+                if (remote.sourceStamp === stampKeyOf(localState)) {
+                        console.warn("[SESSION_STORE] sourceStamp matches local state; preferRemote=true");
+                        return true;
+                }
+                // A deploy checkout is byte-identical to HEAD. When the saved
+                // copy was written after that commit it is the rotation of a
+                // state this file had at runtime (dashboard change, earlier
+                // paste), so it is still the newest session for this account.
+                if (git && savedAt && sameCookies(localState, headState)) {
+                        const prefer = savedAt > git.commitMs;
+                        console.warn(`[SESSION_STORE] sourceStamp differs; committed checkout is ${prefer ? "older" : "newer"} than the saved session; preferRemote=${prefer}`);
+                        return prefer;
+                }
+                console.warn("[SESSION_STORE] sourceStamp differs from local state; preferRemote=false");
+                return false;
+        }
+        if (git && savedAt) {
                 if (sameCookies(localState, headState)) return savedAt > git.commitMs;
                 return false;
         }
@@ -266,10 +305,11 @@ function shouldPreferRemote(localState, remote) {
 }
 
 async function loadPreferredLocal(localRaw) {
-        const remote = await load();
-        if (!remote) return null;
         let localState = [];
         try { localState = JSON.parse(localRaw || "[]"); } catch (_e) { localState = []; }
+        // Only the document for this account's c_user is considered.
+        const remote = await load(userIdOf(localState));
+        if (!remote) return null;
         return shouldPreferRemote(localState, remote) ? remote : null;
 }
 

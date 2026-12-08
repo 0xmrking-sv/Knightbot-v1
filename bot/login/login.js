@@ -1157,7 +1157,13 @@ async function startBot(loginWithEmail) {
 						if (await remoteState.recoverLocal(dirAccount, currentRaw)) {
 							latestChangeContentAccount = fs.statSync(dirAccount).mtimeMs;
 							global.__aliyaStartBusy = false;
-							try { const restoredDoc = await remoteState.load(); global.__aliyaSessionOriginStamp = restoredDoc && restoredDoc.sourceStamp ? restoredDoc.sourceStamp : null; } catch (_e) { global.__aliyaSessionOriginStamp = null; }
+							try {
+								const restoredRaw = fs.readFileSync(dirAccount, "utf8");
+								let restoredState = [];
+								try { restoredState = JSON.parse(restoredRaw); } catch (_e) { restoredState = []; }
+								const restoredDoc = await remoteState.load(remoteState.userIdOf(restoredState));
+								global.__aliyaSessionOriginStamp = restoredDoc && restoredDoc.sourceStamp ? restoredDoc.sourceStamp : null;
+							} catch (_e) { global.__aliyaSessionOriginStamp = null; }
 							log.warn("LOGIN FACEBOOK", "Restored the last session saved in MongoDB. Retrying in this process.");
 							return startBot().catch(err => {
 								log.err("LOGIN FACEBOOK", "Saved-session retry failed", err);

@@ -2,13 +2,57 @@
 
 const axios = require("axios");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const ytSearch = require("yt-search");
 const { pipeline } = require("stream/promises");
+const { Transform } = require("stream");
 
 const SNAPTUBE = "https://snaptube.vercel.app";
-const CACHE_DIR = path.join(__dirname, "cache");
+// Downloads must NOT go into the repository directory. On Render the disk is
+// small and the process needs that space for account.txt/session writes: a
+// single 200MB video filled it, the next state save failed, the supervisor
+// restarted the bot, the fresh deploy presented the old committed cookies and
+// Facebook called it a logout. The OS temp dir is cleaned by the host.
+const CACHE_DIR = path.join(os.tmpdir(), "aliya-ytb");
 const VIDEO_QUALITY = 480;
+// Messenger upload endpoint refuses large attachments and a big file only
+// wastes the host's disk. Cap the stream while it downloads, in bytes.
+const MAX_DOWNLOAD_BYTES = Math.max(5, Number(process.env.ALIYA_YTB_MAX_MB) || 24) * 1024 * 1024;
+const MAX_LABEL = `${Math.round(MAX_DOWNLOAD_BYTES / 1048576)}MB`;
+
+function tooLargeError() {
+  const err = new Error(`The file is larger than ${MAX_LABEL}. Try ytb -a for the audio version.`);
+  err.code = "FILE_TOO_LARGE";
+  return err;
+}
+
+// Delete leftovers from a previous run (process killed mid-download) so the
+// temp dir cannot grow forever.
+async function cleanupCache() {
+  try {
+    const entries = await fs.promises.readdir(CACHE_DIR);
+    const cutoff = Date.now() - 30 * 60 * 1000;
+    await Promise.all(entries.map(async name => {
+      const filePath = path.join(CACHE_DIR, name);
+      try {
+        const stat = await fs.promises.stat(filePath);
+        if (stat.isFile() && stat.mtimeMs < cutoff) await fs.promises.unlink(filePath).catch(() => {});
+      } catch (_) { /* one bad entry must not stop the command */ }
+    }));
+  } catch (_) { /* the cache is best effort */ }
+}
+
+function byteLimit(maxBytes) {
+  let total = 0;
+  return new Transform({
+    transform(chunk, _encoding, callback) {
+      total += chunk.length;
+      if (total > maxBytes) return callback(tooLargeError());
+      callback(null, chunk);
+    }
+  });
+}
 
 function react(api, event, emoji) {
   try {
@@ -166,8 +210,8 @@ async function downloadMedia(downloadUrl, filePath, type) {
     responseType: "stream",
     timeout: 180000,
     maxRedirects: 5,
-    maxContentLength: 200 * 1024 * 1024,
-    maxBodyLength: 200 * 1024 * 1024,
+    maxContentLength: MAX_DOWNLOAD_BYTES + 1024 * 1024,
+    maxBodyLength: MAX_DOWNLOAD_BYTES + 1024 * 1024,
     beforeRedirect: (options) => {
       if (options.protocol !== "https:") {
         throw new Error("Blocked an untrusted media redirect");
@@ -187,8 +231,15 @@ async function downloadMedia(downloadUrl, filePath, type) {
     throw new Error("Downloader returned an invalid media response");
   }
 
+  const declared = Number(response.headers["content-length"]);
+  if (Number.isFinite(declared) && declared > MAX_DOWNLOAD_BYTES) {
+    response.data.destroy();
+    throw tooLargeError();
+  }
+
   await pipeline(
     response.data,
+    byteLimit(MAX_DOWNLOAD_BYTES),
     fs.createWriteStream(filePath, { flags: "wx" })
   );
   await assertValidFile(filePath, type);
@@ -208,6 +259,7 @@ async function downloadAndSend(url, type, api, event, knownTitle) {
   let lastError;
 
   await fs.promises.mkdir(CACHE_DIR, { recursive: true });
+  await cleanupCache();
 
   for (const quality of qualities) {
     for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -247,6 +299,9 @@ async function downloadAndSend(url, type, api, event, knownTitle) {
         lastError = error;
         await removeFile(filePath);
         if (error.code === "SEND_FAILED") throw error;
+        // A size limit or an invalid response will fail exactly the same way
+        // on a second attempt; do not download it twice.
+        if (error.code === "FILE_TOO_LARGE") throw error;
         if (attempt === 0) continue;
         throw error;
       }
