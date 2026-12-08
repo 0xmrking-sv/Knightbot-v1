@@ -11,7 +11,9 @@ const CACHE_DIR = path.join(__dirname, "cache");
 const VIDEO_QUALITY = 480;
 
 function react(api, event, emoji) {
-  api.setMessageReaction(emoji, event.messageID, () => {}, true);
+  try {
+    api.setMessageReaction(emoji, event.messageID, () => {}, true);
+  } catch (_) { /* reaction failure must never take the bot offline */ }
 }
 
 function sendMessage(api, event, payload) {

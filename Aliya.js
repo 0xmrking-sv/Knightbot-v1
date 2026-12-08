@@ -41,9 +41,13 @@ process.on("unhandledRejection", error => {
 	}
 });
 process.on("uncaughtException", error => {
-	console.error("[ALIYA_UNCAUGHT_EXCEPTION]", error && error.stack ? error.stack : error);
+	const text = String((error && (error.message || error.error)) || error || "");
+	console.error("[ALIYA_UNCAUGHT_EXCEPTION]", text);
+	if (error && error.stack) console.error(error.stack);
 
-	const blockText = String((error && (error.message || error.error)) || error || "");
+	const blockText = text;
+	// A temporary Facebook "blocked login" / rate-limit response must never
+	// take the whole bot offline. Stay alive and let the listener backoff work.
 	if (/blocked login|facebook blocked login/i.test(blockText)) {
 		console.error("[ALIYA] Facebook temporarily blocked a call. Keeping the bot online.");
 		return;
@@ -56,18 +60,18 @@ process.on("uncaughtException", error => {
 		return process.exit(6);
 	}
 
-	// Crash loop guard: only a real storm should restart the core. During startup
-	// the threshold is strict (a broken startup must fail fast), but once the bot
-	// is fully loaded a single bad command must never take it offline.
+	// Once the bot is fully loaded, NO uncaught exception from a command,
+	// handler, stream, timer, or Facebook API call may take the process
+	// offline. A single bad command must never cause a logout/login cycle
+	// that Facebook treats as session abuse. Log the error, stay alive.
 	const started = !!(global.GoatBot && global.GoatBot.startupDone);
-	const maxErrors = started ? 30 : 8;
-	const now = Date.now();
-	crashTimes.push(now);
-	while (crashTimes.length && now - crashTimes[0] > 60000) crashTimes.shift();
-	if (crashTimes.length >= maxErrors) {
-		console.error(`[ALIYA] Too many uncaught errors in 60s (${crashTimes.length}/${maxErrors}) - restarting core`);
-		process.exit(1);
+	if (started) {
+		console.error("[ALIYA] Uncaught exception from runtime — logging and staying online, not logging out.");
+		return;
 	}
+
+	// Before startup is complete, a hard crash is acceptable (fail fast).
+	process.exit(1);
 });
 
 process.on("SIGTERM", () => process.exit(0));
