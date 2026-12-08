@@ -781,9 +781,11 @@ function handleAllAccountsFailed() {
 	};
 	failStreak = 0;
 	const delay = OFFLINE_DELAYS_MS[Math.min(offline.attempt, OFFLINE_DELAYS_MS.length - 1)];
-	log("OFFLINE", `Single account unavailable. Offline page is live. Retry in ${Math.round(delay / 1000)}s, or instantly when you update account.txt.`);
+	// No timed restart here: re-presenting the same rejected state only knocks
+	// Facebook again and risks restrictions on the account. The poll below
+	// restarts instantly when account.txt changes (fresh paste).
+	log("OFFLINE", `Single account unavailable. Offline page is live. Waiting for a fresh account.txt paste (no timed retry; last backoff was ${Math.round(delay / 1000)}s).`);
 	startOfflinePoll();
-	scheduleRestart(delay, true);
 }
 
 function startOfflinePoll() {

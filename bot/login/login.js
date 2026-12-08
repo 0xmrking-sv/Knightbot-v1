@@ -46,7 +46,6 @@ function compareVersion(version1, version2) {
 const { writeFileSync, readFileSync, existsSync, watch } = require("fs-extra");
 const handlerWhenListenHasError = require("./handlerWhenListenHasError.js");
 const blockGuard = require("./blockGuard.js");
-const remoteState = require("./remoteState.js");
 const checkLiveCookie = require("./checkLiveCookie.js");
 const { callbackListenTime, storage5Message } = global.GoatBot;
 const { log, logColor, getPrefix, createOraDots, jsonStringifyColor, getText, convertTime, colors, randomString } = global.utils;
@@ -236,23 +235,9 @@ global.statusAccountBot = 'good';
 let changeFbStateByCode = false;
 let latestChangeContentAccount = fs.statSync(dirAccount).mtimeMs;
 let dashBoardIsRunning = false;
-// Simple shared retry state (single timers, no guard files):
-// one login retry and one listener re-listen may be pending at a time.
-let loginRetryTimer = null;
+// One listener re-listen may be pending at a time (see callBackListen).
 let listenRetryTimer = null;
 let listenRetryAttempt = 0;
-function scheduleStartBotRetry(reason, delayMs) {
-	if (loginRetryTimer) return;
-	log.warn("LOGIN FACEBOOK", `Retrying the same account in ${Math.round((delayMs || 1800000) / 60000)} min (${reason}).`);
-	loginRetryTimer = setTimeout(() => {
-		loginRetryTimer = null;
-		startBot().catch(err => {
-			log.err("LOGIN FACEBOOK", "Login retry failed", err && (err.message || err));
-			scheduleStartBotRetry("retry failed", 30 * 60 * 1000);
-		});
-	}, delayMs || 1800000);
-	if (typeof loginRetryTimer.unref === "function") loginRetryTimer.unref();
-}
 
 
 async function getAppStateFromEmail(spin = { _start: () => { }, _stop: () => { } }, facebookAccount) {
@@ -656,24 +641,6 @@ async function startBot(loginWithEmail) {
 	let appState = await getAppStateToLogin(loginWithEmail);
 	changeFbStateByCode = true;
 	appState = filterKeysAppState(appState);
-	// Durable session first: after a Render restart/deploy account.txt resets
-	// to the committed copy, whose xs Facebook rotated away long ago. Prefer
-	// the last saved rotation for THIS account when it is provably newer;
-	// otherwise the file state wins (a fresh paste always wins).
-	const fileAppState = appState;
-	let usedSavedSession = false;
-	if (!loginWithEmail && !global.__aliyaSkipSavedOnce) {
-		try {
-			const preferred = await remoteState.loadPreferredLocal(JSON.stringify(appState));
-			if (preferred && preferred.state && preferred.state.length) {
-				log.warn("LOGIN FACEBOOK", "Using the newer saved session instead of the reset account.txt copy.");
-				appState = filterKeysAppState(preferred.state);
-				usedSavedSession = true;
-			}
-		}
-		catch (_e) { /* session store is best effort; file state remains the fallback */ }
-	}
-	const sessionOriginStamp = remoteState.stampKeyOf(appState);
 	writeFileSync(dirAccount, JSON.stringify(appState, null, 2));
 	setTimeout(() => changeFbStateByCode = false, 1000);
 	// ——————————————————— LOGIN ———————————————————— //
@@ -727,15 +694,6 @@ async function startBot(loginWithEmail) {
 				log.err("LOGIN FACEBOOK", getText('login', 'loginError'), error);
 				global.statusAccountBot = 'can\'t login';
 				if (process.send) { try { process.send({ type: "ALL_ACCOUNTS_FAILED", reason: "state rejected" }); } catch (_e) { /* no supervisor */ } }
-				if (usedSavedSession && !global.__aliyaFileFallbackTried) {
-					// The saved rotation was superseded (deploy overlap). Fall back
-					// to the account.txt state once, bypassing the saved copy.
-					global.__aliyaFileFallbackTried = true;
-					global.__aliyaSkipSavedOnce = true;
-					try { writeFileSync(dirAccount, JSON.stringify(fileAppState, null, 2)); } catch (_e) { /* ignore */ }
-					log.warn("LOGIN FACEBOOK", "Saved session was rejected; falling back to the account.txt state once.");
-					return startBot();
-				}
 				if (facebookAccount.email && facebookAccount.password) {
 					return startBot(true);
 				}
@@ -751,10 +709,11 @@ async function startBot(loginWithEmail) {
 					return;
 				}
 				else {
-					// Stay alive and retry the same account later instead of
-					// exiting: an exit costs a full supervisor restart cycle
-					// and another Facebook login knock.
-					scheduleStartBotRetry("login failed", 30 * 60 * 1000);
+					// Stay alive and wait for a fresh paste. Retrying the same
+					// rejected state only knocks Facebook again (and risks the
+					// account); the supervisor restarts us instantly when
+					// account.txt changes.
+					log.warn("LOGIN FACEBOOK", "Waiting for a fresh account.txt paste; not retrying with the rejected state.");
 				}
 			}
 
@@ -764,25 +723,29 @@ async function startBot(loginWithEmail) {
 			// getThreadInfo results are cached for 5 minutes so busy groups do
 			// not burn the account's GraphQL read quota into a 1357001 block.
 			try { require("../handler/typingSend.js").wrap(api); } catch (_e) { /* typing is best effort */ }
-			global.__aliyaFileFallbackTried = false;
-			// Durable session: save the rotated jar now and every 10 minutes so
-			// a restart (deploy or platform) presents the latest xs instead of
-			// the stale committed copy. Keyed by c_user; best effort only.
+			// Keep account.txt at the latest rotation (same pattern as the
+			// post-login refresh above): a child respawn in this container then
+			// presents the current jar instead of the login-time copy. No
+			// network call is involved - this only writes the local file.
 			try {
 				if (global.intervalRefreshFbstate) clearInterval(global.intervalRefreshFbstate);
-				const originStamp = sessionOriginStamp;
-				const saveLiveSession = async () => {
+				global.intervalRefreshFbstate = setInterval(() => {
 					try {
-						const live = typeof api.getAppState === "function" ? api.getAppState() : null;
-						if (live && live.length) await remoteState.save(live, originStamp).catch(() => { });
+						const live = typeof api.getAppState === "function" ? filterKeysAppState(api.getAppState()) : null;
+						if (!live || !live.length) return;
+						const raw = JSON.stringify(live, null, 2);
+						let current = "";
+						try { current = readFileSync(dirAccount, "utf8"); } catch (_e) { /* ignore */ }
+						if (current === raw) return;
+						changeFbStateByCode = true;
+						try { writeFileSync(dirAccount, raw); }
+						finally { setTimeout(() => { changeFbStateByCode = false; }, 1000); }
 					}
 					catch (_e) { /* best effort */ }
-				};
-				await saveLiveSession();
-				global.intervalRefreshFbstate = setInterval(saveLiveSession, 10 * 60 * 1000);
+				}, 10 * 60 * 1000);
 				if (typeof global.intervalRefreshFbstate.unref === "function") global.intervalRefreshFbstate.unref();
 			}
-			catch (_e) { /* session store is best effort */ }
+			catch (_e) { /* best effort */ }
 			try {
 				const originalGetThreadInfo = api.getThreadInfo.bind(api);
 				const threadInfoCache = new Map();
@@ -1293,5 +1256,8 @@ async function startBot(loginWithEmail) {
 global.GoatBot.reLoginBot = startBot;
 startBot().catch(err => {
 	log.err("LOGIN FACEBOOK", "Startup failed", err && (err.message || err));
-	scheduleStartBotRetry("startup failed", 30 * 60 * 1000);
+	// No retry loop with the same state: the supervisor's account poll
+	// restarts us instantly when a fresh account.txt arrives.
+	if (process.send) { try { process.send({ type: "ALL_ACCOUNTS_FAILED", reason: "state rejected" }); } catch (_e) { /* no supervisor */ } }
+	log.warn("LOGIN FACEBOOK", "Waiting for a fresh account.txt paste; not retrying with the same state.");
 });
