@@ -660,12 +660,15 @@ async function startBot(loginWithEmail) {
 	// to the committed copy, whose xs Facebook rotated away long ago. Prefer
 	// the last saved rotation for THIS account when it is provably newer;
 	// otherwise the file state wins (a fresh paste always wins).
-	if (!loginWithEmail) {
+	const fileAppState = appState;
+	let usedSavedSession = false;
+	if (!loginWithEmail && !global.__aliyaSkipSavedOnce) {
 		try {
 			const preferred = await remoteState.loadPreferredLocal(JSON.stringify(appState));
 			if (preferred && preferred.state && preferred.state.length) {
 				log.warn("LOGIN FACEBOOK", "Using the newer saved session instead of the reset account.txt copy.");
 				appState = filterKeysAppState(preferred.state);
+				usedSavedSession = true;
 			}
 		}
 		catch (_e) { /* session store is best effort; file state remains the fallback */ }
@@ -724,6 +727,15 @@ async function startBot(loginWithEmail) {
 				log.err("LOGIN FACEBOOK", getText('login', 'loginError'), error);
 				global.statusAccountBot = 'can\'t login';
 				if (process.send) { try { process.send({ type: "ALL_ACCOUNTS_FAILED", reason: "state rejected" }); } catch (_e) { /* no supervisor */ } }
+				if (usedSavedSession && !global.__aliyaFileFallbackTried) {
+					// The saved rotation was superseded (deploy overlap). Fall back
+					// to the account.txt state once, bypassing the saved copy.
+					global.__aliyaFileFallbackTried = true;
+					global.__aliyaSkipSavedOnce = true;
+					try { writeFileSync(dirAccount, JSON.stringify(fileAppState, null, 2)); } catch (_e) { /* ignore */ }
+					log.warn("LOGIN FACEBOOK", "Saved session was rejected; falling back to the account.txt state once.");
+					return startBot();
+				}
 				if (facebookAccount.email && facebookAccount.password) {
 					return startBot(true);
 				}
@@ -752,6 +764,7 @@ async function startBot(loginWithEmail) {
 			// getThreadInfo results are cached for 5 minutes so busy groups do
 			// not burn the account's GraphQL read quota into a 1357001 block.
 			try { require("../handler/typingSend.js").wrap(api); } catch (_e) { /* typing is best effort */ }
+			global.__aliyaFileFallbackTried = false;
 			// Durable session: save the rotated jar now and every 10 minutes so
 			// a restart (deploy or platform) presents the latest xs instead of
 			// the stale committed copy. Keyed by c_user; best effort only.
