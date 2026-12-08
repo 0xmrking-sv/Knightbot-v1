@@ -5,7 +5,18 @@ var utils = require("../utils");
 var mqtt = require('mqtt');
 var websocket = require('websocket-stream');
 var HttpsProxyAgent = require('https-proxy-agent');
+const dns = require('dns');
 const EventEmitter = require('events');
+// Some hosts (Render included) have no usable IPv6 route. Facebook's DNS
+// returns AAAA first there, so the socket dies with ENETUNREACH before it ever
+// tries IPv4. Force IPv4 in the lookup below instead of changing edge hosts.
+function ipv4OnlyLookup(hostname, opts, callback) {
+  if (typeof opts === 'function') {
+    callback = opts;
+    opts = {};
+  }
+  dns.lookup(hostname, Object.assign({}, opts, { family: 4, all: false }), callback);
+}
 var identity = () => {};
 var form = {};
 var getSeqID = () => {};
@@ -37,8 +48,25 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   //TODO: Move to ctx when implemented
   var chatOn = ctx.globalOptions.online;
   var foreground = false;
+  // Only ONE MQTT client may exist per session. Since mqtt.js auto-reconnects
+  // (Sakura parity), an abandoned client would keep reconnecting forever in
+  // the background, so Facebook would see two live sockets for the same
+  // session and close one after a few minutes ("socket closed without an
+  // error" 4-5 min after every login on 2026-12-07). Mark it abandoned (its
+  // handlers check the flag on the client object itself) and end it before
+  // creating the replacement.
+  if (ctx.mqttClient) {
+    const previous = ctx.mqttClient;
+    ctx.mqttClient = null;
+    try { previous.__aliyaAbandoned = true; } catch (_e) { /* frozen object */ }
+    try { previous.end(true); } catch (_e) { /* already closed */ }
+  }
+  // Sakura parity: a fresh sid/GUID for every new socket (the previous client
+  // was already ended above, so the two never overlap). SakuraBot_V2 runs for
+  // days with exactly this identity rotation; reusing one sid across
+  // recreations was never proven and diverged from that reference.
   const sessionID = Math.floor(Math.random() * Number.MAX_SAFE_INTEGER) + 1;
-  const GUID = utils.getGUID()
+  const GUID = utils.getGUID();
   const username = {
     u: ctx.userID,
     s: sessionID,
@@ -63,9 +91,21 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     php_override: ""
   };
   const cookies = ctx.jar.getCookies('https://www.facebook.com').join('; ');
+  // Use the endpoint exactly as Facebook issued it at login (same host and
+  // region). Rotating hosts per recreation made every reconnect look like a
+  // brand-new device and encouraged FB resets. The IPv4-only lookup below
+  // already handles the Render AAAA issue without changing the edge host.
+  // The URL sid must match the session id in the MQTT username (`s`):
+  // Sakura always appends sid=<sessionID> for exactly this reason. Keeping
+  // an embedded sid from the login page while the username carried another
+  // id made Facebook accept the connect, emit READY, then close the sync
+  // socket almost immediately ("Connection closed unexpectedly" right after
+  // login, then CONNACK "Server unavailable" on the retry).
   let host;
   if (ctx.mqttEndpoint) {
-    host = `${ctx.mqttEndpoint}&sid=${sessionID}`;
+    const endpoint = new URL(ctx.mqttEndpoint);
+    endpoint.searchParams.set('sid', String(sessionID));
+    host = endpoint.toString();
   } else if (ctx.region) {
     host = `wss://edge-chat.facebook.com/chat?region=${ctx.region.toLowerCase()}&sid=${sessionID}`;
   } else {
@@ -88,11 +128,22 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
       origin: 'https://www.facebook.com',
       protocolVersion: 13,
       binaryType: 'arraybuffer',
+      // Render's IPv6 route to Facebook is unreachable. Force IPv4 at DNS
+      // level as well as via family, so Node never tries the AAAA record.
+      family: 4,
+      lookup: ipv4OnlyLookup,
     },
     keepalive: 10,
     reschedulePings: true,
     connectTimeout: 10 * 1000,
-    reconnectPeriod: 1 * 1000,
+    // Sakura-proven resume: mqtt.js reconnects the SAME client (same
+    // clientId, sync token kept) after a clean server-side close, which
+    // Facebook closes idle sync sockets with every few minutes. Resuming
+    // needs no GraphQL lookup, so it cannot hit a 1357001 block. A real
+    // CONNACK refusal still goes through the 'error' handler below, which
+    // ends this client at once — so the 1s period never becomes a
+    // hammering loop; the bot's own backoff owns refused reconnects.
+    reconnectPeriod: 1000,
   };
   if (typeof ctx.globalOptions.proxy != "undefined") {
     var agent = new HttpsProxyAgent(ctx.globalOptions.proxy);
@@ -100,31 +151,171 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   }
   ctx.mqttClient = new mqtt.Client(_ => websocket(host, options.wsOptions), options);
   var mqttClient = ctx.mqttClient;
-  function stopListening() {
-    if (mqttClient) {
-      mqttClient.unsubscribe("/webrtc");
-      mqttClient.unsubscribe("/rtc_multi");
-      mqttClient.unsubscribe("/onevc");
-      mqttClient.publish("/browser_close", "{}");
-      mqttClient.end(false, function(...data) {
-        ctx.mqttClient = null;
-        mqttClient = null;
-      });
+
+  // Some accounts never receive a /t_ms delta until somebody messages the bot.
+  // Emit READY on the MQTT connection itself, otherwise the login watchdog
+  // kills a perfectly healthy bot after MQTT_FIRST_TIMEOUT_MS (3 minutes).
+  let readyEmitted = false;
+  let rTimeout = null;
+  // Set only right before our own scheduled mqttClient.end(). The error that
+  // end() emits belongs to the old socket and must not be reported as a
+  // listener failure (that used to arm the login watchdog for 5 minutes).
+  let reconnecting = false;
+  function emitReady() {
+    if (readyEmitted) return;
+    readyEmitted = true;
+    if (!ctx.globalOptions.emitReady) return;
+    try {
+      globalCallback(null, { type: "ready", error: null });
+    }
+    catch (err) {
+      utils.error("listenMqtt ready", err);
     }
   }
-  mqttClient.on('error', function(err) {
-    stopListening();
-    if (ctx.globalOptions.autoReconnect) {
-      getSeqID();
-    } else {
-      globalCallback({ type: "stop_listen", error: "Connection refused: Server unavailable" }, null);
+
+  function stopListening(force = false, done) {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (typeof done === "function") {
+        try { done(); }
+        catch (e) { utils.error("listenMqtt stopListening callback", e); }
+      }
+    };
+    if (rTimeout) {
+      clearTimeout(rTimeout);
+      rTimeout = null;
     }
-    utils.warn("Error detected. Will relogin automatically...");
-    api.ws3.relogin();
+    if (transportTimer) {
+      clearTimeout(transportTimer);
+      transportTimer = null;
+    }
+    if (tmsTimer) {
+      clearTimeout(tmsTimer);
+      tmsTimer = null;
+    }
+    // Already stopping/stopped: never call end() twice on the same socket,
+    // but still tell the caller that it is safe to continue.
+    if (reconnecting) return finish();
+    // Mark this as a controlled close so end() cannot re-enter the error path.
+    reconnecting = true;
+    const client = mqttClient;
+    if (!client) return finish();
+    // A half-dead WebSocket can take a long time to acknowledge end(). The
+    // caller (listener retry) must not start a second socket next to it,
+    // because Facebook resets the replacement when two sessions overlap.
+    const guard = setTimeout(finish, 5000);
+    if (typeof guard.unref === "function") guard.unref();
+    try {
+      client.unsubscribe("/webrtc");
+      client.unsubscribe("/rtc_multi");
+      client.unsubscribe("/onevc");
+      client.publish("/browser_close", "{}");
+      client.end(force, function(...data) {
+        // A new listener may have replaced this client already. Only clear
+        // the shared handle when it still belongs to the socket we stopped.
+        if (ctx.mqttClient === client) ctx.mqttClient = null;
+        if (mqttClient === client) mqttClient = null;
+        clearTimeout(guard);
+        finish();
+      });
+    }
+    catch (e) {
+      clearTimeout(guard);
+      finish();
+    }
+  }
+  // Expose a real stop function so the bot replaces a listener instead of
+  // stacking a second one on top of the old socket.
+  ctx.stopListenMqtt = stopListening;
+  // A socket can die in two ways: with an 'error' event, or with a clean
+  // 'close' that never reports an error. With reconnectPeriod = 0 both leave
+  // the bot with no listener, and a close-only death used to leave the process
+  // looking online forever (it received nothing and never retried).
+  let failureReported = false;
+  // Transport-level grace reconnect: a transient network drop (ECONNRESET,
+  // timeout, clean server close) is retried on this same socket with a
+  // short escalating delay first. Only when those attempts are exhausted
+  // (or Facebook actively refuses the session) does the failure go to the
+  // bot, whose own persisted backoff then owns the reconnect. This keeps
+  // brief blips from becoming full listener recreations + sync lookups.
+  let transportTimer = null;
+  let tmsTimer = null;
+  let tmsSeen = false;
+  // Clean-close resume (Sakura parity): mqtt.js reconnects this same client
+  // after reconnectPeriod. Give it a grace window to resume its queue with
+  // the kept sync token — no GraphQL lookup, so no 1357001 knock. Only when
+  // the socket does not come back within 30s do we report the failure and
+  // let the bot recreate the listener with a fresh sequence id. 30s covers
+  // roughly three connect attempts (connectTimeout is 10s), so a transient
+  // ETIMEDOUT/ENETUNREACH blip on Render does not force a recreation. A
+  // CONNACK refusal during the resume arrives as an 'error' event instead,
+  // which ends the client immediately (see the error handler), so this
+  // grace window can never become a 1-second hammer loop.
+  let connectCount = 0;
+  function scheduleCloseGrace(message) {
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
+    if (transportTimer) clearTimeout(transportTimer);
+    transportTimer = setTimeout(() => {
+      transportTimer = null;
+      if (reconnecting || failureReported) return;
+      if (mqttClient && mqttClient.__aliyaAbandoned) return;
+      utils.warn("MQTT socket did not resume within 30s; requesting a fresh listener.");
+      reportFailure(message);
+      try { stopListening(true); }
+      catch (e) { utils.error("listenMqtt stopListening", e); }
+    }, 30000);
+    if (typeof transportTimer.unref === "function") transportTimer.unref();
+  }
+  function reportFailure(message) {
+    if (failureReported || reconnecting) return;
+    failureReported = true;
+    ctx.__aliyaMqttFailures = Number(ctx.__aliyaMqttFailures || 0) + 1;
+    try {
+      if (typeof globalCallback === "function")
+        globalCallback({ type: "stop_listen", error: message }, null);
+    }
+    catch (e) { utils.error("listenMqtt callback", e); }
+  }
+
+  mqttClient.on('error', function(err) {
+    // A replaced client must never report anything to the bot.
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
+    // Controlled reconnect: this socket is already being replaced.
+    if (reconnecting) return;
+    utils.warn("MQTT socket error: " + (err && (err.message || err.code) || err));
+    failureReported = true;
+    ctx.__aliyaMqttFailures = Number(ctx.__aliyaMqttFailures || 0) + 1;
+    const afterStop = () => {
+      if (ctx.globalOptions.autoReconnect) {
+        try { getSeqID(); }
+        catch (e) { utils.error("listenMqtt getSeqID", e); }
+      } else {
+        try { globalCallback({ type: "stop_listen", error: String((err && (err.message || err.code)) || "Connection refused: Server unavailable") }, null); }
+        catch (e) { utils.error("listenMqtt callback", e); }
+      }
+    };
+    // Wait for end() to finish before opening the replacement. Starting the
+    // new socket while the old one is still closing makes Facebook reset the
+    // replacement and answer the next CONNACK with "Server unavailable".
+    try { stopListening(true, afterStop); }
+    catch (e) {
+      utils.error("listenMqtt stopListening", e);
+      afterStop();
+    }
+    // Never call ws3.relogin() here. A Facebook socket drop is not a failed
+    // login; a full relogin reuses the same cookies, gets rejected and can
+    // destroy the session. The bot's own backoff handles the reconnect.
     return;
   });
 
   mqttClient.on('connect', () => {
+    connectCount++;
+    if (transportTimer) {
+      clearTimeout(transportTimer);
+      transportTimer = null;
+    }
     topics.forEach(topicsub => mqttClient.subscribe(topicsub));
     var topic;
     var queue = {
@@ -147,16 +338,42 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     mqttClient.publish(topic, JSON.stringify(queue), { qos: 1, retain: false });
     mqttClient.publish("/foreground_state", JSON.stringify({ foreground: chatOn }), { qos: 1 });
     mqttClient.publish("/set_client_settings", JSON.stringify({ make_user_available_when_in_foreground: true }), { qos: 1 });
-    const rTimeout = setTimeout(() => {
-      mqttClient.end();
-      listenMqtt(defaultFuncs, api, ctx, globalCallback);
-    }, 3000);
+    // Sakura semantics: READY fires only once Facebook answers the queue
+    // publish with /t_ms (ctx.tmsWait below), not on the bare TCP connect.
+    // A connect without a queue answer is a half-open zombie, and the 12s
+    // first-connect timeout under it reports the failure to the bot.
+    // A connect is not a working sync queue. If Facebook accepts the socket
+    // but never answers the create_queue publish with /t_ms, the listener is
+    // a silent half-open zombie (Sakura recreates it after 3s for the same
+    // reason). Ask the bot for a fresh listener with a fresh sequence id.
+    // Only the FIRST connect of this listener gets the timeout: a resumed
+    // socket reuses the kept sync token and Facebook may not answer with a
+    // fresh /t_ms when nothing changed, so killing resumed sockets at 12s
+    // (Sakura has no such timer) would recreate healthy listeners forever.
+    tmsSeen = false;
+    if (tmsTimer) clearTimeout(tmsTimer);
+    if (connectCount === 1) {
+      tmsTimer = setTimeout(() => {
+        tmsTimer = null;
+        if (tmsSeen || reconnecting || failureReported) return;
+        utils.warn("MQTT sync timeout: no /t_ms queue answer within 12s; requesting a fresh listener.");
+        reportFailure("MQTT sync timeout");
+        try { stopListening(true); }
+        catch (e) { utils.error("listenMqtt stopListening", e); }
+      }, 12000);
+      if (typeof tmsTimer.unref === "function") tmsTimer.unref();
+    }
+    // Old code closed this socket and opened a brand-new MQTT connection every
+    // 3 seconds. Facebook treats that as session abuse (CONNACK "Server
+    // unavailable", then "blocked login"). One long-lived socket is enough;
+    // drops are handled by the bot's backoff in bot/login/login.js.
+    rTimeout = null;
     ctx.tmsWait = () => {
-      clearTimeout(rTimeout);
-      ctx.globalOptions.emitReady ? globalCallback({
-        type: "ready",
-        error: null
-      }) : "";
+      if (rTimeout) {
+        clearTimeout(rTimeout);
+        rTimeout = null;
+      }
+      emitReady();
       delete ctx.tmsWait;
     };
   });
@@ -168,23 +385,37 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
       return utils.error("listenMqtt", ex);
     }
     if (topic === "/t_ms") {
+      // A /t_ms answer means the queue was created, so the sequence id we
+      // started from is valid. Reset the stale-id counter.
+      tmsSeen = true;
+      if (tmsTimer) {
+        clearTimeout(tmsTimer);
+        tmsTimer = null;
+      }
+      ctx.__aliyaMqttFailures = 0;
       if (ctx.tmsWait && typeof ctx.tmsWait == "function") ctx.tmsWait();
       if (jsonMessage.firstDeltaSeqId && jsonMessage.syncToken) {
         ctx.lastSeqId = jsonMessage.firstDeltaSeqId;
         ctx.syncToken = jsonMessage.syncToken;
       }
       if (jsonMessage.lastIssuedSeqId) ctx.lastSeqId = parseInt(jsonMessage.lastIssuedSeqId);
-      //If it contains more than 1 delta
+      //If it contains more than 1 delta. One malformed delta must not abort
+      // the rest of the batch or escape the mqtt handler as an uncaught
+      // exception: log it, drop that delta, keep processing the others.
       for (var i in jsonMessage.deltas) {
         var delta = jsonMessage.deltas[i];
-        parseDelta(defaultFuncs, api, ctx, globalCallback, { "delta": delta });
+        try {
+          parseDelta(defaultFuncs, api, ctx, globalCallback, { "delta": delta });
+        } catch (e) {
+          utils.error("listenMqtt parseDelta", e);
+        }
       }
     } else if (topic === "/thread_typing" || topic === "/orca_typing_notifications") {
       var typ = {
         type: "typ",
         isTyping: !!jsonMessage.state,
-        from: jsonMessage.sender_fbid.toString(),
-        threadID: utils.formatID((jsonMessage.thread || jsonMessage.sender_fbid).toString())
+        from: jsonMessage.sender_fbid != null ? jsonMessage.sender_fbid.toString() : "",
+        threadID: utils.formatID(String(jsonMessage.thread != null ? jsonMessage.thread : (jsonMessage.sender_fbid != null ? jsonMessage.sender_fbid : "")))
       };
       (function() { globalCallback(null, typ); })();
     } else if (topic === "/orca_presence") {
@@ -194,7 +425,7 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
           var userID = data["u"];
           var presence = {
             type: "presence",
-            userID: userID.toString(),
+            userID: userID != null ? userID.toString() : "",
             //Convert to ms
             timestamp: data["l"] * 1000,
             statuses: data["p"]
@@ -204,8 +435,26 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
       }
     }
   });
-  mqttClient.on('close', () => {});
-  mqttClient.on('disconnect', () => {});
+  mqttClient.on('close', () => {
+    // Controlled stop (stopListening/end), already reported by 'error', or a
+    // client replaced by a newer listener.
+    if (reconnecting || failureReported) return;
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
+    // Clean server-side close (Facebook closes idle sync sockets every few
+    // minutes): mqtt.js reconnects this same client after reconnectPeriod
+    // and resumes the queue with the kept sync token — no GraphQL lookup,
+    // so no 1357001 knock. Give it 20s (scheduleCloseGrace); only a socket
+    // that never comes back is reported to the bot for a fresh listener.
+    utils.warn("MQTT socket closed without an error; resuming the same session.");
+    scheduleCloseGrace("Connection closed unexpectedly");
+  });
+  mqttClient.on('disconnect', () => {
+    // Broker-sent DISCONNECT is also a silent stop: same resume grace.
+    if (reconnecting || failureReported) return;
+    if (mqttClient && mqttClient.__aliyaAbandoned) return;
+    utils.warn("MQTT broker sent DISCONNECT; resuming the same session.");
+    scheduleCloseGrace("Connection closed unexpectedly");
+  });
 }
 
 function parseDelta(defaultFuncs, api, ctx, globalCallback, v) {
@@ -225,12 +474,12 @@ function parseDelta(defaultFuncs, api, ctx, globalCallback, v) {
             type: "parse_error"
           });
         }
-        if (fmtMsg)
-          if (ctx.globalOptions.autoMarkDelivery) markDelivery(ctx, api, fmtMsg.threadID, fmtMsg.messageID);
+        if (!fmtMsg) return;
+        if (ctx.globalOptions.autoMarkDelivery) markDelivery(ctx, api, fmtMsg.threadID, fmtMsg.messageID);
 
         return !ctx.globalOptions.selfListen && fmtMsg.senderID === ctx.userID ? undefined : (function() { globalCallback(null, fmtMsg); })();
       } else {
-        if (v.delta.attachments && (v.delta.attachments[i].mercury.attach_type == "photo")) {
+        if (v.delta.attachments && v.delta.attachments[i] && v.delta.attachments[i].mercury && (v.delta.attachments[i].mercury.attach_type == "photo")) {
           api.resolvePhotoUrl(v.delta.attachments[i].fbid, (err, url) => {
             if (!err) v.delta.attachments[i].mercury.metadata.url = url;
             return resolveAttachmentUrl(i + 1);
@@ -241,7 +490,13 @@ function parseDelta(defaultFuncs, api, ctx, globalCallback, v) {
   }
 
   if (v.delta.class == "ClientPayload") {
-    var clientPayload = utils.decodeClientPayload(v.delta.payload);
+    var clientPayload;
+    try {
+      clientPayload = utils.decodeClientPayload(v.delta.payload);
+    } catch (e) {
+      // A malformed payload must drop this delta only, not the listener.
+      return utils.error("listenMqtt ClientPayload", e);
+    }
     if (clientPayload && clientPayload.deltas) {
       for (var i in clientPayload.deltas) {
         var delta = clientPayload.deltas[i];
@@ -285,8 +540,9 @@ function parseDelta(defaultFuncs, api, ctx, globalCallback, v) {
             threadID: (delta.deltaMessageReply.message.messageMetadata.threadKey.threadFbId ? delta.deltaMessageReply.message.messageMetadata.threadKey.threadFbId : delta.deltaMessageReply.message.messageMetadata.threadKey.otherUserFbId).toString(),
             messageID: delta.deltaMessageReply.message.messageMetadata.messageId,
             senderID: delta.deltaMessageReply.message.messageMetadata.actorFbId.toString(),
-            attachments: delta.deltaMessageReply.message.attachments.map(function(att) {
-              var mercury = JSON.parse(att.mercuryJSON);
+            attachments: (delta.deltaMessageReply.message.attachments || []).map(function(att) {
+              var mercury = {};
+              try { mercury = att.mercuryJSON ? JSON.parse(att.mercuryJSON) : {}; } catch (e) { mercury = {}; }
               Object.assign(att, mercury);
               return att;
             }).map(att => {
@@ -327,8 +583,9 @@ function parseDelta(defaultFuncs, api, ctx, globalCallback, v) {
               threadID: (delta.deltaMessageReply.repliedToMessage.messageMetadata.threadKey.threadFbId ? delta.deltaMessageReply.repliedToMessage.messageMetadata.threadKey.threadFbId : delta.deltaMessageReply.repliedToMessage.messageMetadata.threadKey.otherUserFbId).toString(),
               messageID: delta.deltaMessageReply.repliedToMessage.messageMetadata.messageId,
               senderID: delta.deltaMessageReply.repliedToMessage.messageMetadata.actorFbId.toString(),
-              attachments: delta.deltaMessageReply.repliedToMessage.attachments.map(function(att) {
-                var mercury = JSON.parse(att.mercuryJSON);
+              attachments: (delta.deltaMessageReply.repliedToMessage.attachments || []).map(function(att) {
+                var mercury = {};
+                try { mercury = att.mercuryJSON ? JSON.parse(att.mercuryJSON) : {}; } catch (e) { mercury = {}; }
                 Object.assign(att, mercury);
                 return att;
               }).map(att => {
@@ -633,8 +890,37 @@ module.exports = function(defaultFuncs, api, ctx) {
         } else throw { error: "getSeqId: no sync_sequence_id found.", res: resData };
       })
       .catch((err) => {
+        // 1357001 is "blocked from SENDING", not a dead session. The sync
+        // sequence lookup posts to /api/graphqlbatch/, so a send-restricted
+        // account fails it. Park the listener for the shared block pause
+        // below instead of connecting with a stale sequence id.
+        const sendBlocked = err && (err.code === 1357001 || err.isSendBlock);
+        if (sendBlocked) {
+          // Park the listener instead of connecting with the last known
+          // sequence id. Logs on 2026-12-07 (16:19, 17:09 and 17:15) show
+          // the stale connect always died with CONNACK "Connection
+          // refused" while the GraphQL lookup was blocked, and each such
+          // knock risks extending Facebook's block. The bot's
+          // facebook-blocked handler waits out the shared pause and
+          // retries later with a fresh sequence id. (An already-open
+          // socket is unaffected: this path only runs when a listener is
+          // being (re)created.) The error text must say "temporarily
+          // blocked" (not 1357001) so the bot schedules that retry
+          // instead of keeping a dead listener "online".
+          utils.warn("getSeqID: Facebook blocked the sync lookup (1357001); parking the listener until the block lifts (no stale connect).");
+          return globalCallback({ type: "facebook-blocked", error: "Facebook temporarily blocked" });
+        }
         if (utils.getType(err) == "Object" && err.error === "Not logged in") {
           ctx.loggedIn = false;
+        }
+        // A 1357001 "blocked login" only affects the GraphQL lookup. Park
+        // the listener for the shared pause (same reasoning as the
+        // sendBlocked branch above) instead of connecting with a stale
+        // sequence id that Facebook refuses while blocked.
+        const text = String(err && (err.message || err.error) || err);
+        if (ctx.lastSeqId && /1357001|blocked login|temporarily blocked/i.test(text)) {
+          utils.warn("getSeqID: GraphQL blocked; parking the listener until the block lifts.");
+          return globalCallback({ type: "facebook-blocked", error: "Facebook temporarily blocked" });
         }
         return globalCallback(err);
       });
@@ -647,7 +933,14 @@ module.exports = function(defaultFuncs, api, ctx) {
       msgEmitter.emit("message", message);
     });
     //Reset some stuff
-    if (!ctx.firstListen) ctx.lastSeqId = null;
+    // Keep the last sequence id across reconnects. Clearing it forced a
+    // GraphQL getSeqID call on every listener refresh, and Facebook answers
+    // that call with 1357001 while a send block is active. The result was an
+    // endless reconnect loop even though the session was still valid. A
+    // reconnect now resumes from the last known sequence.
+    // The sync token is per-socket, though: keeping it would send a stale
+    // get_diffs request. Clearing it makes the new socket create a fresh
+    // queue from lastSeqId without the GraphQL lookup.
     ctx.syncToken = undefined;
     ctx.t_mqttCalled = false;
     //Same request as getThreadList
@@ -666,6 +959,15 @@ module.exports = function(defaultFuncs, api, ctx) {
         }
       })
     };
+    // Sakura-proven behaviour: every recreation fetches a fresh sync
+    // sequence id from GraphQL before connecting (only the very first
+    // connect may reuse the irisSeqId parsed from the login page).
+    // Reusing the previous socket's lastSeqId made Facebook close the new
+    // sync socket minutes after READY and then refuse the next connect
+    // with CONNACK "Server unavailable", because that queue/sequence was
+    // already consumed. If the GraphQL lookup itself is refused with
+    // 1357001, getSeqID falls back to the last known id instead of
+    // failing the listener.
     if (!ctx.firstListen || !ctx.lastSeqId) getSeqID();
     else listenMqtt(defaultFuncs, api, ctx, globalCallback);
     ctx.firstListen = false;

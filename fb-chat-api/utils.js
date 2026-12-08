@@ -4,7 +4,7 @@
 const chalk = require("chalk");
 const gradient = require("gradient-string");
 const echaceb = gradient(["#0061ff", "#681297"]);
-const ws = echaceb("ws3-fca");
+const ws = echaceb("Aliya Official");
 const getRandom = arr => arr[Math.floor(Math.random() * arr.length)];
 const defaultUserAgent = "facebookexternalhit/1.1";
 const windowsUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3";
@@ -168,6 +168,7 @@ function generateThreadingID(clientID) {
 }
 
 function binaryToDecimal(data) {
+    if (!data || /^0+$/.test(data)) return "0";
     let ret = "";
     while (data !== "0") {
         let end = 0;
@@ -403,8 +404,11 @@ function _formatAttachment(attachment1, attachment2) {
                 largePreviewWidth: attachment1.large_preview_width,
                 largePreviewHeight: attachment1.large_preview_height,
                 url: attachment1.metadata.url,
-                width: attachment1.metadata.dimensions.split(",")[0],
-                height: attachment1.metadata.dimensions.split(",")[1],
+                // Some photo deltas omit metadata.dimensions. Calling
+                // .split() on undefined threw and turned a normal image
+                // message into a parse_error.
+                width: attachment1.metadata.dimensions ? String(attachment1.metadata.dimensions).split(",")[0] : undefined,
+                height: attachment1.metadata.dimensions ? String(attachment1.metadata.dimensions).split(",")[1] : undefined,
                 name: fullFileName
             };
         case "animated_image":
@@ -464,8 +468,8 @@ function _formatAttachment(attachment1, attachment2) {
                 previewWidth: attachment1.preview_width,
                 previewHeight: attachment1.preview_height,
                 url: attachment1.url,
-                width: attachment1.metadata.dimensions.width,
-                height: attachment1.metadata.dimensions.height,
+                width: attachment1.metadata && attachment1.metadata.dimensions ? attachment1.metadata.dimensions.width : undefined,
+                height: attachment1.metadata && attachment1.metadata.dimensions ? attachment1.metadata.dimensions.height : undefined,
                 videoType: "unknown",
                 thumbnailUrl: attachment1.thumbnail_url
             };
@@ -655,15 +659,21 @@ function formatAttachment(attachments, attachmentIds, attachmentMap, shareMap) {
     attachmentMap = shareMap || attachmentMap;
     return attachments ?
         attachments.map(function(val, i) {
-            if (!attachmentMap || !attachmentIds || !attachmentMap[attachmentIds[i]]) {
-                return _formatAttachment(val);
+            // One malformed attachment must degrade to an "error" entry, not
+            // throw away the whole message (history fetch / live delta alike).
+            try {
+                if (!attachmentMap || !attachmentIds || !attachmentMap[attachmentIds[i]]) {
+                    return _formatAttachment(val);
+                }
+                return _formatAttachment(val, attachmentMap[attachmentIds[i]]);
+            } catch (err) {
+                return { type: "error", attachment1: val, attachment2: attachmentMap && attachmentIds ? attachmentMap[attachmentIds[i]] : undefined, error: err };
             }
-            return _formatAttachment(val, attachmentMap[attachmentIds[i]]);
         }) : [];
 }
 
 function formatDeltaMessage(m) {
-    const md = m.delta.messageMetadata;
+    const md = (m.delta && m.delta.messageMetadata) || {};
     let mdata = [];
 
     // OLD METHOD: Extract from delta.data.prng if available
@@ -715,14 +725,17 @@ function formatDeltaMessage(m) {
 
     return {
         type: "message",
-        senderID: formatID(md.actorFbId.toString()),
+        senderID: formatID(md.actorFbId != null ? md.actorFbId.toString() : ""),
         body: m.delta.body || "",
-        threadID: formatID((md.threadKey.threadFbId || md.threadKey.otherUserFbId).toString()),
+        threadID: formatID(String((md.threadKey && md.threadKey.threadFbId) || (md.threadKey && md.threadKey.otherUserFbId) || "")),
         messageID: md.messageId,
-        attachments: (m.delta.attachments || []).map(v => _formatAttachment(v)),
+        attachments: (m.delta.attachments || []).map(v => {
+            try { return _formatAttachment(v); }
+            catch (err) { return { type: "error", attachment1: v, error: err }; }
+        }),
         mentions: mentions,
         timestamp: md.timestamp,
-        isGroup: !!md.threadKey.threadFbId,
+        isGroup: !!(md.threadKey && md.threadKey.threadFbId),
         participantIDs: m.delta.participants
     };
 }
@@ -740,15 +753,15 @@ function formatMessage(m) {
     const obj = {
         type: "message",
         senderName: originalMessage.sender_name,
-        senderID: formatID(originalMessage.sender_fbid.toString()),
+        senderID: formatID(originalMessage.sender_fbid != null ? originalMessage.sender_fbid.toString() : ""),
         participantNames: originalMessage.group_thread_info ?
-            originalMessage.group_thread_info.participant_names : [originalMessage.sender_name.split(" ")[0]],
+            originalMessage.group_thread_info.participant_names : [(originalMessage.sender_name || "").split(" ")[0]],
         participantIDs: originalMessage.group_thread_info ?
             originalMessage.group_thread_info.participant_ids.map(function(v) {
                 return formatID(v.toString());
             }) : [formatID(originalMessage.sender_fbid)],
         body: originalMessage.body || "",
-        threadID: formatID((originalMessage.thread_fbid || originalMessage.other_user_fbid).toString()),
+        threadID: formatID(String(originalMessage.thread_fbid || originalMessage.other_user_fbid || "")),
         threadName: originalMessage.group_thread_info ? originalMessage.group_thread_info.name : originalMessage.sender_name,
         location: originalMessage.coordinates ? originalMessage.coordinates : null,
         messageID: originalMessage.mid ? originalMessage.mid.toString() : originalMessage.message_id,
@@ -858,13 +871,13 @@ function formatDeltaEvent(m) {
     }
     return {
         type: "event",
-        threadID: formatID((m.messageMetadata.threadKey.threadFbId || m.messageMetadata.threadKey.otherUserFbId).toString()),
-        messageID: m.messageMetadata.messageId.toString(),
+        threadID: formatID(String((m.messageMetadata && m.messageMetadata.threadKey && (m.messageMetadata.threadKey.threadFbId || m.messageMetadata.threadKey.otherUserFbId)) || "")),
+        messageID: m.messageMetadata && m.messageMetadata.messageId != null ? m.messageMetadata.messageId.toString() : "",
         logMessageType,
         logMessageData,
-        logMessageBody: m.messageMetadata.adminText,
-        timestamp: m.messageMetadata.timestamp,
-        author: m.messageMetadata.actorFbId,
+        logMessageBody: m.messageMetadata ? m.messageMetadata.adminText : undefined,
+        timestamp: m.messageMetadata ? m.messageMetadata.timestamp : undefined,
+        author: m.messageMetadata ? m.messageMetadata.actorFbId : undefined,
         participantIDs: m.participants
     };
 }
@@ -944,7 +957,10 @@ function generateTimestampRelative() {
 
 function makeDefaults(html, userID, ctx) {
     let reqCounter = 1;
-    const revision = getFrom(html, 'revision":', ",");
+    // A login page without the revision marker must not kill every API call:
+    // getFrom throws when the end token is absent, so fall back to "".
+    let revision = "";
+    try { revision = getFrom(html, 'revision":', ","); } catch (e) { revision = ""; }
 
     function mergeWithDefaults(obj) {
         const newObj = {
@@ -991,18 +1007,36 @@ function parseAndCheckLogin(ctx, http, retryCount) {
                 }
                 retryCount++;
                 const retryTime = Math.floor(Math.random() * 5000);
-                const url = data.request.uri.protocol + "//" + data.request.uri.hostname + data.request.uri.pathname;
-                if (data.request.headers["content-type"].split(";")[0] === "multipart/form-data") {
-                    return delay(retryTime).then(() => http.postFormData(url, ctx.jar, data.request.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
-                } else {
-                    return delay(retryTime).then(() => http.post(url, ctx.jar, data.request.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
+                const req = data.request || {};
+                const reqHeaders = req.headers || {};
+                const reqMethod = String(req.method || "POST").toUpperCase();
+                const reqType = String(reqHeaders["content-type"] || "").split(";")[0].trim().toLowerCase();
+                const url = (req.uri && req.uri.protocol ? req.uri.protocol : "https:") + "//" +
+                    (req.uri && req.uri.hostname ? req.uri.hostname : "www.facebook.com") +
+                    (req.uri && req.uri.pathname ? req.uri.pathname : "/") +
+                    (req.uri && req.uri.search ? req.uri.search : "");
+                if (reqType === "multipart/form-data") {
+                    return delay(retryTime).then(() => http.postFormData(url, ctx.jar, req.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
                 }
+                // A GET retried as a POST used to send the request body to the
+                // wrong endpoint (and crashed on a missing content-type header),
+                // turning a one-off Facebook 5xx into an unhandled rejection.
+                if (reqMethod === "GET") {
+                    return delay(retryTime).then(() => http.get(url, ctx.jar)).then(parseAndCheckLogin(ctx, http, retryCount));
+                }
+                return delay(retryTime).then(() => http.post(url, ctx.jar, req.formData)).then(parseAndCheckLogin(ctx, http, retryCount));
             }
-            if (data.statusCode === 404) return;
+            if (data.statusCode === 404) {
+                // Returning undefined here made callers do resData.length on
+                // undefined and throw an unrelated TypeError.
+                const err = new Error("Facebook returned 404 Not Found");
+                err.statusCode = 404;
+                throw err;
+            }
             if (data.statusCode !== 200) throw new Error("Status code: " + data.statusCode);
             let res = null;
             try { res = JSON.parse(makeParsable(data.body)); } catch (e) { throw e; }
-            if (res.redirect && data.request.method === "GET") return http.get(res.redirect, ctx.jar).then(parseAndCheckLogin(ctx, http));
+            if (res.redirect && data.request && data.request.method === "GET") return http.get(res.redirect, ctx.jar).then(parseAndCheckLogin(ctx, http));
             if (res.jsmods && res.jsmods.require && Array.isArray(res.jsmods.require[0]) && res.jsmods.require[0][0] === "Cookie") {
                 res.jsmods.require[0][3][0] = res.jsmods.require[0][3][0].replace("_js_", "");
                 const requireCookie = res.jsmods.require[0][3];
@@ -1019,7 +1053,22 @@ function parseAndCheckLogin(ctx, http, retryCount) {
                     }
                 }
             }
-            if (res.error === 1357001) throw new Error('Facebook blocked login');
+            if (String(res.error) === "1357001" || Number(res.error) === 1357001) {
+                // 1357001 means Facebook temporarily blocked this session from
+                // SENDING. It is not a dead session: the listener must stay up.
+                // Tag the error so callers can tell it apart from a real login
+                // block instead of tearing the listener down.
+                const method = data.request && data.request.method ? data.request.method : "request";
+                const pathname = data.request && data.request.uri && data.request.uri.pathname ? data.request.uri.pathname : "unknown";
+                try {
+                    process.emit('aliyaFacebookBlocked', method + ' ' + pathname);
+                } catch (e) { /* no listener */ }
+                const blockedErr = new Error('Facebook blocked login');
+                blockedErr.code = 1357001;
+                blockedErr.isSendBlock = true;
+                blockedErr.blockedRequest = method + ' ' + pathname;
+                throw blockedErr;
+            }
             return res;
         }
         return _try(any);
@@ -1103,7 +1152,15 @@ function formatPresence(presence, userID) {
 }
 
 function decodeClientPayload(payload) {
-    return JSON.parse(String.fromCharCode.apply(null, payload));
+    if (!payload || typeof payload.length !== "number") return null;
+    // String.fromCharCode.apply overflows the call stack on large payloads;
+    // decode in chunks instead (live ClientPayload deltas can be big).
+    let str = "";
+    const CHUNK = 8192;
+    for (let i = 0; i < payload.length; i += CHUNK) {
+        str += String.fromCharCode.apply(null, Array.prototype.slice.call(payload, i, i + CHUNK));
+    }
+    return JSON.parse(str);
 }
 
 function getAppState(jar) {
