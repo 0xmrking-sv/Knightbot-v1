@@ -80,19 +80,14 @@ module.exports = {
 
  const fs = require("fs-extra");
  await fs.ensureDir(`${__dirname}/cache`);
- const filePath = `${__dirname}/cache/gu_${senderID}_${targetID}.png`;
- const out = fs.createWriteStream(filePath);
- const stream = canvas.createPNGStream();
- stream.pipe(out);
-
- out.on("finish", () => {
+ const filePath = `${__dirname}/cache/gu_${senderID}_${targetID}_${Date.now()}.png`;
+ fs.writeFileSync(filePath, canvas.toBuffer("image/png"));
  message.reply(
  {
  attachment: fs.createReadStream(filePath)
  },
- () => fs.unlinkSync(filePath)
+ () => { try { fs.unlinkSync(filePath); } catch (_) {} }
  );
- });
  } catch (err) {
  console.log(err);
  message.reply({ body: "Something went wrong while generating the image." });

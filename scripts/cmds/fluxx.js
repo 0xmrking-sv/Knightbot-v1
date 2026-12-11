@@ -54,8 +54,7 @@ module.exports = {
         const outputPath = path.join(cacheDir, fileName);
 
         const out = fs.createWriteStream(outputPath);
-        const stream = canvas.createPNGStream();
-        stream.pipe(out);
+        out.end(canvas.toBuffer("image/png"));
 
         out.on("finish", async () => {
           api.setMessageReaction("✅", event.messageID, () => {}, true);

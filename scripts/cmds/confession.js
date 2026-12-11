@@ -103,8 +103,7 @@ module.exports = {
 
       const outputPath = path.join(cacheDir, `confession_${senderID}_${Date.now()}.png`);
       const out = fs.createWriteStream(outputPath);
-      const stream = canvas.createPNGStream();
-      stream.pipe(out);
+      out.end(canvas.toBuffer("image/png"));
 
       out.on("finish", async () => {
         await usersData.set(senderID, { money: currentBalance - cost });

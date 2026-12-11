@@ -95,7 +95,11 @@ const TASKS = [
 	{ key: "wbquiz", title: "Weeb Quiz", detail: "Play wbquiz 10 times", target: 10, reward: 800000, match: n => n === "wbquiz" },
 	{ key: "flagquiz", title: "Flag Quiz", detail: "Play flagquiz 10 times", target: 10, reward: 800000, match: n => n === "flagquiz" },
 	{ key: "narutoquiz", title: "Naruto Quiz", detail: "Play narutoquiz 5 times", target: 5, reward: 600000, match: n => n === "narutoquiz" },
-	{ key: "guessnumber", title: "Guess Number", detail: "Play guessnumber 10 times", target: 10, reward: 500000, match: n => n === "guessnumber" }
+	{ key: "guessnumber", title: "Guess Number", detail: "Play guessnumber 10 times", target: 10, reward: 500000, match: n => n === "guessnumber" },
+	{ key: "funksong", title: "Funk Song", detail: "Use funksong 5 times", target: 5, reward: 600000, match: n => n === "funksong" },
+	{ key: "album", title: "Album Video", detail: "Use album 3 times", target: 3, reward: 600000, match: n => n === "album" },
+	{ key: "sing", title: "Sing Song", detail: "Use sing 5 times", target: 5, reward: 600000, match: n => n === "sing" },
+	{ key: "meme", title: "Meme", detail: "Use meme 5 times", target: 5, reward: 400000, match: n => n === "meme" }
 ];
 
 const FULL_CLEAR_REWARD = TASKS.reduce((sum, task) => sum + task.reward, 0);

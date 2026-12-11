@@ -90,8 +90,7 @@ module.exports = {
       // Save to file
       const outputPath = path.join(__dirname, "pair_output.png");
       const out = fs.createWriteStream(outputPath);
-      const stream = canvas.createPNGStream();
-      stream.pipe(out);
+      out.end(canvas.toBuffer("image/png"));
 
       // Wait for image to be saved
       out.on("finish", () => {

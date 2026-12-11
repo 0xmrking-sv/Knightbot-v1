@@ -1,4 +1,59 @@
 const axios = require("axios");
+const { Readable } = require("stream");
+
+// The quiz API's catbox image links expire (404 HTML). Fall back to flagcdn
+// by country name, then restcountries, so the quiz always has a real flag.
+const FLAG_CODES = {
+  portugal: "pt", spain: "es", turkey: "tr", türkiye: "tr", oman: "om", myanmar: "mm", singapore: "sg",
+  "sri lanka": "lk", bhutan: "bt", france: "fr", mexico: "mx", philippines: "ph", luxembourg: "lu",
+  bangladesh: "bd", india: "in", pakistan: "pk", nepal: "np", "united states": "us", usa: "us",
+  "united kingdom": "gb", uk: "gb", canada: "ca", australia: "au", germany: "de", italy: "it",
+  japan: "jp", china: "cn", "south korea": "kr", korea: "kr", brazil: "br", argentina: "ar",
+  egypt: "eg", "saudi arabia": "sa", "united arab emirates": "ae", uae: "ae", qatar: "qa",
+  indonesia: "id", malaysia: "my", thailand: "th", vietnam: "vn", maldives: "mv", iran: "ir",
+  iraq: "iq", afghanistan: "af", netherlands: "nl", holland: "nl", belgium: "be", switzerland: "ch",
+  austria: "at", sweden: "se", norway: "no", denmark: "dk", finland: "fi", poland: "pl", greece: "gr",
+  russia: "ru", ukraine: "ua", "south africa": "za", nigeria: "ng", kenya: "ke", morocco: "ma",
+  algeria: "dz", tunisia: "tn", jordan: "jo", israel: "il", lebanon: "lb", kuwait: "kw", bahrain: "bh",
+  yemen: "ye", kazakhstan: "kz", uzbekistan: "uz", tajikistan: "tj", turkmenistan: "tm",
+  kyrgyzstan: "kg", azerbaijan: "az", georgia: "ge", armenia: "am", ireland: "ie", iceland: "is",
+  estonia: "ee", latvia: "lv", lithuania: "lt", czechia: "cz", slovakia: "sk", hungary: "hu",
+  romania: "ro", bulgaria: "bg", croatia: "hr", serbia: "rs", slovenia: "si", albania: "al",
+  "new zealand": "nz", chile: "cl", peru: "pe", colombia: "co", venezuela: "ve", cuba: "cu",
+  jamaica: "jm", haiti: "ht", "dominican republic": "do", panama: "pa", "costa rica": "cr"
+};
+
+function looksLikeImage(buf, contentType) {
+  if (!buf || !buf.length) return false;
+  if (String(contentType || "").toLowerCase().startsWith("image/")) return true;
+  return (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) ||
+    (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47);
+}
+
+async function fetchImageStream(url) {
+  const res = await axios.get(url, { responseType: "arraybuffer", timeout: 15000, maxRedirects: 5 });
+  const buf = Buffer.from(res.data);
+  if (!looksLikeImage(buf, res.headers && res.headers["content-type"])) throw new Error("not an image: " + url);
+  return Readable.from([buf]);
+}
+
+async function fetchFlagImage(data) {
+  const correctCountry = data && data.options && data.options[data.answer];
+  const attempts = [];
+  if (data && data.image) attempts.push(data.image);
+  const code = correctCountry ? FLAG_CODES[String(correctCountry).trim().toLowerCase()] : null;
+  if (code) attempts.push(`https://flagcdn.com/w640/${code}.png`);
+  if (correctCountry) attempts.push(null); // restcountries marker
+  for (const url of attempts) {
+    try {
+      if (url) return await fetchImageStream(url);
+      const rc = await axios.get(`https://restcountries.com/v3.1/name/${encodeURIComponent(correctCountry)}?fields=flags`, { timeout: 15000, maxRedirects: 5 });
+      const png = rc.data && rc.data[0] && rc.data[0].flags && rc.data[0].flags.png;
+      if (png) return await fetchImageStream(png);
+    } catch (e) { /* try next source */ }
+  }
+  throw new Error("No flag image available");
+}
 
 async function toFont(text, id = 3) {
   try {
@@ -30,13 +85,9 @@ module.exports = {
       const apiUrl = "https://xsaim8x-xxx-api.onrender.com/api/flag";
       const { data } = await axios.get(apiUrl);
 
-      const { image, options, answer } = data;
+      const { options, answer } = data;
 
-      const imageStream = await axios({
-        method: "GET",
-        url: image,
-        responseType: "stream"
-      });
+      const imageStream = await fetchFlagImage(data);
 
       const body = await toFont(`》 Flag Quiz 🚩
 ━━━━━━━━━━━━━━
@@ -52,7 +103,7 @@ module.exports = {
       api.sendMessage(
         {
           body,
-          attachment: imageStream.data
+          attachment: imageStream
         },
         event.threadID,
         async (err, info) => {

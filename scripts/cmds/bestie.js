@@ -69,8 +69,7 @@ module.exports = {
       // Save & send
       const path = tempFile("bestie", "png");
       const out = fs.createWriteStream(path);
-      const stream = canvas.createPNGStream();
-      stream.pipe(out);
+      out.end(canvas.toBuffer("image/png"));
       out.on("finish", () => {
         api.sendMessage(
           {

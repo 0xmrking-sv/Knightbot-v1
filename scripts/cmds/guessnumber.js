@@ -636,7 +636,10 @@ function guessNumberGame(options) {
 
 	tryNumber++;
 
-	const imageStream = canvas.createPNGStream();
+	// @napi-rs/canvas has no createPNGStream(); snapshot the current canvas
+	// state into a one-shot readable stream instead (same pixels, same flow).
+	const { Readable } = require("stream");
+	const imageStream = Readable.from([canvas.toBuffer("image/png")]);
 	imageStream.path = `guessNumber${Date.now()}.png`;
 
 	return {

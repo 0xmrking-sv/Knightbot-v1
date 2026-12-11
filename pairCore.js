@@ -148,11 +148,18 @@ async function loadImageSafe(url) {
 	try {
 		const res = await axios.get(url, {
 			responseType: 'arraybuffer',
-			timeout: IMAGE_TIMEOUT,
+			timeout: 12000,
+			maxRedirects: 5,
 			headers: { 'User-Agent': 'Mozilla/5.0' }
 		});
 		if (!res || !res.data || !res.data.length) return null;
-		return await loadImage(Buffer.from(res.data));
+		const buf = Buffer.from(res.data);
+		const ct = String(res.headers && res.headers['content-type'] || '').toLowerCase();
+		const magic = (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) ||
+			(buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) ||
+			(buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46);
+		if (!magic && !ct.startsWith('image/')) return null;
+		return await loadImage(buf);
 	}
 	catch (_e) { return null; }
 }
@@ -168,7 +175,14 @@ async function loadProfileAvatar(id) {
 		}
 	}
 	catch (_e) { /* fall through */ }
-	return loadImageSafe(avatarUrl(id));
+	// Graph fallback at decreasing sizes: the largest size occasionally
+	// 400s for restricted profiles while a smaller one still returns.
+	for (const size of [720, 512, 256]) {
+		const url = `https://graph.facebook.com/${id}/picture?width=${size}&height=${size}&access_token=${AVATAR_TOKEN}`;
+		const img = await loadImageSafe(url);
+		if (img) return img;
+	}
+	return null;
 }
 
 function gradient(ctx, width, height, from, to) {

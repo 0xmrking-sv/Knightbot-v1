@@ -79,8 +79,7 @@ module.exports = {
 
       const outputPath = path.join(cacheDir, `poop_${targetID}.png`);
       const out = fs.createWriteStream(outputPath);
-      const stream = canvas.createPNGStream();
-      stream.pipe(out);
+      out.end(canvas.toBuffer("image/png"));
 
       out.on("finish", async () => {
         if (senderID !== bossID) {

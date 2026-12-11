@@ -50,18 +50,52 @@ function avatarUrl(id) {
 	return `https://graph.facebook.com/${id}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
 }
 
+function avatarUrls(id) {
+	return [
+		`https://graph.facebook.com/${id}/picture?width=720&height=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`,
+		avatarUrl(id),
+		`https://graph.facebook.com/${id}/picture?width=256&height=256&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`
+	];
+}
+
+function looksLikeImage(buf, contentType) {
+	if (!buf || !buf.length) return false;
+	if (String(contentType || "").toLowerCase().startsWith("image/")) return true;
+	return (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) ||
+		(buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47);
+}
+
+async function loadFromUrl(url) {
+	const res = await axios.get(url, {
+		responseType: "arraybuffer",
+		timeout: 15000,
+		maxRedirects: 5,
+		headers: { "User-Agent": "Mozilla/5.0" }
+	});
+	const buf = Buffer.from(res.data);
+	if (!looksLikeImage(buf, res.headers && res.headers["content-type"])) return null;
+	return await loadImage(buf);
+}
+
 async function fetchAvatar(id) {
+	// Stalk proxy first (same source pair/pfp use), then graph at 3 sizes.
+	// One dead/slow source must not leave a purple hole in the poster.
 	try {
-		const data = (await axios.get(avatarUrl(id), {
-			responseType: "arraybuffer",
-			timeout: 10000,
-			headers: { "User-Agent": "Mozilla/5.0" }
-		})).data;
-		if (!data || !data.length) return null;
-		return await loadImage(Buffer.from(data));
-	} catch (e) {
-		return null;
+		const profileMedia = require("../../profileMedia.js");
+		for (const url of await profileMedia.getImageUrls(id)) {
+			try {
+				const img = await loadFromUrl(url);
+				if (img) return img;
+			} catch (e) { /* next source */ }
+		}
+	} catch (e) { /* fall through to graph */ }
+	for (const url of avatarUrls(id)) {
+		try {
+			const img = await loadFromUrl(url);
+			if (img) return img;
+		} catch (e) { /* next size */ }
 	}
+	return null;
 }
 
 // Small concurrency pool so 50+ avatars do not take forever.
@@ -87,7 +121,7 @@ function mulberry32(seed) {
 	};
 }
 
-function drawAvatar(ctx, img, cx, cy, r, ringGradient, glowColor) {
+function drawAvatar(ctx, img, cx, cy, r, ringGradient, glowColor, label) {
 	ctx.save();
 	if (glowColor) {
 		ctx.shadowColor = glowColor;
@@ -111,6 +145,13 @@ function drawAvatar(ctx, img, cx, cy, r, ringGradient, glowColor) {
 		g.addColorStop(1, "#1e1b4b");
 		ctx.fillStyle = g;
 		ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+		// Initials instead of an empty purple hole when every source failed.
+		const initial = String(label || "?").trim().charAt(0).toUpperCase() || "?";
+		ctx.fillStyle = "#ffffff";
+		ctx.font = `800 ${Math.round(r * 0.95)}px HindSiliguri, sans-serif`;
+		ctx.textAlign = "center";
+		ctx.textBaseline = "middle";
+		ctx.fillText(initial, cx, cy + r * 0.05);
 	}
 	// glossy top highlight for a 3D feel
 	const hl = ctx.createLinearGradient(cx, cy - r, cx, cy + r * 0.4);
@@ -322,7 +363,7 @@ module.exports = {
 				heroRing.addColorStop(0, "#f0abfc");
 				heroRing.addColorStop(0.5, "#a855f7");
 				heroRing.addColorStop(1, "#facc15");
-				drawAvatar(ctx, avatars.get(ownerID), heroCX, heroCY, heroR, heroRing, "rgba(168,85,247,0.85)");
+				drawAvatar(ctx, avatars.get(ownerID), heroCX, heroCY, heroR, heroRing, "rgba(168,85,247,0.85)", nameOf(ownerID));
 
 				// sparkles around hero
 				ctx.fillStyle = "rgba(250,204,21,0.9)";
@@ -366,7 +407,7 @@ module.exports = {
 					const col = i % adminCols, row = Math.floor(i / adminCols);
 					const cx = PAD + adminCellW * (col + 0.5);
 					const cy = cursor + row * adminCellH + adminR;
-					drawAvatar(ctx, avatars.get(id), cx, cy, adminR, adminRing, "rgba(250,204,21,0.35)");
+					drawAvatar(ctx, avatars.get(id), cx, cy, adminR, adminRing, "rgba(250,204,21,0.35)", nameOf(id));
 					drawName(ctx, nameOf(id), cx, cy + adminR + 42, adminCellW - 24, 36);
 				});
 				cursor += adminRows * adminCellH + 26;
@@ -382,7 +423,7 @@ module.exports = {
 				const col = i % memberCols, row = Math.floor(i / memberCols);
 				const cx = PAD + memberCellW * (col + 0.5);
 				const cy = cursor + row * memberCellH + memberR;
-				drawAvatar(ctx, avatars.get(id), cx, cy, memberR, memberRing, null);
+				drawAvatar(ctx, avatars.get(id), cx, cy, memberR, memberRing, null, nameOf(id));
 				drawName(ctx, nameOf(id), cx, cy + memberR + 36, memberCellW - 18, 30);
 			});
 			cursor += memberRows * memberCellH;

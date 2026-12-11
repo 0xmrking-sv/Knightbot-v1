@@ -308,8 +308,7 @@ module.exports = {
       
       const outputPath = path.join(__dirname, "gf_card.png");
       const out = fs.createWriteStream(outputPath);
-      const stream = canvas.createPNGStream();
-      stream.pipe(out);
+      out.end(canvas.toBuffer("image/png"));
 
       out.on("finish", () => {
         const messageText = `🦋 𝗬𝗼𝘂𝗿 𝗥𝗮𝗻𝗱𝗼𝗺 𝗚𝗙/𝗕𝗙 𝗠𝗮𝘁𝗰𝗵 
