@@ -2,6 +2,7 @@ const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
 const { execFile } = require("child_process");
+const { Readable } = require("stream");
 
 const AUTHOR = "0xMr_King x ┃ Tanin Islam";
 const TEST_TIMEOUT = 12000;
@@ -611,10 +612,241 @@ function textTest(args, prefix) {
 	].join("\n");
 }
 
+
+// ---- File test mode: reply to a message containing a command script with
+// `apitest -f [args...]` to actually run it (admin/developer only, since it
+// executes code). Text output is reported and every attachment the script
+// sends (video/image/audio streams or files) is forwarded to this thread.
+const FILE_TEST_TIMEOUT = 90000;
+
+function checkFileSyntax(file) {
+	return new Promise(resolve => {
+		execFile(process.execPath, ["--check", file], { timeout: 8000 }, (err, stdout, stderr) => {
+			const msg = String(stderr || stdout || (err && err.message) || "").trim();
+			resolve({ ok: !err, detail: err ? clip(msg, 700) : "node --check passed" });
+		});
+	});
+}
+
+async function snapshotAttachment(att, cacheDir, tag) {
+	if (!att) return null;
+	// The captured stream is replaced by a snapshot file; the original must
+	// never emit an unhandled ENOENT when the command unlinks its temp file.
+	if (typeof att.on === "function" && typeof att.pipe === "function")
+		att.on("error", () => {});
+	if (typeof att === "string") {
+		if (/^https?:\/\//i.test(att)) {
+			try {
+				const res = await axios.get(att, { responseType: "stream", timeout: 30000, maxRedirects: 5 });
+				const dest = path.join(cacheDir, `apitest-${tag}-${Date.now()}.bin`);
+				await new Promise((resolve, reject) => {
+					const ws = fs.createWriteStream(dest);
+					res.data.pipe(ws);
+					ws.on("finish", resolve);
+					ws.on("error", reject);
+					res.data.on("error", reject);
+				});
+				return dest;
+			}
+			catch (e) { return null; }
+		}
+		if (fs.existsSync(att)) {
+			const dest = path.join(cacheDir, `apitest-${tag}-${Date.now()}${path.extname(att) || ".bin"}`);
+			try { fs.copyFileSync(att, dest); return dest; } catch (e) { return att; }
+		}
+		return null;
+	}
+	if (Buffer.isBuffer(att)) {
+		const dest = path.join(cacheDir, `apitest-${tag}-${Date.now()}.bin`);
+		fs.writeFileSync(dest, att);
+		return dest;
+	}
+	// Readable stream: copy its file when it has one, otherwise spool it.
+	if (att.path && fs.existsSync(att.path)) {
+		const dest = path.join(cacheDir, `apitest-${tag}-${Date.now()}${path.extname(String(att.path)) || ".bin"}`);
+		try {
+			fs.copyFileSync(att.path, dest);
+			try { att.destroy(); } catch (e) { /* ignore */ }
+			return dest;
+		} catch (e) { return null; }
+	}
+	if (typeof att.pipe === "function") {
+		const dest = path.join(cacheDir, `apitest-${tag}-${Date.now()}.bin`);
+		await new Promise((resolve, reject) => {
+			const ws = fs.createWriteStream(dest);
+			att.pipe(ws);
+			ws.on("finish", resolve);
+			ws.on("error", reject);
+			att.on("error", reject);
+		});
+		return dest;
+	}
+	return null;
+}
+
+async function runFileTest({ api, event, message, args, usersData, threadsData, globalData, dashBoardData, role, prefix }) {
+	const replyText = (t) => message.reply(t);
+	if (Number(role || 0) < 2)
+		return replyText("⛔ apitest -f executes code and is limited to bot admins/developers.");
+
+	const replied = event && event.messageReply;
+	const codeText = replied && String(replied.body || "").trim();
+	if (!codeText || /apitest/i.test(codeText.slice(0, 40)))
+		return replyText(`Usage: reply to a message containing a command script with ${prefix}apitest -f [args...]`);
+
+	const cacheDir = path.join(__dirname, "cache");
+	try { fs.mkdirSync(cacheDir, { recursive: true }); } catch (e) { /* ignore */ }
+	const scriptPath = path.join(cacheDir, `apitest-file-${Date.now()}-${Math.floor(Math.random() * 1e6)}.js`);
+	fs.writeFileSync(scriptPath, codeText, "utf8");
+	const cleanup = () => { try { fs.unlinkSync(scriptPath); } catch (e) { /* ignore */ } };
+
+	const syntax = await checkFileSyntax(scriptPath);
+	if (!syntax.ok) {
+		cleanup();
+		return sendReport(message, [
+			"APITEST -f RESULT", "Verdict   : SYNTAX FAIL", `Detail    : ${syntax.detail}`, `Made by ${AUTHOR}`
+		].join("\n"));
+	}
+
+	let cmd;
+	try {
+		delete require.cache[require.resolve(scriptPath)];
+		const mod = require(scriptPath);
+		cmd = (mod && mod.config) ? mod : (mod && mod.default) || mod;
+	} catch (e) {
+		cleanup();
+		return sendReport(message, [
+			"APITEST -f RESULT", "Verdict   : LOAD FAIL", `Error     : ${oneLine(e.message || e)}`, `Made by ${AUTHOR}`
+		].join("\n"));
+	}
+	if (!cmd || !cmd.config || !cmd.config.name || typeof cmd.onStart !== "function") {
+		cleanup();
+		return sendReport(message, [
+			"APITEST -f RESULT", "Verdict   : INVALID COMMAND", "The script does not export a command with config.name and onStart.", `Made by ${AUTHOR}`
+		].join("\n"));
+	}
+
+	const cmdName = String(cmd.config.name).toLowerCase();
+	const testArgs = args.slice(1).map(cleanArg).filter(a => a !== "");
+	const ALL = [];
+	let counter = 0;
+	const captureSend = async (form, threadID, callback) => {
+		const info = { messageID: `apitest-${Date.now()}-${counter++}` };
+		let payload = form;
+		let snapshots = [];
+		try {
+			if (payload && typeof payload === "object" && payload.attachment) {
+				const atts = Array.isArray(payload.attachment) ? payload.attachment : [payload.attachment];
+				snapshots = [];
+				for (const att of atts) {
+					const snap = await snapshotAttachment(att, cacheDir, counter);
+					if (snap) snapshots.push(snap);
+				}
+				payload = { ...payload, attachment: snapshots.map(f => fs.createReadStream(f)) };
+			}
+		} catch (e) { /* keep original payload */ }
+		ALL.push({ payload, threadID: threadID || event.threadID, info, snapshots });
+		if (typeof callback === "function") { try { callback(null, info); } catch (e) { /* ignore */ } }
+		return info;
+	};
+	const captureApi = new Proxy(api, {
+		get(target, prop) {
+			if (prop === "sendMessage" || prop === "sendMessageMqtt") return captureSend;
+			const v = target[prop];
+			return typeof v === "function" ? v.bind(target) : v;
+		}
+	});
+	const fakeMessage = {
+		reply: (form, cb) => captureSend(form, event.threadID, cb),
+		send: (form, cb) => captureSend(form, event.threadID, cb),
+		unsend: async () => {},
+		reaction: async () => {},
+		SyntaxError: async () => {},
+		error: async () => {}
+	};
+	const testEvent = {
+		...event,
+		body: `${prefix}${cmdName}${testArgs.length ? " " + testArgs.join(" ") : ""}`,
+		args: testArgs,
+		messageID: `apitest-${Date.now()}`,
+		messageReply: undefined
+	};
+	const started = Date.now();
+	let runError = null;
+	try {
+		await withTimeout(
+			Promise.resolve().then(() => cmd.onStart({
+				api: captureApi, event: testEvent, message: fakeMessage,
+				args: testArgs, commandName: cmdName, prefix,
+				role: 3, senderName: "APITest",
+				usersData: usersData || {}, threadsData: threadsData || {},
+				globalData: globalData || {}, dashBoardData: dashBoardData || {},
+				userModel: {}, threadModel: {}, dashBoardModel: {}, globalModel: {},
+				envCommands: {}, envEvents: {}, envGlobal: {},
+				getLang: key => String(key), getText: key => String(key),
+				getPrefix: () => prefix,
+				removeCommandNameFromBody: b => String(b || "").replace(/^\S+\s*/, "").trim()
+			})),
+			FILE_TEST_TIMEOUT, "File test"
+		);
+	} catch (e) {
+		runError = e;
+	}
+	cleanup();
+
+	// Forward everything the script sent: text stays as report lines,
+	// attachments are re-sent for real into this thread.
+	const textLines = [];
+	let forwarded = 0;
+	for (const item of ALL) {
+		const form = item.payload;
+		const bodyText = typeof form === "string" ? form : (form && form.body) || "";
+		const hasAttachment = form && typeof form === "object" && form.attachment &&
+			(Array.isArray(form.attachment) ? form.attachment.length : true);
+		if (bodyText) textLines.push(clip(bodyText, 1200));
+		if (hasAttachment) {
+			try {
+				const info = await api.sendMessage(form, event.threadID, event.messageID);
+				forwarded++;
+				// Re-key reply flows registered under the fake message id.
+				try {
+					const map = global.GoatBot && global.GoatBot.onReply;
+					if (map && info && info.messageID && map.has(item.info.messageID)) {
+						const entry = map.get(item.info.messageID);
+						map.delete(item.info.messageID);
+						entry.messageID = info.messageID;
+						map.set(info.messageID, entry);
+					}
+				} catch (e) { /* best effort */ }
+			} catch (e) {
+				textLines.push(`(attachment forward failed: ${oneLine(e.message || e)})`);
+			}
+			finally {
+				for (const snap of item.snapshots || []) { try { fs.unlinkSync(snap); } catch (e) { /* ignore */ } }
+			}
+		}
+	}
+
+	const lines = [
+		"APITEST -f RESULT",
+		`Command   : ${cmdName}`,
+		`Test args : ${testArgs.length ? testArgs.join(" ") : "(none)"}`,
+		`Syntax    : PASS`,
+		`Run       : ${runError ? "ERROR" : "COMPLETED"} (${Date.now() - started} ms)`
+	];
+	if (runError) lines.push(`Error     : ${oneLine(runError.message || runError)}`);
+	lines.push(`Captured  : ${ALL.length} message(s), forwarded ${forwarded} attachment(s)`);
+	if (textLines.length) lines.push("", "OUTPUT:", ...textLines.map(t => `  ${t}`));
+	else lines.push("", "OUTPUT: (none)");
+	lines.push("", `Made by ${AUTHOR}`);
+	return sendReport(message, lines.join("\n"));
+}
+
 const HELP = [
 	"APITEST - command and website diagnostics",
 	"",
 	`${"{"}pn} cmds "command name" [args]   dry-run a command and show full result`,
+	`${"{"}pn} -f [args...] (reply)     run a replied command script for real: output + attachments`,
 	`${"{"}pn} web "website link"            test a website and show full response`,
 	`${"{"}pn} api                           test the configured API base endpoints`,
 	`${"{"}pn} dup                           check duplicate command names / aliases`,
@@ -640,11 +872,14 @@ module.exports = {
 		guide: { en: "{pn} cmds <command> [args] | {pn} web <url> | {pn} text [style|all|list] <text> | {pn} list [filter]" }
 	},
 
-	onStart: async function ({ message, event, args, prefix }) {
+	onStart: async function ({ api, message, event, args, prefix, usersData, threadsData, globalData, dashBoardData, role }) {
 		const mode = cleanArg(args[0]).toLowerCase();
 
 		if (!mode || ["help", "-h", "?"].includes(mode))
 			return sendReport(message, HELP.replace(/\{pn\}/g, prefix));
+
+		if (["-f", "file", "run", "runfile"].includes(mode))
+			return runFileTest({ api, event, message, args, usersData, threadsData, globalData, dashBoardData, role, prefix });
 
 		if (mode === "text")
 			return sendReport(message, textTest(args.slice(1), prefix || ((global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(")));

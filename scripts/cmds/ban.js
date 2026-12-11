@@ -111,21 +111,54 @@ module.exports = {
 
 	onEvent: async function ({ api, event, threadsData }) {
 		if (event.logMessageType !== "log:subscribe") return;
-		const added = (event.logMessageData && event.logMessageData.addedParticipants) || [];
+		// FB sends added participants in two shapes: ParticipantsAddedToGroupThread
+		// deltas use { userId, fullName }, AdminTextMessage untypedData uses
+		// { userFbId, fullName }. Accept every id field or the kick never fires.
+		const data = event.logMessageData || {};
+		const added = data.addedParticipants || (data.untypedData && data.untypedData.addedParticipants) || [];
 		if (!added.length) return;
 		const list = await threadsData.get(event.threadID, "data.bannedMembers", []);
 		if (!Array.isArray(list) || !list.length) return;
 
 		for (const user of added) {
-			const uid = String(user.userFbId || user.id || "");
+			const uid = String(user.userId || user.userID || user.userFbId || user.id || user.fbId || "");
+			if (!uid) continue;
 			const hit = list.find(item => String(item.id) === uid);
 			if (!hit) continue;
-			try {
-				await api.removeUserFromGroup(uid, event.threadID);
-				notice(api, event.threadID, `🚫 ${user.fullName || uid} is banned from this group and was removed.\nReason: ${hit.reason || "No reason"}\nMade by ${AUTHOR}`);
-			} catch (e) {
-				notice(api, event.threadID, "Bot needs admin permission to kick a banned member who rejoined.");
+			let kicked = false;
+			for (let attempt = 0; attempt < 2 && !kicked; attempt++) {
+				try {
+					await api.removeUserFromGroup(uid, event.threadID);
+					kicked = true;
+				} catch (e) {
+					if (attempt === 0) await new Promise(r => setTimeout(r, 2000));
+				}
 			}
+			if (kicked)
+				notice(api, event.threadID, `🚫 ${user.fullName || user.name || uid} is banned from this group and was removed.\nReason: ${hit.reason || "No reason"}\nMade by ${AUTHOR}`);
+			else
+				notice(api, event.threadID, "Bot needs admin permission to kick a banned member who rejoined.");
 		}
+	},
+
+	// Backup enforcement: a banned member who slipped back in (invite link,
+	// approval queue) gets kicked as soon as they speak in the group.
+	onChat: async function ({ api, event, threadsData }) {
+		if (!event.isGroup) return;
+		const senderID = String(event.senderID || "");
+		if (!senderID) return;
+		const key = `${event.threadID}:${senderID}`;
+		const now = Date.now();
+		if (now - (lastNotice.get(key) || 0) < 30000) return;
+		let list = [];
+		try { list = await threadsData.get(event.threadID, "data.bannedMembers", []); } catch (e) { return; }
+		if (!Array.isArray(list) || !list.length) return;
+		const hit = list.find(item => String(item.id) === senderID);
+		if (!hit) return;
+		lastNotice.set(key, now);
+		try {
+			await api.removeUserFromGroup(senderID, event.threadID);
+			notice(api, event.threadID, `🚫 A banned member tried to chat here and was removed.\nReason: ${hit.reason || "No reason"}\nMade by ${AUTHOR}`);
+		} catch (e) { /* bot lacks kick permission; ban list entry stays */ }
 	}
 };

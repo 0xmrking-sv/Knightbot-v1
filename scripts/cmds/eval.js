@@ -106,6 +106,90 @@ function format(value) {
   return clean(util.inspect(value, { depth: 4, maxArrayLength: 50, breakLength: 120, colors: false, getters: false }));
 }
 
+
+// Human-readable dump of a message object (the replied-to message when
+// replying, otherwise the current event): who sent it, where, what kind of
+// content, mentions/attachments. Used by `(eval out` and inspect() in code.
+function inspectData(msg) {
+  if (!msg || typeof msg !== "object") return "(no message data)";
+  const lines = [];
+  const push = (k, v) => { if (v !== undefined && v !== null && v !== "") lines.push(`${k}: ${v}`); };
+  push("type", msg.type);
+  push("messageID", msg.messageID);
+  push("senderID", msg.senderID || msg.author || msg.from);
+  push("senderName", msg.senderName);
+  push("threadID", msg.threadID);
+  push("isGroup", msg.isGroup === undefined ? undefined : String(msg.isGroup));
+  push("timestamp", msg.timestamp);
+  if (msg.timestamp) {
+    try { push("time", new Date(Number(msg.timestamp)).toISOString()); } catch (e) { /* ignore */ }
+  }
+  if (Array.isArray(msg.participantIDs) && msg.participantIDs.length)
+    push("participants", `${msg.participantIDs.length} (${msg.participantIDs.slice(0, 8).join(", ")}${msg.participantIDs.length > 8 ? ", ..." : ""})`);
+  if (msg.body !== undefined)
+    push("body", String(msg.body).length > 600 ? String(msg.body).slice(0, 600) + "..." : String(msg.body));
+  if (Array.isArray(msg.attachments) && msg.attachments.length) {
+    push("attachments", msg.attachments.map(a => (a && a.type) || "unknown").join(", "));
+    for (const a of msg.attachments)
+      if (a && (a.url || a.previewUrl || a.largePreviewUrl)) push("  url", a.url || a.previewUrl || a.largePreviewUrl);
+  }
+  if (msg.mentions && typeof msg.mentions === "object" && Object.keys(msg.mentions).length)
+    push("mentions", Object.entries(msg.mentions).map(([id, name]) => `${name} (${id})`).join(", "));
+  if (msg.messageReply) push("repliedTo", `${msg.messageReply.senderID || "?"} / ${msg.messageReply.messageID || "?"}`);
+  push("args", Array.isArray(msg.args) ? msg.args.join(" ") : undefined);
+  return lines.length ? lines.join("\n") : clean(util.inspect(msg, { depth: 2, maxArrayLength: 30 }));
+}
+
+async function inspectTarget({ api, event, usersData, threadsData }) {
+  const replied = event && event.messageReply && (event.messageReply.senderID || event.messageReply.body || event.messageReply.messageID)
+    ? event.messageReply
+    : null;
+  const target = replied || event || {};
+  const lines = [replied ? "📩 REPLIED MESSAGE" : "📩 CURRENT MESSAGE"];
+  const nameOf = async (id) => {
+    if (!id) return null;
+    try {
+      if (usersData && typeof usersData.getNameInDB === "function") {
+        const n = usersData.getNameInDB(id);
+        if (n) return n;
+      }
+      if (usersData && typeof usersData.getName === "function") {
+        const n = await usersData.getName(id, false).catch(() => null);
+        if (n) return n;
+      }
+      const u = usersData && typeof usersData.get === "function" ? await usersData.get(id).catch(() => null) : null;
+      return (u && (u.name || u.fullName)) || null;
+    } catch (e) { return null; }
+  };
+  const tid = target.threadID || event.threadID;
+  let threadName = null;
+  try {
+    if (threadsData && typeof threadsData.get === "function") {
+      const t = await threadsData.get(tid).catch(() => null);
+      threadName = t && (t.name || t.threadName);
+    }
+  } catch (e) { /* ignore */ }
+  if (!threadName) {
+    try {
+      const info = await api.getThreadInfo(tid);
+      threadName = info && info.threadName;
+    } catch (e) { /* ignore */ }
+  }
+  const senderID = target.senderID || target.author || target.from;
+  if (senderID) {
+    const n = await nameOf(senderID);
+    lines.push(`👤 Author   : ${n ? `${n} ` : ""}(${senderID})`);
+  }
+  if (event.senderID && String(event.senderID) !== String(senderID || "")) {
+    const n = await nameOf(event.senderID);
+    lines.push(`💬 Asked by : ${n ? `${n} ` : ""}(${event.senderID})`);
+  }
+  lines.push(`🧵 Thread   : ${tid}${threadName ? ` — ${threadName}` : ""}`);
+  if (target.isGroup !== undefined) lines.push(`👥 Group    : ${target.isGroup ? "yes" : "no"}`);
+  lines.push(inspectData(target));
+  return lines.join("\n");
+}
+
 function sendText(api, threadID, messageID, text, title) {
   let body = format(text);
   if (!body) body = "(empty)";
@@ -164,6 +248,9 @@ async function runCode({ api, event, code, args, role, context = {} }) {
     },
     sleep: ms => new Promise(resolve => setTimeout(resolve, Math.max(0, Number(ms) || 0))),
     out, output, react, reply, send,
+    repliedMessage: (event && event.messageReply) || null,
+    targetMessage: (event && event.messageReply) || event,
+    inspect: msg => inspectData(msg || (event && event.messageReply) || event),
     axios, fs, path, exec, execSync, util, require, Module, process, global
   };
 
@@ -189,13 +276,13 @@ async function runCode({ api, event, code, args, role, context = {} }) {
 module.exports = {
   config: {
     name: "eval",
-    version: "7.1.0",
+    version: "7.2.0",
     author: AUTHOR,
     countDown: 0,
     role: 2,
     description: { en: "Advanced JavaScript evaluation with async support, timeout and reply mode" },
     category: "owner",
-    guide: { en: "   {pn} <javascript_code>\n   {pn} reply to a message with code\n   {pn} help" }
+    guide: { en: "   {pn} <javascript_code>\n   {pn} reply to a message with code\n   {pn} out (reply) — inspect a message\n   {pn} help" }
   },
 
   onStart: async function ({ api, event, args, message, models, usersData, threadsData, globalData, dashBoardData, role }) {
@@ -205,6 +292,8 @@ module.exports = {
       const manual =
         `━━━ EVAL MANUAL ━━━\n\n` +
         `• Run JavaScript: ${p}eval 2 + 2\n` +
+        `• Reply to a message with ${p}eval out — who sent it, to whom, which group/thread, content/attachments.\n` +
+        `• In code: repliedMessage / targetMessage / inspect(msg) are available.\n` +
         `• Reply to a message with code to evaluate it.\n` +
         `• Fenced JavaScript code blocks are accepted.\n\n` +
         `CONTEXT\n` +
@@ -219,6 +308,16 @@ module.exports = {
         `• Timeout: ${durationText(TIMEOUT_MS / 1000)}.\n\n` +
         `Made by ${AUTHOR}`;
       return api.sendMessage(manual, event.threadID, event.messageID);
+    }
+
+    // `(eval out` with no code: inspect the replied-to message (who sent it,
+    // to whom, which group/thread, what content) instead of running JS.
+    // `out <expr>` still prints JS, handled by prepareCode below.
+    if ((first === "out" || first === "output" || first === "inspect" || first === "info") && args.length === 1) {
+      if (Number(role || 0) < 2)
+        return api.sendMessage(`⛔ Admin only.\nMade by ${AUTHOR}`, event.threadID, event.messageID);
+      const text = await inspectTarget({ api, event, usersData, threadsData });
+      return sendText(api, event.threadID, event.messageID, text, "🔍 MESSAGE INFO");
     }
 
     const code = args.join(" ");

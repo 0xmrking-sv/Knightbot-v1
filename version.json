@@ -1,16 +1,20 @@
 [
   {
-    "version": "5.2.7",
-    "date": "2026-12-11T20:05:52.306Z",
+    "version": "5.2.8",
+    "date": "2026-12-11T20:23:08.117Z",
     "bot": "Aliya Official",
     "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
     "changes": [
       "Fixed canvas crash in 9 commands (guessnumber, gu, bestie, confession, gf, poop, fluxx, pain, fastx2): the installed @napi-rs/canvas has no createPNGStream(), so every one threw TypeError before sending. File outputs now end with canvas.toBuffer(image/png); guessnumber snapshots the live canvas into a readable stream per turn. Verified locally: guessnumber start/wrong/right and gu image send.",
       "flagquiz: the quiz API catbox image links are dead (404 HTML). The flag image now falls back API -> flagcdn by correct country -> restcountries, with image magic-byte validation, so a quiz always sends a real flag.",
       "groupmemberpic + pair avatars: profile pictures now try the stalk proxy, then graph at 720/512/256, validating real image bytes (HTML error pages no longer count as avatars). groupmemberpic shows member initials instead of an empty purple circle when every source fails. Verified pair avatar loads 736x736 via stalk.",
-      "New command funksong added verbatim from the owner file (Google Drive funk audio + sync, 🗿 trigger unchanged).",
       "config commandSpamGuard.seconds 15 -> 7 so users are not throttled as long between commands.",
-      "Daily task board: added works-based tasks for funksong (5x), album (3x), sing (5x) and meme (5x) alongside the existing tasks; nothing was removed, full-clear reward remains computed from the task list."
+      "Daily task board: added works-based tasks for funksong (5x), album (3x), sing (5x) and meme (5x) alongside the existing tasks; nothing was removed, full-clear reward remains computed from the task list.",
+      "New command funksong added verbatim from the owner file (Google Drive funk audio + sync, 🗿 trigger unchanged).",
+      "apitest -f (reply to a command script): actually executes the replied script (admin/developer only), captures its text output and forwards every attachment it sends (video/image/audio files are snapshotted, sent for real into the thread, then cleaned up). Reply flows registered under fake ids are re-keyed to the real message ids.",
+      "eval out: replying with (eval out inspects the replied message - author name/id, who asked, group/thread name, timestamp, body, attachments and mentions. JS code can also use repliedMessage/targetMessage/inspect(msg). Existing JS eval behavior unchanged.",
+      "ban: rejoin kick now reads both FB participant shapes ({userId,fullName} and {userFbId,fullName}) - previously the id came out empty so nobody was kicked. Banned members who slip back in are also kicked when they speak (onChat, throttled).",
+      "adduser: resolves profile.php?id=, people/UID, m.me and messenger links without network; supports mention/reply targets; checks fresh membership via getThreadInfo instead of the stale cache; retries once and verifies the member list after adding, reporting approval-pending adds honestly instead of fake success."
     ],
     "commands": {
       "count": 484,
