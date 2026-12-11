@@ -114,7 +114,7 @@ function extractRawCode(event, args, fileName) {
 module.exports = {
 	config: {
 		name: "cmd",
-		version: "5.0.0",
+		version: "5.1.0",
 		author: "0xMr_King x ┃ Tanin Islam",
 		countDown: 2,
 		role: 4,
@@ -123,7 +123,7 @@ module.exports = {
 		},
 		category: "owner",
 		guide: {
-			en: "   {pn} install <url> <file.js>\n   {pn} install <file.js> <code>\n   {pn} load <file.js>\n   {pn} unload <file.js>"
+			en: "   {pn} install <url> <file.js>\n   {pn} install <file.js> <code>\n   {pn} install [name] (reply to a script message)\n   {pn} load <file.js>\n   {pn} unload <file.js>"
 		}
 	},
 
@@ -140,7 +140,10 @@ module.exports = {
 			invalidUrlOrCode: "Failed to extract valid code from source.",
 			alreadExist: "File already exists. Bot Dev react to this message to overwrite.",
 			installed: "Successfully installed \"%1\"\nSaved: %2",
-			installedError: "Failed to install \"%1\"\n%2: %3"
+			installedError: "Failed to install \"%1\"\n%2: %3",
+			needReplyCode: "Reply to the message containing the command script, then use {pn} install [name].",
+			replyNotCode: "The replied message does not look like a command script (no module.exports).",
+			missingNameFromReply: "No file name given and none found in the script config. Use {pn} install <file.js> as a reply."
 		}
 	},
 
@@ -175,9 +178,34 @@ module.exports = {
 			let fileName = args[2];
 			let rawCode = "";
 
-			if (!source || !fileName) return message.reply(getLang("missingUrlCodeOrFileName"));
+			// Reply-install: reply to a message that contains a command script
+			// with `(cmd install [name]` and the script lands in scripts/cmds
+			// under that name (or the config.name found inside the script).
+			const repliedBody = event.messageReply ? String(event.messageReply.body || "").trim() : "";
+			const replyLooksCode = repliedBody && /module\.exports|exports\.|config\s*:/.test(repliedBody);
+			if (replyLooksCode && !(source && isURL(source))) {
+				let nameArg = String(args[1] || "").replace(/^["'`]+|["'`]+$/g, "").trim();
+				if (nameArg && !nameArg.endsWith(".js") && !/[\\/]/.test(nameArg) && args[2])
+					nameArg = args[2]; // `(cmd install myname` with stray tokens: prefer the explicit last token
+				if (!nameArg) {
+					const m = repliedBody.match(/name\s*:\s*["']([^"']+)["']/);
+					nameArg = m ? m[1] : "";
+				}
+				if (!nameArg) return message.reply(getLang("missingNameFromReply"));
+				fileName = safeFileName(nameArg.replace(/\s+/g, ""));
+				rawCode = repliedBody
+					.replace(/^\s*```(?:js|javascript)?\s*/i, "")
+					.replace(/```\s*$/, "")
+					.trim();
+				source = null;
+			}
+			else if (repliedBody === "" && args.length < 3 && !source) {
+				return message.reply(getLang("needReplyCode"));
+			}
 
-			if (source.endsWith(".js") && !isURL(source)) {
+			if (!rawCode && (!source || !fileName)) return message.reply(getLang("missingUrlCodeOrFileName"));
+
+			if (!rawCode && source.endsWith(".js") && !isURL(source)) {
 				const tmp = fileName;
 				fileName = source;
 				source = tmp;
@@ -206,7 +234,7 @@ module.exports = {
 					const $ = cheerio.load(rawCode);
 					rawCode = $("#content").text();
 				}
-			} else {
+			} else if (!rawCode) {
 				rawCode = extractRawCode(event, args, fileName);
 			}
 

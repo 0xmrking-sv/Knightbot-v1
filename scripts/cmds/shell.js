@@ -7,6 +7,7 @@ const MAX_OUTPUT = 3800;
 const PROCESS_TIMEOUT_MS = 30 * 60 * 1000;
 
 let currentCwd = process.cwd();
+let prevCwd = null;
 let processNumber = 0;
 const activeProcesses = new Map();
 const commandHistory = [];
@@ -246,6 +247,11 @@ function runShell(api, event, commandText, label) {
 
 	child.stdout.on("data", data => { outputBuffer += data.toString(); resetInputWaitTimer(); });
 	child.stderr.on("data", data => { outputBuffer += data.toString(); resetInputWaitTimer(); });
+	// A killed child can EPIPE its stdio streams; an unhandled stream error
+	// would crash the whole bot, so swallow them (close handler reports).
+	if (child.stdout) child.stdout.on("error", () => {});
+	if (child.stderr) child.stderr.on("error", () => {});
+	if (child.stdin) child.stdin.on("error", () => {});
 
 	const cleanupProc = () => {
 		for (const [key, val] of activeProcesses.entries()) if (val === procObj) activeProcesses.delete(key);
@@ -278,7 +284,7 @@ module.exports = {
 	config: {
 		name: "shell",
 		aliases: ["terminal", "bash", "$", "sh", "sys", "control"],
-		version: "19.0.0",
+		version: "19.1.0",
 		author: AUTHOR,
 		countDown: 0,
 		role: 2,
@@ -321,7 +327,7 @@ module.exports = {
 				`• ${p}shell kill <id|pid>    stop a running process\n` +
 				`• ${p}shell clearjobs        stop every running process\n` +
 				`• ${p}shell history          show recent commands\n` +
-				`• ${p}shell dbclear balance  set every user's balance to 10M\n` +
+				`• ${p}shell dbclear balance [uid]  set balance(s) to 10M (one user if uid given)\n` +
 				`• ${p}shell dbclear all      wipe the whole active database\n` +
 				`• ${p}shell find <text> [in <path>]  search text/alias in cmds or full bot\n` +
 				`• ${p}shell cmds [query]          list/search loaded commands by name/alias\n` +
@@ -340,8 +346,16 @@ module.exports = {
 
 		if (/^cd(\s+.*)?$/.test(commandText)) {
 			const targetDir = commandText.replace(/^cd\s*/, "").trim() || process.env.HOME || "/";
+			if (targetDir === "-") {
+				if (!prevCwd) return api.sendMessage({ body: `No previous directory.` }, threadID, messageID);
+				const back = currentCwd;
+				currentCwd = prevCwd;
+				prevCwd = back;
+				return api.sendMessage({ body: `Directory changed to:\n\`${currentCwd}\`` }, threadID, messageID);
+			}
 			const resolvedPath = path.resolve(currentCwd, targetDir.replace(/^~/, process.env.HOME || ""));
 			if (fs.existsSync(resolvedPath) && fs.statSync(resolvedPath).isDirectory()) {
+				prevCwd = currentCwd;
 				currentCwd = resolvedPath;
 				return api.sendMessage({ body: `Directory changed to:\n\`${currentCwd}\`` }, threadID, messageID);
 			}
@@ -380,14 +394,20 @@ module.exports = {
 			const typingCmd = (global.GoatBot && global.GoatBot.commands && global.GoatBot.commands.get("typing")) || require("./typing.js");
 			if (!typingCmd || typeof typingCmd.onStart !== "function")
 				return api.sendMessage({ body: "Typing command is not available." }, threadID, messageID);
-			return typingCmd.onStart({ api, event, args: args.slice(1), message, role });
+			return typingCmd.onStart({ api, event, args: args.slice(1), message, role, usersData: (global.db || {}).usersData });
 		}
 
 		if (first === "eval") {
 			const evalCmd = (global.GoatBot && global.GoatBot.commands && global.GoatBot.commands.get("eval")) || require("./eval.js");
 			if (!evalCmd || typeof evalCmd.onStart !== "function")
 				return api.sendMessage({ body: "Eval command is not available." }, threadID, messageID);
-			return evalCmd.onStart({ api, event, args: args.slice(1), message, role });
+			const dbNow = global.db || {};
+			return evalCmd.onStart({
+				api, event, args: args.slice(1), message, role,
+				usersData: dbNow.usersData, threadsData: dbNow.threadsData,
+				globalData: dbNow.globalData, dashBoardData: dbNow.dashBoardData,
+				models: dbNow
+			});
 		}
 
 		if (first === "jobs") {
@@ -421,6 +441,11 @@ module.exports = {
 			return api.sendMessage({ body: `${jobs.length} running process(es) terminated.` }, threadID, messageID);
 		}
 
+		if (first === "history" && String(args[1] || "").toLowerCase() === "clear") {
+			commandHistory.length = 0;
+			return api.sendMessage({ body: `Command history cleared.` }, threadID, messageID);
+		}
+
 		if (first === "history") {
 			if (!commandHistory.length) return api.sendMessage({ body: "No command history yet." }, threadID, messageID);
 			return api.sendMessage({ body: `COMMAND HISTORY\n${commandHistory.map((h, i) => `${i + 1}. ${h}`).join("\n")}` }, threadID, messageID);
@@ -434,6 +459,17 @@ module.exports = {
 
 			try {
 				api.setMessageReaction("⏳", messageID, () => {}, true);
+				if (what === "balance" && args[2]) {
+					const targetUID = String(args[2]).trim();
+					const usersDataDb = (global.db || {}).usersData;
+					if (!usersDataDb || typeof usersDataDb.set !== "function")
+						return api.sendMessage({ body: `❌ The user database is not ready yet. Wait for the bot to finish starting.` }, threadID, messageID);
+					if (isNaN(targetUID))
+						return api.sendMessage({ body: `Usage: ${p}shell dbclear balance [uid] — with a uid it resets only that user.` }, threadID, messageID);
+					await usersDataDb.set(targetUID, { money: STARTING_BALANCE });
+					api.setMessageReaction("✅", messageID, () => {}, true);
+					return api.sendMessage({ body: `✅ 𝐁𝐀𝐋𝐀𝐍𝐂𝐄 𝐑𝐄𝐒𝐄𝐓 (single user)\n━━━━━━━━━━━━━━━━━━\n👤 𝐔𝐬𝐞𝐫: ${targetUID}\n💰 𝐍𝐞𝐰 𝐛𝐚𝐥𝐚𝐧𝐜𝐞: $${STARTING_BALANCE.toLocaleString()}\n🗄️ 𝐃𝐚𝐭𝐚𝐛𝐚𝐬𝐞: ${databaseType}` }, threadID, messageID);
+				}
 				if (what === "balance") {
 					const { total, skipped } = await clearBalanceForEveryone();
 					api.setMessageReaction("✅", messageID, () => {}, true);
