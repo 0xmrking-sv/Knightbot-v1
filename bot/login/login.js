@@ -1184,7 +1184,7 @@ async function startBot(loginWithEmail) {
 				const express = require('express');
 				const app = express();
 				const server = http.createServer(app);
-				const { data: html } = await axios.get("https://raw.githubusercontent.com/ntkhang03/resources-goat-bot/master/homepage/home.html");
+				const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aliya Official</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d131f;color:#e2e8f0;font-family:Segoe UI,Arial,sans-serif;text-align:center}h1{color:#f472b6;font-size:42px;margin:0 0 8px}p{color:#94a3b8;margin:4px 0}a{color:#22d3ee}</style></head><body><div><h1>Aliya Official</h1><p>Bot is running.</p><p><a href="/uptime">/uptime</a></p><p>Made by 0xMr_King x Tanin Islam</p></div></body></html>`;
 				const PORT = global.GoatBot.config.dashBoard?.port || (!isNaN(global.GoatBot.config.serverUptime.port) && global.GoatBot.config.serverUptime.port) || 3001;
 				app.get('/', (req, res) => res.send(html));
 				app.get('/uptime', global.responseUptimeCurrent);

@@ -1,7 +1,7 @@
 {
   "name": "aliya-bot",
   "version": "5.2.12",
-  "description": "Messenger bot — Aliya Official V5 (stable GoatBot build, SakuraBot_V2 cmds merged, fresh deps)",
+  "description": "Aliya Official — Messenger bot by 0xMr_King x Tanin Islam",
   "main": "index.js",
   "engines": {
     "node": ">=20 <27",
