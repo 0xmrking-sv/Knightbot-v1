@@ -86,9 +86,9 @@ function fitText(ctx, value, maxWidth) {
 const TASKS = [
 	{ key: "slot", title: "Play Slot", detail: "Play slot 40 times", target: 40, reward: 2500000, match: n => n === "slot" },
 	{ key: "dice", title: "Play Dice", detail: "Play dice 30 times", target: 30, reward: 2000000, match: n => n === "dice" || n === "roll" },
-	{ key: "msg1", title: "Give 1 Msg", detail: "Give 1 msg", target: 1, reward: 100000, message: true },
+	{ key: "tictactoe", title: "Tic-Tac-Toe", detail: "Play tictactoe 10 times", target: 10, reward: 1000000, match: n => n === "tictactoe" },
 	{ key: "msg200", title: "Msg 200 Times", detail: "Msg 200 times", target: 200, reward: 4000000, message: true },
-	{ key: "wifuvid", title: "Use Wifuvid", detail: "Use wifuvid 10 times", target: 10, reward: 1000000, match: n => n === "wifuvid" },
+	{ key: "animequiz", title: "Anime Quiz", detail: "Play animequiz 5 times", target: 5, reward: 600000, match: n => n === "animequiz" },
 	{ key: "pair", title: "Use Pair Cmds", detail: "Use any pair command", target: 1, reward: 1000000, match: n => /^pair/.test(n) },
 	{ key: "word", title: "Word Puzzle", detail: "Play word 20 times", target: 20, reward: 1000000, match: n => ["word", "wordle", "unscramble"].includes(n) },
 	{ key: "math", title: "Math Duel", detail: "Play math 10 times", target: 10, reward: 800000, match: n => n === "math" },
@@ -97,12 +97,14 @@ const TASKS = [
 	{ key: "narutoquiz", title: "Naruto Quiz", detail: "Play narutoquiz 5 times", target: 5, reward: 600000, match: n => n === "narutoquiz" },
 	{ key: "guessnumber", title: "Guess Number", detail: "Play guessnumber 10 times", target: 10, reward: 500000, match: n => n === "guessnumber" },
 	{ key: "funksong", title: "Funk Song", detail: "Use funksong 5 times", target: 5, reward: 600000, match: n => n === "funksong" },
-	{ key: "album", title: "Album Video", detail: "Use album 3 times", target: 3, reward: 600000, match: n => n === "album" },
+	{ key: "quiz", title: "Quiz", detail: "Play quiz 5 times", target: 5, reward: 500000, match: n => n === "quiz" },
 	{ key: "sing", title: "Sing Song", detail: "Use sing 5 times", target: 5, reward: 600000, match: n => n === "sing" },
 	{ key: "meme", title: "Meme", detail: "Use meme 5 times", target: 5, reward: 400000, match: n => n === "meme" }
 ];
 
 const FULL_CLEAR_REWARD = TASKS.reduce((sum, task) => sum + task.reward, 0);
+
+const TASK_ICONS = { slot: "7", dice: "D", tictactoe: "X", guessnumber: "?", word: "W", math: "+", wbquiz: "B", flagquiz: "F", narutoquiz: "N", animequiz: "A", quiz: "Q", pair: "P", msg200: "#", funksong: "♪", sing: "S", meme: "M" };
 
 const TASK_CAPTION = bold("Here is your daily task bby"); //[span_9](start_span)[span_9](end_span)
 
@@ -287,7 +289,7 @@ function statusOf(task, state) {
 	return { label: "IN PROGRESS", color: RED, bg: "rgba(239, 68, 68, 0.18)", complete: false }; //[span_86](start_span)[span_86](end_span)
 }
 
-async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
+async function imageCard(name, uid, tasks, state, prefix, avatarBuf, user) {
 	let canvasLib;
 	try { canvasLib = require("canvas"); }
 	catch (e) { return null; }
@@ -295,348 +297,258 @@ async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
 	ensureFonts(canvasLib);
 
 	const W = 1200;
-	const M = 40;
+	const M = 36;
 	const innerW = W - M * 2;
-	const heroY = 44;
-	const heroH = 236;
-	const statsY = heroY + heroH + 18;
-	const statsH = 92;
-	const headY = statsY + statsH + 34;
-	const gridY = headY + 46;
-	const gap = 18;
+	const headerY = 36;
+	const headerH = 252;
+	const statsY = headerY + headerH + 18;
+	const statsH = 104;
+	const headY = statsY + statsH + 40;
+	const gridY = headY + 48;
+	const gap = 16;
 	const cardW = (innerW - gap * 2) / 3;
-	const cardH = 146;
+	const cardH = 152;
 	const rowGap = 16;
 	const rows = Math.max(1, Math.ceil(tasks.length / 3));
-	const H = gridY + rows * cardH + (rows - 1) * rowGap + 92;
-	const canvas = createCanvas(W, H);
-	const ctx = canvas.getContext("2d");
+	const footerY = gridY + rows * cardH + (rows - 1) * rowGap + 22;
+	const H = footerY + 62 + 30;
 
-	// ---------------- aurora background ----------------
-	const bg = ctx.createLinearGradient(0, 0, W, H);
-	bg.addColorStop(0, "#04060e");
-	bg.addColorStop(0.42, "#081022");
-	bg.addColorStop(0.72, "#0d0a25");
-	bg.addColorStop(1, "#180a2b");
-	ctx.fillStyle = bg;
-	ctx.fillRect(0, 0, W, H);
-
-	drawGlow(ctx, 190, 120, 520, "rgba(34,211,238,0.22)");
-	drawGlow(ctx, W - 120, H * 0.35, 560, "rgba(139,92,246,0.26)");
-	drawGlow(ctx, W * 0.5, H - 80, 520, "rgba(244,114,182,0.14)");
-	drawGlow(ctx, 120, H - 70, 380, "rgba(52,211,153,0.10)");
-
-	// faint tech grid for depth (kept very low so text stays readable)
-	ctx.save();
-	ctx.strokeStyle = "rgba(120,180,255,0.035)";
-	ctx.lineWidth = 1;
-	for (let gx = 0; gx <= W; gx += 64) {
-		ctx.beginPath();
-		ctx.moveTo(gx, 0);
-		ctx.lineTo(gx, H);
-		ctx.stroke();
-	}
-	for (let gy = 0; gy <= H; gy += 64) {
-		ctx.beginPath();
-		ctx.moveTo(0, gy);
-		ctx.lineTo(W, gy);
-		ctx.stroke();
-	}
-	ctx.restore();
-
-	// soft diagonal light beams
-	ctx.save();
-	ctx.globalAlpha = 0.085;
-	const beam = ctx.createLinearGradient(0, 0, W, H);
-	beam.addColorStop(0, "#22d3ee");
-	beam.addColorStop(0.55, "#8b5cf6");
-	beam.addColorStop(1, "rgba(0,0,0,0)");
-	ctx.fillStyle = beam;
-	ctx.beginPath();
-	ctx.moveTo(-140, H + 60);
-	ctx.lineTo(300, -60);
-	ctx.lineTo(470, -60);
-	ctx.lineTo(40, H + 60);
-	ctx.closePath();
-	ctx.fill();
-	ctx.beginPath();
-	ctx.moveTo(W + 140, H + 60);
-	ctx.lineTo(W - 300, -60);
-	ctx.lineTo(W - 470, -60);
-	ctx.lineTo(W - 40, H + 60);
-	ctx.closePath();
-	ctx.fill();
-	ctx.restore();
-
-	// tiny deterministic stars
-	let seed = 20260212;
-	const rand = () => {
-		seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-		return seed / 0x7fffffff;
-	};
-	for (let i = 0; i < 72; i++) {
-		const px = rand() * W;
-		const py = rand() * H;
-		const r = 0.6 + rand() * 1.7;
-		ctx.beginPath();
-		ctx.arc(px, py, r, 0, Math.PI * 2);
-		ctx.fillStyle = `rgba(${175 + Math.floor(rand() * 60)}, ${215 + Math.floor(rand() * 40)}, 255, ${0.10 + rand() * 0.32})`;
-		ctx.fill();
-	}
-
-	const vig = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.26, W / 2, H / 2, Math.max(W, H) * 0.80);
-	vig.addColorStop(0, "rgba(0,0,0,0)");
-	vig.addColorStop(1, "rgba(0,0,0,0.48)");
-	ctx.fillStyle = vig;
-	ctx.fillRect(0, 0, W, H);
-
-	// ---------------- outer frame ----------------
-	const fx = 22;
-	const fy = 22;
-	const fw = W - 44;
-	const fh = H - 44;
-	rr(ctx, fx, fy, fw, fh, 38);
-	ctx.fillStyle = "rgba(4,8,18,0.58)";
-	ctx.fill();
-	const frameGrad = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
-	frameGrad.addColorStop(0, "rgba(34,211,238,0.90)");
-	frameGrad.addColorStop(0.5, "rgba(139,92,246,0.85)");
-	frameGrad.addColorStop(1, "rgba(244,114,182,0.90)");
-	rr(ctx, fx, fy, fw, fh, 38);
-	ctx.strokeStyle = frameGrad;
-	ctx.lineWidth = 2.4;
-	ctx.stroke();
-
-	// HUD corner brackets
-	const cornerLen = 34;
-	[
-		[fx + 12, fy + 12, 1, 1, "#22d3ee"],
-		[fx + fw - 12, fy + 12, -1, 1, "#f472b6"],
-		[fx + 6, fy + fh - 4, 1, -1, "#34d399"],
-		[fx + fw - 6, fy + fh - 4, -1, -1, "#a78bfa"]
-	].forEach(([cx, cy, sx, sy, color]) => {
-		ctx.save();
-		ctx.strokeStyle = color;
-		ctx.globalAlpha = 0.72;
-		ctx.lineWidth = 2;
-		ctx.beginPath();
-		ctx.moveTo(cx + sx * cornerLen, cy);
-		ctx.lineTo(cx, cy);
-		ctx.lineTo(cx, cy + sy * cornerLen);
-		ctx.stroke();
-		ctx.restore();
-	});
-
-	// ---------------- hero ----------------
 	const doneCount = tasks.filter(t => Number(state.progress[t.key] || 0) >= t.target || state.claimed[t.key]).length;
 	const claimedCount = tasks.filter(t => state.claimed[t.key]).length;
 	const readyCount = Math.max(0, doneCount - claimedCount);
+	const remaining = Math.max(0, tasks.length - doneCount);
 	const pct = Math.round((doneCount / Math.max(1, tasks.length)) * 100);
+	const exp = Math.max(0, Math.floor(Number(user && user.exp) || 0));
+	const lvl = 1 + Math.floor(exp / 10000);
+	const rankTitle = lvl >= 25 ? "ELITE QUESTMASTER" : lvl >= 10 ? "QUESTMASTER" : "QUESTER";
+	const cycle = moment.tz("Asia/Dhaka").format("DDD").padStart(3, "0");
+	const dhakaNow = moment.tz("Asia/Dhaka");
+	const toMidnight = moment.tz("Asia/Dhaka").endOf("day").diff(dhakaNow, "minutes");
+	const resetText = `${Math.floor(toMidnight / 60)}h ${toMidnight % 60}m`;
+
+	const canvas = createCanvas(W, H);
+	const ctx = canvas.getContext("2d");
+
+	// ---------------- background: dark slate blueprint ----------------
+	const bg = ctx.createLinearGradient(0, 0, W * 0.4, H);
+	bg.addColorStop(0, "#070b14");
+	bg.addColorStop(0.45, "#0d131f");
+	bg.addColorStop(1, "#131b2e");
+	ctx.fillStyle = bg;
+	ctx.fillRect(0, 0, W, H);
+
+	drawGlow(ctx, 140, 90, 520, "rgba(34,211,238,0.16)");
+	drawGlow(ctx, W - 120, 180, 560, "rgba(139,92,246,0.20)");
+	drawGlow(ctx, W * 0.5, H - 60, 620, "rgba(244,114,182,0.10)");
+	drawGlow(ctx, 80, H - 160, 380, "rgba(45,212,191,0.08)");
 
 	ctx.save();
-	ctx.shadowColor = "rgba(34,211,238,0.30)";
-	ctx.shadowBlur = 34;
-	const heroFill = ctx.createLinearGradient(M, heroY, M + innerW, heroY + heroH);
-	heroFill.addColorStop(0, "rgba(12,28,54,0.98)");
-	heroFill.addColorStop(0.5, "rgba(19,18,48,0.98)");
-	heroFill.addColorStop(1, "rgba(38,14,54,0.98)");
-	rr(ctx, M, heroY, innerW, heroH, 30);
-	ctx.fillStyle = heroFill;
-	ctx.fill();
+	ctx.strokeStyle = "rgba(125,180,255,0.045)";
+	ctx.lineWidth = 1;
+	for (let gx = 0; gx <= W; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+	for (let gy = 0; gy <= H; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 	ctx.restore();
 
-	// hero decoration, clipped to the rounded panel
-	ctx.save();
-	rr(ctx, M, heroY, innerW, heroH, 30);
-	ctx.clip();
-	ctx.globalAlpha = 0.20;
-	drawGlow(ctx, M + innerW - 150, heroY + 30, 240, "#22d3ee");
-	drawGlow(ctx, M + innerW - 30, heroY + heroH - 10, 270, "#f472b6");
-	ctx.globalAlpha = 1;
-	ctx.strokeStyle = "rgba(255,255,255,0.07)";
-	ctx.lineWidth = 1.5;
-	for (let i = 0; i < 3; i++) {
+	let seed = 20260212;
+	const rand = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+	for (let i = 0; i < 90; i++) {
+		const x = rand() * W, y = rand() * H, r = 0.8 + rand() * 2.2;
 		ctx.beginPath();
-		ctx.arc(M + innerW - 118, heroY + heroH / 2, 84 + i * 26, 0, Math.PI * 2);
-		ctx.stroke();
+		ctx.arc(x, y, r, 0, Math.PI * 2);
+		ctx.fillStyle = `rgba(${175 + Math.floor(rand() * 60)}, ${215 + Math.floor(rand() * 40)}, 255, ${0.06 + rand() * 0.22})`;
+		ctx.fill();
 	}
-	ctx.globalAlpha = 0.055;
-	ctx.fillStyle = "#ffffff";
-	ctx.beginPath();
-	ctx.moveTo(M + innerW * 0.34, heroY);
-	ctx.lineTo(M + innerW * 0.54, heroY);
-	ctx.lineTo(M + innerW * 0.34, heroY + heroH);
-	ctx.lineTo(M + innerW * 0.14, heroY + heroH);
-	ctx.closePath();
-	ctx.fill();
-	ctx.globalAlpha = 1;
-	const topLine = ctx.createLinearGradient(M, heroY, M + innerW, heroY);
-	topLine.addColorStop(0, "rgba(34,211,238,0)");
-	topLine.addColorStop(0.3, "rgba(34,211,238,0.95)");
-	topLine.addColorStop(0.7, "rgba(244,114,182,0.95)");
-	topLine.addColorStop(1, "rgba(244,114,182,0)");
-	ctx.fillStyle = topLine;
-	ctx.fillRect(M + 60, heroY, innerW - 120, 3);
-	ctx.restore();
 
-	const heroBorder = ctx.createLinearGradient(M, heroY, M + innerW, heroY + heroH);
-	heroBorder.addColorStop(0, "rgba(34,211,238,0.85)");
-	heroBorder.addColorStop(0.5, "rgba(139,92,246,0.70)");
-	heroBorder.addColorStop(1, "rgba(244,114,182,0.85)");
-	rr(ctx, M, heroY, innerW, heroH, 30);
-	ctx.strokeStyle = heroBorder;
-	ctx.lineWidth = 1.8;
+	// outer frame
+	const frameGrad = ctx.createLinearGradient(0, 0, W, H);
+	frameGrad.addColorStop(0, "rgba(34,211,238,0.75)");
+	frameGrad.addColorStop(0.5, "rgba(139,92,246,0.65)");
+	frameGrad.addColorStop(1, "rgba(244,114,182,0.75)");
+	rr(ctx, 14, 14, W - 28, H - 28, 34);
+	ctx.strokeStyle = frameGrad;
+	ctx.lineWidth = 2;
 	ctx.stroke();
+
+	const panel = (y, h, r = 26) => {
+		const g = ctx.createLinearGradient(M, y, M + innerW, y + h);
+		g.addColorStop(0, "rgba(17,28,48,0.96)");
+		g.addColorStop(1, "rgba(10,16,30,0.96)");
+		rr(ctx, M, y, innerW, h, r);
+		ctx.fillStyle = g;
+		ctx.fill();
+		rr(ctx, M, y, innerW, h, r);
+		ctx.strokeStyle = "rgba(120,180,255,0.16)";
+		ctx.lineWidth = 1.4;
+		ctx.stroke();
+	};
+
+	// ---------------- header ----------------
+	panel(headerY, headerH, 30);
 
 	let avatar = null;
 	if (avatarBuf) {
-		try { avatar = await loadImage(avatarBuf); }
-		catch (e) { avatar = null; }
+		try { avatar = await loadImage(avatarBuf); } catch (e) { avatar = null; }
 	}
-	const avCX = M + 108;
-	const avCY = heroY + heroH / 2 + 2;
-	const avR = 60;
-
+	const avCX = M + 102;
+	const avCY = headerY + 102;
+	const avR = 62;
 	ctx.save();
-	ctx.beginPath();
-	ctx.arc(avCX, avCY, avR + 14, 0, Math.PI * 2);
-	ctx.strokeStyle = "rgba(34,211,238,0.18)";
-	ctx.lineWidth = 1.5;
-	ctx.stroke();
-	const ringGrad = ctx.createLinearGradient(avCX - avR, avCY - avR, avCX + avR, avCY + avR);
-	ringGrad.addColorStop(0, "#22d3ee");
-	ringGrad.addColorStop(0.55, "#a78bfa");
-	ringGrad.addColorStop(1, "#f472b6");
-	ctx.beginPath();
-	ctx.arc(avCX, avCY, avR + 8, 0, Math.PI * 2);
-	ctx.lineWidth = 5;
-	ctx.strokeStyle = ringGrad;
-	ctx.shadowColor = "#22d3ee";
-	ctx.shadowBlur = 20;
-	ctx.stroke();
+	const avRing = ctx.createLinearGradient(avCX - avR, avCY - avR, avCX + avR, avCY + avR);
+	avRing.addColorStop(0, "#22d3ee");
+	avRing.addColorStop(0.55, "#a78bfa");
+	avRing.addColorStop(1, "#f472b6");
+	ctx.shadowColor = "rgba(139,92,246,0.55)";
+	ctx.shadowBlur = 22;
+	ctx.beginPath(); ctx.arc(avCX, avCY, avR + 6, 0, Math.PI * 2);
+	ctx.lineWidth = 5; ctx.strokeStyle = avRing; ctx.stroke();
 	ctx.restore();
 
 	ctx.save();
-	ctx.beginPath();
-	ctx.arc(avCX, avCY, avR, 0, Math.PI * 2);
-	ctx.clip();
+	ctx.beginPath(); ctx.arc(avCX, avCY, avR, 0, Math.PI * 2); ctx.clip();
 	if (avatar) {
-		const s = Math.min(avatar.width, avatar.height);
-		ctx.drawImage(avatar, (avatar.width - s) / 2, (avatar.height - s) / 2, s, s, avCX - avR, avCY - avR, avR * 2, avR * 2);
+		const sc = Math.min(avatar.width, avatar.height);
+		ctx.drawImage(avatar, (avatar.width - sc) / 2, (avatar.height - sc) / 2, sc, sc, avCX - avR, avCY - avR, avR * 2, avR * 2);
 	}
 	else {
-		const avatarFill = ctx.createLinearGradient(avCX - avR, avCY - avR, avCX + avR, avCY + avR);
-		avatarFill.addColorStop(0, "#0f2744");
-		avatarFill.addColorStop(1, "#3b1d6e");
-		ctx.fillStyle = avatarFill;
+		const f = ctx.createLinearGradient(avCX - avR, avCY - avR, avCX + avR, avCY + avR);
+		f.addColorStop(0, "#164e63");
+		f.addColorStop(1, "#4c1d95");
+		ctx.fillStyle = f;
 		ctx.fillRect(avCX - avR, avCY - avR, avR * 2, avR * 2);
 		ctx.fillStyle = "#a5f3fc";
-		ctx.font = font(66, "700", "HindSiliguri");
+		ctx.font = font(64, "700", "HindSiliguri");
 		ctx.textAlign = "center";
 		ctx.fillText(String(name || "?").trim().charAt(0).toUpperCase() || "?", avCX, avCY + 24);
 	}
 	ctx.restore();
 
-	const textX = avCX + avR + 36;
-	const ringCX = W - M - 118;
-	const ringCY = heroY + heroH / 2;
-	const ringR = 64;
-	const textMax = ringCX - ringR - 50 - textX;
+	// level badge under avatar
+	ctx.save();
+	ctx.textAlign = "center";
+	ctx.font = font(19, "800", "BeVietnamPro-Bold");
+	const badgeText = `LVL ${lvl}`;
+	const badgeW = ctx.measureText(badgeText).width + 34;
+	const badgeX = avCX - badgeW / 2;
+	const badgeY = avCY + avR + 18;
+	const bgGrad = ctx.createLinearGradient(badgeX, badgeY, badgeX + badgeW, badgeY);
+	bgGrad.addColorStop(0, "#7c3aed");
+	bgGrad.addColorStop(1, "#d946ef");
+	rr(ctx, badgeX, badgeY, badgeW, 36, 18);
+	ctx.fillStyle = bgGrad;
+	ctx.fill();
+	ctx.fillStyle = "#ffffff";
+	ctx.fillText(badgeText, avCX, badgeY + 25);
+	ctx.restore();
+
+	const ringCX = W - M - 116;
+	const ringCY = headerY + 106;
+	const ringR = 74;
+	const textX = M + 196;
+	const textMax = ringCX - ringR - 44 - textX;
 
 	ctx.textAlign = "left";
 	ctx.fillStyle = "#67e8f9";
-	ctx.font = font(12.5, "700", "BeVietnamPro-Bold");
-	ctx.fillText(fitText(ctx, "A L I Y A   V 4   •   D A I L Y   Q U E S T   B O A R D", textMax), textX, heroY + 46);
+	ctx.font = font(15, "700", "BeVietnamPro-Bold");
+	ctx.fillText(fitText(ctx, "A L I Y A  V 4  //  O P E R A T I O N A L  D A I L Y  Q U E S T B O A R D  //  S Y S T E M _ O N L I N E", textMax), textX, headerY + 44);
 
-	ctx.save();
 	ctx.fillStyle = "#f8fafc";
-	ctx.font = font(40, "700", "HindSiliguri");
-	ctx.shadowColor = "rgba(34,211,238,0.42)";
-	ctx.shadowBlur = 16;
-	ctx.fillText(fitText(ctx, name || "Facebook User", textMax), textX, heroY + 100);
-	ctx.restore();
+	ctx.font = font(46, "700", "HindSiliguri");
+	ctx.fillText(fitText(ctx, name || "Facebook User", textMax), textX, headerY + 96);
 
-	ctx.fillStyle = "rgba(203,225,255,0.78)";
-	ctx.font = font(14, "600", "BeVietnamPro-SemiBold");
-	ctx.fillText(fitText(ctx, `UID ${uid}   •   ${dayKey()}`, textMax), textX, heroY + 132);
+	ctx.fillStyle = "#f0abfc";
+	ctx.font = font(21, "700", "BeVietnamPro-Bold");
+	ctx.fillText(fitText(ctx, `LVL ${lvl}  •  ${rankTitle}`, textMax), textX, headerY + 130);
 
-	const pillY = heroY + 158;
-	const pillDoneW = 140;
-	const pillReadyW = 118;
-	const pillRewardW = 178;
-	drawPill(ctx, textX, pillY, pillDoneW, 30, "rgba(34,211,238,0.14)", `${doneCount}/${tasks.length} DONE`, "#67e8f9");
-	drawPill(ctx, textX + pillDoneW + 10, pillY, pillReadyW, 30, "rgba(251,191,36,0.14)", `${readyCount} READY`, "#fcd34d");
-	drawPill(ctx, textX + pillDoneW + pillReadyW + 20, pillY, pillRewardW, 30, "rgba(244,114,182,0.14)", `TOTAL $${moneyText(FULL_CLEAR_REWARD)}`, "#f9a8d4");
+	ctx.fillStyle = "rgba(190,215,245,0.66)";
+	ctx.font = font(18, "600", "BeVietnamPro-SemiBold");
+	ctx.fillText(fitText(ctx, `UID ${uid}`, textMax), textX, headerY + 158);
 
-	// completion ring
-	ctx.textAlign = "center";
-	ctx.fillStyle = "rgba(190,215,245,0.62)";
-	ctx.font = font(10, "700", "BeVietnamPro-Bold");
-	ctx.fillText("P R O G R E S S", ringCX, ringCY - ringR - 20);
+	// status pills
+	const pillTexts = [
+		[`${doneCount}/${tasks.length} COMPLETED`, "rgba(34,211,238,0.14)", "#67e8f9"],
+		[`${readyCount} READY TO CLAIM`, "rgba(251,191,36,0.14)", "#fcd34d"],
+		[`TOTAL EARNED: $${moneyText(FULL_CLEAR_REWARD)}`, "rgba(244,114,182,0.14)", "#f9a8d4"]
+	];
+	let pillX = textX;
+	for (const [t, bgc, fg] of pillTexts) {
+		ctx.font = font(16, "700", "BeVietnamPro-Bold");
+		const w = ctx.measureText(t).width + 30;
+		drawPill(ctx, pillX, headerY + 178, w, 34, bgc, t, fg);
+		pillX += w + 12;
+		if (pillX > textX + textMax) break;
+	}
 
+	// progress ring
 	ctx.save();
-	ctx.beginPath();
-	ctx.arc(ringCX, ringCY, ringR, 0, Math.PI * 2);
-	ctx.fillStyle = "rgba(4,10,24,0.55)";
-	ctx.fill();
-	ctx.lineWidth = 13;
-	ctx.strokeStyle = "rgba(148,163,184,0.16)";
-	ctx.beginPath();
-	ctx.arc(ringCX, ringCY, ringR, 0, Math.PI * 2);
-	ctx.stroke();
-	const ringGrad2 = ctx.createLinearGradient(ringCX - ringR, ringCY - ringR, ringCX + ringR, ringCY + ringR);
-	ringGrad2.addColorStop(0, "#22d3ee");
-	ringGrad2.addColorStop(0.55, "#a78bfa");
-	ringGrad2.addColorStop(1, "#f472b6");
 	ctx.lineWidth = 13;
 	ctx.lineCap = "round";
-	ctx.strokeStyle = ringGrad2;
-	ctx.shadowColor = "#22d3ee";
-	ctx.shadowBlur = 18;
 	ctx.beginPath();
-	ctx.arc(ringCX, ringCY, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (pct / 100));
+	ctx.arc(ringCX, ringCY, ringR, 0, Math.PI * 2);
+	ctx.strokeStyle = "rgba(148,163,184,0.18)";
 	ctx.stroke();
+	if (pct > 0) {
+		const rg = ctx.createLinearGradient(ringCX - ringR, ringCY - ringR, ringCX + ringR, ringCY + ringR);
+		rg.addColorStop(0, "#22d3ee");
+		rg.addColorStop(0.55, "#a78bfa");
+		rg.addColorStop(1, "#f472b6");
+		ctx.shadowColor = "rgba(139,92,246,0.6)";
+		ctx.shadowBlur = 16;
+		ctx.beginPath();
+		ctx.arc(ringCX, ringCY, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (pct / 100));
+		ctx.strokeStyle = rg;
+		ctx.stroke();
+	}
 	ctx.restore();
 
+	ctx.textAlign = "center";
 	ctx.fillStyle = "#ffffff";
-	ctx.font = font(32, "700", "BeVietnamPro-Bold");
-	ctx.fillText(`${pct}%`, ringCX, ringCY + 4);
+	ctx.font = font(36, "800", "BeVietnamPro-Bold");
+	ctx.fillText(`${pct}%`, ringCX, ringCY + 2);
 	ctx.fillStyle = "rgba(190,215,245,0.72)";
-	ctx.font = font(10, "700", "BeVietnamPro-Bold");
-	ctx.fillText("COMPLETE", ringCX, ringCY + 26);
+	ctx.font = font(11, "700", "BeVietnamPro-Bold");
+	ctx.fillText("TOTAL PROGRESS", ringCX, ringCY + 26);
+	ctx.font = font(16, "700", "BeVietnamPro-Bold");
+	ctx.fillStyle = "#a5b4fc";
+	ctx.fillText(`${doneCount}/${tasks.length} QUESTS DONE`, ringCX, ringCY + ringR + 32);
+	ctx.fillStyle = "rgba(190,215,245,0.60)";
+	ctx.font = font(14, "600", "BeVietnamPro-SemiBold");
+	ctx.fillText(`${remaining} REMAINING`, ringCX, ringCY + ringR + 54);
 
-	// ---------------- summary stat boxes ----------------
+	// ---------------- stat cards ----------------
 	const statGap = 16;
 	const statW = (innerW - statGap * 3) / 4;
-	const statDefs = [
-		["QUESTS DONE", `${doneCount}/${tasks.length}`, "#67e8f9"],
+	[
+		["QUESTS DONE", `${doneCount} / ${tasks.length}`, "#67e8f9"],
 		["CLAIMED", `${claimedCount}`, "#34d399"],
 		["READY TO CLAIM", `${readyCount}`, "#fbbf24"],
-		["TOTAL REWARD", `$${moneyText(FULL_CLEAR_REWARD)}`, "#f9a8d4"]
-	];
-	statDefs.forEach((s, i) => drawStatBox(ctx, M + i * (statW + statGap), statsY, statW, statsH, s[0], s[1], s[2]));
+		["TOTAL REWARDS", `$${moneyText(FULL_CLEAR_REWARD)}`, "#f9a8d4"]
+	].forEach((sd, i) => drawStatBox(ctx, M + i * (statW + statGap), statsY, statW, statsH, sd[0], sd[1], sd[2]));
 
 	// ---------------- section header ----------------
-	const headBar = ctx.createLinearGradient(M, headY - 22, M, headY + 6);
+	ctx.save();
+	const headBar = ctx.createLinearGradient(M, headY - 24, M, headY + 8);
 	headBar.addColorStop(0, "#22d3ee");
 	headBar.addColorStop(1, "#a78bfa");
-	rr(ctx, M, headY - 22, 4, 28, 2);
+	rr(ctx, M, headY - 24, 5, 32, 2);
 	ctx.fillStyle = headBar;
 	ctx.fill();
+	ctx.restore();
 
 	ctx.textAlign = "left";
-	ctx.fillStyle = "#ffffff";
-	ctx.font = font(20, "700", "BeVietnamPro-Bold");
-	ctx.fillText("TODAY'S QUESTS", M + 16, headY);
+	ctx.fillStyle = "#f8fafc";
+	ctx.font = font(26, "800", "BeVietnamPro-Bold");
+	ctx.fillText(fitText(ctx, `TODAY'S ACTIVE QUESTS  //  CYCLE #${cycle}`, innerW - 340), M + 18, headY);
 
-	ctx.fillStyle = "rgba(203,225,255,0.60)";
-	ctx.font = font(12, "600", "BeVietnamPro-SemiBold");
-	ctx.fillText(`${doneCount} finished  •  ${readyCount} ready to claim  •  reset daily`, M + 16, headY + 22);
+	ctx.fillStyle = "rgba(190,215,245,0.66)";
+	ctx.font = font(17, "600", "BeVietnamPro-SemiBold");
+	ctx.fillText(fitText(ctx, `${doneCount} Finished  •  ${readyCount} Ready  •  Daily Reset In ${resetText}`, innerW - 340), M + 18, headY + 26);
 
-	ctx.font = font(11, "700", "BeVietnamPro-Bold");
-	const chipText = `${tasks.length} QUESTS`;
-	const chipW = ctx.measureText(chipText).width + 34;
-	drawPill(ctx, W - M - chipW, headY - 18, chipW, 30, "rgba(255,255,255,0.055)", chipText, "rgba(203,225,255,0.82)");
+	{
+		ctx.font = font(17, "700", "BeVietnamPro-Bold");
+		const t = `${tasks.length} QUESTS AVAILABLE`;
+		const w = ctx.measureText(t).width + 36;
+		drawPill(ctx, W - M - w, headY - 22, w, 36, "rgba(139,92,246,0.16)", t, "#d8b4fe");
+	}
 
 	// ---------------- quest cards ----------------
 	const ACCENTS = ["#22d3ee", "#a78bfa", "#f472b6", "#34d399", "#fbbf24", "#60a5fa"];
@@ -651,21 +563,19 @@ async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
 		const accent = ACCENTS[i % ACCENTS.length];
 		const cardPct = Math.round(ratio * 100);
 
-		// card body
 		ctx.save();
 		ctx.shadowColor = st.color;
-		ctx.shadowBlur = st.complete ? 18 : 7;
+		ctx.shadowBlur = st.complete ? 16 : 6;
 		const cardFill = ctx.createLinearGradient(x, y, x + cardW, y + cardH);
-		cardFill.addColorStop(0, "rgba(15,25,46,0.97)");
-		cardFill.addColorStop(1, "rgba(8,13,27,0.97)");
-		rr(ctx, x, y, cardW, cardH, 22);
+		cardFill.addColorStop(0, "rgba(16,26,46,0.97)");
+		cardFill.addColorStop(1, "rgba(9,14,28,0.97)");
+		rr(ctx, x, y, cardW, cardH, 20);
 		ctx.fillStyle = cardFill;
 		ctx.fill();
 		ctx.restore();
 
-		// top accent line
 		ctx.save();
-		rr(ctx, x, y, cardW, cardH, 22);
+		rr(ctx, x, y, cardW, cardH, 20);
 		ctx.clip();
 		const topAccent = ctx.createLinearGradient(x, y, x + cardW, y);
 		topAccent.addColorStop(0, st.color);
@@ -674,70 +584,70 @@ async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
 		ctx.fillRect(x, y, cardW, 3);
 		ctx.restore();
 
-		// gradient border
 		const cardBorder = ctx.createLinearGradient(x, y, x + cardW, y + cardH);
 		cardBorder.addColorStop(0, st.color);
-		cardBorder.addColorStop(1, "rgba(139,92,246,0.22)");
-		rr(ctx, x, y, cardW, cardH, 22);
+		cardBorder.addColorStop(1, "rgba(139,92,246,0.20)");
+		rr(ctx, x, y, cardW, cardH, 20);
 		ctx.strokeStyle = cardBorder;
 		ctx.lineWidth = 1.4;
 		ctx.stroke();
 
-		// number badge
-		const numFill = ctx.createLinearGradient(x + 16, y + 14, x + 60, y + 58);
-		numFill.addColorStop(0, accent);
-		numFill.addColorStop(1, "rgba(49,46,129,0.92)");
-		rr(ctx, x + 16, y + 14, 44, 44, 14);
-		ctx.fillStyle = numFill;
-		ctx.fill();
-		ctx.fillStyle = "#04131f";
-		ctx.font = font(18, "700", "BeVietnamPro-Bold");
-		ctx.textAlign = "center";
-		ctx.fillText(pad2(i + 1), x + 38, y + 43);
+		// number + status
+		ctx.textAlign = "left";
+		ctx.fillStyle = accent;
+		ctx.font = font(17, "800", "BeVietnamPro-Bold");
+		ctx.fillText(`${pad2(i + 1)} //`, x + 16, y + 36);
 
-		// status chip
-		const labelW = st.label === "IN PROGRESS" ? 88 : (st.label === "CLAIMED" ? 76 : 60);
+		const labelW = st.label === "IN PROGRESS" ? 92 : (st.label === "CLAIMED" ? 78 : 62);
 		const chipX = x + cardW - 16 - labelW;
-		const chipY = y + 16;
-		rr(ctx, chipX, chipY, labelW, 22, 11);
+		rr(ctx, chipX, y + 16, labelW, 24, 12);
 		ctx.fillStyle = st.bg;
 		ctx.fill();
-		rr(ctx, chipX, chipY, labelW, 22, 11);
+		rr(ctx, chipX, y + 16, labelW, 24, 12);
 		ctx.strokeStyle = st.color;
 		ctx.globalAlpha = 0.55;
 		ctx.lineWidth = 1;
 		ctx.stroke();
 		ctx.globalAlpha = 1;
 		ctx.fillStyle = st.color;
-		ctx.font = font(9.5, "700", "BeVietnamPro-Bold");
+		ctx.font = font(10.5, "700", "BeVietnamPro-Bold");
 		ctx.textAlign = "center";
-		ctx.fillText(st.label, chipX + labelW / 2, chipY + 15);
+		ctx.fillText(st.label, chipX + labelW / 2, y + 32);
+		ctx.textAlign = "left";
 
 		// title + detail
-		ctx.textAlign = "left";
 		ctx.fillStyle = "#ffffff";
-		ctx.font = font(18.5, "700", "HindSiliguri");
-		ctx.fillText(fitText(ctx, t.title, cardW - 70 - labelW - 26), x + 70, y + 38);
+		ctx.font = font(21, "700", "HindSiliguri");
+		ctx.fillText(fitText(ctx, t.title, cardW - 44), x + 16, y + 68);
 
 		ctx.fillStyle = "rgba(203,225,255,0.72)";
-		ctx.font = font(12, "600", "BeVietnamPro-SemiBold");
-		ctx.fillText(fitText(ctx, t.detail, cardW - 88), x + 70, y + 60);
+		ctx.font = font(14.5, "600", "BeVietnamPro-SemiBold");
+		ctx.fillText(fitText(ctx, t.detail, cardW - 44), x + 16, y + 92);
 
-		// reward + count
+		// reward + progress
 		ctx.fillStyle = st.color;
-		ctx.font = font(12.5, "700", "BeVietnamPro-Bold");
-		ctx.fillText(`◆ $${moneyText(t.reward)}`, x + 18, y + 98);
+		ctx.font = font(15, "700", "BeVietnamPro-Bold");
+		ctx.fillText(`$${moneyText(t.reward)}`, x + 16, y + 118);
 
 		ctx.textAlign = "right";
-		ctx.fillStyle = "rgba(235,246,255,0.86)";
-		ctx.font = font(12, "700", "BeVietnamPro-Bold");
-		ctx.fillText(`${done}/${t.target}   ${cardPct}%`, x + cardW - 18, y + 98);
+		ctx.fillStyle = "rgba(235,246,255,0.88)";
+		ctx.font = font(14, "700", "BeVietnamPro-Bold");
+		ctx.fillText(`${done}/${t.target} • ${cardPct}%`, x + cardW - 44, y + 118);
+		ctx.textAlign = "left";
+
+		// theme glyph (bottom-right, decorative)
+		ctx.fillStyle = accent;
+		ctx.globalAlpha = 0.85;
+		ctx.font = font(22, "800", "BeVietnamPro-Bold");
+		ctx.textAlign = "right";
+		ctx.fillText(TASK_ICONS[t.key] || "◆", x + cardW - 16, y + 144);
+		ctx.globalAlpha = 1;
 		ctx.textAlign = "left";
 
 		// progress bar
-		const bx = x + 18;
-		const by = y + cardH - 30;
-		const bw = cardW - 36;
+		const bx = x + 16;
+		const by = y + cardH - 18;
+		const bw = cardW - 32;
 		const bh = 8;
 		ctx.fillStyle = "rgba(255,255,255,0.10)";
 		rr(ctx, bx, by, bw, bh, bh / 2);
@@ -749,7 +659,7 @@ async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
 			barFill.addColorStop(1, st.complete ? "#86efac" : accent);
 			ctx.save();
 			ctx.shadowColor = st.color;
-			ctx.shadowBlur = 10;
+			ctx.shadowBlur = 9;
 			ctx.fillStyle = barFill;
 			rr(ctx, bx, by, fillW, bh, bh / 2);
 			ctx.fill();
@@ -758,38 +668,25 @@ async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
 	});
 
 	// ---------------- footer ----------------
-	const footerY = H - 74;
-	rr(ctx, M, footerY, innerW, 44, 22);
-	ctx.fillStyle = "rgba(8,14,28,0.92)";
-	ctx.fill();
-	const footerBorder = ctx.createLinearGradient(M, footerY, M + innerW, footerY + 44);
-	footerBorder.addColorStop(0, "rgba(34,211,238,0.65)");
-	footerBorder.addColorStop(0.5, "rgba(139,92,246,0.55)");
-	footerBorder.addColorStop(1, "rgba(244,114,182,0.65)");
-	rr(ctx, M, footerY, innerW, 44, 22);
-	ctx.strokeStyle = footerBorder;
-	ctx.lineWidth = 1.2;
-	ctx.stroke();
-
+	panel(footerY, 62, 20);
 	ctx.textAlign = "left";
-	ctx.fillStyle = "rgba(190,215,245,0.58)";
-	ctx.font = font(10, "700", "BeVietnamPro-Bold");
-	ctx.fillText("C L A I M   R E W A R D S", M + 22, footerY + 27);
-
-	let cmdX = M + 190;
+	ctx.fillStyle = "#f9a8d4";
+	ctx.font = font(19, "800", "BeVietnamPro-Bold");
+	ctx.fillText("CLAIM ALL REWARDS", M + 22, footerY + 39);
+	const claimX = M + 22 + ctx.measureText("CLAIM ALL REWARDS").width + 22;
 	ctx.fillStyle = "#67e8f9";
-	ctx.font = font(14, "700", "BeVietnamPro-Bold");
-	const cmd1 = `${prefix}daily claim all`;
-	ctx.fillText(cmd1, cmdX, footerY + 27);
-	cmdX += ctx.measureText(cmd1).width + 24;
-	ctx.fillStyle = "rgba(235,246,255,0.88)";
-	ctx.font = font(13, "600", "BeVietnamPro-SemiBold");
-	ctx.fillText(`•  ${prefix}daily claim 1-${tasks.length}`, cmdX, footerY + 27);
+	ctx.font = font(17, "700", "BeVietnamPro-Bold");
+	ctx.fillText(`(${prefix}daily claim all)`, claimX, footerY + 39);
+	const claim2X = claimX + ctx.measureText(`(${prefix}daily claim all)`).width + 14;
+	ctx.fillStyle = "rgba(235,246,255,0.82)";
+	ctx.font = font(16, "600", "BeVietnamPro-SemiBold");
+	ctx.fillText(`• (${prefix}daily claim 1-${tasks.length})`, claim2X, footerY + 39);
 
+	ctx.fillStyle = "rgba(190,215,245,0.55)";
+	ctx.font = font(13, "700", "BeVietnamPro-Bold");
 	ctx.textAlign = "right";
-	ctx.fillStyle = "rgba(190,215,245,0.52)";
-	ctx.font = font(10, "700", "BeVietnamPro-Bold");
-	ctx.fillText("ALIYA V4  •  DAILY RESET", W - M - 22, footerY + 27);
+	ctx.fillText("ALIYA V4 // SYSTEM DAILY RESET // AUTOSAVE ACTIVE", W - M - 22, footerY + 39);
+	ctx.textAlign = "left";
 
 	return canvas.toBuffer("image/png");
 }
@@ -875,7 +772,7 @@ module.exports = {
 				let buffer = null;
 				try {
 					const avatarBuf = await getAvatarBuffer(usersData, targetID); //[span_137](start_span)[span_137](end_span)
-					buffer = await imageCard(name, targetID, TASKS, targetState, p, avatarBuf); //[span_138](start_span)[span_138](end_span)
+					buffer = await imageCard(name, targetID, TASKS, targetState, p, avatarBuf, target); //[span_138](start_span)[span_138](end_span)
 				}
 				catch (e) { buffer = null; } //[span_139](start_span)[span_139](end_span)
 
