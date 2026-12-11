@@ -1,9 +1,8 @@
 "use strict";
 
-// Daily gift: a user below the threshold can claim the reward up to 3 times
-// per day (bot timezone). The balance is the trading wallet (user.money),
-// the same money the stock command uses to buy shares.
-const THRESHOLD = 2000000;
+// Gift: wallet + bank combined must be $2M or less. Max 3 claims/day.
+// Reward goes to the wallet. Messages stay short on purpose.
+const LIMIT_TOTAL = 2000000;
 const REWARD = 10000000;
 const DAILY_LIMIT = 3;
 const SETTING_KEY = "gift_enabled";
@@ -32,14 +31,16 @@ function reply(ctx, body) {
 	return ctx.api.sendMessage(body, ctx.event.threadID, ctx.event.messageID);
 }
 
-function line() {
-	return "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+function bankBalanceOf(user) {
+	const bank = user && user.data && typeof user.data === "object" && user.data.bank && typeof user.data.bank === "object"
+		? user.data.bank
+		: {};
+	return Math.max(0, Math.floor(Number(bank.balance) || 0));
 }
 
 function todayKey() {
 	const tz = (global.GoatBot && global.GoatBot.config && global.GoatBot.config.timeZone) || "Asia/Dhaka";
 	try {
-		// en-CA formats as YYYY-MM-DD in the configured timezone.
 		return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 	}
 	catch (_e) {
@@ -62,15 +63,15 @@ module.exports = {
 	config: {
 		name: "gift",
 		aliases: ["dailygift"],
-		version: "1.1.0",
+		version: "1.2.0",
 		author: "0xMr_King x",
 		countDown: 5,
 		role: 0,
-		shortDescription: { en: "Claim a daily $10M gift (max 3/day) when your trading balance is below $2M." },
-		longDescription: { en: "Every user can claim $10M up to 3 times per day, but only while their trading wallet is below $2M. The counter resets at midnight (bot timezone). Bot admins can turn the gift system on or off." },
+		shortDescription: { en: "Claim gift (max 3/day)" },
+		longDescription: { en: "Gift claim, max 3 per day." },
 		category: "economy",
 		guide: {
-			en: "{pn} - claim the gift (max 3/day)\n{pn} status - show the gift status\n{pn} on - enable the gift system (admin only)\n{pn} off - disable the gift system (admin only)"
+			en: "{pn} - claim\n{pn} status\n{pn} on/off (admin)"
 		}
 	},
 
@@ -81,49 +82,36 @@ module.exports = {
 
 		if (sub === "on" || sub === "off") {
 			if (!isAdmin(event.senderID))
-				return reply(ctx, "🔒 Only bot admins can change the gift system.");
+				return reply(ctx, "Admin only.");
 			const next = sub === "on";
 			await globalData.set(SETTING_KEY, next, "data");
-			return reply(ctx, next ? "✅ Gift system is now ON." : "❌ Gift system is now OFF.");
+			return reply(ctx, next ? "Gift ON." : "Gift OFF.");
 		}
 
 		const senderID = event.senderID;
 		const user = (await usersData.get(senderID)) || {};
 		const wallet = Math.max(0, Math.floor(Number(user.money) || 0));
+		const bank = bankBalanceOf(user);
+		const total = wallet + bank;
 		const { today, countToday } = giftState(user);
 
 		if (sub === "status") {
 			return reply(ctx,
-				"🎁 GIFT STATUS\n" +
-				line() + "\n" +
-				"System: " + (enabled ? "🟢 ON" : "🔴 OFF") + "\n" +
+				"🎁 Gift\n" +
 				"Reward: $" + compact(REWARD) + "\n" +
-				"Requirement: trading balance below $" + compact(THRESHOLD) + "\n" +
-				"Limit: " + DAILY_LIMIT + " claims per day\n" +
-				"Your claims today: " + countToday + "/" + DAILY_LIMIT + "\n" +
-				"🪙 Your balance: $" + compact(wallet)
+				"Today: " + countToday + "/" + DAILY_LIMIT + "\n" +
+				"System: " + (enabled ? "ON" : "OFF")
 			);
 		}
 
 		if (!enabled)
-			return reply(ctx, "🔴 The gift system is currently disabled.");
+			return reply(ctx, "Gift is off right now.");
 
-		if (countToday >= DAILY_LIMIT) {
-			return reply(ctx,
-				"⏳ Daily gift limit reached.\n" +
-				"You already claimed " + DAILY_LIMIT + " gifts today.\n" +
-				"Come back tomorrow (midnight, bot timezone)."
-			);
-		}
+		if (countToday >= DAILY_LIMIT)
+			return reply(ctx, "Daily limit reached. Come back tomorrow.");
 
-		if (wallet >= THRESHOLD) {
-			return reply(ctx,
-				"❌ Gift not available.\n" +
-				"Your trading balance must be below $" + compact(THRESHOLD) + " to claim it.\n" +
-				"🪙 Current balance: $" + compact(wallet) + "\n" +
-				"🎁 Claims left today: " + (DAILY_LIMIT - countToday)
-			);
-		}
+		if (total > LIMIT_TOTAL)
+			return reply(ctx, "Not eligible right now.");
 
 		const newWallet = wallet + REWARD;
 		const newCount = countToday + 1;
@@ -136,11 +124,8 @@ module.exports = {
 		});
 
 		return reply(ctx,
-			"🎁 GIFT RECEIVED\n" +
-			line() + "\n" +
-			"💰 Reward: +$" + compact(REWARD) + "\n" +
-			"🪙 New trading balance: $" + compact(newWallet) + "\n" +
-			"🎁 Claims today: " + newCount + "/" + DAILY_LIMIT
+			"🎁 +$" + compact(REWARD) + " received.\n" +
+			"Claims left today: " + (DAILY_LIMIT - newCount)
 		);
 	}
 };

@@ -1,7 +1,7 @@
 [
   {
-    "version": "5.2.9",
-    "date": "2026-12-11T20:25:27.634Z",
+    "version": "5.2.10",
+    "date": "2026-12-11T20:31:58.346Z",
     "bot": "Aliya Official",
     "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
     "changes": [
@@ -16,7 +16,8 @@
       "ban: rejoin kick now reads both FB participant shapes ({userId,fullName} and {userFbId,fullName}) - previously the id came out empty so nobody was kicked. Banned members who slip back in are also kicked when they speak (onChat, throttled).",
       "adduser: resolves profile.php?id=, people/UID, m.me and messenger links without network; supports mention/reply targets; checks fresh membership via getThreadInfo instead of the stale cache; retries once and verifies the member list after adding, reporting approval-pending adds honestly instead of fake success.",
       "cmd install by reply: replying to a group message containing a command script with (cmd install [name] saves the replied code to scripts/cmds/<name>.js (name from the argument, quoted or .js, or derived from the script config.name), syntax-checks before saving, installs missing packages, registers the command and its aliases/hooks live, with the existing react-to-overwrite flow when the file already exists. Verified end-to-end locally (install, run, unload).",
-      "shell upgrades: child stdio stream errors are swallowed so a killed process cannot crash the bot with EPIPE; eval/typing delegation now passes the real usersData/threadsData/globalData context; dbclear balance accepts an optional uid to reset a single user to $10M; cd - goes back to the previous directory; history clear clears command history."
+      "shell upgrades: child stdio stream errors are swallowed so a killed process cannot crash the bot with EPIPE; eval/typing delegation now passes the real usersData/threadsData/globalData context; dbclear balance accepts an optional uid to reset a single user to $10M; cd - goes back to the previous directory; history clear clears command history.",
+      "gift: eligibility is now wallet + bank combined <= $2M (was wallet-only); reward still goes to the wallet, max 3/day unchanged. Messages shortened to the essentials (no balance/threshold explanations in replies, status or guide)."
     ],
     "commands": {
       "count": 484,
