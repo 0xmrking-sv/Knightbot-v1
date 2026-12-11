@@ -1,7 +1,7 @@
 [
   {
-    "version": "5.2.11",
-    "date": "2026-12-11T20:57:31.748Z",
+    "version": "5.2.12",
+    "date": "2026-12-11T21:01:04.689Z",
     "bot": "Aliya Official",
     "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
     "changes": [
@@ -19,7 +19,8 @@
       "shell upgrades: child stdio stream errors are swallowed so a killed process cannot crash the bot with EPIPE; eval/typing delegation now passes the real usersData/threadsData/globalData context; dbclear balance accepts an optional uid to reset a single user to $10M; cd - goes back to the previous directory; history clear clears command history.",
       "gift: eligibility is now wallet + bank combined <= $2M (was wallet-only); reward still goes to the wallet, max 3/day unchanged. Messages shortened to the essentials (no balance/threshold explanations in replies, status or guide).",
       "New game tictactoe (ttt): text board with ❌/🅾️ and keycap numbers. Play vs bot by replying 1-9 (win +5k, tie +2.5k, lose -1k) or challenge a user with (ttt @user / reply - both pay 2k entry on accept, winner takes 7k, tie refunds both. Direct (ttt <1-9> moves also work mid-game.",
-      "Daily task board redesigned to the owner blueprint (daily.txt): dark slate dashboard, profile header with avatar ring + LVL badge, sub-header, rank line, status pills, circular progress ring, 4 stat cards, cycle number + reset countdown, quest grid with numbered cards/status badges/progress bars, and the claim footer. Board tasks rebalanced to mostly games (tictactoe, animequiz and quiz added; msg1/wifuvid/album rotated out)."
+      "Daily task board redesigned to the owner blueprint (daily.txt): dark slate dashboard, profile header with avatar ring + LVL badge, sub-header, rank line, status pills, circular progress ring, 4 stat cards, cycle number + reset countdown, quest grid with numbered cards/status badges/progress bars, and the claim footer. Board tasks rebalanced to mostly games (tictactoe, animequiz and quiz added; msg1/wifuvid/album rotated out).",
+      "Startup banner branding: replaced the remaining GoatBot V2 / Sx69x titles from the Sakura login skeleton with ALIYA ASCII art and Aliya Official V4@<version> subtitle. No other display branding remains in the boot path."
     ],
     "commands": {
       "count": 484,

@@ -66,22 +66,22 @@ function centerText(text, length) {
 // logo
 const titles = [
 	[
-		"██████╗  ██████╗  █████╗ ████████╗    ██╗   ██╗██████╗",
-		"██╔════╝ ██╔═══██╗██╔══██╗╚══██╔══╝    ██║   ██║╚════██╗",
-		"██║  ███╗██║   ██║███████║   ██║       ██║   ██║ █████╔╝",
-		"██║   ██║██║   ██║██╔══██║   ██║       ╚██╗ ██╔╝██╔═══╝",
-		"╚██████╔╝╚██████╔╝██║  ██║   ██║        ╚████╔╝ ███████╗",
-		"╚═════╝  ╚═════╝ ╚═╝  ╚═╝   ╚═╝         ╚═══╝  ╚══════╝"
+		" █████╗ ██╗     ██╗██╗   ██╗ █████╗ ",
+		"██╔══██╗██║     ██║╚██╗ ██╔╝██╔══██╗",
+		"███████║██║     ██║ ╚███╔╝ ███████║",
+		"██╔══██║██║     ██║  ╚██╔╝  ██╔══██║",
+		"██║  ██║███████╗██║   ██║  ██║  ██║",
+		"╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝  ╚═╝"
 	],
 	[
-		"█▀▀ █▀█ ▄▀█ ▀█▀  █▄▄ █▀█ ▀█▀  █░█ ▀█",
-		"█▄█ █▄█ █▀█ ░█░  █▄█ █▄█ ░█░  ▀▄▀ █▄"
+		"▄▀█ █   █ ▀█▀ ▄▀█",
+		"█▀█ █▄▄ █ ░█░ █▀█"
 	],
 	[
-		"G O A T B O T  V 2 @" + currentVersion
+		"A L I Y A  V 4 @" + currentVersion
 	],
 	[
-		"GOATBOT V2"
+		"ALIYA V4"
 	]
 ];
 const maxWidth = process.stdout.columns;
@@ -99,7 +99,7 @@ for (const text of title) {
 	const textColor = gradient("#FA8BFF", "#2BD2FF", "#2BFF88")(text);
 	centerText(textColor, text.length);
 }
-let subTitle = `Sx69x GoatBot V2@${currentVersion}- A simple Bot chat messenger use personal account`;
+let subTitle = `Aliya Official V4@${currentVersion} - A simple Bot chat messenger use personal account`;
 const subTitleArray = [];
 if (subTitle.length > maxWidth) {
 	while (subTitle.length > maxWidth) {
