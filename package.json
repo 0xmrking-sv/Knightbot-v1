@@ -1,6 +1,6 @@
 {
   "name": "aliya-bot",
-  "version": "5.2.12",
+  "version": "5.2.13",
   "description": "Aliya Official — Messenger bot by 0xMr_King x Tanin Islam",
   "main": "index.js",
   "engines": {
