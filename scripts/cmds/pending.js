@@ -5,7 +5,7 @@ const { Readable } = require("stream");
 
 const ownerInfo = {
   name: "Aliya Official V4",
-  supportGroup: "https://m.me/j/AbY50_CsjwrZMPkP/?send_source=gc%3Acopy_invite_link_t"
+  supportGroup: "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t"
 };
 
 const IMAGE_ENDPOINT = "https://xsaim8x-xxx-api.onrender.com/api/botconnect";

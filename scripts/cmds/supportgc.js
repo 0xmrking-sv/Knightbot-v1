@@ -12,7 +12,7 @@
 "use strict";
 
 const DEFAULT_THREAD_ID = "1790059385622188";
-const DEFAULT_INVITE_LINK = "https://m.me/j/NmI8lyXRwjQpyHbg/?send_source=gc%3Acopy_invite_link_t";
+const DEFAULT_INVITE_LINK = "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t";
 
 // Calls an API method that may use a callback, a Promise, or both.
 function callApi(fn, args, timeoutMs = 12000) {
