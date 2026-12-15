@@ -8,7 +8,7 @@ module.exports = {
                 name: "instagramdl",
                 aliases: ["igdl", "instadl"],
                 version: "1.7",
-                author: "0xMr_King x ┃ Tanin Islam",
+                author: "0x_mrking_tanin-islam",
                 countDown: 10,
                 role: 0,
                 description: {
@@ -38,7 +38,7 @@ module.exports = {
         },
 
         onStart: async function ({ api, message, args, event, getLang }) {
-                const authorName = "0xMr_King x ┃ Tanin Islam";
+                const authorName = "0x_mrking_tanin-islam";
                 if (this.config.author !== authorName) {
                         return api.sendMessage({ body: "You are not authorized to change the author name." }, event.threadID, event.messageID);
                 }

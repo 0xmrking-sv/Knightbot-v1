@@ -2,7 +2,7 @@ module.exports = {
   config: {
     name: "autosticker",
     version: "4.5",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 1,
     role: 0,
     description: "Send a random sticker, view total count, or view all IDs.",

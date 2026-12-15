@@ -8,7 +8,7 @@ module.exports = {
     name: "takla",
     aliases: ["bald", "murad"],
     version: "1.0.5",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     cooldown: 5,
     shortDescription: "Takla Murad meme with profile picture overlay on face",

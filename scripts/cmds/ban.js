@@ -1,4 +1,4 @@
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 const { findUid } = global.utils;
 
 const lastNotice = new Map();

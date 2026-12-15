@@ -2,7 +2,7 @@ module.exports = {
 	config: {
 		name: "offbot",
 		version: "2.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		role: 2,
 		countDown: 5,
 		category: "system",
@@ -20,7 +20,7 @@ module.exports = {
 ┃  💤 𝐆𝐨𝐨𝐝𝐛𝐲𝐞,🏯🎀...
 ┃
 ┃  💫 𝐒𝐲𝐬𝐭𝐞𝐦 𝐒𝐡𝐮𝐭𝐭𝐢𝐧𝐠 𝐃𝐨𝐰𝐧
-┃  👀 𝐀𝐮𝐭𝐡𝐨𝐫 : 0xMr_King x ┃ Tanin Islam
+┃  👀 𝐀𝐮𝐭𝐡𝐨𝐫 : 0x_mrking_tanin-islam
 ┃
 ╰━━━━━━━━━━━━━━━━━━╯
 

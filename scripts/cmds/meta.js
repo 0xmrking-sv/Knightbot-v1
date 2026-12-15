@@ -4,7 +4,7 @@ module.exports.config = {
   name: "meta",
   version: "0.0.1",
   role: 0,
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   description: "Meta AI",
   category: "ai",
   cooldowns: 2,

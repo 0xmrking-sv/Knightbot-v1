@@ -185,7 +185,7 @@ async function sendSong({ message, api, event, song, query }) {
 			`💿 𝐀𝐥𝐛𝐮𝐦: ${song.album || "Unknown"}\n` +
 			(year ? `📅 𝐘𝐞𝐚𝐫: ${year}\n` : "") +
 			`🎚 𝐐𝐮𝐚𝐥𝐢𝐭𝐲: ${stream.quality || "high"} (${stream.bit_rate || "?"}kbps)\n\n` +
-			`╭─────────────────────────────────⬣\n│ Made by 0xMr_King x ┃ Tanin Islam\n╰─────────────────────────────────⬣`;
+			`╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
 
 		const file = filePath;
 		return message.reply({
@@ -207,7 +207,7 @@ module.exports = {
 		name: "sing2",
 		aliases: ["gaana", "gsing"],
 		version: "2.2.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 15,
 		role: 0,
 		shortDescription: "Search Gaana songs and pick one from a list",

@@ -8,7 +8,7 @@ module.exports.config = {
     name: "onlyanimevideo",
     aliases: ["oav"],
     version: "4.0.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "media",
     guide: { en: "Use {p}oav, {p}oav sync to count files, or comment '🏯' to get a random video." }

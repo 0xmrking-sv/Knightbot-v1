@@ -18,7 +18,7 @@ function getLocalCommands() {
 module.exports.config = {
   name: COMMAND_NAME,
   aliases: ["commandstore", "commandlist"],
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   version: "4.0.2",
   role: 2,
   countDown: 3,
@@ -44,7 +44,7 @@ module.exports.onStart = async function ({ api, event, args }) {
     return api.sendMessage("Invalid page number. Choose 1-" + totalPages + ".", event.threadID, event.messageID);
   const start = (page - 1) * ITEMS_PER_PAGE;
   const items = commands.slice(start, start + ITEMS_PER_PAGE);
-  let text = "ALIYA COMMANDS — Maintained by 0xMr_King x ┃ Tanin Islam\nPage " + page + "/" + totalPages + "\n";
+  let text = "ALIYA COMMANDS — Maintained by 0x_mrking_tanin-islam\nPage " + page + "/" + totalPages + "\n";
   text += "Loaded locally: " + commands.length + "\n------------------------------\n";
   items.forEach((item, index) => {
     text += (start + index + 1) + ". " + item.cmd + " | " + item.category + "\n";

@@ -5,7 +5,7 @@ module.exports = {
 		name: "getfbstate",
 		aliases: ["getstate", "getcookie"],
 		version: "1.2",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 3,
 		description: {

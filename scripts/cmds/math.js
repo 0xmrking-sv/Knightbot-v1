@@ -60,7 +60,7 @@ module.exports = {
   config: {
     name: "math",
     version: "1.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "economy",
     shortDescription: "Math Game (Reply Based)"

@@ -5,7 +5,7 @@ module.exports = {
                 name: "accept",
                 aliases: ["acp-base"],
                 version: "1.7",
-                author: "0xMr_King x ┃ Tanin Islam",
+                author: "0x_mrking_tanin-islam",
                 countDown: 5,
                 role: 0,
                 description: {
@@ -49,7 +49,7 @@ module.exports = {
         },
 
         onReply: async function ({ message, Reply, event, api, commandName, getLang }) {
-                const authorName = "0xMr_King x ┃ Tanin Islam";
+                const authorName = "0x_mrking_tanin-islam";
                 if (this.config.author !== authorName) return;
                 
                 const { author, listRequest } = Reply;
@@ -109,7 +109,7 @@ module.exports = {
         },
 
         onStart: async function ({ event, api, commandName, getLang, message }) {
-                const authorName = "0xMr_King x ┃ Tanin Islam";
+                const authorName = "0x_mrking_tanin-islam";
                 if (this.config.author !== authorName) return;
 
                 const form = {

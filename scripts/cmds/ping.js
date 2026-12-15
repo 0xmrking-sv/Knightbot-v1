@@ -2,7 +2,7 @@ module.exports = {
         config: {
                 name: "ping",
                 version: "1.7",
-                author: "0xMr_King x ┃ Tanin Islam",
+                author: "0x_mrking_tanin-islam",
                 countDown: 5,
                 role: 0,
                 description: {
@@ -19,7 +19,7 @@ module.exports = {
         },
 
         onStart: async function ({ api, message, event }) {
-                const authorName = "0xMr_King x ┃ Tanin Islam"; 
+                const authorName = "0x_mrking_tanin-islam"; 
                 if (this.config.author !== authorName) {
                         return api.sendMessage({ body: "You are not authorized to change the author name." }, event.threadID, event.messageID);
                 }

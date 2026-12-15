@@ -4,7 +4,7 @@ const path = require("path");
 const { createCanvas, loadImage } = require("canvas");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "sanda-goat2", version: "2.0", author: "0xMr_King x ┃ Tanin Islam", countDown: 5, role: 0, shortDescription: "Expose someone as sanda", category: "Tag Fun", guide: { en: "{pn} @mention or reply" } },
+  config: { name: "sanda-goat2", version: "2.0", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, shortDescription: "Expose someone as sanda", category: "Tag Fun", guide: { en: "{pn} @mention or reply" } },
   onStart: async function ({ event, message, api }) {
     let targetID = Object.keys(event.mentions || {})[0] || (event.type === "message_reply" ? event.messageReply?.senderID : null);
     if (!targetID) return message.reply({ body: "❗ Tag or reply to someone!" });

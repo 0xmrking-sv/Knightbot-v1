@@ -13,7 +13,7 @@ module.exports.config = {
   name: "theme",
   version: "3.4.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "Search AI/custom themes with preview and apply by reply (minimal message)",
   commandCategory: "system",
   usages: "{pn} <prompt>",

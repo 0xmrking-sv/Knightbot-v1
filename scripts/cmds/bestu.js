@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "Bestu & Besti banner with both users mentioned and random caption",
     longDescription: "Bestu & Besti banner with both users mentioned and random caption",
     guide: "{pn} [@mention | reply]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "bestu",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "Bestu & Besti banner with both users mentioned and random caption",
   commandCategory: "banner",
   usePrefix: true,
@@ -41,7 +41,7 @@ const RIGHT = { x: 1387, y: 399, rx: 224, ry: 199, cut: 545 };
 // ছবির মুখ যাতে উপরের দিকে থাকে (0 = একদম উপর, 0.5 = মাঝখান)
 const FOCUS_Y = 0.35;
 
-const CREDIT = "0xMr_King x ┃ Tanin Islam";
+const CREDIT = "0x_mrking_tanin-islam";
 // ================================
 
 // ====== Captions ======

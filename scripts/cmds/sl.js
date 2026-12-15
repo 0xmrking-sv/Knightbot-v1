@@ -6,7 +6,7 @@ module.exports = {
     name: "sl",
     aliases: ["selflisten"],
     version: "2.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 3,
     shortDescription: "Toggle selfListen",
     longDescription: "Toggle bot self-listen without restarting",

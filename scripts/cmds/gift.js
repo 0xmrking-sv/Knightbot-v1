@@ -64,7 +64,7 @@ module.exports = {
 		name: "gift",
 		aliases: ["dailygift"],
 		version: "1.2.0",
-		author: "0xMr_King x",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 0,
 		shortDescription: { en: "Claim gift (max 3/day)" },

@@ -7,7 +7,7 @@ module.exports = {
     name: "hot",
     version: "1.0.1",
     role: 2,
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     description: "18+ VIDEO SEND",
     category: "adult",
     usages: "prefix hot",

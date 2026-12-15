@@ -7,7 +7,7 @@ const { createCanvas, loadImage } = require("canvas");
 module.exports.config = {
   name: "pregnant",
   version: "1.0.0",
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   cooldowns: 15,
   role: 0,
   aliases: ["pgt"],

@@ -3,7 +3,7 @@
     name: "vslot",
     aliases: ["vipslot", "vslotgame"],
     version: "2.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 3,
     role: 0,
     category: "game",
@@ -78,7 +78,7 @@
       `───────────────────────\n` +
       `💳 𝗩𝗜𝗣 𝗩𝗮𝘂𝗹𝘁 : ${formatNumber(newBalance)} 𝖼𝗈𝗂𝗇𝗌\n` +
       `──────────★──────────\n` +
-      `Made by 0xMr_King x ┃ Tanin Islam`;
+      `Made by 0x_mrking_tanin-islam`;
 
     return api.sendMessage(slotCard, threadID, messageID);
   }

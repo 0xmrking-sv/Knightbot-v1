@@ -44,7 +44,7 @@ module.exports = {
   config: {
     name: "bet",
     version: "4.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     description: "Spin and win/loss money. Use '{p}spin <amount>' or '{p}spin top'.",

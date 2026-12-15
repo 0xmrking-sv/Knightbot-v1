@@ -8,7 +8,7 @@ module.exports = {
   config: {
     name: "gclock",
     version: "4.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 3,
     role: 2,
     shortDescription: "Group name lock",

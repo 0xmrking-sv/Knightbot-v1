@@ -9,7 +9,7 @@ module.exports = {
     name: "gan",
     version: "1.0.2",
     role: 0,
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     shortDescription: "Play random song with command 🎶",
     longDescription: "Sends a random mp3 song from preset Catbox links.",
     category: "media",

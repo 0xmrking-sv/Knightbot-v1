@@ -32,11 +32,11 @@ module.exports = {
 		shortDescription: "Pair with people in the group",
 		longDescription: "Pair with people in the group",
 		guide: "{pn} ",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		name: "pair1",
 		version: "1.0.2",
 		hasPermssion: 0,
-		credits: "0xMr_King x ┃ Tanin Islam",
+		credits: "0x_mrking_tanin-islam",
 		description: "Pair with people in the group",
 		commandCategory: "love",
 		cooldowns: 5

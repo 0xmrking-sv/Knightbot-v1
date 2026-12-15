@@ -1,4 +1,4 @@
-const OWNER_CREDIT = "0xMr_King x ┃ Tanin Islam";
+const OWNER_CREDIT = "0x_mrking_tanin-islam";
 
 function creditOk() {
   return module.exports.config.credits === OWNER_CREDIT;
@@ -15,7 +15,7 @@ module.exports.config = {
   name: "adminlist",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "Show group admins and bot admins",
   commandCategory: "Group",
   usages: "adminlist | list admin | admin list",

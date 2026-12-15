@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "allbox",
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 60,
     role: 2,
     shortDescription: "Manage all joined groups",

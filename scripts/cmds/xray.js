@@ -8,7 +8,7 @@ module.exports = {
   config: {
     name: "xray",
     version: "2.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Show someone's xray",

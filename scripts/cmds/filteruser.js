@@ -6,7 +6,7 @@ module.exports = {
 	config: {
 		name: "filteruser",
 		version: "1.6",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 1,
 		description: {

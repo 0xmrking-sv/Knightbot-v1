@@ -3,7 +3,7 @@ module.exports = {
     name: "tag",
     aliases: ["tags"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 3,
     role: 0,
     shortDescription: "Tag a user with custom message by replying to them",
@@ -34,7 +34,7 @@ module.exports = {
       // Fetch target user's name (who is being tagged)
       const targetName = await usersData.getName(targetUserID) || "User";
 
-      const signature = `╭─────────────────────────────────⬣\n│ Made by 0xMr_King x ┃ Tanin Islam\n╰─────────────────────────────────⬣`;
+      const signature = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
       
       const body = `@${targetName} ${customText} 🐇🌸\n\n- From: ${senderName}\n\n${signature}`;
 

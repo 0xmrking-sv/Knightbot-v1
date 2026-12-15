@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-// Credit : 0xMr_King x ┃ Tanin Islam
+// Credit : 0x_mrking_tanin-islam
 // ══════════════════════════════════════════════
 
 const fs = require("fs");

@@ -8,7 +8,7 @@ module.exports.config = {
     name: "fun",
     aliases: ["fun-base", "girl-base"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "media",
     guide: { en: "Use {p}fun, {p}fun sync to count files, or comment '👀' to get a random video." }

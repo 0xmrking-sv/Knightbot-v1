@@ -2,7 +2,7 @@ module.exports = {
 	config: {
 		name: "commandName",
 		version: "4.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		category: "events"
 	},
 

@@ -4,7 +4,7 @@ module.exports = {
     name: "antiout",
     aliases: ["anti", "antileave"],
     version: "3.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 1,
     category: "group",
     shortDescription: "Re-add members who leave the group",

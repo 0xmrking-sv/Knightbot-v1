@@ -1,6 +1,6 @@
 const axios = require("axios");
 
-const OWNER_CREDIT = "0xMr_King x ┃ Tanin Islam";
+const OWNER_CREDIT = "0x_mrking_tanin-islam";
 const creditOk = () => module.exports.config.credits === OWNER_CREDIT;
 const LOCK_MSG = "🔒 কমান্ড লক!\nএই কমান্ডের ক্রেডিট বদলানো হয়েছে, তাই এটা কাজ করবে না।\n👑 আসল ক্রেডিট: " + OWNER_CREDIT;
 const footer = () => "\n\n🔰 Credit: " + OWNER_CREDIT;
@@ -12,12 +12,12 @@ module.exports.config = {
     shortDescription: "ক্রিকেট লাইভ স্কোর ও রেজাল্ট (ESPNcricinfo)",
     longDescription: "ক্রিকেট লাইভ স্কোর ও রেজাল্ট (ESPNcricinfo)",
     guide: "{pn} cricket [live | recent | all]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "cricket",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "ক্রিকেট লাইভ স্কোর ও রেজাল্ট (ESPNcricinfo)",
   usePrefix: true,
   commandCategory: "other",

@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "busy girl template memes",
     longDescription: "busy girl template memes",
     guide: "{pn} [@mention / reply]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "bijigirl",
   version: "1.1.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "busy girl template memes",
   commandCategory: "Picture",
   usages: "[@mention / reply]",
@@ -24,7 +24,7 @@ module.exports.config = {
 
 // ===== সেটিংস =====
 const COOLDOWN_MS = 60 * 1000; // ১ জন ইউজার ১ মিনিটে ১ বার
-const BOSS_NOTICE = "0xMr_King x ┃ Tanin Islam বসকে BIJI_GIRL করা জাবে না রে পাগলা";
+const BOSS_NOTICE = "0x_mrking_tanin-islam বসকে BIJI_GIRL করা জাবে না রে পাগলা";
 const TEMPLATE_URL = "https://i.imgur.com/pmiFQcO.jpeg";
 
 // র‍্যান্ডম ক্যাপশন লিস্ট

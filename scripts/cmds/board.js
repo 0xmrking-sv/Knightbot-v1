@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "board", version: "2.0", author: "0xMr_King x ┃ Tanin Islam", shortDescription: "Tom এর board এ text লেখো", category: "Tag Fun", guide: { en: "{pn} <text>" }, coolDown: 5 },
+  config: { name: "board", version: "2.0", author: "0x_mrking_tanin-islam", shortDescription: "Tom এর board এ text লেখো", category: "Tag Fun", guide: { en: "{pn} <text>" }, coolDown: 5 },
   onStart: async function ({ message, args }) {
     const text = args.join(" ").trim();
     if (!text) return message.reply({ body: "❌ কী লিখবা বলো!\nExample: !board আমি সেরা 😎" });

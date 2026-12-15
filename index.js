@@ -1,6 +1,6 @@
 // =============================================================================
 // ALIYA OFFICIAL V4 - SUPERVISOR / UNIVERSAL LAUNCHER (index.js)
-// Maintained by 0xMr_King x ┃ Tanin Islam
+// Maintained by 0x_mrking_tanin-islam
 //
 // Runs the same way on: Render, Railway, Replit, Termux, Linux, Ubuntu, VPS,
 // VS Code terminal, Windows. (Vercel is serverless: a Messenger bot cannot stay
@@ -608,7 +608,7 @@ async function startBot() {
 	console.log("\n" + BANNER);
 	console.log(" ╔═══════════════════════════════════════════════════════════╗");
 	console.log(" ║              ALIYA OFFICIAL V4 ENGINE                     ║");
-	console.log(" ║              DEVELOPER : 0xMr_King x ┃ Tanin Islam                          ║");
+	console.log(" ║              DEVELOPER : 0x_mrking_tanin-islam                              ║");
 	console.log(` ║              ENGINE    : ${targetFile.padEnd(33)}║`);
 	console.log(` ║              LAUNCH    : ${String(launchCount).padEnd(33)}║`);
 	console.log(" ╚═══════════════════════════════════════════════════════════╝\n");

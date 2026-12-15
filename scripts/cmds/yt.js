@@ -6,7 +6,7 @@ const SEARCH_URL = "https://azadx69x.is-a.dev/api/youtube-search";
 const AUTODL_URL = "https://xsaim8x-xxx-api.onrender.com/api/auto";
 const MAX_SIZE = 25 * 1024 * 1024; // Messenger attachment limit
 const HTTP = { timeout: 30000, headers: { "User-Agent": "Mozilla/5.0" } };
-const SIGNATURE = `╭─────────────────────────────────⬣\n│ Made by 0xMr_King x ┃ Tanin Islam\n╰─────────────────────────────────⬣`;
+const SIGNATURE = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
 
 const react = (api, event, emoji) => {
   try {
@@ -20,7 +20,7 @@ module.exports = {
     name: "yt",
     aliases: ["yts", "youtubesearch", "ytsearch"],
     version: "2.2.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 3,
     role: 0,
     shortDescription: "Search YouTube and download audio/video with autodl engine",

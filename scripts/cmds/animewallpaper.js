@@ -18,7 +18,7 @@ module.exports = {
     name: "animewallpaper",
     aliases: ["aniwall"],
     version: "1.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     countDown: 5,
     longDescription: {

@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "Me & My Crush banner with both users mentioned and random caption",
     longDescription: "Me & My Crush banner with both users mentioned and random caption",
     guide: "{pn} [@mention | reply]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "crush",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "Me & My Crush banner with both users mentioned and random caption",
   commandCategory: "banner",
   usePrefix: true,
@@ -34,7 +34,7 @@ const REF_H = 887;
 // ছোট/বড় করতে rx, ry কমাও/বাড়াও; সরাতে x, y বদলাও
 const LEFT  = { x: 442,  y: 363, rx: 180, ry: 172 };
 const RIGHT = { x: 1345, y: 363, rx: 175, ry: 172 };
-const CREDIT = "0xMr_King x ┃ Tanin Islam";
+const CREDIT = "0x_mrking_tanin-islam";
 // ================================
 
 // ====== Captions ======

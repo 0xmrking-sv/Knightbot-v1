@@ -11,7 +11,3 @@ bin/
 
 # Runtime login guard (rewritten by bot/login/login.js at runtime)
 database/data/login-guard.json
-
-# Local secrets supplied by the owner (never pushed)
-config.json
-account.txt

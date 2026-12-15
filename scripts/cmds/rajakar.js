@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "rajakar",
     version: "12.0.5",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 1,
     role: 0,
     category: "fun",

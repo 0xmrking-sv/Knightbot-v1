@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "Friendship Forever banner with target mention and random brotherhood caption",
     longDescription: "Friendship Forever banner with target mention and random brotherhood caption",
     guide: "{pn} [@mention | reply]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "bro",
   version: "11.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "Friendship Forever banner with target mention and random brotherhood caption",
   commandCategory: "banner",
   usePrefix: true,
@@ -32,7 +32,7 @@ const REF_H = 887;
 const LEFT = { x: 452, y: 388, r: 192 };
 const RIGHT = { x: 1315, y: 390, r: 190 };
 
-const CREDIT = "0xMr_King x ┃ Tanin Islam";
+const CREDIT = "0x_mrking_tanin-islam";
 // ================================
 
 // ====== Random captions ======

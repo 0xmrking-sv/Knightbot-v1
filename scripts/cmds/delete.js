@@ -6,7 +6,7 @@ module.exports = {
 		name: "delete",
     aliases: ["del"],
 		version: "1.7",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 10,
 		role: 2,
 		description: {

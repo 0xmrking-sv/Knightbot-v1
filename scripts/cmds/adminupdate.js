@@ -5,11 +5,11 @@ module.exports.config = {
     shortDescription: "\Toggle group information update messages",
     longDescription: "\Toggle group information update messages",
     guide: "{pn} ",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
  name: "adminupdate",
  version: "1.0.0",
- credits: "0xMr_King x ┃ Tanin Islam",
+ credits: "0x_mrking_tanin-islam",
  hasPermssion: 2,
  description: "\Toggle group information update messages",
  usages: "",

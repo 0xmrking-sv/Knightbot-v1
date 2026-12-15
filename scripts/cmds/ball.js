@@ -8,7 +8,7 @@ module.exports = {
         name: "ball",
         aliases: ["geda"],
         version: "1.2",
-        author: "0xMr_King x ┃ Tanin Islam",
+        author: "0x_mrking_tanin-islam",
         countDown: 5,
         role: 0,
         shortDescription: "tag a person to kick geda/ball shot",

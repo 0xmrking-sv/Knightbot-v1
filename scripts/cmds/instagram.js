@@ -60,11 +60,11 @@ module.exports = {
     name: "instagram",
     aliases: ["ig"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Fetch and send random or searched Instagram reels",
-    longDescription: "Sends random or searched Instagram reel videos using 0xMr_King API.",
+    longDescription: "Sends random or searched Instagram reel videos using 0x_mrking_tanin-islam API.",
     category: "media",
     guide: "{pn} [optional query]"
   },
@@ -113,7 +113,7 @@ module.exports = {
 
       const infoCard =
         `╭─────────────────────────────────⬣\n` +
-        `│ Made by 0xMr_King x ┃ Tanin Islam\n` +
+        `│ Made by 0x_mrking_tanin-islam\n` +
         `╰─────────────────────────────────⬣`;
 
       return message.reply(

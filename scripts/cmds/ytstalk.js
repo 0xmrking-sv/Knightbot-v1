@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "ytstalk",
     aliases: ["ytinfo"],
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     version: "1.0",
     role: 0,
     countDown: 5,

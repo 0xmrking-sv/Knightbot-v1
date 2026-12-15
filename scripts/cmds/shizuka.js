@@ -5,7 +5,7 @@ module.exports.config = {
   name: "shizuka",
   version: "1.0",
   role: 0,
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   description: "Romantic AI GF Shizuka",
   usePrefix: true,
   guide: "[message] | just type shizuka",

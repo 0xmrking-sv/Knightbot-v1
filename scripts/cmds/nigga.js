@@ -7,7 +7,7 @@ module.exports = {
     name: "nigga",
     aliases: ["roast", "burn"],
     version: "1.2",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 2,
     role: 0,
     description: "Send a roast image using UID",

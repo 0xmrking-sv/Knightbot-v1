@@ -61,7 +61,7 @@ module.exports = {
   config: {
     name: "amv",
     version: "2.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "High quality anime 4K edits and AMV videos",
@@ -117,7 +117,7 @@ module.exports = {
 
       const infoCard =
         `╭─────────────────────────────────⬣\n` +
-        `│ Made by 0xMr_King x ┃ Tanin Islam\n` +
+        `│ Made by 0x_mrking_tanin-islam\n` +
         `╰─────────────────────────────────⬣`;
 
       return message.reply(

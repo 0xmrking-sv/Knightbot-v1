@@ -3,7 +3,7 @@ module.exports = {
     name: "npx",
     aliases: ["noprefix"],
     version: "4.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 2,
     role: 1,
     shortDescription: "Manage prefixless command system in v4",

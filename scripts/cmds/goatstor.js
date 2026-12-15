@@ -9,7 +9,7 @@ module.exports = {
     aliases: ["gs", "market"],
     version: "0.0.1",
     role: 2,
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     shortDescription: {
       en: "📌 Goatstor - Your Command Marketplace"
     },

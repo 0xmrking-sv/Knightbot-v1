@@ -6,7 +6,7 @@ module.exports = {
     name: "developer",
     aliases: ["developers"],
     version: "2.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     description: {
       en: "Add, remove, list developer role users"

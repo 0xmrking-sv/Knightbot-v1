@@ -1,6 +1,6 @@
 "use strict";
 
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 const MAX_WARNS = 3;
 const STICKER_WINDOW_MS = 2000;
 const STICKER_LIMIT = 3;

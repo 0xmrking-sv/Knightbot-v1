@@ -49,11 +49,11 @@ module.exports = {
     name: "pin",
     aliases: ["pinterest-base"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Search and download Pinterest images or videos",
-    longDescription: "Searches Pinterest for images or videos by keyword using 0xMr_King API.",
+    longDescription: "Searches Pinterest for images or videos by keyword using 0x_mrking_tanin-islam API.",
     category: "media",
     guide: "{pn} [query] or {pn} [query] -v (for video)"
   },
@@ -165,7 +165,7 @@ module.exports = {
 
       const infoCard =
         `╭─────────────────────────────────⬣\n` +
-        `│ Made by 0xMr_King x ┃ Tanin Islam\n` +
+        `│ Made by 0x_mrking_tanin-islam\n` +
         `╰─────────────────────────────────⬣`;
 
       return message.reply(

@@ -15,14 +15,14 @@ const apiClient = axios.create({
 
 const SIGNATURE_TEXT = 
 `╭─────────────────────────────────⬣
-│ Made by 0xMr_King x ┃ Tanin Islam
+│ Made by 0x_mrking_tanin-islam
 ╰─────────────────────────────────⬣`;
 
 module.exports.config = {
     name: "wifuvid",
     aliases: ["fairy"],
     version: "5.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "media",
     guide: { en: "Use {p}wifuvid, {p}wifuvid sync to count files, or send '🎴' to get a random video." }

@@ -2,7 +2,7 @@ const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
 
-const CREDIT = "0xMr_King x ┃ Tanin Islam";
+const CREDIT = "0x_mrking_tanin-islam";
 
 module.exports.config = {
     role: 0,
@@ -11,7 +11,7 @@ module.exports.config = {
     shortDescription: "Sigma Attitude Video",
     longDescription: "Sigma Attitude Video",
     guide: "{pn} sigma",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "sigma",
   version: "1.3.0",

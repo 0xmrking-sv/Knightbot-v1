@@ -8,7 +8,7 @@ module.exports = {
     name: "gist",
     version: "2.0",
     role: 4,
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     usePrefix: true,
     description: "Generate a Gist link from replied code or from local bot files",
     category: "convert",

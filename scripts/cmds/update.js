@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "update",
     version: "4.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Check Aliya Official V4 for updates (read-only)",

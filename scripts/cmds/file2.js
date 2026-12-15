@@ -70,7 +70,7 @@ module.exports = {
     name: "file2",
     aliases: ["files2", "fm"],
     version: "2.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 2,
     shortDescription: "Browse/manage command files",

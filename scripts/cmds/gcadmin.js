@@ -3,7 +3,7 @@ module.exports = {
   config: {
     name: "gcadmin",
     version: "1.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 1,
     shortDescription: {
       en: "Make or remove someone as admin"

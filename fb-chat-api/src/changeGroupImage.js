@@ -4,6 +4,17 @@ const utils = require("../utils");
 // @NethWs3Dev
 
 module.exports = function (defaultFuncs, api, ctx) {
+  // FB returns metadata as an array in most responses, an object keyed by id
+  // in some, and an empty list when the upload is rejected. Never hand an
+  // undefined entry to the callers (Object.keys(undefined) killed every
+  // attachment send).
+  function firstMetadata(resData) {
+    var meta = resData && resData.payload && resData.payload.metadata;
+    if (Array.isArray(meta)) return meta[0];
+    if (meta && typeof meta === "object") return Object.values(meta)[0];
+    return undefined;
+  }
+
   function handleUpload(image, callback) {
     const uploads = [];
 
@@ -26,7 +37,7 @@ module.exports = function (defaultFuncs, api, ctx) {
             throw resData;
           }
 
-          return resData.payload.metadata[0];
+          return firstMetadata(resData);
         }),
     );
 

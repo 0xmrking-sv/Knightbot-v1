@@ -7,14 +7,14 @@
 
 	<ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
 		
-		<li class="ms-3"><a class="text-muted" href="https://github.com/mrking-svg/Aliya-Bot">
+		<li class="ms-3"><a class="text-muted" href="https://github.com/0xmrking-svg/Aliya-Bot">
 			<i class="fs-3 fa-brands fa-github"></i>
 		</a></li>
 	</ul>
 </footer>
 
 <script>
-  document.getElementById('copy-right').innerHTML = `&copy; ${new Date().getFullYear()} Aliya Official V4 · 0xMr_King x ┃ Tanin Islam`;
+  document.getElementById('copy-right').innerHTML = `&copy; ${new Date().getFullYear()} Aliya Official V4 · Author: 0x_mrking_tanin-islam`;
 </script>
 </body>
 

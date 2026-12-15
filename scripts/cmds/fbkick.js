@@ -1,4 +1,4 @@
-const OWNER_CREDIT = "0xMr_King x ┃ Tanin Islam";
+const OWNER_CREDIT = "0x_mrking_tanin-islam";
 
 function creditOk() {
   return module.exports.config.credits === OWNER_CREDIT;
@@ -15,7 +15,7 @@ module.exports.config = {
   name: "fbkick",
   version: "1.1.0",
   hasPermssion: 2,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "গ্রুপের সাসপেন্ড/ডিসেবল আইডিগুলো কিক করুন",
   commandCategory: "Admin",
   usages: "fbkick",
@@ -125,7 +125,7 @@ module.exports.onStart = async function ({ api, event }) {
 ⚠️ ব্যর্থ: ${failed} টি
 
 ━━━━━━━━━━━━━━━━━━
-👑 0xMr_King x ┃ Tanin Islam` },
+👑 0x_mrking_tanin-islam` },
       threadID
     );
   } catch (e) {

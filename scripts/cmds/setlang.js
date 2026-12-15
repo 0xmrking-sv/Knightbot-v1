@@ -1,7 +1,7 @@
 const fs = require("fs-extra");
 const path = require("path");
 
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 
 function languageExists(code) {
 	if (!code || !/^[a-z]{2}(?:_[a-z]{2})?$/i.test(code)) return false;

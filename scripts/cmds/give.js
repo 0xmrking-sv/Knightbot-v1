@@ -11,7 +11,7 @@ const https = require("https");
 
 const agent = new https.Agent({ rejectUnauthorized: false });
 
-const OWNER = "0xMr_King x ┃ Tanin Islam";
+const OWNER = "0x_mrking_tanin-islam";
 const LOCK = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
 
 const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
@@ -32,12 +32,12 @@ module.exports.config = {
     shortDescription: "2-step upload UI (animation → file info)",
     longDescription: "2-step upload UI (animation → file info)",
     guide: "{pn} [filename]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "give",
   version: "4.3.0",
   hasPermssion: 2,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "2-step upload UI (animation → file info)",
   commandCategory: "utility",
   usages: "[filename]",

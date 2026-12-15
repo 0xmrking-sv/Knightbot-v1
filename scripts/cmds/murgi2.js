@@ -8,7 +8,7 @@ module.exports = {
     name: "murgi2",
     version: "1.1.0",
     role: 2,
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     description: "Loop bad word messages until stopped",
     category: "fun",
     usages: "{pn} @mention | {pn} off",

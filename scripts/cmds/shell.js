@@ -2,7 +2,7 @@ const { spawn } = require("child_process");
 const path = require("path");
 const fs = require("fs");
 
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 const MAX_OUTPUT = 3800;
 const PROCESS_TIMEOUT_MS = 30 * 60 * 1000;
 

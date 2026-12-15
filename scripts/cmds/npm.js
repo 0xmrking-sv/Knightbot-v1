@@ -7,7 +7,7 @@ module.exports = {
     name: "npm",
     aliases: ["pkg", "package"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 1,
     role: 4, // Strictly Bot Dev (Role 4)
     description: {

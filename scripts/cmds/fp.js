@@ -5,11 +5,11 @@ module.exports = {
     shortDescription: "PROFILE image",
     longDescription: "PROFILE image",
     guide: "{pn} {pn} @tag or userID or reply to a message or provide a Facebook URL",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
     name: "fp",
     version: "1.1",
-    credits: "0xMr_King x ┃ Tanin Islam",
+    credits: "0x_mrking_tanin-islam",
     countDown: 5,
     hasPermssion: 0,
     description: "PROFILE image",

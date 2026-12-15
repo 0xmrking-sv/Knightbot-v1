@@ -3,7 +3,7 @@ module.exports = {
     name: "join",
     aliases: ["boxlist-base", "allbox-base"],
     version: "1.5.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 2,
     shortDescription: "Paginated active group list & add yourself",
     category: "system",

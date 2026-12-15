@@ -24,7 +24,7 @@ module.exports = {
     name: "top",
     aliases: ["leaderboard", "rich"],
     version: "2.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     cooldown: 30, // 30 seconds cooldown
     shortDescription: "Visual Top 15 Richest Users on Itachi Background",

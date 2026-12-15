@@ -116,7 +116,7 @@ function bankCard(user, bank, wallet, userID) {
 		"🧾 " + bold("Active loan") + ": $" + bold(compact(bank.loan)) + (bank.loan ? " (+5% on repay)" : "") + "\n" +
 		line + "\n" +
 		"💡 " + bold("Help") + ": " + bold("bank help") + "\n" +
-		bold("Made with 🤍 by 0xMr_King x");
+		bold("Made with 🤍 by 0x_mrking_tanin-islam");
 }
 
 const BANK_HELP =
@@ -318,7 +318,7 @@ module.exports = {
 		name: "bank",
 		aliases: ["banking", "vault"],
 		version: "1.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 0,
 		category: "economy",

@@ -2,7 +2,7 @@ module.exports = {
   config: {
     name: "slot",
     version: "5.3.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: { en: "Slots with daily win rate, jackpot info and win/loss stats" },

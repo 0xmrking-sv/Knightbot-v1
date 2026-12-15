@@ -5,7 +5,7 @@ module.exports.config = {
   name: "sakura",
   version: "2.0",
   role: 0,
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   description: "Friendly AI Sakura from Wind Breaker",
   usePrefix: true,
   guide: "[message] | just type sakura",

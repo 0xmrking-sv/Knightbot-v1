@@ -8,7 +8,7 @@ module.exports = {
     name: "chipay",
     aliases: ["corner", "muri"],
     version: "2.4.9",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Fun command with image and stylish caption",

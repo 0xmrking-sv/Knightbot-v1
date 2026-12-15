@@ -71,7 +71,7 @@ module.exports = {
     name: "flagquiz",
     aliases: ["flag-base", "fqz", "flagguess"],
     version: "1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 10,
     role: 0,
     category: "game",

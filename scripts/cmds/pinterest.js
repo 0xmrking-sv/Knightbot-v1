@@ -7,7 +7,7 @@ module.exports = {
     name: "pinterest",
     aliases: ["pin-base", "pint"],
     version: "1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 2,
     role: 0,
     description: "Search Pinterest and get image results",

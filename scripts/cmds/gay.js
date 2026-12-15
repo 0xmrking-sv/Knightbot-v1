@@ -4,7 +4,7 @@ const path = require("path");
 const API_BASE = "https://hridoy-api.vercel.app";
 
 module.exports = {
-  config: { name: "gay", version: "2.1", author: "0xMr_King x ┃ Tanin Islam", countDown: 5, role: 0, category: "canvas", guide: { en: "{pn} @mention or reply" } },
+  config: { name: "gay", version: "2.1", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, category: "canvas", guide: { en: "{pn} @mention or reply" } },
   onStart: async function ({ api, event }) {
     const cacheDir = path.join(__dirname, "cache"); await fs.ensureDir(cacheDir);
     let uid = event.messageReply?.senderID || Object.keys(event.mentions||{})[0] || event.senderID;

@@ -19,7 +19,7 @@ module.exports = {
 	config: {
 		name: "pair5",
 		aliases: ["lovepair5", "match5"],
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		version: "1.0",
 		role: 0,
 		category: "love",

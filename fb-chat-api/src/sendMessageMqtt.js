@@ -1,6 +1,17 @@
 var utils = require("../utils");
 
 module.exports = function (defaultFuncs, api, ctx) {
+  // FB returns metadata as an array in most responses, an object keyed by id
+  // in some, and an empty list when the upload is rejected. Never hand an
+  // undefined entry to the callers (Object.keys(undefined) killed every
+  // attachment send).
+  function firstMetadata(resData) {
+    var meta = resData && resData.payload && resData.payload.metadata;
+    if (Array.isArray(meta)) return meta[0];
+    if (meta && typeof meta === "object") return Object.values(meta)[0];
+    return undefined;
+  }
+
   function uploadAttachment(attachments, callback) {
     callback = callback || function () {};
     var uploads = [];
@@ -37,7 +48,7 @@ module.exports = function (defaultFuncs, api, ctx) {
 
             // We have to return the data unformatted unless we want to change it
             // back in sendMessage.
-            return resData.payload.metadata[0];
+            return firstMetadata(resData);
           }),
       );
     }
@@ -112,8 +123,9 @@ module.exports = function (defaultFuncs, api, ctx) {
         }
 
         files.forEach(function (file) {
-          var key = Object.keys(file);
-          var type = key[0]; // image_id, file_id, etc
+          if (!file || typeof file !== "object") return;
+          var type = Object.keys(file)[0];
+          if (!type) return;
           form.payload.tasks[0].payload.attachment_fbids.push(file[type]); // push the id
         });
         cb();

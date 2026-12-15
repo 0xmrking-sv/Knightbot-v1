@@ -6,14 +6,14 @@ module.exports.config = {
     shortDescription: "Comment on the board ( ͡° ͜ʖ ͡°)",
     longDescription: "Comment on the board ( ͡° ͜ʖ ͡°)",
     guide: "{pn} zuck [text]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
 
 	name: "zuck",
 
 	version: "1.0.1",
 	hasPermssion: 0,
-	credits: "0xMr_King x ┃ Tanin Islam",
+	credits: "0x_mrking_tanin-islam",
 	description: "Comment on the board ( ͡° ͜ʖ ͡°)",
 	commandCategory: "edit-img",
 	usages: "zuck [text]",

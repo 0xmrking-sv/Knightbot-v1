@@ -5,7 +5,7 @@ module.exports = {
   config: {
     name: "rag",
     version: "3.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "fun",
   },

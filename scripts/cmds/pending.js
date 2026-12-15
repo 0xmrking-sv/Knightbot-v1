@@ -173,7 +173,7 @@ module.exports = {
     name: "pending",
     aliases: ["pen", "পেন্ডিং"],
     version: "6.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 2,
     shortDescription: { en: "Approve or refuse pending threads" },

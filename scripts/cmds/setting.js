@@ -171,7 +171,7 @@ module.exports = {
 		name: "setting",
 		aliases: ["settings-base"],
 		version: "4.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 2,
 		shortDescription: "Bot settings",

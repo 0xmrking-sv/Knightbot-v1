@@ -7,7 +7,7 @@ module.exports = {
     name: "npmtest",
     aliases: ["pkgtest", "testpkg"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 2,
     role: 4,
     description: {

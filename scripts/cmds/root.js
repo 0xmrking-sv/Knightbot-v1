@@ -9,7 +9,7 @@ module.exports.config = {
     name: "root",
     aliases: ["rt", "drivecount"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "media",
     guide: { en: "Use {p}root, {p}root sync to count files, or comment '🌝' to get a random video." }

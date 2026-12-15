@@ -1,7 +1,7 @@
 {
   "facebookAccount": {
-    "email": "",
-    "password": "",
+    "email": "fepoha2586@blogwoman.com",
+    "password": "test123@#890",
     "2FASecret": "",
     "i_user": "",
     "proxy": null,
@@ -33,7 +33,9 @@
   "vipuser": [
     "61593801485340"
   ],
-  "author": "0xMr_King x ┃ Tanin Islam",
+  "author": "0x_mrking_tanin-islam",
+  "address": "Dinajpur, Banglaesh",
+  "email": "masterjiraya890@gmail.com",
   "reactBy": {
     "delete": [
       "🗑️",
@@ -80,7 +82,7 @@
     "notes": "if you enable this feature, only the ids in the whiteListIds section can use the bot"
   },
   "nickNameBot": "Aliya Official",
-  "prefix": "(",
+  "prefix": "!",
   "typingIndicator": {
     "enable": true,
     "onReply": false,
@@ -128,7 +130,8 @@
     "socket": {
       "enable": true,
       "channelName": "uptime",
-      "verifyToken": "u1940319-ea7f101121162c69me": null
+      "verifyToken": "u1940319-ea7f101121162c69me"
+    }
   },
   "autoUptime": {
     "enable": false,
@@ -197,5 +200,21 @@
     "autoMarkDelivery": false,
     "autoReconnect": false,
     "emitReady": true
+  },
+  "pair": {
+    "enable": true,
+    "folder": "pair/cmds",
+    "defaultFile": "pair.js",
+    "notes": "Pair commands auto-loaded from pair/cmds/. pair -> pair/cmds/pair.js, pair 2 -> pair/cmds/2.js, etc. Unlimited files allowed.",
+    "features": [
+      "reply",
+      "mention",
+      "uid",
+      "facebookUrl",
+      "messengerLink"
+    ],
+    "limitPerUser": 5,
+    "cooldownSeconds": 10,
+    "groupOnly": true
   }
-    }
+}

@@ -9,7 +9,7 @@ module.exports.config = {
     name: "fun2",
     aliases: ["fun2-base", "girl2-base"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "media",
     guide: { en: "Use {p}fun2, {p}fun2 sync to count files, or comment '🥵' to get a random video." }

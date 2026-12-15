@@ -46,7 +46,7 @@ module.exports = {
   config: {
     name: "autodl",
     version: "2.2",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     shortDescription: "All-in-one video/media downloader",
     longDescription:

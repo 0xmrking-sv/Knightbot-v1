@@ -5,7 +5,7 @@ module.exports = {
     name: "check",
     aliases: ["webstatus", "sitecheck", "pingweb"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     shortDescription: "Check if a website is online or offline",
     longDescription: "Pings a website URL to monitor its live availability, status code, and response latency.",
@@ -48,7 +48,7 @@ module.exports = {
         `Status : ONLINE\n` +
         `Code   : ${statusCode} OK\n` +
         `Ping   : ${responseTime} ms\n` +
-        `Author : 0xMr_King x | Tanin Islam`;
+        `Author : 0x_mrking_tanin-islam`;
 
       return api.sendMessage(infoCard, threadID, () => {
         // ── SYSTEM REFRESH ──
@@ -73,7 +73,7 @@ module.exports = {
         `Status : ${errorStatus}\n` +
         `Code   : ${errorCode}\n` +
         `Time   : ${responseTime} ms\n` +
-        `Author : 0xMr_King x | Tanin Islam`;
+        `Author : 0x_mrking_tanin-islam`;
 
       return api.sendMessage(errorCard, threadID, () => {
         // ── SYSTEM REFRESH ──

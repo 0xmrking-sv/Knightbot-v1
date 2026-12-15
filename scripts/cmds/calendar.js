@@ -8,7 +8,7 @@ module.exports = {
   config: {
     name: "calendar",
     version: "1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     shortDescription: "🗓️ Stylish English Calendar via API",
     longDescription: "Fetches calendar image from API for Asia/Dhaka",
     category: "utility",

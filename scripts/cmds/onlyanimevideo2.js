@@ -8,7 +8,7 @@ module.exports.config = {
     name: "onlyanimevideo2",
     aliases: ["oav2", "oavv"],
     version: "6.6.6",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 3,
     role: 0,
     category: "media",
@@ -130,7 +130,7 @@ async function handleDriveMedia(api, event) {
 
         writer.on("finish", () => {
             return api.sendMessage({
-                body: `☠️ 𝔄𝔫𝔦𝔪𝔢 𝔖𝔱𝔯𝔢𝔞𝔪 ℑ𝔫𝔧𝔢𝔠𝔱𝔢𝔡 ☠️\n───────────────────\nℭ𝔬𝔡𝔢𝔡 𝔅𝔶: 0xMr_King x ┃ Tanin Islam ☠️✌🏼`,
+                body: `☠️ 𝔄𝔫𝔦𝔪𝔢 𝔖𝔱𝔯𝔢𝔞𝔪 ℑ𝔫𝔧𝔢𝔠𝔱𝔢𝔡 ☠️\n───────────────────\nℭ𝔬𝔡𝔢𝔡 𝔅𝔶: 0x_mrking_tanin-islam ☠️✌🏼`,
                 attachment: fs.createReadStream(filePath)
             }, threadID, (err) => {
                 if (fs.existsSync(filePath)) fs.unlinkSync(filePath);

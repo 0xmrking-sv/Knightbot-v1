@@ -4,7 +4,7 @@ module.exports = {
 	config: {
 		name: "onEvent",
 		version: "4.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		description: "Loop to all events in global.GoatBot.onEvent and run when triggered",
 		category: "events"
 	},

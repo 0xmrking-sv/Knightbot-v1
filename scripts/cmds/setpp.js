@@ -3,7 +3,7 @@ const path = require("path");
 const axios = require("axios");
 const { tempFile } = require("../../func/temp-file");
 
-const OWNER_CREDIT = "0xMr_King x ┃ Tanin Islam";
+const OWNER_CREDIT = "0x_mrking_tanin-islam";
 
 function creditOk() {
   return module.exports.config.credits === OWNER_CREDIT;
@@ -20,7 +20,7 @@ module.exports.config = {
   name: "setpp",
   version: "1.3.0",
   hasPermssion: 2,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "ছবিতে রিপ্লাই দিয়ে বটের প্রোফাইল পিকচার সেট করুন",
   commandCategory: "Admin",
   usages: "setpp (ছবিতে রিপ্লাই দিন)",
@@ -84,7 +84,7 @@ module.exports.onStart = async function ({ api, event }) {
 সফলভাবে সেট হয়েছে!
 
 ━━━━━━━━━━━━━━━━━━
-👑 0xMr_King x ┃ Tanin Islam` },
+👑 0x_mrking_tanin-islam` },
         threadID
       );
     });

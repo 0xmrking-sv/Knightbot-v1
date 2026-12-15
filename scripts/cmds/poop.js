@@ -9,7 +9,7 @@ module.exports = {
     name: "poop",
     aliases: ["dogpoop", "hugu"],
     version: "1.3.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     category: "troll",
@@ -87,7 +87,7 @@ module.exports = {
           await usersData.set(senderID, { money: currentBalance - cost });
         }
 
-        const successBody = `ঐ দেখ তোর গু-এর দলা! 😂💩\n\nMade by 0xMr_King x ┃ Tanin Islam`;
+        const successBody = `ঐ দেখ তোর গু-এর দলা! 😂💩\n\nMade by 0x_mrking_tanin-islam`;
 
         api.sendMessage(
           {

@@ -7,7 +7,7 @@ module.exports = {
 config: {
 name: "msg",
 version: "5.0",
-author: "0xMr_King x ┃ Tanin Islam",
+author: "0x_mrking_tanin-islam",
 role: 0,
 category: "support system"
 },

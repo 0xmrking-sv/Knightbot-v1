@@ -5,7 +5,7 @@ module.exports = {
     name: "buzz",
     version: "3.2.0",
     role: 2,
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     description: "১০০+ আকাশ ভাই স্টাইল ক্যাপশন পাঠায়",
     category: "fun",
     usages: "{pn} @mention",

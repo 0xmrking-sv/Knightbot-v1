@@ -1,1 +1,70 @@
-enter you fb state 
+[
+  {
+    "key": "datr",
+    "value": "CB8Xa-__waZsBFc5emnvZyA0",
+    "domain": "facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2026-12-14T23:47:35.182Z",
+    "lastAccessed": "2026-12-15T01:57:38.231Z"
+  },
+  {
+    "key": "sb",
+    "value": "CB8XaztLUyx195LW8ExfkiGq",
+    "domain": "facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2026-12-14T23:47:35.185Z",
+    "lastAccessed": "2026-12-15T01:57:38.231Z"
+  },
+  {
+    "key": "c_user",
+    "value": "61597620599158",
+    "domain": "facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2026-12-14T23:47:35.186Z",
+    "lastAccessed": "2026-12-15T01:57:38.231Z"
+  },
+  {
+    "key": "xs",
+    "value": "20%3Aj18rGQ0Uq_UkBw%3A2%3A1797285862%3A-1%3A-1",
+    "domain": "facebook.com",
+    "path": "/",
+    "hostOnly": false,
+    "creation": "2026-12-14T23:47:35.187Z",
+    "lastAccessed": "2026-12-15T01:57:38.231Z"
+  },
+  {
+    "key": "fr",
+    "value": "0wBkimdWZOxHOOFKB.AWdgMTKNEK_8q3ujJ_BEyyHT1jKutaoN8LaIQU8XRDg9sz9SiZ4.BrFx8I..AAA.0.0.BrIIAZ.AWdxLLYwJANV3h5lufvAUuBAIVA",
+    "expires": "2027-03-14T23:47:37.000Z",
+    "maxAge": 7776000,
+    "domain": "facebook.com",
+    "path": "/",
+    "secure": true,
+    "httpOnly": true,
+    "extensions": [
+      "SameSite=None"
+    ],
+    "hostOnly": false,
+    "creation": "2026-12-14T23:47:35.189Z",
+    "lastAccessed": "2026-12-15T01:57:38.231Z"
+  },
+  {
+    "key": "fr",
+    "value": "0wBkimdWZOxHOOFKB.AWdgMTKNEK_8q3ujJ_BEyyHT1jKutaoN8LaIQU8XRDg9sz9SiZ4.BrFx8I..AAA.0.0.BrIIAZ.AWdxLLYwJANV3h5lufvAUuBAIVA",
+    "expires": "2027-03-14T23:47:37.000Z",
+    "maxAge": 7776000,
+    "domain": "messenger.com",
+    "path": "/",
+    "secure": true,
+    "httpOnly": true,
+    "extensions": [
+      "SameSite=None"
+    ],
+    "hostOnly": false,
+    "creation": "2026-12-14T23:47:36.150Z",
+    "lastAccessed": "2026-12-15T01:57:38.233Z"
+  }
+]

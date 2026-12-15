@@ -7,7 +7,7 @@ module.exports = {
     name: "animesearch",
     aliases: ["anisar", "anisearch-base", "animeedit"],
     version: "1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     description: "Search an anime edits video",
     category: "anime",
     role: 0,

@@ -107,7 +107,7 @@ module.exports = {
   config: {
     name: "ephoto",
     version: "1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Create stylish Ephoto text effect or view template list",

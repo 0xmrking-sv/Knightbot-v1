@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "BF & GF love banner with both users mentioned and random caption",
     longDescription: "BF & GF love banner with both users mentioned and random caption",
     guide: "{pn} [@mention | reply]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "bf",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "BF & GF love banner with both users mentioned and random caption",
   commandCategory: "banner",
   usePrefix: true,
@@ -35,7 +35,7 @@ const REF_H = 941;
 const LEFT = { x: 493, y: 322, rx: 192, ry: 182 };
 const RIGHT = { x: 1182, y: 322, rx: 188, ry: 180 };
 
-const CREDIT = "0xMr_King x ┃ Tanin Islam";
+const CREDIT = "0x_mrking_tanin-islam";
 // ================================
 
 // ====== Captions ======

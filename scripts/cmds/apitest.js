@@ -4,7 +4,7 @@ const path = require("path");
 const { execFile } = require("child_process");
 const { Readable } = require("stream");
 
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 const TEST_TIMEOUT = 12000;
 const CHUNK_SIZE = 4200;
 // These two execute arbitrary code / shell commands. They get config + syntax

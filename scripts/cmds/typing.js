@@ -38,7 +38,7 @@ module.exports = {
 		name: "typing",
 		aliases: ["typingindicator", "typingstatus"],
 		version: "1.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 3,
 		role: 3,
 		category: "owner",

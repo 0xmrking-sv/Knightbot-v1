@@ -6,7 +6,7 @@ const path = require("path");
 module.exports = {
   config: {
     name: "pain",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     category: "love",
   },
 

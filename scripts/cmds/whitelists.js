@@ -7,7 +7,7 @@ module.exports = {
 		name: "whitelists",
 		aliases: ["whitelist"],
 		version: "4.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 2,
 		role: 4, // Strictly Bot Dev (Role 4)
 		description: {

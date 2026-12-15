@@ -7,7 +7,7 @@ module.exports = {
   config: {
     name: "gf",
     aliases: ["bf-base", "love-base", "crush-base"],
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     version: "0.0.7",
     role: 0,
     category: "fun",

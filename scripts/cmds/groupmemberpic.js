@@ -190,7 +190,7 @@ module.exports = {
 		name: "groupmemberpic",
 		aliases: ["gmpic", "grouppic"],
 		version: "1.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 15,
 		role: 0,
 		category: "Group",

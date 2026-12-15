@@ -1,4 +1,4 @@
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 
 function commandExists(name) {
 	return !!(global.GoatBot && global.GoatBot.commands && global.GoatBot.commands.has(name));

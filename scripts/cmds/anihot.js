@@ -4,7 +4,7 @@ module.exports = {
 	config: {
 		name: "anihot",
 		version: "0.0.7",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 2,
 		description: {

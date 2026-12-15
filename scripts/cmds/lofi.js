@@ -6,7 +6,7 @@ module.exports.config = {
     name: "lofi",
     aliases: ["lofisong", "🎶", "🎵"],
     version: "2.1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "media",
     guide: { en: "Use {p}lofi, {p}lofi sync, or comment '🎶' / '🎵' to get a random lofi video (VIP Only)." }

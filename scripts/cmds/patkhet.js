@@ -8,7 +8,7 @@ module.exports = {
     name: "patkhet",
     aliases: ["patkhete"],
     version: "1.0.5",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     cooldown: 5,
     shortDescription: "Patkhet doge image overlay with user profile pic on left side",

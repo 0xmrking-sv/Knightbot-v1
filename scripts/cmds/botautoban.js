@@ -9,12 +9,12 @@ module.exports.config = {
     shortDescription: "অন্যান্য বট শনাক্ত করে স্বয়ংক্রিয়ভাবে ব্যান করে (অ্যাডমিন সুরক্ষা সহ)",
     longDescription: "অন্যান্য বট শনাক্ত করে স্বয়ংক্রিয়ভাবে ব্যান করে (অ্যাডমিন সুরক্ষা সহ)",
     guide: "{pn} ",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
     name: "botautoban",
     version: "3.7.0",
     hasPermssion: 0,
-    credits: "0xMr_King x ┃ Tanin Islam",
+    credits: "0x_mrking_tanin-islam",
     description: "অন্যান্য বট শনাক্ত করে স্বয়ংক্রিয়ভাবে ব্যান করে (অ্যাডমিন সুরক্ষা সহ)",
     commandCategory: "system",
     usages: "",
@@ -483,7 +483,7 @@ module.exports.handleEvent = async ({ event, api, Users, Threads }) => {
 
     // ================== Short Ban Notice (English + Credit) ==================
     const banNotice = {
-        body: `🚫 Bot Detected!\n${userName}\nMade by 0xMr_King x ┃ Tanin Islam`,
+        body: `🚫 Bot Detected!\n${userName}\nMade by 0x_mrking_tanin-islam`,
         mentions: [
             {
                 tag: userName,
@@ -537,7 +537,7 @@ module.exports.onStart = async ({ event, api }) => {
 📊 Total Keywords: ${botKeywords.length}
 🛡️ Protected Admins: ${adminList.length}
 
-Made by 0xMr_King x ┃ Tanin Islam` },
+Made by 0x_mrking_tanin-islam` },
         event.threadID
     );
 };

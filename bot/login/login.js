@@ -1,5 +1,5 @@
 // set bash title
-process.stdout.write("\x1b]2;ALIYA OFFICIAL V4 - Made by 0xMr_King\x1b\x5c");
+process.stdout.write("\x1b]2;ALIYA OFFICIAL V4 - Made by 0x_mrking_tanin-islam\x1b\x5c");
 const defaultRequire = require;
 
 function decode(text) {
@@ -113,7 +113,7 @@ if (subTitle.length > maxWidth) {
 else {
 	subTitleArray.push(subTitle);
 }
-const author = ("Created by 0xMr_King x Tanin Islam ♡");
+const author = ("Created by 0x_mrking_tanin-islam ♡");
 const srcUrl = ("Source code: https://github.com/mrking-svg/Aliya-Bot");
 const fakeRelease = ("ALL VERSIONS NOT RELEASED HERE ARE FAKE");
 for (const t of subTitleArray) {
@@ -952,7 +952,7 @@ async function startBot(loginWithEmail) {
 			log.master("LOAD TIME", `${convertTime(Date.now() - global.GoatBot.startTime)}`);
 			logColor("#f5ab00", createLine("COPYRIGHT"));
 			// —————————————————— COPYRIGHT INFO —————————————————— //
-			console.log(`\x1b[1m\x1b[33m${("ALIYA OFFICIAL:")}\x1b[0m\x1b[1m\x1b[33mProject Aliya Bot created by 0xMr_King x Tanin Islam. Please do not sell this source code or claim it as your own. Thank you!\x1b[0m`);
+			console.log(`\x1b[1m\x1b[33m${("ALIYA OFFICIAL:")}\x1b[0m\x1b[1m\x1b[33mProject Aliya Bot created by 0x_mrking_tanin-islam. Please do not sell this source code or claim it as your own. Thank you!\x1b[0m`);
 			logColor("#f5ab00", character);
 			global.GoatBot.config.adminBot = adminBot;
 			writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
@@ -1184,7 +1184,7 @@ async function startBot(loginWithEmail) {
 				const express = require('express');
 				const app = express();
 				const server = http.createServer(app);
-				const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aliya Official</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d131f;color:#e2e8f0;font-family:Segoe UI,Arial,sans-serif;text-align:center}h1{color:#f472b6;font-size:42px;margin:0 0 8px}p{color:#94a3b8;margin:4px 0}a{color:#22d3ee}</style></head><body><div><h1>Aliya Official</h1><p>Bot is running.</p><p><a href="/uptime">/uptime</a></p><p>Made by 0xMr_King x Tanin Islam</p></div></body></html>`;
+				const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aliya Official</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d131f;color:#e2e8f0;font-family:Segoe UI,Arial,sans-serif;text-align:center}h1{color:#f472b6;font-size:42px;margin:0 0 8px}p{color:#94a3b8;margin:4px 0}a{color:#22d3ee}</style></head><body><div><h1>Aliya Official</h1><p>Bot is running.</p><p><a href="/uptime">/uptime</a></p><p>Made by 0x_mrking_tanin-islam</p></div></body></html>`;
 				const PORT = global.GoatBot.config.dashBoard?.port || (!isNaN(global.GoatBot.config.serverUptime.port) && global.GoatBot.config.serverUptime.port) || 3001;
 				app.get('/', (req, res) => res.send(html));
 				app.get('/uptime', global.responseUptimeCurrent);

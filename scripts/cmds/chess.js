@@ -5,7 +5,7 @@ module.exports = {
     name: "chess",
     aliases: ["puzz", "puzzles"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "games",
     shortDescription: "Get Chess.com player profile, stats or daily puzzle",

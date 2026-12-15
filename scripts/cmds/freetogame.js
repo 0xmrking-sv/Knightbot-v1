@@ -5,7 +5,7 @@ module.exports = {
     name: "freetogame",
     aliases: ["freegame", "ftg"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "games",
     shortDescription: "Get random free-to-play game or filter by category",

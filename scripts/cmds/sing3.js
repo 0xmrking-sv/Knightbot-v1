@@ -315,7 +315,7 @@ module.exports = {
     name: "sing3",
     aliases: ["s3", "ytmp3"],
     version: "2.2.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: { en: "Search YouTube and send the first result as audio" },

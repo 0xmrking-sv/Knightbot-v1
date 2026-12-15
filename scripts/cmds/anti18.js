@@ -63,7 +63,7 @@ module.exports = {
  config: {
   name: "anti18",
   version: "2.0",
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   role: 1,
   description: {
    en: "Auto-detects 18+ words and sends a warning image (toggleable)"

@@ -1,4 +1,4 @@
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 
 const cache = new Map();
 const MAX_CACHE = 500;

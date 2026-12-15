@@ -8,7 +8,7 @@ const { exec, execSync } = require("child_process");
 let axios;
 try { axios = require("axios"); } catch (_) { axios = null; }
 
-const AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const AUTHOR = "0x_mrking_tanin-islam";
 const MAX_LENGTH = 3800;
 const TIMEOUT_MS = 60000;
 

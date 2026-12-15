@@ -30,7 +30,7 @@ module.exports.config = {
     name: "pookievid",
     aliases: ["pookie", "pookie-vid"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "media",
     guide: { en: "Use {p}pookievid, {p}pookievid sync to count files, or comment '🎀' to get a random video." }

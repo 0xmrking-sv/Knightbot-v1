@@ -7,7 +7,7 @@ module.exports = {
   config: {
     name: "goru",
     version: "2.3",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     usePrefix: true,

@@ -5,7 +5,7 @@ module.exports = {
   config: {
     name: "drive",
     version: "0.0.2",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 2,
     description: "Upload videos to Google Drive easily!",

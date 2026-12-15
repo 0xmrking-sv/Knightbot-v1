@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bot1-aliya
+    name: Aliya-bot2
     runtime: node
     # free plan: supervisor self-ping (ALIYA_SELF_PING below) keeps it awake;
     # for guaranteed 24/7 without spin-down delays use plan: starter

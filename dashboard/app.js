@@ -139,6 +139,7 @@ async function startDashboard(api) {
         app.use("/css", express.static(`${__dirname}/css`));
         app.use("/js", express.static(`${__dirname}/js`));
         app.use("/images", express.static(`${__dirname}/images`));
+        app.use("/media", express.static(`${__dirname}/media`));
 
         require("./passport-config.js")(Passport, dashBoardData, bcrypt);
         app.use(Passport.initialize());
@@ -220,8 +221,32 @@ async function startDashboard(api) {
         const verifyFbidRoute = require("./routes/verifyfbid.js")(paramsForRoutes);
         const apiRouter = require("./routes/api.js")(paramsForRoutes);
 
-        app.get(["/", "/home"], (req, res) => {
-                res.render("home");
+        async function gatherHomeStats() {
+                let totalThread = 0;
+                let totalUser = 0;
+                try {
+                        totalThread = (await global.db.threadsData.getAll()).length;
+                } catch (_) {}
+                try {
+                        totalUser = (await global.db.usersData.getAll()).length;
+                } catch (_) {}
+                return {
+                        online: Boolean(global.botID),
+                        uptime: Math.floor(process.uptime()),
+                        memoryMB: (process.memoryUsage().rss / 1024 / 1024).toFixed(2),
+                        totalThread,
+                        totalUser,
+                        node: process.version
+                };
+        }
+
+        app.get(["/", "/home"], async (req, res) => {
+                const stats = await gatherHomeStats();
+                res.render("home", stats);
+        });
+
+        app.get("/api/status", async (req, res) => {
+                res.json(await gatherHomeStats());
         });
 
         app.get("/stats", async (req, res) => {
@@ -309,7 +334,7 @@ async function startDashboard(api) {
                         process.exit(2);
                 });
         });
-        app.get("/uptime", global.responseUptimeCurrent);
+        app.get("/uptime", global.responseUptimeCurrent || ((_req, res) => res.json({ status: "ok", uptime: process.uptime() })));
 
         app.get("/changefbstate", isAuthenticated, isVeryfiUserIDFacebook, isAdmin, (req, res) => {
                 res.render("changeFbstate", {

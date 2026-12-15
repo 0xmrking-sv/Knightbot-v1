@@ -5,13 +5,13 @@ module.exports.config = {
     shortDescription: "Converted command",
     longDescription: "Converted command",
     guide: "{pn} ",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     version: "1.0.0",
   
  'name': "random",
  'version': "11.9.7",
  'hasPermission': 0,
- 'credits': "0xMr_King x ┃ Tanin Islam",
+ 'credits': "0x_mrking_tanin-islam",
  'description': "random love story video",
  'commandCategory': "video",
  'usages': "random",
@@ -37,7 +37,7 @@ module.exports.onStart = async function ({ api, event }) {
  
  let sendVideo = function () {
  api.sendMessage({
- 'body': "𝐒𝐏𝐀𝐘𝐒𝐇𝐄𝐀𝐋 𝐑𝐀𝐍𝐃𝐎𝐌 𝐌𝐈𝐗 \nAdded by: [" + videoName + "]\n𝚃𝙾𝚃𝙰𝙻 𝚅𝙸𝙳𝙴𝙾:" + videoCount + "...🎬\n\nMade by 0xMr_King x ┃ Tanin Islam",
+ 'body': "𝐒𝐏𝐀𝐘𝐒𝐇𝐄𝐀𝐋 𝐑𝐀𝐍𝐃𝐎𝐌 𝐌𝐈𝐗 \nAdded by: [" + videoName + "]\n𝚃𝙾𝚃𝙰𝙻 𝚅𝙸𝙳𝙴𝙾:" + videoCount + "...🎬\n\nMade by 0x_mrking_tanin-islam",
  'attachment': fs.createReadStream(tmp)
  }, event.threadID, () => safeUnlink(tmp), event.messageID);
  };

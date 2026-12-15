@@ -7,11 +7,11 @@ module.exports = {
     name: "tiktokdl",
     aliases: ["ttdl", "tiktok-base"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Download TikTok video without watermark",
-    longDescription: "Fetches and sends a TikTok video from a provided TikTok link using 0xMr_King API.",
+    longDescription: "Fetches and sends a TikTok video from a provided TikTok link using 0x_mrking_tanin-islam API.",
     category: "media",
     guide: "{pn} [tiktok_url]"
   },
@@ -55,7 +55,7 @@ module.exports = {
 
       const infoCard =
         `╭─────────────────────────────────⬣\n` +
-        `│ Made by 0xMr_King x ┃ Tanin Islam\n` +
+        `│ Made by 0x_mrking_tanin-islam\n` +
         `╰─────────────────────────────────⬣`;
 
       return message.reply(

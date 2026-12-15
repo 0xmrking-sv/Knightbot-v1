@@ -16,7 +16,7 @@ module.exports = {
 	config: {
 		name: "cry",
 		version: "1.1",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 3,
 		role: 0,
 		shortDescription: "Cry meme with someone's avatar",

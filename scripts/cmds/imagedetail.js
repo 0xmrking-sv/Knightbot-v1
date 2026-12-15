@@ -7,7 +7,7 @@ module.exports.config = {
   name: "imagedetail",
   aliases: ["imgdetail"],
   version: "1.0",
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   countDown: 5,
   role: 0,
   description: "Show detailed metadata of an image",

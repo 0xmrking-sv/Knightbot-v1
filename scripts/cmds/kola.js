@@ -4,7 +4,7 @@ const path = require("path");
 const { createCanvas, loadImage } = require("canvas");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "kola", version: "2.0", author: "0xMr_King x ┃ Tanin Islam", countDown: 5, role: 0, category: "Tag Fun", guide: { en: "kola @mention or reply" } },
+  config: { name: "kola", version: "2.0", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, category: "Tag Fun", guide: { en: "kola @mention or reply" } },
   onStart: async function ({ api, event, message }) {
     const { threadID, messageID, mentions, messageReply } = event;
     let targetID = Object.keys(mentions)[0] || messageReply?.senderID || event.senderID;

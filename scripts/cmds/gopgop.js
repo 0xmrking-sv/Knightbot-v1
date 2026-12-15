@@ -11,7 +11,7 @@ module.exports = {
     name: "gopgop",
     aliases: ["gop", "gok"],
     version: "4.0.2",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 2,
     category: "Tag Fun",

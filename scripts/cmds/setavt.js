@@ -5,7 +5,7 @@ module.exports = {
 		name: "setavt",
 		aliases: ["changeavt", "setavatar"],
 		version: "1.3",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 2,
 		description: {

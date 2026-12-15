@@ -7,7 +7,7 @@ module.exports = {
     config: {
         name: "propose",
         version: "3.0",
-        author: "0xMr_King x ┃ Tanin Islam",
+        author: "0x_mrking_tanin-islam",
         countDown: 10,
         role: 0,
         description: "Propose someone with gender-based images",

@@ -9,7 +9,7 @@ module.exports.config = {
 	name: "config",
 	version: "1.0.0",
 	hasPermssion: 2,
-	credits: "0xMr_King x ┃ Tanin Islam",
+	credits: "0x_mrking_tanin-islam",
 	description: "config bot!",
 	commandCategory: "admin",
 	cooldowns: 5

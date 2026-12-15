@@ -17,12 +17,12 @@ module.exports.config = {
     shortDescription: "Auto Birthday (10AM countdown + 11:59PM main + persistent)",
     longDescription: "Auto Birthday (10AM countdown + 11:59PM main + persistent)",
     guide: "{pn} ",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "autobirthday",
   version: "6.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "Auto Birthday (10AM countdown + 11:59PM main + persistent)",
   commandCategory: "system",
   cooldowns: 5

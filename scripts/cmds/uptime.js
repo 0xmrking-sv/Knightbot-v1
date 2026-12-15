@@ -10,7 +10,7 @@ module.exports = {
     name: "uptime",
     aliases: ["upt"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 2,
     role: 0,
     shortDescription: "Check bot uptime status card",
@@ -103,7 +103,7 @@ module.exports = {
       // Owner & Maintainer Info
       ctx.fillStyle = "#E0E0E0";
       ctx.font = "bold 26px Arial";
-      ctx.fillText(`👑 Developer : 0xMr_King x ┃ Tanin Islam`, 80, 390);
+      ctx.fillText(`👑 Developer : 0x_mrking_tanin-islam`, 80, 390);
 
       // Save canvas buffer
       const buffer = canvas.toBuffer("image/png");
@@ -116,7 +116,7 @@ module.exports = {
 ᥫ᭡ Group : ${groupName}
 ᥫ᭡ Uptime : ${upTimeStr}
 ᥫ᭡ Ping : ${ping}ms
-ᥫ᭡ Maintainer : 0xMr_King x ┃ Tanin Islam ☠️✌🏼`;
+ᥫ᭡ Maintainer : 0x_mrking_tanin-islam ☠️✌🏼`;
 
       await message.reply({
         body: captionText,

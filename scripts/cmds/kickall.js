@@ -2,7 +2,7 @@ module.exports = {
   config: {
     name: "kickall",
     version: "1.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 2,
     shortDescription: {
       en: "Kick everyone from the group"

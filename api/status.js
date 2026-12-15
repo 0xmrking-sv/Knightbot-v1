@@ -7,7 +7,7 @@ module.exports = function handler(req, res) {
     status: "online",
     engine: "Aliya.js",
     mode: "vercel-status",
-    credit: "Made by 0xMr_King x ┃ Tanin Islam",
+    credit: "Made by 0x_mrking_tanin-islam",
     note: "Bot process runs on Render/Railway/VPS, not on serverless."
   }));
 };

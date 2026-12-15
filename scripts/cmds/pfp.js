@@ -5,7 +5,7 @@ module.exports = {
     name: "pfp",
     aliases: ["profile", "profile-base", "pp-base", "profilepic"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     description: {
       en: "Get user name, profile picture and cover photo"

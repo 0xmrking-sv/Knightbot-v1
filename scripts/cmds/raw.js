@@ -7,7 +7,7 @@ module.exports = {
     name: "raw",
     version: "2.4",
     role: 0,
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     description: "Generate a unique RAW text link publicly with random number IDs",
     category: "convert",
     guide: { 
@@ -62,7 +62,7 @@ module.exports = {
 
       const fileId = response.data.fileId;
       const rawLink = `${baseUrl}/raw/${fileId}`;
-      const signature = `╭─────────────────────────────────⬣\n│ Made by 0xMr_King x ┃ Tanin Islam\n╰─────────────────────────────────⬣`;
+      const signature = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
 
       const rawMsg = `✅ HERE IS YOUR RAW LINK 🌸\n\n📌 𝐅𝐢𝐥𝐞: ${fileName}\n🔗 ${rawLink}\n\n${signature}`;
       return api.sendMessage(rawMsg, event.threadID, event.messageID);

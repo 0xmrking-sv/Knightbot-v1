@@ -269,7 +269,7 @@ module.exports = {
     name: "fakechat",
     aliases: ["fc", "fchat", "facechat", "fakemsg"],
     version: "3.0.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Realistic fake Messenger chat with group theme",

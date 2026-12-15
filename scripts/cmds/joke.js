@@ -6,7 +6,7 @@ module.exports = {
 		name: "joke",
 		aliases: ["jokes", "dadjoke", "funny"],
 		version: "1.1.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 3,
 		role: 0,
 		category: "fun",

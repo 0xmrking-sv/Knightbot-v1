@@ -4,7 +4,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { createCanvas, loadImage } = require("canvas");
 
-const CREDIT = "0xMr_King x ┃ Tanin Islam";
+const CREDIT = "0x_mrking_tanin-islam";
 
 // ক্রেডিটের SHA-256 হ্যাশ (ক্রেডিট বদলালে এটা মিলবে না)
 const CREDIT_HASH = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
@@ -49,7 +49,7 @@ module.exports.config = {
     shortDescription: "রিপ্লাই করা ইউজারের নামে সাসপেন্ড ছবি বানায়",
     longDescription: "রিপ্লাই করা ইউজারের নামে সাসপেন্ড ছবি বানায়",
     guide: "{pn} কারো মেসেজে রিপ্লাই করে: {pn}",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "suspend",
   aliases: ["sus"],

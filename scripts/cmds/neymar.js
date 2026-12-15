@@ -6,7 +6,7 @@ module.exports = {
  config: {
  name: "neymar",
  version: "2.1",
- author: "0xMr_King x ┃ Tanin Islam",
+ author: "0x_mrking_tanin-islam",
  countDown: 5,
  role: 0,
  shortDescription: "Random Neymar Video",

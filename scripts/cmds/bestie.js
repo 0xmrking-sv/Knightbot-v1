@@ -8,7 +8,7 @@ module.exports = {
     name: "bestie",
     aliases: ["friend", "buddy"],
     version: "7.3.8",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Bestie edit with template",

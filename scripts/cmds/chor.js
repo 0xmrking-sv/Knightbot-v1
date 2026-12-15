@@ -4,7 +4,7 @@ const { createCanvas, loadImage } = require("canvas");
 const { tempFile, safeUnlink } = require("../../func/temp-file");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "chor", version: "2.0", author: "0xMr_King x ┃ Tanin Islam", countDown: 5, role: 0, category: "Picture", guide: { en: "{pn}" } },
+  config: { name: "chor", version: "2.0", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, category: "Picture", guide: { en: "{pn}" } },
   onStart: async function ({ event, api }) {
     const id = Object.keys(event.mentions)[0] || event.senderID;
     const config = (await axios.get(`${API_BASE}/api/images/chor`)).data;

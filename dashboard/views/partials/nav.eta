@@ -21,6 +21,7 @@
         <div class="d-flex align-items-center">
           <img src="/images/aliya-logo.svg" height="40px" width="40px" class="d-inline-block align-top rounded" alt="Aliya Official V4">
           <span class="h4 mb-0 text-uppercase d-sm-block ms-2 aliya-brand">Aliya&nbsp;V4</span>
+          <span class="d-none d-sm-inline ms-1 small text-muted" style="font-size:.65rem;">by 0x_mrking_tanin-islam</span>
         </div>
       </a>
     </div>

@@ -5,11 +5,11 @@ const { ownerID: getOwnerID } = require("../../func/bot-uids");
 
 // Owner details are kept in sync with scripts/cmds/owner.js.
 const OWNER = {
-    name: "0xMr_King x ┃ Tanin Islam",
+    name: "0x_mrking_tanin-islam",
     role: "Admin / Owner",
     bio: "Single ⚡",
     messenger: "https://m.me/0xmrking",
-    mlbbIgn: "0xMr_King",
+    mlbbIgn: "0x_mrking_tanin-islam",
     mlbbId: "2251640751 (19633)",
     gc: "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t",
     // Birthday: 01-03-2003 (1 March). Month is 0-based in Date().
@@ -25,12 +25,12 @@ module.exports.config = {
     shortDescription: "See owner's birthday countdown",
     longDescription: "See owner's birthday countdown and details",
     guide: "{pn}",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     name: "bday",
     aliases: ["birthday", "bd"],
     version: "1.1.0",
     hasPermssion: 0,
-    credits: "0xMr_King x ┃ Tanin Islam",
+    credits: "0x_mrking_tanin-islam",
     description: "See owner's birthday",
     usePrefix: false,
     commandCategory: "bday",

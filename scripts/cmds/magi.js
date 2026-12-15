@@ -11,7 +11,7 @@ module.exports = {
     name: "magi",
     aliases: ["maggi", "mg"],
     version: "4.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     category: "Tag Fun",

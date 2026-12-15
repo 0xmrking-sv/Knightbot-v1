@@ -620,7 +620,7 @@ module.exports = {
 		name: "sing",
 		aliases: ["playaudio", "song-base", "audio-base"],
 		version: "3.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 8,
 		role: 0,
 		shortDescription: { en: "Search songs, pick a number, get the MP3" },

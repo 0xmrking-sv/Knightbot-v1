@@ -15,7 +15,7 @@ module.exports = {
     name: "youtube",
     aliases: ["ytb-base"],
     version: "0.0.9",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     description: { en: "Search and download YouTube video/audio" },

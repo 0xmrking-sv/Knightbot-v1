@@ -40,6 +40,7 @@
     "gcimg.js",
     "animate.js",
     "fingering.js",
-    "uff.js"
+    "uff.js",
+    "autosticker.js"
   ]
 }

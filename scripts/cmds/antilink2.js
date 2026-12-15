@@ -7,7 +7,7 @@
 const fs = require("fs-extra");
 const path = require("path");
 
-const CREDIT = "0xMr_King x ┃ Tanin Islam";
+const CREDIT = "0x_mrking_tanin-islam";
 
 module.exports.config = {
     role: 1,
@@ -16,7 +16,7 @@ module.exports.config = {
     shortDescription: "Delete links & bad words from normal users",
     longDescription: "Delete links & bad words from normal users",
     guide: "{pn} antilink2 add|del|list",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "antilink2",
   version: "2.0.0",

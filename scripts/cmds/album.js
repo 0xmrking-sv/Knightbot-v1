@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const BASE_URL = "https://aliya-album.vercel.app";
-const REQUIRED_AUTHOR = "0xMr_King x ┃ Tanin Islam";
+const REQUIRED_AUTHOR = "0x_mrking_tanin-islam";
 // The album API validates this fixed key; display credit stays REQUIRED_AUTHOR.
 const API_AUTHOR = "Mr.king";
 
@@ -11,7 +11,7 @@ module.exports = {
   config: {
     name: "album",
     version: "4.5.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: {

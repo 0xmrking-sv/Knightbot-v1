@@ -5,11 +5,11 @@ module.exports.config = {
     shortDescription: "[Ban/Unban/Del/Out] Manage all group threads",
     longDescription: "[Ban/Unban/Del/Out] Manage all group threads",
     guide: "{pn} [page/all]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
  name: "listbox",
  version: '2.0.1',
- credits: "0xMr_King x ┃ Tanin Islam",
+ credits: "0x_mrking_tanin-islam",
  hasPermssion: 2,
  description: '[Ban/Unban/Del/Out] Manage all group threads',
  commandCategory: 'Admin',

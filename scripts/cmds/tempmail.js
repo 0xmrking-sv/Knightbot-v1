@@ -6,7 +6,7 @@ module.exports.config = {
   version: "4.0",
   role: 0,
   countdown: 5,
-  author: "0xMr_King x ┃ Tanin Islam",
+  author: "0x_mrking_tanin-islam",
   usePrefix: true,
   description: "Token-free tempmail inbox & OTP viewer",
   category: "media",

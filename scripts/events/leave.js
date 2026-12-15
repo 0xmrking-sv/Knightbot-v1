@@ -2,7 +2,7 @@ module.exports = {
 	config: {
 		name: "leave",
 		version: "1.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		category: "events"
 	},
 
@@ -12,7 +12,7 @@ module.exports = {
 				"👋 %1 left the group.\n\n" +
 				"📌 Group: %2\n" +
 				"🕒 Time: %3\n\n" +
-				"Made by 0xMr_King x ┃ Tanin Islam"
+				"Made by 0x_mrking_tanin-islam"
 		}
 	},
 

@@ -9,12 +9,12 @@ module.exports.config = {
     shortDescription: "Generate a crush banner image using sender and target Facebook UID via Avatar Canvas API",
     longDescription: "Generate a crush banner image using sender and target Facebook UID via Avatar Canvas API",
     guide: "{pn} [@mention | reply]",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
   
   name: "crush1",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0xMr_King x ┃ Tanin Islam",
+  credits: "0x_mrking_tanin-islam",
   description: "Generate a crush banner image using sender and target Facebook UID via Avatar Canvas API",
   commandCategory: "banner",
   usePrefix: true,
@@ -125,7 +125,7 @@ module.exports.onStart = async function ({ event, api }) {
 
   } catch {
     return api.sendMessage(
-      { body: "API Error — Made by 0xMr_King x ┃ Tanin Islam" },
+      { body: "API Error — Made by 0x_mrking_tanin-islam" },
       threadID,
       messageID
     );

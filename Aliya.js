@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * ALIYA OFFICIAL V4 - MASTER PRIMARY ENGINE
- * Maintained by 0xMr_King x ┃ Tanin Islam | Single-Account Session & Self-Healing Architecture
+ * Maintained by 0x_mrking_tanin-islam | Single-Account Session & Self-Healing Architecture
  *
  * Exit codes (read by index.js):
  *   2 = planned restart (memory guard / scheduled / listener unstable)
@@ -320,6 +320,10 @@ global.client.handleReply.push = function (...items) {
 
 const utils = require("./utils.js");
 global.utils = utils;
+// Every graph avatar request in the process goes through one small queue
+// (2 in flight, retries, then the pfp stalk API): multi-avatar posters stop
+// losing random profile pictures. Best effort - never blocks startup.
+try { require("./profileMedia.js").installAvatarFetcher(); } catch (_e) { /* best effort */ }
 global.textEngine = require("./textEngine.js");
 // Canvas safety layer: registers bundled fonts and makes every card draw plain,
 // readable text instead of missing-glyph boxes for emoji / fancy Unicode names.

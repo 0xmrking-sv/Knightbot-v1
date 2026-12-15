@@ -15,6 +15,45 @@ var allowedProperties = {
 };
 
 module.exports = function (defaultFuncs, api, ctx) {
+  var fs = require("fs");
+
+  // FB returns the uploaded file metadata as an array in most responses, but
+  // an object keyed by id is also seen in the wild (and an empty list when the
+  // upload is rejected). The old code took metadata[0] blindly, so an object
+  // shape or an empty list crashed later with
+  // "TypeError: Cannot convert undefined or null to object" in
+  // Object.keys(file) - every canvas/image command died there.
+  function firstMetadata(resData) {
+    var meta = resData && resData.payload && resData.payload.metadata;
+    if (Array.isArray(meta)) return meta[0];
+    if (meta && typeof meta === "object") return Object.values(meta)[0];
+    return undefined;
+  }
+
+  function uploadOne(attachment, opts) {
+    opts = opts || {};
+    var form = { upload_1024: attachment };
+    if (opts.voiceClip) form.voice_clip = "true";
+    // The normal path goes through makeDefaults (av/__req/fb_dtsg query
+    // params). The clean attempt posts straight to utils with no query
+    // params at all, in case the upload endpoint rejects those.
+    var pending = opts.clean
+      ? utils.postFormData("https://upload.facebook.com/ajax/mercury/upload.php", ctx.jar, form, null, ctx.globalOptions, ctx)
+      : defaultFuncs.postFormData("https://upload.facebook.com/ajax/mercury/upload.php", ctx.jar, form, {});
+    return pending
+      .then(utils.parseAndCheckLogin(ctx, defaultFuncs))
+      .then(function (resData) {
+        if (resData && resData.error) throw resData;
+        var meta = firstMetadata(resData);
+        if (!meta) {
+          var shape = "";
+          try { shape = JSON.stringify(resData).slice(0, 400); } catch (_e) { shape = String(resData); }
+          utils.warn("uploadAttachment", `No metadata (voiceClip=${!!opts.voiceClip}, cleanUrl=${!!opts.clean}); response: ${shape}`);
+        }
+        return meta;
+      });
+  }
+
   function uploadAttachment(attachments, callback) {
     var uploads = [];
 
@@ -29,29 +68,41 @@ module.exports = function (defaultFuncs, api, ctx) {
         };
       }
 
-      var form = {
-        upload_1024: attachments[i],
-        voice_clip: "true"
+      var source = attachments[i];
+      // A file stream can be re-opened for the retry; any other stream is
+      // consumed by the first attempt.
+      var reopen = function () {
+        if (source && source.path) {
+          try { source.destroy(); } catch (_e) { /* already closed */ }
+          return fs.createReadStream(source.path);
+        }
+        return null;
       };
 
       uploads.push(
-        defaultFuncs
-          .postFormData(
-            "https://upload.facebook.com/ajax/mercury/upload.php",
-            ctx.jar,
-            form,
-            {}
-          )
-          .then(utils.parseAndCheckLogin(ctx, defaultFuncs))
-          .then(function (resData) {
-            if (resData.error) {
-              throw resData;
+        (async function () {
+          var attempts = [
+            { voiceClip: true, clean: false },
+            { voiceClip: false, clean: false },
+            { voiceClip: false, clean: true }
+          ];
+          for (var a = 0; a < attempts.length; a++) {
+            var stream = source;
+            if (a > 0) {
+              var fresh = reopen();
+              if (!fresh) break; // non-file stream: only one attempt is possible
+              stream = fresh;
             }
-
-            // We have to return the data unformatted unless we want to change it
-            // back in sendMessage.
-            return resData.payload.metadata[0];
-          })
+            try {
+              var meta = await uploadOne(stream, attempts[a]);
+              if (meta) return meta;
+            }
+            catch (err) {
+              utils.warn("uploadAttachment", `Attempt ${a + 1} failed: ${(err && (err.message || err.error)) || err}`);
+            }
+          }
+          throw new Error("Facebook returned no metadata for the attachment upload (the file was rejected or this session is not allowed to upload).");
+        })()
       );
     }
 
@@ -264,9 +315,15 @@ module.exports = function (defaultFuncs, api, ctx) {
         }
 
         files.forEach(function (file) {
-          var key = Object.keys(file);
-          var type = key[0]; // image_id, file_id, etc
-          form["" + type + "s"].push(file[type]); // push the id
+          if (!file || typeof file !== "object") return;
+          var type = Object.keys(file)[0]; // image_id, file_id, etc
+          if (!type) return;
+          var bucket = form["" + type + "s"];
+          if (!Array.isArray(bucket)) {
+            utils.warn("sendMessage", `Unknown upload metadata key "${type}"; dropping this attachment part.`);
+            return;
+          }
+          bucket.push(file[type]); // push the id
         });
         cb();
       });

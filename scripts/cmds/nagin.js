@@ -3,7 +3,7 @@ const axios = require("axios");
 const { loadImage, createCanvas } = require("canvas");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "nagin", version: "2.0", author: "0xMr_King x ┃ Tanin Islam", countDown: 5, role: 0, category: "Tag Fun", guide: { en: "{pn} @mention" } },
+  config: { name: "nagin", version: "2.0", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, category: "Tag Fun", guide: { en: "{pn} @mention" } },
   onStart: async function ({ event, message }) {
     const mentionID = Object.keys(event.mentions)[0] || event.messageReply?.senderID;
     if (!mentionID) return message.reply({ body: "❌ | Mention someone!" });

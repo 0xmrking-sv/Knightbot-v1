@@ -15,7 +15,7 @@ module.exports = {
   config: {
     name: "crash",
     version: "1.0.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 5,
     role: 0,
     shortDescription: "Crash Game",

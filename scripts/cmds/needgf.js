@@ -28,7 +28,7 @@ module.exports = {
   config: {
     name: "needgf",
     version: "3.0.1",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     countDown: 10,
     role: 0,
     shortDescription: "তোর Gf এর প্রোফাইল পিক দেখায় 😍",

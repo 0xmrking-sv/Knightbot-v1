@@ -5,7 +5,7 @@ module.exports = {
     name: "rickandmorty",
     aliases: ["rickmorty"],
     version: "1.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     category: "anime",
     shortDescription: "Search Rick and Morty characters or get a random one",

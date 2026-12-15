@@ -16,7 +16,7 @@ module.exports.config = {
     name: "casino",
     version: "0.0.1",
     hasPermssion: 0,
-    credits: "0xMr_King x ┃ Tanin Islam",
+    credits: "0x_mrking_tanin-islam",
     description: "Collection of Gambling Games",
     commandCategory: "Games",
     usages: "",

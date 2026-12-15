@@ -15,7 +15,7 @@ module.exports = {
   config: {
     name: "fuck3",
     version: "3.2",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     role: 0,
     countDown: 5,
     shortDescription: "get 2 profile picture and generate NSFW fuck image using canvas",

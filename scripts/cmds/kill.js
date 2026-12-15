@@ -4,7 +4,7 @@ const path = require("path");
 const { createCanvas, loadImage } = require("canvas");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "kill", aliases: ["killed"], version: "2.0", author: "0xMr_King x ┃ Tanin Islam", role: 0, countDown: 5, category: "FUN & SOCIAL", guide: { en: "{pn} @mention | reply | uid" } },
+  config: { name: "kill", aliases: ["killed"], version: "2.0", author: "0x_mrking_tanin-islam", role: 0, countDown: 5, category: "FUN & SOCIAL", guide: { en: "{pn} @mention | reply | uid" } },
   onStart: async function ({ api, event, message, usersData }) {
     api.setMessageReaction("⏳", event.messageID, () => {}, true);
     const senderID = event.senderID;

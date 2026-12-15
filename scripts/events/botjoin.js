@@ -1,4 +1,4 @@
-// Credit : 0xMr_King x ┃ Tanin Islam
+// Credit : 0x_mrking_tanin-islam
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
@@ -47,7 +47,7 @@ module.exports = {
   config: {
     name: "botjoin",
     version: "5.0.0",
-    author: "0xMr_King x ┃ Tanin Islam",
+    author: "0x_mrking_tanin-islam",
     category: "events"
   },
 

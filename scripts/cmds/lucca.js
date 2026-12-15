@@ -65,7 +65,7 @@ module.exports = {
 		name: "lucca",
 		aliases: ["luccacard"],
 		version: "2.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		countDown: 5,
 		role: 0,
 		description: "Police vs Lucca card meme (tag/reply someone)",

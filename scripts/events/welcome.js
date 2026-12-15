@@ -57,7 +57,7 @@ module.exports = {
 	config: {
 		name: "welcome",
 		version: "7.0.0",
-		author: "0xMr_King x ┃ Tanin Islam",
+		author: "0x_mrking_tanin-islam",
 		category: "events"
 	},
 
@@ -70,7 +70,7 @@ module.exports = {
 				"🔗 𝗴𝗿𝗼𝘂𝗽 𝗽𝗿𝗲𝗳𝗶𝘅 : %3\n\n" +
 				"👋 𝖍𝖊𝖑𝖑𝖔 %4, welcome to the family! Enjoy your time here. 🎉\n\n" +
 				"╭───────────────⬣\n" +
-				"│ Made by 0xMr_King x ┃ Tanin Islam\n" +
+				"│ Made by 0x_mrking_tanin-islam\n" +
 				"╰───────────────⬣"
 		}
 	},
