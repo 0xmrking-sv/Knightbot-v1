@@ -202,7 +202,7 @@ module.exports = {
 		ctx.textAlign = "center";
 		ctx.font = "20px Arial";
 		ctx.fillStyle = "rgba(255,255,255,0.82)";
-		ctx.fillText("Messenger group: m.me GC link in owner command", W / 2, panelY + panelH - 30);
+		ctx.fillText("Support GC: m.me/j/Zn54g9nr6FhhDAqC", W / 2, panelY + panelH - 30);
 		ctx.font = "bold 21px Arial";
 		ctx.fillStyle = "#ffd166";
 		ctx.fillText(`© ${new Date().getFullYear()} KNIGHTBOT V1 · 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ`, W / 2, H - 46);
