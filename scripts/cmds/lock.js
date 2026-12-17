@@ -4,8 +4,8 @@ const pageID = "100067158230673"; // তোমার পেজ আইডি
 module.exports = {
   config: {
     name: "lock",
-    version: "3.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 1,
     description: "Lock/unlock group to prevent members from sending messages",

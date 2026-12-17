@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-// Credit : 0x_mrking_tanin-islam
+// Credit : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 // includes/power.js — Bot ON/OFF (Standby) engine
 //
 //  • bot off → bot goes on standby: no replies, commands, events or auto messages
@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const CREDIT = "0x_mrking_tanin-islam";
+const CREDIT = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const CREDIT_HASH = "8f74924e81a157abaf089d90717e48a4949617a7379d20a2df567cb0ab0dad81";
 const sha = s => crypto.createHash("sha256").update(String(s == null ? "" : s).normalize("NFC")).digest("hex");
 

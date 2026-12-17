@@ -6,8 +6,8 @@ const { tempFile, safeUnlink } = require("../../func/temp-file");
 module.exports = {
   config: {
     name: "wish",
-    version: "2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     shortDescription: "Beautiful happy birthday wish",
     longDescription: "Generate a premium style birthday wish card with avatar",

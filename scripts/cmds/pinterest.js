@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "pinterest",
     aliases: ["pin-base", "pint"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 2,
     role: 0,
     description: "Search Pinterest and get image results",

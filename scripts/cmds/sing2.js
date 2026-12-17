@@ -185,7 +185,7 @@ async function sendSong({ message, api, event, song, query }) {
 			`💿 𝐀𝐥𝐛𝐮𝐦: ${song.album || "Unknown"}\n` +
 			(year ? `📅 𝐘𝐞𝐚𝐫: ${year}\n` : "") +
 			`🎚 𝐐𝐮𝐚𝐥𝐢𝐭𝐲: ${stream.quality || "high"} (${stream.bit_rate || "?"}kbps)\n\n` +
-			`╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
+			`╭─────────────────────────────────⬣\n│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n╰─────────────────────────────────⬣`;
 
 		const file = filePath;
 		return message.reply({
@@ -206,8 +206,8 @@ module.exports = {
 	config: {
 		name: "sing2",
 		aliases: ["gaana", "gsing"],
-		version: "2.2.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 15,
 		role: 0,
 		shortDescription: "Search Gaana songs and pick one from a list",
@@ -221,7 +221,7 @@ module.exports = {
 		if (latest) query = query.replace(/^latest\b/i, "").trim();
 
 		if (!query) {
-			const prefix = global.GoatBot?.config?.prefix || "/";
+			const prefix = global.KnightBot?.config?.prefix || "/";
 			return message.reply(
 				`❌ | Song name daw.\n\nExample:\n${prefix}sing2 Kalyani song\n${prefix}sing2 latest Kalyani song\n\nTarpor reply diye number select koro.`
 			);
@@ -260,7 +260,7 @@ module.exports = {
 					query,
 					latest
 				};
-				if (global.GoatBot?.onReply) global.GoatBot.onReply.set(info.messageID, replyData);
+				if (global.KnightBot?.onReply) global.KnightBot.onReply.set(info.messageID, replyData);
 				else if (global.client?.handleReply) global.client.handleReply.push({ ...replyData, name: commandName });
 			});
 		} catch (err) {

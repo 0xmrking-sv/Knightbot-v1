@@ -12,8 +12,8 @@ async function checkShortCut(nickname, uid, usersData) {
 module.exports = {
 	config: {
 		name: "setname",
-		version: "1.5",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {

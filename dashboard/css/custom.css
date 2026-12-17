@@ -239,8 +239,8 @@
 	--phoenix-spinner-width: 1rem;
 	--phoenix-spinner-height: 1rem;
 }
-/* ── Aliya Official V4 branding ─────────────────────────────────────────── */
-.aliya-brand {
+/* ── ᴋɴꫝɢʜᴛʙᴏᴛ V1 branding ─────────────────────────────────────────── */
+.knightbot-brand {
 	background: linear-gradient(90deg, #4cc9f0, #4361ee 55%, #7b2ff7);
 	-webkit-background-clip: text;
 	background-clip: text;
@@ -259,8 +259,8 @@
 	border-radius: 14px;
 }
 
-/* Aliya V4 — modern polish + translator */
-.aliya-google-translate {
+/* ᴋɴꫝɢʜᴛʙᴏᴛ V1 — modern polish + translator */
+.knightbot-google-translate {
 	position: absolute;
 	left: -9999px;
 	top: 0;
@@ -272,19 +272,19 @@
 .goog-te-banner-frame.skiptranslate,
 .goog-te-gadget-icon { display: none !important; }
 body { top: 0 !important; }
-#aliya-lang-toggle {
+#knightbot-lang-toggle {
 	border: 1px solid rgba(255,255,255,.18);
 	border-radius: 999px;
 	margin: 4px 6px;
 	padding-left: 12px !important;
 	padding-right: 12px !important;
 }
-#aliya-lang-toggle:hover { border-color: #4cc9f0; color: #4cc9f0 !important; }
+#knightbot-lang-toggle:hover { border-color: #4cc9f0; color: #4cc9f0 !important; }
 .btn, .form-control, .alert { border-radius: 12px; }
 .table { --bs-table-bg: transparent; }
 .card-header { border-top-left-radius: 14px; border-top-right-radius: 14px; }
 
-/* Aliya V4 — stronger modern layer (kept above Phoenix so it always wins) */
+/* ᴋɴꫝɢʜᴛʙᴏᴛ V1 — stronger modern layer (kept above Phoenix so it always wins) */
 html { color-scheme: dark; }
 body {
 	font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

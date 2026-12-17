@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 function config() {
-	const g = global.GoatBot || (global.GoatBot = {});
+	const g = global.KnightBot || (global.KnightBot = {});
 	g.config = g.config || {};
 	g.config.typingIndicator = g.config.typingIndicator || {};
 	return g.config.typingIndicator;
@@ -38,7 +38,7 @@ module.exports = {
 		name: "typing",
 		aliases: ["typingindicator", "typingstatus"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 3,
 		category: "owner",
@@ -49,7 +49,7 @@ module.exports = {
 	onStart: async function ({ args, message, event }) {
 		const p = (global.utils && typeof global.utils.getPrefix === "function"
 			? global.utils.getPrefix(event.threadID)
-			: null) || (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(";
+			: null) || (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "(";
 		const sub = String(args[0] || "status").toLowerCase();
 
 		if (["on", "enable", "1", "start"].includes(sub)) {

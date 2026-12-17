@@ -5,11 +5,11 @@ module.exports.config = {
     shortDescription: "Turn off antijoin",
     longDescription: "Turn off antijoin",
     guide: "{pn} antijoin on/off",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
     name: "antijoin",
     version: "1.0.0",
-    credits: "0x_mrking_tanin-islam",
+    credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     hasPermssion: 1,
     description: "Turn off antijoin",
     usages: "antijoin on/off",

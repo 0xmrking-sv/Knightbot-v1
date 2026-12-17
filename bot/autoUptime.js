@@ -1,5 +1,5 @@
 const axios = require('axios');
-const { config } = global.GoatBot;
+const { config } = global.KnightBot;
 const { log, getText } = global.utils;
 if (global.timeOutUptime != undefined)
 	clearTimeout(global.timeOutUptime);

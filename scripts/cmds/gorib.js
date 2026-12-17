@@ -4,7 +4,7 @@ const fs = require("fs-extra");
 const path = require("path");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "gorib", aliases: ["poor"], version: "2.0", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, category: "FUN & SOCIAL", guide: { en: "{pn} @mention / reply" } },
+  config: { name: "gorib", aliases: ["poor"], version: "1.0.0", author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", countDown: 5, role: 0, category: "FUN & SOCIAL", guide: { en: "{pn} @mention / reply" } },
   onStart: async function ({ api, event, args }) {
     const { threadID, messageID, mentions, type, messageReply, senderID } = event;
     api.setMessageReaction("⏳", messageID, () => {}, true);

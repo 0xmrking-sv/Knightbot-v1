@@ -1,8 +1,8 @@
 module.exports = {
 	config: {
 		name: "setrole",
-		version: "1.4",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 1,
 		description: {
@@ -62,7 +62,7 @@ module.exports = {
 	},
 
 	onStart: async function ({ message, event, args, role, threadsData, getLang }) {
-		const { commands, aliases } = global.GoatBot;
+		const { commands, aliases } = global.KnightBot;
 		const setRole = await threadsData.get(event.threadID, "data.setRole", {});
 
 		if (["view", "viewrole", "show"].includes(args[0])) {

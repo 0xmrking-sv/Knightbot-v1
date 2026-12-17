@@ -7,8 +7,8 @@ module.exports = {
   config: {
     name: "animealbum",
     aliases: ["anialbum"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 2,
     role: 0,
     description:
@@ -133,7 +133,7 @@ module.exports = {
 
       const sent = await message.reply(text);
 
-      global.GoatBot.onReply.set(sent.messageID, {
+      global.KnightBot.onReply.set(sent.messageID, {
         commandName: module.exports.config.name,
         author: event.senderID,
         startIndex,

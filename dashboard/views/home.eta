@@ -2,7 +2,7 @@
 <%~ includeFile("partials/message.eta") %>
 
 <style>
-  /* Aliya V4 — Minimal Home */
+  /* ᴋɴꫝɢʜᴛʙᴏᴛ V1 — Minimal Home */
   :root {
     --bg: #0c0312;
     --card: rgba(18, 5, 32, 0.55);
@@ -161,14 +161,26 @@
 	title: "Home"
 }); %>
 
-<!-- Video -->
-<div class="lily-stage">
-  <video id="lilyVideo" src="/media/lily.mp4" autoplay muted loop playsinline preload="auto"></video>
+<!-- KnightBot hero -->
+<div class="knight-hero">
+    <div class="knight-home-cube"><div class="knight-cube"><div class="knight-cube-face knight-face-front"></div><div class="knight-cube-face knight-face-back"></div><div class="knight-cube-face knight-face-right"></div><div class="knight-cube-face knight-face-left"></div><div class="knight-cube-face knight-face-top"></div><div class="knight-cube-face knight-face-bottom"></div></div></div>
+    <video id="lilyVideo" class="knight-stage-video knight-lily-widget" src="/media/lily.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <img class="knight-hero-banner" src="/images/knight-banner.jpg" alt="ᴋɴꫝɢʜᴛʙᴏᴛ V1" loading="eager">
+  <div class="knight-hero-overlay">
+    <img class="knight-hero-logo" src="/images/knight-logo.jpg" alt="ᴋɴꫝɢʜᴛʙᴏᴛ logo">
+    <div>
+      <p class="knight-hero-title">ᴋɴꫝɢʜᴛʙᴏᴛ V1</p>
+      <p class="knight-hero-sub">ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ</p>
+    </div>
+  </div>
 </div>
+
+<!-- Video -->
+
 
 <h1 class="lily-title">LILIUM ORIENTALIS</h1>
 
-<p class="lily-sub">Aliya Official V4 · Real-time stats</p>
+<p class="lily-sub">ᴋɴꫝɢʜᴛʙᴏᴛ V1 · Real-time stats</p>
 
 <!-- Stats -->
 <div class="lily-stats">
@@ -194,6 +206,16 @@
   </div>
 </div>
 
+<div id="knight-monitor" class="knight-panel" style="width:100%;max-width:640px;padding:14px 16px;margin-bottom:20px;">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;">
+    <div><small style="color:var(--muted)">PLATFORM</small><div><b id="km-platform">-</b></div></div>
+    <div><small style="color:var(--muted)">DATABASE</small><div><b id="km-db">-</b></div></div>
+    <div><small style="color:var(--muted)">MEMORY</small><div><b id="km-mem">-</b></div></div>
+    <div><small style="color:var(--muted)">UPTIME</small><div><b id="km-up">-</b></div></div>
+  </div>
+  <canvas id="knight-spark" height="60" style="width:100%;height:60px;margin-top:8px;"></canvas>
+</div>
+
 <!-- Buttons -->
 <div class="lily-btns">
   <% if (online) { %>
@@ -213,7 +235,7 @@
 </div>
 
 <div class="lily-footer">
-  <b>© ${new Date().getFullYear()} Aliya Official V4</b> · Author: 0x_mrking_tanin-islam
+  <b>© <%= new Date().getFullYear() %> ᴋɴꫝɢʜᴛʙᴏᴛ V1</b> · Author: 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 </div>
 
 <script>

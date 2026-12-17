@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "BF & GF love banner with both users mentioned and random caption",
     longDescription: "BF & GF love banner with both users mentioned and random caption",
     guide: "{pn} [@mention | reply]",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "love",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "BF & GF love banner with both users mentioned and random caption",
   commandCategory: "banner",
   usePrefix: true,
@@ -34,7 +34,7 @@ const REF_H = 1024;
 // ছোট/বড় করতে rx, ry কমাও/বাড়াও; সরাতে x, y বদলাও
 const LEFT  = { x: 426,  y: 474, rx: 164, ry: 166 };
 const RIGHT = { x: 1115, y: 475, rx: 166, ry: 166 };
-const CREDIT = "0x_mrking_tanin-islam";
+const CREDIT = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 // ================================
 
 // ====== Captions ======

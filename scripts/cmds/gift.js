@@ -19,8 +19,8 @@ function compact(value) {
 }
 
 function isAdmin(senderID) {
-	const list = global.GoatBot && global.GoatBot.config && Array.isArray(global.GoatBot.config.adminBot)
-		? global.GoatBot.config.adminBot
+	const list = global.KnightBot && global.KnightBot.config && Array.isArray(global.KnightBot.config.adminBot)
+		? global.KnightBot.config.adminBot
 		: [];
 	return list.map(String).includes(String(senderID));
 }
@@ -39,7 +39,7 @@ function bankBalanceOf(user) {
 }
 
 function todayKey() {
-	const tz = (global.GoatBot && global.GoatBot.config && global.GoatBot.config.timeZone) || "Asia/Dhaka";
+	const tz = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone) || "Asia/Dhaka";
 	try {
 		return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 	}
@@ -63,8 +63,8 @@ module.exports = {
 	config: {
 		name: "gift",
 		aliases: ["dailygift"],
-		version: "1.2.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		shortDescription: { en: "Claim gift (max 3/day)" },

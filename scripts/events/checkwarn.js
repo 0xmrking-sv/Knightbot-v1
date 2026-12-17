@@ -1,15 +1,15 @@
 module.exports = {
 	config: {
 		name: "checkwarn",
-		version: "4.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		category: "events"
 	},
 
 	langs: {
 		en: {
 			warn: "Member %1 has been warned 3 times before and has been banned from the chat box\n- Name: %1\n- Uid: %2\n- To unban, please use the \"%3warn unban <uid>\" command (with uid as the ID of the person you want to unban)",
-			needPermission: "Aliya v4 needs administrator permission to kick banned members"
+			needPermission: "ᴋɴꫝɢʜᴛʙᴏᴛ V1 needs administrator permission to kick banned members"
 		}
 	},
 
@@ -41,7 +41,7 @@ module.exports = {
 							if (err) return message.send(getLang("needPermission"));
 						});
 					} catch (err) {
-						console.error("[ ALIYA v4 CHECKWARN ERROR ]", err);
+						console.error("[ ᴋɴꫝɢʜᴛʙᴏᴛ V1 CHECKWARN ERROR ]", err);
 					}
 				}
 			}

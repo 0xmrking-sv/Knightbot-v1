@@ -4,8 +4,8 @@ module.exports = {
 	config: {
 		name: "font",
 		aliases: ["fonts", "style", "fontstyle"],
-		version: "3.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 4,
 		role: 0,
 		shortDescription: "Convert text to 23+ fancy Unicode fonts (offline)",

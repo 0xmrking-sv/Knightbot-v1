@@ -3,9 +3,9 @@ const delay = (ms) => new Promise(res => setTimeout(res, ms));
 module.exports = {
   config: {
     name: "buzz",
-    version: "3.2.0",
+    version: "1.0.0",
     role: 2,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "১০০+ আকাশ ভাই স্টাইল ক্যাপশন পাঠায়",
     category: "fun",
     usages: "{pn} @mention",

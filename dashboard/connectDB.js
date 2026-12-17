@@ -1,12 +1,21 @@
 const path = require("path");
 
-const dirConfig = path.join(`${__dirname}/../${process.env.NODE_ENV === 'development' ? 'config.dev.json' : 'config.json'}`);
-const dirConfigCommands = path.join(`${__dirname}/../${process.env.NODE_ENV === 'development' ? 'configCommands.dev.json' : 'configCommands.json'}`);
+const fs = require("fs");
+function pickConfig(name, devName) {
+	const devPath = path.join(__dirname, "..", devName);
+	if (process.env.NODE_ENV === "development" && fs.existsSync(devPath)) return devPath;
+	return path.join(__dirname, "..", name);
+}
+const dirConfig = pickConfig("config.json", "config.dev.json");
+const dirConfigCommands = pickConfig("configCommands.json", "configCommands.dev.json");
 
-global.GoatBot = {
+// Merge into the KnightBot registry instead of replacing it, so a
+// dashboard-first boot never wipes the command/event Maps.
+global.KnightBot = Object.assign(global.KnightBot || {}, {
 	config: require(dirConfig),
 	configCommands: require(dirConfigCommands)
-};
+});
+global.GoatBot = global.KnightBot;
 global.utils = require("../utils.js");
 global.client = {
 	database: {

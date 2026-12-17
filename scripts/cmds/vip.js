@@ -55,8 +55,8 @@ const getTimeRemaining = (expiryTimestamp) => {
 module.exports = {
   config: {
     name: "vip",
-    version: "4.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: { en: "Premium VIP system" },
@@ -107,7 +107,7 @@ module.exports = {
 
       if (!vipData || !vipData.expires || vipData.expires <= Date.now()) {
         return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 VIP Status ── ✧🌸𓍢ִ໋🌷͙֒  
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 VIP Status ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ᥫ᭡ Status : ❌ Inactive
 ᥫ᭡ Notice : You do not have an active VIP subscription.
@@ -119,7 +119,7 @@ module.exports = {
       const userName = await usersData.getName(uid);
 
       return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 VIP Status ── ✧🌸𓍢ִ໋🌷͙֒  
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 VIP Status ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ᥫ᭡ User : ${userName}
 ᥫ᭡ Status : ✅ Active VIP
@@ -130,7 +130,7 @@ module.exports = {
 
     /* ───────── LIST VIP USERS ───────── */
     if (args[0] === "list") {
-      let out = `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 Active VIP List ── ✧🌸𓍢ִ໋🌷͙֒\n\n`;
+      let out = `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 Active VIP List ── ✧🌸𓍢ִ໋🌷͙֒\n\n`;
       let count = 0;
       const freshUsers = await usersData.getAll();
 
@@ -175,7 +175,7 @@ module.exports = {
       const name = await usersData.getName(tid);
 
       return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 VIP System ── ✧🌸𓍢ִ໋🌷͙֒  
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 VIP System ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ᥫ᭡ Action : VIP Added Successfully
 ᥫ᭡ User : ${name}
@@ -196,7 +196,7 @@ module.exports = {
       const name = await usersData.getName(tid);
 
       return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 VIP System ── ✧🌸𓍢ִ໋🌷͙֒  
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 VIP System ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ᥫ᭡ Action : VIP Removed
 ᥫ᭡ User : ${name}` }
@@ -220,7 +220,7 @@ module.exports = {
 
       if (wallet < price) {
         return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 VIP Purchase ── ✧🌸𓍢ִ໋🌷͙֒  
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 VIP Purchase ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ❌ Insufficient Balance!
 ᥫ᭡ Required Price : ${formatMoney(price)}
@@ -238,7 +238,7 @@ module.exports = {
       await usersData.set(uid, { data: { ...currentData, vip: { expires } } });
 
       return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 VIP Activated ── ✧🌸𓍢ִ໋🌷͙֒  
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 VIP Activated ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ᥫ᭡ Duration : ${days} days
 ᥫ᭡ Price Paid : ${formatMoney(price)}
@@ -249,7 +249,7 @@ module.exports = {
 
     /* ───────── VIP PRICE MENU (DEFAULT) ───────── */
     return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 VIP Rate Card ── ✧🌸𓍢ִ໋🌷͙֒  
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 VIP Rate Card ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ᥫ᭡ 1 Day  → 25M
 ᥫ᭡ 2 Days → 50M

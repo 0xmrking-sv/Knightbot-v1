@@ -7,9 +7,9 @@ module.exports.config = {
     guide: "{pn} [prefix/reset]",
   
 	name: "setprefix",
-	version: "1.0.1",
+	version: "1.0.0",
 	hasPermssion: 2,
-	credits: "0x_mrking_tanin-islam",
+	credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 	description: "Reset group prefix",
 	commandCategory: "Group",
 	usages: "[prefix/reset]",

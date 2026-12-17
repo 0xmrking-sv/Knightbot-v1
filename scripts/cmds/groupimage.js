@@ -5,8 +5,8 @@ const { tempFile, safeUnlink } = require("../../func/temp-file");
 module.exports = {
   config: {
     name: "groupimage",
-    version: "1.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 0,
     role: 1, // অ্যাডমিন বা মডারেটরদের জন্য (চাওলে 0 করো)
     shortDescription: "Change group photo",

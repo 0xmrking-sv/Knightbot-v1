@@ -2,8 +2,8 @@ module.exports = {
   config: {
     name: "boxlist",
     aliases: ["gclist"],
-    version: "2.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 4,
     shortDescription: "List active GCs and leave specific GC",

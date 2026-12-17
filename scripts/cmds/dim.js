@@ -27,8 +27,8 @@ module.exports = {
   config: {
     name: "dim",
     aliases: ["anda"],
-    version: '2.1',
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: 'fun',
     shortDescription: 'Turn someone into dim meme',

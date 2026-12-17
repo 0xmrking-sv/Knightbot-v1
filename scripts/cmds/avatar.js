@@ -5,7 +5,7 @@ module.exports = {
 	config: {
 		name: "avatar",
 		author: "NTKhang",
-		version: "1.6",
+		version: "1.0.0",
 		cooldowns: 5,
 		role: 0,
 		description: {
@@ -80,7 +80,7 @@ module.exports = {
 			id: idNhanVat,
 			chu_Nen,
 			chu_Ky,
-			apikey: "ntkhangGoatBot"
+			apikey: "ntkhangknightbot"
 		};
 		if (colorBg)
 			params.colorBg = colorBg;

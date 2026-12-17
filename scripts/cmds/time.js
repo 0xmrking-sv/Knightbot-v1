@@ -5,8 +5,8 @@ const path = require("path");
 module.exports = {
   config: {
     name: "time",
-    version: "2.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     countDown: 3,
     shortDescription: "Fetches stylish time card from API",
@@ -33,7 +33,7 @@ module.exports = {
         api.setMessageReaction("✅️", event.messageID, () => {}, true);
       }
 
-      const signature = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
+      const signature = `╭─────────────────────────────────⬣\n│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n╰─────────────────────────────────⬣`;
       
       return message.reply({
         body: `⏰ 𝐍𝐄𝐎𝐍 𝐓𝐈𝐌𝐄 𝐂𝐀𝐑𝐃 🌸\n\n${signature}`,

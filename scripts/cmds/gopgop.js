@@ -10,8 +10,8 @@ module.exports = {
   config: {
     name: "gopgop",
     aliases: ["gop", "gok"],
-    version: "4.0.2",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 2,
     category: "Tag Fun",

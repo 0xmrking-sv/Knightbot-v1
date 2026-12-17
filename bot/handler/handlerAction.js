@@ -16,7 +16,7 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 
 		// Anti-Inbox check
 		if (
-			global.GoatBot.config.antiInbox == true &&
+			global.KnightBot.config.antiInbox == true &&
 			(event.senderID == event.threadID || event.userID == event.senderID || event.isGroup == false) &&
 			(event.senderID || event.userID || event.isGroup == false)
 		)
@@ -24,11 +24,19 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 
 		const message = createFuncMessage(api, event);
 
-		// DB check/update
-		await handlerCheckDB(usersData, threadsData, event);
+		try {
+			await handlerCheckDB(usersData, threadsData, event);
+		} catch (err) {
+			console.error(`[ᴋɴꫝɢʜᴛʙᴏᴛ HANDLER] DB check failed:`, err && (err.message || err));
+		}
 
-		// Event handler load
-		const handlerChat = await handlerEvents(event, message);
+		let handlerChat;
+		try {
+			handlerChat = await handlerEvents(event, message);
+		} catch (err) {
+			console.error(`[ᴋɴꫝɢʜᴛʙᴏᴛ HANDLER] handlerEvents failed:`, err && (err.message || err));
+			return;
+		}
 		if (!handlerChat)
 			return;
 
@@ -45,10 +53,10 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 			try {
 				const result = fn();
 				if (result && typeof result.catch === "function")
-					result.catch(err => console.error(`[ALIYA HANDLER] ${name} failed:`, err && (err.message || err)));
+					result.catch(err => console.error(`[ᴋɴꫝɢʜᴛʙᴏᴛ HANDLER] ${name} failed:`, err && (err.message || err)));
 			}
 			catch (err) {
-				console.error(`[ALIYA HANDLER] ${name} failed:`, err && (err.message || err));
+				console.error(`[ᴋɴꫝɢʜᴛʙᴏᴛ HANDLER] ${name} failed:`, err && (err.message || err));
 			}
 		};
 
@@ -73,12 +81,12 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 			case "message_reaction":
 				run(onReaction, "onReaction");
 
-				const { delete: del = [], kick = [] } = global.GoatBot.config?.reactBy || {};
+				const { delete: del = [], kick = [] } = global.KnightBot.config?.reactBy || {};
 
 				// 🗑️ Delete message
 				if (del.includes(event.reaction)) {
 					if (event.senderID === api.getCurrentUserID()) {
-						if (global.GoatBot.config?.vipuser?.includes(event.userID)) {
+						if (global.KnightBot.config?.vipuser?.includes(event.userID)) {
 							try { Promise.resolve(api.unsendMessage(event.messageID)).catch(() => { }); } catch (_) { }
 						}
 					}
@@ -86,7 +94,7 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 
 				// 👟 Kick user
 				if (kick.includes(event.reaction)) {
-					if (global.GoatBot.config?.vipuser?.includes(event.userID)) {
+					if (global.KnightBot.config?.vipuser?.includes(event.userID)) {
 						api.removeUserFromGroup(event.senderID, event.threadID, (err) => { 
 							if (err) return console.log(err); 
 						});
@@ -94,12 +102,12 @@ module.exports = (api, threadModel, userModel, dashBoardModel, globalModel, user
 				}
 
 				// Reaction-based unsend (fork feature, opt-in via config.reactUnsend)
-				const reactUnsend = global.GoatBot.config?.reactUnsend;
+				const reactUnsend = global.KnightBot.config?.reactUnsend;
 				if (reactUnsend && reactUnsend.enable && (reactUnsend.emojis || []).includes(event.reaction)) {
 					const reactor = String(event.userID || event.senderID);
 					const allowed = !reactUnsend.onlyAdmin ||
-						(global.GoatBot.config.adminBot || []).map(String).includes(reactor) ||
-						(global.GoatBot.config.vipuser || []).map(String).includes(reactor);
+						(global.KnightBot.config.adminBot || []).map(String).includes(reactor) ||
+						(global.KnightBot.config.vipuser || []).map(String).includes(reactor);
 					if (event.senderID === api.getCurrentUserID() && allowed) {
 						try { Promise.resolve(api.unsendMessage(event.messageID)).catch(() => { }); } catch (err) { /* ignore */ }
 					}

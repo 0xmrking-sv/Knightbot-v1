@@ -5,8 +5,8 @@ function sleep(time) {
 module.exports = {
 	config: {
 		name: "filteruser",
-		version: "1.6",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 1,
 		description: {
@@ -49,7 +49,7 @@ module.exports = {
 
 		if (!isNaN(args[0])) {
 			message.reply(getLang("confirm", args[0]), (err, info) => {
-				global.GoatBot.onReaction.set(info.messageID, {
+				global.KnightBot.onReaction.set(info.messageID, {
 					author: event.senderID,
 					messageID: info.messageID,
 					minimum: Number(args[0]),

@@ -8,8 +8,8 @@ module.exports = {
   config: {
     name: "lyrics",
     aliases: ["lyric", "songlyrics"],
-    version: "1.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Get song lyrics using Azadx69x API",
@@ -41,7 +41,7 @@ module.exports = {
       // Messenger rejects very long messages
       if (songLyrics.length > 15000) songLyrics = songLyrics.slice(0, 15000) + "\n...";
 
-      const signature = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
+      const signature = `╭─────────────────────────────────⬣\n│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n╰─────────────────────────────────⬣`;
 
       const output = `📜 𝐒𝐎𝐍𝐆 𝐋𝐘𝐑𝐈𝐂𝐒 🌸\n\n` +
                      `🎵 𝐓𝐢𝐭𝐥𝐞: ${songTitle}\n` +

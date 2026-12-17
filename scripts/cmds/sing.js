@@ -135,7 +135,7 @@ function getFfmpegLocation() {
 function downloadFile(url, dest, redirects = 0) {
 	return new Promise((resolve, reject) => {
 		if (redirects > 5) return reject(new Error("Too many redirects while downloading yt-dlp"));
-		const req = https.get(url, { timeout: 60000, headers: { "User-Agent": "aliya-bot" } }, res => {
+		const req = https.get(url, { timeout: 60000, headers: { "User-Agent": "knightbot" } }, res => {
 			if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
 				res.resume();
 				return resolve(downloadFile(new URL(res.headers.location, url).toString(), dest, redirects + 1));
@@ -496,7 +496,7 @@ async function drawResultsCanvas(query, videos) {
 	ctx.fillText("Reply with number to download MP3", W / 2, H - footH + 34);
 	ctx.font = FONT_SUB(28);
 	ctx.fillStyle = "rgba(196,181,253,0.8)";
-	ctx.fillText("Made with love by Aliya Official", W / 2, H - footH + 72);
+	ctx.fillText("Made with love by KNIGHTBOT", W / 2, H - footH + 72);
 
 	return canvas.toBuffer("image/png");
 }
@@ -595,7 +595,7 @@ async function deliverAudio(api, event, selected) {
 		const audioStream = fs.createReadStream(filePath);
 		audioStream.on("error", () => {});
 		await api.sendMessage({
-			body: `🎵 ${selected.title || "Song"}\n👤 ${selected.channel || "Unknown"}${selected.durationText ? `\n⏱ ${selected.durationText}` : ""}\n📁 Audio (.${ext})\nMade with 🤍 by Aliya Official`,
+			body: `🎵 ${selected.title || "Song"}\n👤 ${selected.channel || "Unknown"}${selected.durationText ? `\n⏱ ${selected.durationText}` : ""}\n📁 Audio (.${ext})\nMade with 🤍 by ᴋɴꫝɢʜᴛʙᴏᴛ`,
 			attachment: audioStream
 		}, event.threadID, event.messageID);
 		cleanupWork(filePath, workDir);
@@ -619,8 +619,8 @@ module.exports = {
 	config: {
 		name: "sing",
 		aliases: ["playaudio", "song-base", "audio-base"],
-		version: "3.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 8,
 		role: 0,
 		shortDescription: { en: "Search songs, pick a number, get the MP3" },
@@ -670,8 +670,8 @@ module.exports = {
 
 		const register = (info) => {
 			const mid = info && info.messageID;
-			if (mid && global.GoatBot && global.GoatBot.onReply) {
-				global.GoatBot.onReply.set(mid, {
+			if (mid && global.KnightBot && global.KnightBot.onReply) {
+				global.KnightBot.onReply.set(mid, {
 					commandName: "sing",
 					messageID: mid,
 					author: event.senderID,
@@ -729,7 +729,7 @@ module.exports = {
 		// out of the log too.
 		try { if (typeof api.unsendMessage === "function" && Reply.messageID) api.unsendMessage(Reply.messageID, () => {}); } catch (_) {}
 		const ok = await deliverAudio(api, event, selected);
-		if (ok && global.GoatBot && global.GoatBot.onReply && Reply.messageID)
-			global.GoatBot.onReply.delete(Reply.messageID);
+		if (ok && global.KnightBot && global.KnightBot.onReply && Reply.messageID)
+			global.KnightBot.onReply.delete(Reply.messageID);
 	}
 };

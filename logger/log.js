@@ -1,5 +1,11 @@
 const { colors } = require('../func/colors.js');
 const moment = require("moment-timezone");
+const knightLogger = require('../knight/logger.js'); // JSON delegate, env checked per call
+function jsonMsg(v) {
+	if (v instanceof Error) return v.stack || String(v);
+	if (typeof v === "object" && v !== null) { try { return JSON.stringify(v); } catch (_) { return String(v); } }
+	return v;
+}
 const characters = '';
 const getCurrentTime = () => colors.gray(moment().tz("Asia/Ho_Chi_Minh").format("HH:mm:ss DD/MM/YYYY"));
 
@@ -7,6 +13,13 @@ function logError(prefix, message) {
 	if (message === undefined) {
 		message = prefix;
 		prefix = "ERROR";
+	}
+	if (knightLogger.jsonMode()) {
+		console.log(knightLogger.format("error", prefix, message));
+		const extra = Object.values(arguments).slice(2);
+		for (let err of extra)
+			console.log(knightLogger.format("error", prefix, jsonMsg(err)));
+		return;
 	}
 	console.log(`${getCurrentTime()} ${colors.redBright(`${characters} ${prefix}:`)}`, message);
 	const error = Object.values(arguments).slice(2);
@@ -25,6 +38,8 @@ module.exports = {
 			message = prefix;
 			prefix = "WARN";
 		}
+		if (knightLogger.jsonMode())
+			return console.log(knightLogger.format("warn", prefix, message));
 		console.log(`${getCurrentTime()} ${colors.yellowBright(`${characters} ${prefix}:`)}`, message);
 	},
 	info: function (prefix, message) {
@@ -32,6 +47,8 @@ module.exports = {
 			message = prefix;
 			prefix = "INFO";
 		}
+		if (knightLogger.jsonMode())
+			return console.log(knightLogger.format("info", prefix, message));
 		console.log(`${getCurrentTime()} ${colors.greenBright(`${characters} ${prefix}:`)}`, message);
 	},
 	success: function (prefix, message) {
@@ -39,6 +56,8 @@ module.exports = {
 			message = prefix;
 			prefix = "SUCCES";
 		}
+		if (knightLogger.jsonMode())
+			return console.log(knightLogger.format("info", prefix, message));
 		console.log(`${getCurrentTime()} ${colors.cyanBright(`${characters} ${prefix}:`)}`, message);
 	},
 	master: function (prefix, message) {
@@ -46,6 +65,8 @@ module.exports = {
 			message = prefix;
 			prefix = "MASTER";
 		}
+		if (knightLogger.jsonMode())
+			return console.log(knightLogger.format("info", prefix, message));
 		console.log(`${getCurrentTime()} ${colors.hex("#eb6734", `${characters} ${prefix}:`)}`, message);
 	},
 	dev: (...args) => {
@@ -58,6 +79,8 @@ module.exports = {
 			const at = err.stack.split('\n')[2];
 			let position = at.slice(at.indexOf(process.cwd()) + process.cwd().length + 1);
 			position.endsWith(')') ? position = position.slice(0, -1) : null;
+			if (knightLogger.jsonMode())
+				return console.log(knightLogger.format("info", position, args.map(a => { const m = jsonMsg(a); return typeof m === "object" ? JSON.stringify(m) : String(m); }).join(" ")));
 			console.log(`\x1b[36m${position} =>\x1b[0m`, ...args);
 		}
 	}

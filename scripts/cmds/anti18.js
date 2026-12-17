@@ -62,8 +62,8 @@ let lastSent = null;
 module.exports = {
  config: {
   name: "anti18",
-  version: "2.0",
-  author: "0x_mrking_tanin-islam",
+  version: "1.0.0",
+  author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   role: 1,
   description: {
    en: "Auto-detects 18+ words and sends a warning image (toggleable)"

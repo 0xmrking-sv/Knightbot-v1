@@ -4,8 +4,8 @@ module.exports = {
   config: {
     name: "activemember",
     aliases: ["am"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Get the top 15 users by message count in the current chat",

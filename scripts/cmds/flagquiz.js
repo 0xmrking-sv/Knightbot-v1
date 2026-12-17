@@ -70,8 +70,8 @@ module.exports = {
   config: {
     name: "flagquiz",
     aliases: ["flag-base", "fqz", "flagguess"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 10,
     role: 0,
     category: "game",
@@ -109,7 +109,7 @@ module.exports = {
         async (err, info) => {
           if (err) return;
           
-          global.GoatBot.onReply.set(info.messageID, {
+          global.KnightBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             type: "reply",
             messageID: info.messageID,
@@ -120,13 +120,13 @@ module.exports = {
           });
 
           setTimeout(async () => {
-            const quizData = global.GoatBot.onReply.get(info.messageID);
+            const quizData = global.KnightBot.onReply.get(info.messageID);
             if (quizData && !quizData.answered) {
               await api.unsendMessage(info.messageID);
               const msg = await toFont(`⏰ Time's up!
 ✅ The correct option was: ${answer}`);
               api.sendMessage(msg, event.threadID);
-              global.GoatBot.onReply.delete(info.messageID);
+              global.KnightBot.onReply.delete(info.messageID);
             }
           }, 90000);
         },
@@ -171,9 +171,9 @@ module.exports = {
 
 🚩 You recognized the right flag, you are the true champion!`);
 
-      if (global.GoatBot.onReply.has(messageID)) {
-        global.GoatBot.onReply.get(messageID).answered = true;
-        global.GoatBot.onReply.delete(messageID);
+      if (global.KnightBot.onReply.has(messageID)) {
+        global.KnightBot.onReply.get(messageID).answered = true;
+        global.KnightBot.onReply.delete(messageID);
       }
 
       return api.sendMessage(correctMsg, event.threadID, event.messageID);
@@ -181,7 +181,7 @@ module.exports = {
       chances--;
 
       if (chances > 0) {
-        global.GoatBot.onReply.set(messageID, {
+        global.KnightBot.onReply.set(messageID, {
           ...Reply,
           chances
         });

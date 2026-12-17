@@ -2,7 +2,7 @@
   "commandBanned": {},
   "envGlobal": {
     "weatherApiKey": "d7e795ae6a0d44aaa8abb1a0a7ac19e4",
-    "goatbotApikey": ""
+    "knightbotApikey": ""
   },
   "envCommands": {
     "daily": {
@@ -41,6 +41,10 @@
     "animate.js",
     "fingering.js",
     "uff.js",
-    "autosticker.js"
+    "autosticker.js",
+    "autodl.js",
+    "account.js",
+    "typing.js",
+    "eval.js"
   ]
 }

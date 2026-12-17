@@ -6,8 +6,8 @@ const { createCanvas, loadImage } = require("canvas");
 module.exports = {
 config: {
 name: "nekha",
-version: "1.0.5",
-author: "0x_mrking_tanin-islam",
+version: "1.0.0",
+author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 countDown: 5,
 role: 0,
 category: "fun",

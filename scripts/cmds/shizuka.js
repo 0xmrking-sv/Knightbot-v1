@@ -3,9 +3,9 @@ const { GoatWrapper } = require("fca-saim-x69x");
 
 module.exports.config = {
   name: "shizuka",
-  version: "1.0",
+  version: "1.0.0",
   role: 0,
-  author: "0x_mrking_tanin-islam",
+  author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Romantic AI GF Shizuka",
   usePrefix: true,
   guide: "[message] | just type shizuka",
@@ -40,7 +40,7 @@ module.exports.onStart = async function ({ api, args, event }) {
     const opener = randomOpeners[Math.floor(Math.random() * randomOpeners.length)];
     return api.sendMessage(opener, event.threadID, (err, info) => {
       if (!err) {
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName: module.exports.config.name,
           type: "reply",
           messageID: info.messageID,
@@ -57,7 +57,7 @@ module.exports.onStart = async function ({ api, args, event }) {
 
     api.sendMessage(styledText, event.threadID, (err, info) => {
       if (!err) {
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName: module.exports.config.name,
           type: "reply",
           messageID: info.messageID,
@@ -85,7 +85,7 @@ module.exports.onReply = async function ({ api, event, Reply }) {
 
     api.sendMessage(styledText, event.threadID, (err, info) => {
       if (!err) {
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName: module.exports.config.name,
           type: "reply",
           messageID: info.messageID,

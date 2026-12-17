@@ -7,8 +7,8 @@ const cacheDir = path.join(__dirname, "cache");
 module.exports = {
   config: {
     name: "fbcover",
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     description: "Generate Facebook Cover",

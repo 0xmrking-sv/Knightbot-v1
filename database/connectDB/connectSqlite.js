@@ -22,6 +22,15 @@ module.exports = async function () {
 
 	await sequelize.sync({ force: false });
 
+	// WAL mode for Termux/small hosts.
+	try {
+		await sequelize.query("PRAGMA journal_mode=WAL;");
+		await sequelize.query("PRAGMA busy_timeout=5000;");
+	}
+	catch (e) {
+		console.warn("[SQLITE] WAL pragma skipped:", e.message);
+	}
+
 	return {
 		threadModel,
 		userModel,

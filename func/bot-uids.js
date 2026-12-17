@@ -3,7 +3,7 @@
 // Single source of truth: all privileged UIDs come from config.json.
 // No UID is hard-coded in any command.
 function config() {
-	return (global.GoatBot && global.GoatBot.config) ||
+	return (global.KnightBot && global.KnightBot.config) ||
 		(global.config || {});
 }
 
@@ -27,7 +27,7 @@ function prefix() {
 
 function botName() {
 	const cfg = config();
-	return String(cfg.nickNameBot || cfg.BOTNAME || "Aliya Bot V4");
+	return String(cfg.nickNameBot || cfg.BOTNAME || "ᴋɴꫝɢʜᴛʙᴏᴛ V1");
 }
 
 module.exports = { config, adminIDs, ownerID, prefix, botName };

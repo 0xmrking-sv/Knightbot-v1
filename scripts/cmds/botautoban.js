@@ -9,12 +9,12 @@ module.exports.config = {
     shortDescription: "অন্যান্য বট শনাক্ত করে স্বয়ংক্রিয়ভাবে ব্যান করে (অ্যাডমিন সুরক্ষা সহ)",
     longDescription: "অন্যান্য বট শনাক্ত করে স্বয়ংক্রিয়ভাবে ব্যান করে (অ্যাডমিন সুরক্ষা সহ)",
     guide: "{pn} ",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
     name: "botautoban",
-    version: "3.7.0",
+    version: "1.0.0",
     hasPermssion: 0,
-    credits: "0x_mrking_tanin-islam",
+    credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "অন্যান্য বট শনাক্ত করে স্বয়ংক্রিয়ভাবে ব্যান করে (অ্যাডমিন সুরক্ষা সহ)",
     commandCategory: "system",
     usages: "",
@@ -426,9 +426,9 @@ function loadAdminList() {
         console.log("⚠️ config.json পড়তে সমস্যা:", e.message);
     }
     return [...new Set([
-        ...((global.GoatBot?.config?.adminBot || global.config?.adminBot || [])),
-        ...((global.GoatBot?.config?.developer || global.config?.developer || [])),
-        ...((global.GoatBot?.config?.vipuser || global.config?.vipuser || []))
+        ...((global.KnightBot?.config?.adminBot || global.config?.adminBot || [])),
+        ...((global.KnightBot?.config?.developer || global.config?.developer || [])),
+        ...((global.KnightBot?.config?.vipuser || global.config?.vipuser || []))
     ].map(String))];
 }
 
@@ -483,7 +483,7 @@ module.exports.handleEvent = async ({ event, api, Users, Threads }) => {
 
     // ================== Short Ban Notice (English + Credit) ==================
     const banNotice = {
-        body: `🚫 Bot Detected!\n${userName}\nMade by 0x_mrking_tanin-islam`,
+        body: `🚫 Bot Detected!\n${userName}\nᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ`,
         mentions: [
             {
                 tag: userName,
@@ -537,7 +537,7 @@ module.exports.onStart = async ({ event, api }) => {
 📊 Total Keywords: ${botKeywords.length}
 🛡️ Protected Admins: ${adminList.length}
 
-Made by 0x_mrking_tanin-islam` },
+ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ` },
         event.threadID
     );
 };

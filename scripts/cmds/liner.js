@@ -12,7 +12,7 @@ async function liner(api, event, args, message) {
 
     if (response && response.answer) {
       message.reply(response.answer, (r, s) => {
-        global.GoatBot.onReply.set(s.messageID, {
+        global.KnightBot.onReply.set(s.messageID, {
           commandName: module.exports.config.name,
           uid: event.senderID 
         });
@@ -40,8 +40,8 @@ async function getLinerResponse(prompt) {
 module.exports = {
   config: {
     name: "liner",
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     longDescription: "Liner AI assistant.",
     category: "ai",

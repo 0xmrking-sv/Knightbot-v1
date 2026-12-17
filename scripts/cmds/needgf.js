@@ -27,8 +27,8 @@ const encodedKey = "cnNfaGVpNTJjbTgtbzRvai11Y2ZjLTR2N2MtZzE=";
 module.exports = {
   config: {
     name: "needgf",
-    version: "3.0.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 10,
     role: 0,
     shortDescription: "তোর Gf এর প্রোফাইল পিক দেখায় 😍",

@@ -41,7 +41,7 @@ module.exports = {
 		name: "highlow",
 		aliases: ["hl", "higherlower"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 0,
 		category: "game",
@@ -54,7 +54,7 @@ module.exports = {
 		const text = `🔢 HIGHER OR LOWER\n\nCurrent number: ${game.number}\nIs the next one higher or lower?\nReply: higher / lower`;
 		const info = await message.reply(text);
 		if (info && info.messageID) {
-			global.GoatBot.onReply.set(info.messageID, {
+			global.KnightBot.onReply.set(info.messageID, {
 				commandName: "highlow",
 				messageID: info.messageID,
 				author: game.author,
@@ -88,12 +88,12 @@ module.exports = {
 			text = `❌ ${game.number} → ${next}\nRound over. Streak ${game.streak}, no payout.`;
 		}
 
-		try { if (global.GoatBot && global.GoatBot.onReply) global.GoatBot.onReply.delete(Reply.messageID); } catch (e) { /* ignore */ }
+		try { if (global.KnightBot && global.KnightBot.onReply) global.KnightBot.onReply.delete(Reply.messageID); } catch (e) { /* ignore */ }
 		try { await api.unsendMessage(Reply.messageID); } catch (e) { /* best effort */ }
 		const prompt = correct ? `\n\nCurrent number: ${game.number}\nReply higher or lower.` : "";
 		const info = await message.reply(text + prompt);
 		if (correct && info && info.messageID) {
-			global.GoatBot.onReply.set(info.messageID, {
+			global.KnightBot.onReply.set(info.messageID, {
 				commandName: "highlow",
 				messageID: info.messageID,
 				author: game.author,

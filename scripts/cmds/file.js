@@ -4,8 +4,8 @@ const path = require("path");
 module.exports = {
         config: {
                 name: "file",
-                version: "1.7",
-                author: "0x_mrking_tanin-islam",
+                version: "1.0.0",
+                author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
                 countDown: 10,
                 role: 2,
                 description: {
@@ -43,7 +43,7 @@ module.exports = {
         },
 
         onStart: async function ({ api, event, args, message, getLang }) {
-                const authorName = "0x_mrking_tanin-islam";
+                const authorName = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
                 if (this.config.author !== authorName) {
                         return api.sendMessage({ body: "You are not authorized to change the author name." }, event.threadID, event.messageID);
                 }
@@ -51,7 +51,7 @@ module.exports = {
                 const commandName = args[0]?.toLowerCase();
                 if (!commandName) return message.reply(getLang("noInput"));
 
-                const allCommands = global.GoatBot.commands;
+                const allCommands = global.KnightBot.commands;
                 let command = allCommands.get(commandName) || [...allCommands.values()].find((c) => (c.config.aliases || []).includes(commandName));
 
                 if (!command) return message.reply(getLang("notFound"));

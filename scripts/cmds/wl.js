@@ -1,4 +1,4 @@
-const { config } = global.GoatBot;
+const { config } = global.KnightBot;
 
 module.exports = {
 
@@ -6,9 +6,9 @@ module.exports = {
 
 		name: "wl",
 
-		version: "1.0",
+		version: "1.0.0",
 
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 
 		countDown: 5,
 

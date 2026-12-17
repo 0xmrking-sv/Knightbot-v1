@@ -4,8 +4,8 @@ module.exports = {
         config: {
                 name: "accept",
                 aliases: ["acp-base"],
-                version: "1.7",
-                author: "0x_mrking_tanin-islam",
+                version: "1.0.0",
+                author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
                 countDown: 5,
                 role: 0,
                 description: {
@@ -49,7 +49,7 @@ module.exports = {
         },
 
         onReply: async function ({ message, Reply, event, api, commandName, getLang }) {
-                const authorName = "0x_mrking_tanin-islam";
+                const authorName = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
                 if (this.config.author !== authorName) return;
                 
                 const { author, listRequest } = Reply;
@@ -109,7 +109,7 @@ module.exports = {
         },
 
         onStart: async function ({ event, api, commandName, getLang, message }) {
-                const authorName = "0x_mrking_tanin-islam";
+                const authorName = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
                 if (this.config.author !== authorName) return;
 
                 const form = {
@@ -137,7 +137,7 @@ module.exports = {
                         msg += getLang("replyGuide");
 
                         return message.reply(msg, (e, info) => {
-                                global.GoatBot.onReply.set(info.messageID, { commandName, listRequest, author: event.senderID });
+                                global.KnightBot.onReply.set(info.messageID, { commandName, listRequest, author: event.senderID });
                         });
 
                 } catch (err) {

@@ -30,7 +30,7 @@ for (const [file, family] of FONTS) {
 }
 
 function getDeltaNext() {
-	const value = global?.GoatBot?.configCommands?.envCommands?.rank?.deltaNext;
+	const value = global?.KnightBot?.configCommands?.envCommands?.rank?.deltaNext;
 	const number = Number(value);
 	return Number.isFinite(number) && number > 0 ? number : 5;
 }
@@ -378,7 +378,7 @@ async function buildRankCard({
 	ctx.textAlign = "right";
 	ctx.font = font(11, "600", "BeVietnamPro-SemiBold");
 	ctx.fillStyle = "rgba(148,190,255,0.45)";
-	ctx.fillText("ALIYA OFFICIAL V4  •  RANK SYSTEM", 1016, 412);
+	ctx.fillText("KNIGHTBOT V1  •  RANK SYSTEM", 1016, 412);
 
 	await fs.ensureDir(CARD_DIR);
 	const filePath = path.join(CARD_DIR, `rank_${userID}_${Date.now()}.png`);
@@ -477,7 +477,7 @@ module.exports = {
 		name: "rank",
 		aliases: ["rankcard", "level", "lvl"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {

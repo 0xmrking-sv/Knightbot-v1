@@ -5,9 +5,9 @@ const { tempFile, safeUnlink } = require("../../func/temp-file");
 module.exports = {
   config: {
     name: "hot",
-    version: "1.0.1",
+    version: "1.0.0",
     role: 2,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "18+ VIDEO SEND",
     category: "adult",
     usages: "prefix hot",

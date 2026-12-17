@@ -7,8 +7,8 @@ const FOLDER_ID = "1U4yM0YILj0dTx1tpYxK2Vasc3SSuoADC";
 module.exports.config = {
     name: "onlyanimevideo",
     aliases: ["oav"],
-    version: "4.0.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "media",
     guide: { en: "Use {p}oav, {p}oav sync to count files, or comment '🏯' to get a random video." }

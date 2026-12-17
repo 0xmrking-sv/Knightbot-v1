@@ -5,7 +5,7 @@
 // Win: +$5k, lose: -$500.
 
 const WORDS = [
-	"aliya", "messenger", "banana", "dragon", "cricket", "sunshine", "guitar", "mountain",
+	"knightbot", "messenger", "banana", "dragon", "cricket", "sunshine", "guitar", "mountain",
 	"penguin", "rocket", "tiger", "window", "zebra", "chocolate", "diamond", "elephant",
 	"firefly", "gravity", "harbor", "island", "jungle", "kitten", "ladder", "magnet",
 	"needle", "ocean", "puzzle", "quartz", "rabbit", "shadow", "temple", "umbrella",
@@ -57,7 +57,7 @@ module.exports = {
 		name: "hangman",
 		aliases: ["hm"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 0,
 		category: "game",
@@ -76,7 +76,7 @@ module.exports = {
 		const info = await message.reply(boardText(game));
 		if (info && info.messageID) {
 			game.messageID = info.messageID;
-			global.GoatBot.onReply.set(info.messageID, {
+			global.KnightBot.onReply.set(info.messageID, {
 				commandName: "hangman",
 				messageID: info.messageID,
 				author: game.author,
@@ -117,11 +117,11 @@ module.exports = {
 			text = boardText(game);
 		}
 
-		try { if (global.GoatBot && global.GoatBot.onReply) global.GoatBot.onReply.delete(Reply.messageID); } catch (e) { /* ignore */ }
+		try { if (global.KnightBot && global.KnightBot.onReply) global.KnightBot.onReply.delete(Reply.messageID); } catch (e) { /* ignore */ }
 		try { await api.unsendMessage(Reply.messageID); } catch (e) { /* best effort */ }
 		const info = await message.reply(text);
 		if (!finished && info && info.messageID) {
-			global.GoatBot.onReply.set(info.messageID, {
+			global.KnightBot.onReply.set(info.messageID, {
 				commandName: "hangman",
 				messageID: info.messageID,
 				author: game.author,

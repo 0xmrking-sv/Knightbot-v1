@@ -32,10 +32,10 @@ module.exports = function ({ unAuthenticated, validateEmail, randomNumberApikey,
 			const code = randomNumberApikey(6);
 			try {
 				await transporter.sendMail({
-					from: "Aliya Official V4",
+					from: "ᴋɴꫝɢʜᴛʙᴏᴛ V1",
 					to: email,
 					subject: "Reset your password",
-					html: generateEmailVerificationCode(code, "Hello, you requested a password reset for Aliya Official V4. Your verification code is below.")
+					html: generateEmailVerificationCode(code, "Hello, you requested a password reset for ᴋɴꫝɢʜᴛʙᴏᴛ V1. Your verification code is below.")
 				});
 			}
 			catch (e) {

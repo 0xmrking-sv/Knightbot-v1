@@ -3,7 +3,8 @@ const core = require("../../pairCore.js");
 const STYLE = {
 	width: 800,
 	height: 400,
-	background: "https://i.imgur.com/J8gy1tA.jpeg",
+	background: null,
+	imageName: "pair2",
 	from: "#ff9a9e",
 	to: "#fecfef",
 	drawAvatars(ctx, one, two, w) {
@@ -19,13 +20,14 @@ module.exports = {
 	config: {
 		name: "pair2",
 		aliases: ["lovepair2", "match2"],
-		author: "0x_mrking_tanin-islam",
-		version: "2.1",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+		version: "1.0.0",
 		role: 0,
 		category: "love",
-		shortDescription: { en: "💘 Generate a love match with boxed profile pictures" },
-		longDescription: { en: "Calculates a love match between group members with custom background and right-side boxed avatars." },
-		guide: { en: "{p}{n} — Find a love match" }
+		countDown: 5,
+		shortDescription: { en: "Generate a love match with boxed profile pictures" },
+		longDescription: { en: "Pair with a group member. Mention, reply, UID, Facebook URL or Messenger URL also work." },
+		guide: { en: "{p}pair 2 — Pair with a random group member" }
 	},
 	onStart: ({ api, event, usersData }) => core.run({ api, event, usersData, style: STYLE })
 };

@@ -1,11 +1,11 @@
-const { config } = global.GoatBot;
+const { config } = global.KnightBot;
 const { writeFileSync } = require("fs-extra");
 
 module.exports = {
         config: {
                 name: "dev",
-                version: "1.0",
-                author: "0x_mrking_tanin-islam",
+                version: "1.0.0",
+                author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
                 countDown: 5,
                 role: 3,
                 description: {

@@ -9,7 +9,7 @@ const blockGuard = require("../login/blockGuard.js");
 const active = new Map();
 
 function options() {
-	const cfg = (global.GoatBot && global.GoatBot.config && global.GoatBot.config.typingIndicator) || {};
+	const cfg = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.typingIndicator) || {};
 	return {
 		enabled: cfg.enable !== false && cfg.enabled !== false,
 		refreshMs: Math.max(1000, Number(cfg.refreshMs) || 5000),

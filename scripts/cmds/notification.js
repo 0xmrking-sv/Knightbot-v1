@@ -10,7 +10,7 @@ const fs = require("fs-extra");
 const os = require("os");
 const path = require("path");
 
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const MEDIA_TYPES = /^(image|video|audio)\//i;
 
 function callApi(fn, args, timeoutMs = 8000) {
@@ -67,13 +67,13 @@ function mediaExtension(attachment) {
 async function downloadMedia(attachment, tempFiles) {
 	const file = path.join(
 		os.tmpdir(),
-		`aliya_noti_${process.pid}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}${mediaExtension(attachment)}`
+		`knightbot_noti_${process.pid}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}${mediaExtension(attachment)}`
 	);
 	const response = await axios.get(attachment.url, {
 		responseType: "arraybuffer",
 		timeout: 60000,
 		maxContentLength: 60 * 1024 * 1024,
-		headers: { "User-Agent": "Mozilla/5.0 (compatible; Aliya-Notification/4.0)" }
+		headers: { "User-Agent": "Mozilla/5.0 (compatible; KnightBot-Notification/1.0)" }
 	});
 	await fs.promises.writeFile(file, Buffer.from(response.data));
 	tempFiles.push(file);
@@ -90,7 +90,7 @@ module.exports = {
 	config: {
 		name: "notification",
 		aliases: ["notice", "noti", "announce"],
-		version: "4.1.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 5,
 		role: 2,

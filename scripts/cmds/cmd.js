@@ -8,7 +8,7 @@ const { builtinModules } = require("module");
 const { log } = global.utils;
 
 function configStore() {
-	return global.GoatBot.configCommands || {};
+	return global.KnightBot.configCommands || {};
 }
 
 function configCommandsPath() {
@@ -114,8 +114,8 @@ function extractRawCode(event, args, fileName) {
 module.exports = {
 	config: {
 		name: "cmd",
-		version: "5.1.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 2,
 		role: 4,
 		description: {
@@ -245,7 +245,7 @@ module.exports = {
 			if (fs.existsSync(targetPath)) {
 				return message.reply(getLang("alreadExist"), (err, info) => {
 					if (err || !info) return;
-					global.GoatBot.onReaction.set(info.messageID, {
+					global.KnightBot.onReaction.set(info.messageID, {
 						commandName,
 						messageID: info.messageID,
 						type: "install",
@@ -306,15 +306,15 @@ async function loadScripts(folder, fileName, log, configCommands, api, threadMod
 
 		const scriptName = String(configCommand.name);
 		const lowerName = scriptName.toLowerCase();
-		const { GoatBot } = global;
-		const existing = GoatBot.commands.get(lowerName);
+		const { KnightBot } = global;
+		const existing = KnightBot.commands.get(lowerName);
 		if (existing && String(existing.location || "") !== pathCommand)
 			throw new Error(`command "${scriptName}" already exists with file "${path.basename(existing.location || "unknown")}"`);
 
 		const aliases = configCommand.aliases || [];
 		if (!Array.isArray(aliases)) throw new Error("config.aliases must be an array");
 		for (const alias of aliases) {
-			const owner = GoatBot.aliases.get(String(alias));
+			const owner = KnightBot.aliases.get(String(alias));
 			if (owner && owner !== lowerName)
 				throw new Error(`alias "${alias}" already exists in command "${owner}"`);
 		}
@@ -329,14 +329,14 @@ async function loadScripts(folder, fileName, log, configCommands, api, threadMod
 
 		// Replacing the same file: clear old runtime hooks before adding fresh ones.
 		unregisterRuntime(lowerName, pathCommand);
-		for (const alias of aliases) GoatBot.aliases.set(String(alias), lowerName);
+		for (const alias of aliases) KnightBot.aliases.set(String(alias), lowerName);
 
-		if (typeof command.onChat === "function") GoatBot.onChat.push(lowerName);
-		if (typeof command.onFirstChat === "function") GoatBot.onFirstChat.push({ commandName: lowerName, threadIDsChattedFirstTime: [] });
-		if (typeof command.onEvent === "function") GoatBot.onEvent.push(lowerName);
-		if (typeof command.onAnyEvent === "function") GoatBot.onAnyEvent.push(lowerName);
+		if (typeof command.onChat === "function") KnightBot.onChat.push(lowerName);
+		if (typeof command.onFirstChat === "function") KnightBot.onFirstChat.push({ commandName: lowerName, threadIDsChattedFirstTime: [] });
+		if (typeof command.onEvent === "function") KnightBot.onEvent.push(lowerName);
+		if (typeof command.onAnyEvent === "function") KnightBot.onAnyEvent.push(lowerName);
 
-		GoatBot.commands.set(lowerName, command);
+		KnightBot.commands.set(lowerName, command);
 
 		const store = configCommands || configStore();
 		if (configCommand.envGlobal && typeof configCommand.envGlobal === "object") {
@@ -355,7 +355,7 @@ async function loadScripts(folder, fileName, log, configCommands, api, threadMod
 		}
 
 		global.temp.contentScripts[folder][fileName] = source;
-		global.GoatBot.commandFilesPath.push({
+		global.KnightBot.commandFilesPath.push({
 			filePath: pathCommand,
 			commandName: [scriptName, ...aliases.map(String)]
 		});
@@ -376,11 +376,11 @@ async function loadScripts(folder, fileName, log, configCommands, api, threadMod
 }
 
 function unregisterRuntime(commandName, filePath) {
-	const GoatBot = global.GoatBot;
-	const old = GoatBot.commands.get(commandName);
+	const KnightBot = global.KnightBot;
+	const old = KnightBot.commands.get(commandName);
 	if (old && old.config && Array.isArray(old.config.aliases)) {
 		for (const alias of old.config.aliases) {
-			if (GoatBot.aliases.get(String(alias)) === commandName) GoatBot.aliases.delete(String(alias));
+			if (KnightBot.aliases.get(String(alias)) === commandName) KnightBot.aliases.delete(String(alias));
 		}
 	}
 
@@ -388,18 +388,18 @@ function unregisterRuntime(commandName, filePath) {
 		if (typeof item === "string") return item !== commandName;
 		return (item && item.commandName) !== commandName;
 	});
-	GoatBot.onChat = filterHook(GoatBot.onChat);
-	GoatBot.onEvent = filterHook(GoatBot.onEvent);
-	GoatBot.onAnyEvent = filterHook(GoatBot.onAnyEvent);
-	GoatBot.onFirstChat = filterHook(GoatBot.onFirstChat);
+	KnightBot.onChat = filterHook(KnightBot.onChat);
+	KnightBot.onEvent = filterHook(KnightBot.onEvent);
+	KnightBot.onAnyEvent = filterHook(KnightBot.onAnyEvent);
+	KnightBot.onFirstChat = filterHook(KnightBot.onFirstChat);
 
-	if (Array.isArray(GoatBot.commandFilesPath)) {
-		GoatBot.commandFilesPath = GoatBot.commandFilesPath.filter(item =>
+	if (Array.isArray(KnightBot.commandFilesPath)) {
+		KnightBot.commandFilesPath = KnightBot.commandFilesPath.filter(item =>
 			path.normalize(item?.filePath || "") !== path.normalize(filePath)
 		);
 	}
 
-	GoatBot.commands.delete(commandName);
+	KnightBot.commands.delete(commandName);
 	global.utils.clearEmojiTriggerCache(commandName);
 }
 
@@ -414,8 +414,8 @@ function unloadScripts(folder, fileName, configCommands, getLang) {
 		throw err;
 	}
 
-	const { GoatBot } = global;
-	const command = GoatBot.commands.get(path.basename(fileName, ".js").toLowerCase());
+	const { KnightBot } = global;
+	const command = KnightBot.commands.get(path.basename(fileName, ".js").toLowerCase());
 	const commandName = command?.config?.name || path.basename(fileName, ".js");
 
 	unregisterRuntime(commandName.toLowerCase(), pathCommand);

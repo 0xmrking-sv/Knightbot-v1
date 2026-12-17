@@ -2,16 +2,16 @@ module.exports = {
   config: {
     name: "npx",
     aliases: ["noprefix"],
-    version: "4.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 2,
     role: 1,
-    shortDescription: "Manage prefixless command system in v4",
+    shortDescription: "Manage prefixless command system in V1",
     category: "system",
     guide: "{pn} all | {pn} <cmd_name> | {pn} role <0-4> | {pn} off"
   },
 
-  onStart: async function ({ message, args, event, threadsData }) {
+  onStart: async function ({ message, args, event, threadsData, prefix }) {
     const threadID = String(event.threadID);
 
     const readConfig = async () => {
@@ -32,17 +32,17 @@ module.exports = {
 
     if (!action) {
       return message.reply(
-{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞Aʟɪʏᴀ v4 NPX Sᴇᴛᴛɪɴɢs ── ✧🌸𓍢ִ໋🌷͙֒
+{ body: `𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 NPX Sᴇᴛᴛɪɴɢs ── ✧🌸𓍢ִ໋🌷͙֒
 
 ᥫ᭡ Aʟʟ Cᴏᴍᴍᴀɴᴅs : ${npxConfig.all ? "🟢 Enabled" : "🔴 Disabled"}
 ᥫ᭡ Pʀᴇғɪxʟᴇss Cᴍᴅs : ${npxConfig.commands.length > 0 ? npxConfig.commands.join(", ") : "None"}
 ᥫ᭡ Aʟʟᴏᴡᴇᴅ Rᴏʟᴇs : ${npxConfig.roles.length > 0 ? npxConfig.roles.join(", ") : "None"}
 
 𓍢ִ໋🌷 Sʏɴᴛᴀx U sᴀɢᴇ:
- ᥫ᭡ {pn} all ── Tᴏɢɢʟᴇ ᴀʟʟ ᴄᴏᴍᴍᴀɴᴅs
- ᥫ᭡ {pn} <cmd> ── Tᴏɢɢʟᴇ sᴘᴇᴄɪғɪᴄ ᴄᴏᴍᴍᴀɴᴅ
- ᥫ᭡ {pn} role <0-4> ── Set role access
- ᥫ᭡ {pn} off ── Rᴇsᴇᴛ ᴀʟʟ NPX sᴇᴛᴛɪɴɢs` }
+ ᥫ᭡ ${prefix}npx all ── Tᴏɢɢʟᴇ ᴀʟʟ ᴄᴏᴍᴍᴀɴᴅs
+ ᥫ᭡ ${prefix}npx <cmd> ── Tᴏɢɢʟᴇ sᴘᴇᴄɪғɪᴄ ᴄᴏᴍᴍᴀɴᴅ
+ ᥫ᭡ ${prefix}npx role <0-4> ── Set role access
+ ᥫ᭡ ${prefix}npx off ── Rᴇsᴇᴛ ᴀʟʟ NPX sᴇᴛᴛɪɴɢs` }
       );
     }
 
@@ -77,8 +77,8 @@ module.exports = {
     }
 
     const targetCmd = action;
-    const registry = global.GoatBot && global.GoatBot.commands;
-    const aliasRegistry = global.GoatBot && global.GoatBot.aliases;
+    const registry = global.KnightBot && global.KnightBot.commands;
+    const aliasRegistry = global.KnightBot && global.KnightBot.aliases;
 
     if (!registry || typeof registry.get !== "function") {
       return message.reply({ body: "❌ Command registry is not ready yet. Try again in a moment." });

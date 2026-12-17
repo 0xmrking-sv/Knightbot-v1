@@ -19,8 +19,8 @@ module.exports = {
 	config: {
 		name: "pair8",
 		aliases: ["lovepair8", "match8"],
-		author: "0x_mrking_tanin-islam",
-		version: "2.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+		version: "1.0.0",
 		role: 0,
 		category: "love",
 		shortDescription: { en: "💘 Generate an upgraded love match with left side vertical circular avatars" },

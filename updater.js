@@ -1,7 +1,7 @@
 "use strict";
 
 /*
- * Aliya Official V4 update checker.
+ * ᴋɴꫝɢʜᴛʙᴏᴛ V1 update checker.
  *
  * Intentionally READ-ONLY. The old updater pulled files from another repo and
  * overwrote local config/source files. This version only reports what is
@@ -17,7 +17,7 @@ const { execFileSync } = require("child_process");
 // as the repo is renamed (the old value missed the second hyphen and every
 // request returned 404). Detect it from the git remote, with an env override
 // and a safe fallback for hosts that ship without .git.
-const DEFAULT_REPO = "mrking-svg/Aliya-Official--v4";
+const DEFAULT_REPO = "0xmrking-svg/KnightBot";
 const BRANCH = process.env.UPDATE_BRANCH || "main";
 
 function detectRepo() {
@@ -41,7 +41,7 @@ const RAW_URL = `https://raw.githubusercontent.com/${REPO}/${BRANCH}`;
 const COMMITS_URL = `https://github.com/${REPO}/commits/${BRANCH}.atom`;
 const REQUEST_CONFIG = {
 	timeout: 12000,
-	headers: { "User-Agent": "Aliya-Official-v4-update-check" }
+	headers: { "User-Agent": "KnightBot-V1-update-check" }
 };
 // Both bot repos are private. Raw GitHub returns 404 without a token, which
 // made the update command look broken. Read a token from the host env when it
@@ -225,7 +225,7 @@ function formatResult(result) {
 		return `❌ Update check failed: ${result.error}`;
 
 	const lines = [
-		"🔄 Aliya V4 update check (read-only)",
+		"🔄 ᴋɴꫝɢʜᴛʙᴏᴛ V1 update check (read-only)",
 		`Repo: ${result.repo}`,
 		`Version: local ${result.localVersion} | remote ${result.remoteVersion} (${result.versionStatus})`,
 		`Manifest: ${result.manifest}`,

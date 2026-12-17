@@ -5,9 +5,9 @@ const axios = require('axios');
 module.exports = {
   config: {
     name: "raw",
-    version: "2.4",
+    version: "1.0.0",
     role: 0,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "Generate a unique RAW text link publicly with random number IDs",
     category: "convert",
     guide: { 
@@ -62,7 +62,7 @@ module.exports = {
 
       const fileId = response.data.fileId;
       const rawLink = `${baseUrl}/raw/${fileId}`;
-      const signature = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
+      const signature = `╭─────────────────────────────────⬣\n│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n╰─────────────────────────────────⬣`;
 
       const rawMsg = `✅ HERE IS YOUR RAW LINK 🌸\n\n📌 𝐅𝐢𝐥𝐞: ${fileName}\n🔗 ${rawLink}\n\n${signature}`;
       return api.sendMessage(rawMsg, event.threadID, event.messageID);

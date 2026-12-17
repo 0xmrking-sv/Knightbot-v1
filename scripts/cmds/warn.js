@@ -1,6 +1,6 @@
 "use strict";
 
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const MAX_WARNS = 3;
 const STICKER_WINDOW_MS = 2000;
 const STICKER_LIMIT = 3;
@@ -35,7 +35,7 @@ function currentBotID(api) {
 }
 
 function adminIDs() {
-	const cfg = (global.GoatBot && global.GoatBot.config) || {};
+	const cfg = (global.KnightBot && global.KnightBot.config) || {};
 	const ids = [].concat(cfg.adminBot || [], cfg.developer || []).map(String);
 	return Array.from(new Set(ids.filter(Boolean)));
 }
@@ -202,7 +202,7 @@ async function applyWarning({ api, message, event, threadsData, usersData, threa
 module.exports = {
 	config: {
 		name: "warn",
-		version: "3.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 5,
 		role: 0,

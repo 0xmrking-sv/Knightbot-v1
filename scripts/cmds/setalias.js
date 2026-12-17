@@ -1,11 +1,11 @@
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
 function commandExists(name) {
-	return !!(global.GoatBot && global.GoatBot.commands && global.GoatBot.commands.has(name));
+	return !!(global.KnightBot && global.KnightBot.commands && global.KnightBot.commands.has(name));
 }
 
 function aliasExists(name) {
-	return !!(global.GoatBot && global.GoatBot.aliases && global.GoatBot.aliases.has(name));
+	return !!(global.KnightBot && global.KnightBot.aliases && global.KnightBot.aliases.has(name));
 }
 
 function formatList(data) {
@@ -16,7 +16,7 @@ module.exports = {
 	config: {
 		name: "setalias",
 		aliases: ["addalias"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 5,
 		role: 0,
@@ -84,8 +84,8 @@ module.exports = {
 			if (!entry.aliases.length) list.splice(list.indexOf(entry), 1);
 
 			await globalData.set("setalias", list, "data");
-			if (adding) global.GoatBot.aliases.set(alias, commandName);
-			else global.GoatBot.aliases.delete(alias);
+			if (adding) global.KnightBot.aliases.set(alias, commandName);
+			else global.KnightBot.aliases.delete(alias);
 			return message.reply({ body: `${adding ? "Added" : "Removed"} global alias "${alias}" ${adding ? "for" : "from"} "${commandName}".` });
 		}
 

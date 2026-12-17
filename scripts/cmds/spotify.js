@@ -7,7 +7,7 @@ module.exports = {
   config: {
     name: "spotify",
     aliases: ["sp"],
-    version: "3.2",
+    version: "1.0.0",
     author: "ArYAN",
     countDown: 5,
     role: 0,

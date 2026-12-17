@@ -25,8 +25,8 @@ module.exports = {
 	config: {
 		name: "balance",
 		aliases: ["bal", "money"],
-		version: "1.5.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		category: "economy",

@@ -14,8 +14,8 @@ module.exports = {
   config: {
     name: "youtube",
     aliases: ["ytb-base"],
-    version: "0.0.9",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     description: { en: "Search and download YouTube video/audio" },
@@ -65,7 +65,7 @@ module.exports = {
         { body: s + "Reply with number (1-6) to download", attachment: w },
         k.threadID,
         (err, y) => {
-          global.GoatBot.onReply.set(y.messageID, {
+          global.KnightBot.onReply.set(y.messageID, {
             commandName: l,
             messageID: y.messageID,
             author: k.senderID,

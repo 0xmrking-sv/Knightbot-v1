@@ -2,8 +2,8 @@ module.exports = {
   config: {
     name: "sex",
     aliases: ["sex-base", "sexy", "sexvid", "sex-base2", "sexvid-base"],
-    version: "2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 30,
     role: 2,
     shortDescription: "",

@@ -43,8 +43,8 @@ async function loseGame(userID, amount) {
 module.exports = {
   config: {
     name: "bet",
-    version: "4.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     description: "Spin and win/loss money. Use '{p}spin <amount>' or '{p}spin top'.",

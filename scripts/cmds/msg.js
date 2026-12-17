@@ -6,8 +6,8 @@ const ADMIN_GROUP = "4095426180772827";
 module.exports = {
 config: {
 name: "msg",
-version: "5.0",
-author: "0x_mrking_tanin-islam",
+version: "1.0.0",
+author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 role: 0,
 category: "support system"
 },
@@ -41,7 +41,7 @@ ${content}
 tid,
 (err, info) => {
 if (!err && info) {
-global.GoatBot.onReply.set(info.messageID, {
+global.KnightBot.onReply.set(info.messageID, {
 commandName: "msg",
 type: "userReply",
 threadID: tid
@@ -103,7 +103,7 @@ attachment: attachments
 ADMIN_GROUP,
 (err, info) => {
 if (!err && info) {
-global.GoatBot.onReply.set(info.messageID, {
+global.KnightBot.onReply.set(info.messageID, {
 commandName: "msg",
 type: "adminReply",
 threadID: event.threadID
@@ -140,7 +140,7 @@ attachment: attachments
 Reply.threadID,
 (err, info) => {
 if (!err && info) {
-global.GoatBot.onReply.set(info.messageID, {
+global.KnightBot.onReply.set(info.messageID, {
 commandName: "msg",
 type: "userReply",
 threadID: Reply.threadID

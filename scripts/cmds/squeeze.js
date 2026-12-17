@@ -7,8 +7,8 @@ const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
   config: {
     name: "squeeze",
-    version: "2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 2,
     description: "Squeeze your friend (reply or mention)",
     category: "NSFW",

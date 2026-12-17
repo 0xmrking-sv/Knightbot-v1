@@ -1,8 +1,8 @@
 module.exports = {
 	config: {
 		name: "autoUpdateThreadInfo",
-		version: "4.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		category: "events"
 	},
 
@@ -103,7 +103,7 @@ module.exports = {
 				}
 			}
 		} catch (err) {
-			console.error("[ ALIYA v4 AUTO_UPDATE_THREAD_INFO ERROR ]", err);
+			console.error("[ ᴋɴꫝɢʜᴛʙᴏᴛ V1 AUTO_UPDATE_THREAD_INFO ERROR ]", err);
 		}
 	}
 };

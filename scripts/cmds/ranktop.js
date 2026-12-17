@@ -383,7 +383,7 @@ async function buildRankTopCard({ usersData, limit = DEFAULT_ROWS, excludeID = n
 	ctx.textAlign = "left";
 	ctx.font = font(12, "700", "BeVietnamPro-Bold");
 	ctx.fillStyle = "rgba(148,190,255,0.45)";
-	ctx.fillText("ALIYA OFFICIAL V4  •  RANK SYSTEM", PAD + 34, statusY);
+	ctx.fillText("KNIGHTBOT V1  •  RANK SYSTEM", PAD + 34, statusY);
 
 	ctx.textAlign = "right";
 	ctx.font = font(12, "600", "BeVietnamPro-SemiBold");
@@ -422,7 +422,7 @@ module.exports = {
 		name: "ranktop",
 		aliases: ["toprank", "ranklist", "rankboard", "lvlboard"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 8,
 		role: 0,
 		description: {

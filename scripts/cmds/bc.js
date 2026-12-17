@@ -31,16 +31,16 @@ const FACE_COLORS = {
 
 module.exports.config = {
 	name: "bc",
-	version: "2.0.0",
+	version: "1.0.0",
 	role: 0,
 	countDown: 3,
 	category: "Game",
 	shortDescription: { en: "Play Bầu Cua (fish/crab/shrimp/etc.)" },
 	longDescription: { en: "Bet on one of the six faces and win when it appears." },
 	guide: { en: "{pn} [bau/cua/tom/ca/nai/ga] <amount>" },
-	author: "0x_mrking_tanin-islam",
+	author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 	hasPermssion: 0,
-	credits: "0x_mrking_tanin-islam",
+	credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 	description: "Bau cua dice game",
 	commandCategory: "Game",
 	usages: "[bau/cua/tom/ca/nai/ga] <amount>",
@@ -148,7 +148,7 @@ async function drawBoard(result) {
 	ctx.fillText("BẦU CUA", 600, 100);
 	ctx.font = "28px sans-serif";
 	ctx.fillStyle = "#7dd3fc";
-	ctx.fillText("ALIYA • GAME", 600, 145);
+	ctx.fillText("KNIGHTBOT • GAME", 600, 145);
 
 	const positions = [[250, 250], [600, 250], [950, 250]];
 	for (let i = 0; i < result.length; i++) {

@@ -5,12 +5,12 @@
     shortDescription: "busy boy template memes",
     longDescription: "busy boy template memes",
     guide: "{pn} [@mention / reply]",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "bijiboy",
-  version: "1.1.0",
+  version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "busy boy template memes",
   commandCategory: "Picture",
   usages: "[@mention / reply]",
@@ -24,7 +24,7 @@
 
 // ===== সেটিংস =====
 const COOLDOWN_MS = 60 * 1000; // ১ জন ইউজার ১ মিনিটে ১ বার
-const BOSS_NOTICE = "0x_mrking_tanin-islam বসকে BIJO_BOY করা জাবে না রে পাগলা";
+const BOSS_NOTICE = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ বসকে BIJO_BOY করা জাবে না রে পাগলা";
 const TEMPLATE_URL = "https://i.imgur.com/Yh10DDM.jpeg";
 
 // র‍্যান্ডম ক্যাপশন লিস্ট

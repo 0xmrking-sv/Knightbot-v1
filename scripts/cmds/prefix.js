@@ -1,95 +1,92 @@
 const fs = require("fs-extra");
 const { utils } = global;
 
+const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
+
+function isDeveloper(senderID, role) {
+	if (Number(role || 0) >= 3) return true;
+	const devs = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.developer) || [];
+	return devs.map(String).includes(String(senderID));
+}
+
+function effectivePrefix(threadID) {
+	try {
+		if (utils && typeof utils.getPrefix === "function") return utils.getPrefix(threadID);
+	} catch (_) {}
+	return global.KnightBot.config.prefix;
+}
+
 module.exports = {
 	config: {
 		name: "prefix",
-		version: "1.5",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
-		description: "Thay đổi dấu lệnh của bot trong box chat của bạn hoặc cả hệ thống bot (chỉ admin bot)",
 		category: "config",
+		shortDescription: "Show the current prefix (developer only can change it)",
+		longDescription: "Anyone can run prefix to see the current prefix. Only bot developers can change the global prefix; after a change every command guide/example automatically uses the new prefix.",
 		guide: {
-			vi: "   {pn} <new prefix>: thay đổi prefix mới trong box chat của bạn"
-				+ "\n   Ví dụ:"
-				+ "\n    {pn} #"
-				+ "\n\n   {pn} <new prefix> -g: thay đổi prefix mới trong hệ thống bot (chỉ admin bot)"
-				+ "\n   Ví dụ:"
-				+ "\n    {pn} # -g"
-				+ "\n\n   {pn} reset: thay đổi prefix trong box chat của bạn về mặc định",
-			en: "   {pn} <new prefix>: change new prefix in your box chat"
-				+ "\n   Example:"
-				+ "\n    {pn} #"
-				+ "\n\n   {pn} <new prefix> -g: change new prefix in system bot (only admin bot)"
-				+ "\n   Example:"
-				+ "\n    {pn} # -g"
-				+ "\n\n   {pn} reset: change prefix in your box chat to default"
+			en: "{pn} — show current prefix\n{pn} <new> — developer only: set global prefix for everything\n{pn} reset — developer only: reset global prefix to !",
+			vi: "{pn} — xem prefix hiện tại\n{pn} <mới> — chỉ developer: đặt prefix toàn hệ thống\n{pn} reset — chỉ developer: đặt lại prefix về !"
 		}
 	},
 
 	langs: {
-		vi: {
-			reset: "Đã reset prefix của bạn về mặc định: %1",
-			onlyAdmin: "Chỉ admin mới có thể thay đổi prefix hệ thống bot",
-			confirmGlobal: "Vui lòng thả cảm xúc bất kỳ vào tin nhắn này để xác nhận thay đổi prefix của toàn bộ hệ thống bot",
-			confirmThisThread: "Vui lòng thả cảm xúc bất kỳ vào tin nhắn này để xác nhận thay đổi prefix trong nhóm chat của bạn",
-			successGlobal: "Đã thay đổi prefix hệ thống bot thành: %1",
-			successThisThread: "Đã thay đổi prefix trong nhóm chat của bạn thành: %1"
-		},
 		en: {
-			reset: "Your prefix has been reset to default: %1",
-			onlyAdmin: "Only admin can change prefix of system bot",
-			confirmGlobal: "Please react to this message to confirm change prefix of system bot",
-			confirmThisThread: "Please react to this message to confirm change prefix in your box chat",
-			successGlobal: "Changed prefix of system bot to: %1",
-			successThisThread: "Changed prefix in your box chat to: %1"
+			onlyDev: "⛔ Only bot developer can change the prefix.\nCurrent prefix: %1",
+			successGlobal: "✅ Global prefix changed to: %1\nEvery command now uses this prefix automatically.",
+			invalid: "❌ Invalid prefix. Use 1-5 symbols without spaces, e.g. ! # / .",
+			resetDone: "✅ Prefix reset to the global prefix: %1"
+		},
+		vi: {
+			onlyDev: "⛔ Chỉ developer mới đổi được prefix.\nPrefix hiện tại: %1",
+			successGlobal: "✅ Đã đổi prefix toàn hệ thống thành: %1",
+			invalid: "❌ Prefix không hợp lệ. Dùng 1-5 ký tự không có khoảng trắng, ví dụ ! # / .",
+			resetDone: "✅ Đã đặt lại prefix toàn hệ thống: %1"
 		}
 	},
 
-	onStart: async function ({ message, role, args, commandName, event, threadsData, getLang }) {
-		if (!args[0])
-			return message.SyntaxError();
+	onStart: async function ({ message, role, args, event, threadsData, getLang }) {
+		const globalPrefix = global.KnightBot.config.prefix;
+		const current = effectivePrefix(event.threadID);
+		const sub = String((args && args[0]) || "").toLowerCase();
 
-		if (args[0] == 'reset') {
-			await threadsData.set(event.threadID, null, "data.prefix");
-			return message.reply(getLang("reset", global.GoatBot.config.prefix));
+		if (!sub || ["show", "status", "current"].includes(sub)) {
+			return message.reply(
+				`ᴋɴꫝɢʜᴛʙᴏᴛ V1 prefix\n` +
+				`🌐 Global prefix: ${globalPrefix}\n` +
+				`💬 This group prefix: ${current}\n` +
+				`Only bot developer can change the prefix.\n` +
+				`${OWNER_LINE}`
+			);
 		}
 
-		const newPrefix = args[0];
-		const formSet = {
-			commandName,
-			author: event.senderID,
-			newPrefix
-		};
+		if (!isDeveloper(event.senderID, role))
+			return message.reply(getLang("onlyDev", current));
 
-		if (args[1] === "-g")
-			if (role < 2)
-				return message.reply(getLang("onlyAdmin"));
-			else
-				formSet.setGlobal = true;
-		else
-			formSet.setGlobal = false;
+		const newPrefix = ["reset", "default"].includes(sub) ? "!" : String(args[0]);
+		if (newPrefix.length > 5 || /\s/.test(newPrefix))
+			return message.reply(getLang("invalid"));
 
-		return message.reply(args[1] === "-g" ? getLang("confirmGlobal") : getLang("confirmThisThread"), (err, info) => {
-			formSet.messageID = info.messageID;
-			global.GoatBot.onReaction.set(info.messageID, formSet);
-		});
-	},
-
-	onReaction: async function ({ message, threadsData, event, Reaction, getLang }) {
-		const { author, newPrefix, setGlobal } = Reaction;
-		if (event.userID !== author)
-			return;
-		if (setGlobal) {
-			global.GoatBot.config.prefix = newPrefix;
-			fs.writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
-			return message.reply(getLang("successGlobal", newPrefix));
+		const oldPrefix = global.KnightBot.config.prefix;
+		global.KnightBot.config.prefix = newPrefix;
+		try {
+			fs.writeFileSync(global.client.dirConfig, JSON.stringify(global.KnightBot.config, null, 2) + "\n", "utf8");
+		} catch (err) {
+			global.KnightBot.config.prefix = oldPrefix;
+			return message.reply("❌ Could not save config.json: " + err.message);
 		}
-		else {
-			await threadsData.set(event.threadID, newPrefix, "data.prefix");
-			return message.reply(getLang("successThisThread", newPrefix));
-		}
+
+		try {
+			const all = await threadsData.getAll();
+			for (const thread of all || []) {
+				if (thread && thread.data && thread.data.prefix != null)
+					await threadsData.set(thread.threadID, null, "data.prefix");
+			}
+		} catch (_) {}
+
+		return message.reply(getLang(["reset", "default"].includes(sub) ? "resetDone" : "successGlobal", newPrefix));
 	},
 
 	onChat: async function ({ event, message, api }) {
@@ -97,15 +94,16 @@ module.exports = {
 			return async () => {
 				const threadInfo = await api.getThreadInfo(event.threadID);
 				const groupName = threadInfo.threadName || "Unnamed Group";
-				const globalPrefix = global.GoatBot.config.prefix;
-				const threadPrefix = utils.getPrefix(event.threadID);
+				const globalPrefix = global.KnightBot.config.prefix;
+				const threadPrefix = effectivePrefix(event.threadID);
 
-				const statusMessage = 
-`𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 System Status ── ✧🌸𓍢ִ໋🌷͙֒  
+				const statusMessage =
+`𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 System Status ── ✧🌸𓍢ִ໋🌷͙֒
 
 ᥫ᭡ Group : "${groupName}"
 ᥫ᭡ System Prefix : ${globalPrefix}
-ᥫ᭡ Group Prefix : ${threadPrefix}`;
+ᥫ᭡ Group Prefix : ${threadPrefix}
+ᥫ᭡ ${OWNER_LINE}`;
 
 				return message.reply(statusMessage);
 			};

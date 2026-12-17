@@ -5,8 +5,8 @@ module.exports = {
 	config: {
 		name: "delete",
     aliases: ["del"],
-		version: "1.7",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 10,
 		role: 2,
 		description: {

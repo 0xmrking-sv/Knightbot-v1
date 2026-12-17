@@ -13,7 +13,7 @@ module.exports = {
 		name: "banglatext",
 		aliases: ["bangla", "bntext", "btextbangla", "banglastyle"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 4,
 		role: 0,
 		shortDescription: "Bengali text with styles — works with any script and emoji",

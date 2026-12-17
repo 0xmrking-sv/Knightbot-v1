@@ -2,8 +2,8 @@ module.exports = {
   config: {
     name: "join",
     aliases: ["boxlist-base", "allbox-base"],
-    version: "1.5.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 2,
     shortDescription: "Paginated active group list & add yourself",
     category: "system",
@@ -37,7 +37,7 @@ module.exports = {
       msg += "↩️ Rᴇᴘʟʏ Wɪᴛʜ: ᴀᴅᴅ 1 | ᴀᴅᴅ 2 5\n➡️ Oʀ ᴘᴀɢᴇ 2 ... Tᴏ sᴇᴇ Mᴏʀᴇ Gʀᴏᴜᴘs";
 
       api.sendMessage(msg.trim(), threadID, (err, info) => {
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName: this.config.name,
           author: senderID,
           groups,
@@ -77,7 +77,7 @@ module.exports = {
       msg += `↩️ Rᴇᴘʟʏ Wɪᴛʜ: Aᴅᴅ 1 | Aᴅᴅ 2 5\n➡️ Oʀ Pᴀɢᴇ ${pageNum + 1} ... to see more groups`;
 
       api.sendMessage(msg.trim(), event.threadID, (err, info) => {
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName: Reply.commandName,
           author: Reply.author,
           groups: Reply.groups,

@@ -2,14 +2,14 @@ const axios = require("axios");
 
 const TRIGGERS = [
 	"baby", "bby", "babu", "bbu", "jan", "bot",
-	"জান", "জানু", "বেবি", "wifey", "aliya"
+	"জান", "জানু", "বেবি", "wifey", "knightbot"
 ];
 
 const BASE_API_URL = "https://baby-one-zeta.vercel.app";
 const BOT_TOKEN = process.env.BABY_BOT_TOKEN || "aliya-bot-token-2026";
 const TEACH_REWARD = 2000;
 const TEACH_WAIT_MS = 2 * 60 * 1000;
-const TEACH_PROMPT_GAP_MS = Math.max(0, Number(process.env.ALIYA_TEACH_PROMPT_GAP_MS ?? 1500));
+const TEACH_PROMPT_GAP_MS = Math.max(0, Number(process.env.KNIGHTBOT_TEACH_PROMPT_GAP_MS ?? 1500));
 const TEACH_SAVE_TIMEOUT_MS = 8000;
 const OWNER_DENY = "You are Not the main Owner,Main Owner is Mr.king.";
 const OWNER_TRIGGER_RX = /^(owner|boss|admin|main owner|mr\.?king|jiraya|ji raya|0xmrking)$/i;
@@ -24,8 +24,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 module.exports.config = {
 	name: "baby",
-	aliases: ["bby", "bbu", "jan", "janu", "wifey", "aliya"],
-	version: "28.0",
+	aliases: ["bby", "bbu", "jan", "janu", "wifey", "knightbot"],
+	version: "1.0.0",
 	author: "Roni",
 	countDown: 0,
 	role: 0,
@@ -90,7 +90,7 @@ const defaultReplies = [
 
 const botRequest = async (method, route, body = {}, timeout = 15000) => {
 	const url = `${BASE_API_URL}/api/bot/${route}`;
-	const config = { timeout, headers: { "x-bot-token": BOT_TOKEN, "User-Agent": "Aliya-V4/4.1" } };
+	const config = { timeout, headers: { "x-bot-token": BOT_TOKEN, "User-Agent": "KnightBot-V1/1.0" } };
 	const res = method === "get" ? await axios.get(url, config) : await axios.post(url, body, config);
 	return res.data;
 };
@@ -115,7 +115,7 @@ const fetchBotResponse = async (text, name = "") => {
 		() => botRequest("post", "reply", { text: cleanText, name: cleanName }, 20000),
 		() => axios.post(`${BASE_API_URL}/api/aliya`, { text: cleanText, name: cleanName }, {
 			timeout: 15000,
-			headers: { "User-Agent": "Aliya-V4/4.1" }
+			headers: { "User-Agent": "KnightBot-V1/1.0" }
 		}).then((res) => res.data)
 	];
 
@@ -140,7 +140,7 @@ const fetchBotResponse = async (text, name = "") => {
 };
 
 const isOwner = (senderID) => {
-	const cfg = global.GoatBot?.config || {};
+	const cfg = global.KnightBot?.config || {};
 	const ids = [...(cfg.adminBot || []), ...(cfg.developer || [])].map(String);
 	return ids.includes(String(senderID));
 };
@@ -158,7 +158,7 @@ function isFacebookBlockError(value) {
 function handleTeachSendError(err) {
 	const text = String(err?.message || err?.error || err || "");
 	if (isFacebookBlockError(text)) {
-		try { process.emit("aliyaFacebookBlocked", "baby teach send"); } catch (_) {}
+		try { process.emit("knightbotFacebookBlocked", "baby teach send"); } catch (_) {}
 	}
 }
 
@@ -195,7 +195,7 @@ function stopTeachSession(key, api, unsend = false) {
 	if (session.promptTimer) clearTimeout(session.promptTimer);
 	if (session.messageID) {
 		teachTimers.delete(session.messageID);
-		global.GoatBot?.onReply?.delete?.(session.messageID);
+		global.KnightBot?.onReply?.delete?.(session.messageID);
 		if (unsend && api) {
 			try { const p = api.unsendMessage(session.messageID); if (p?.catch) p.catch(() => {}); } catch (_) {}
 		}
@@ -262,7 +262,7 @@ async function sendTeachPrompt(api, event, session) {
 				return resolve(null);
 			}
 			session.messageID = info.messageID;
-			global.GoatBot?.onReply?.set?.(info.messageID, {
+			global.KnightBot?.onReply?.set?.(info.messageID, {
 				commandName: module.exports.config.name,
 				type: "teachOn",
 				messageID: info.messageID,
@@ -273,7 +273,7 @@ async function sendTeachPrompt(api, event, session) {
 			if (session.timer) clearTimeout(session.timer);
 			session.timer = setTimeout(() => {
 				teachTimers.delete(info.messageID);
-				global.GoatBot?.onReply?.delete?.(info.messageID);
+				global.KnightBot?.onReply?.delete?.(info.messageID);
 				finishTeachSession(api, event, session);
 			}, TEACH_WAIT_MS);
 			if (typeof session.timer.unref === "function") session.timer.unref();
@@ -288,7 +288,7 @@ const sendBaby = (api, event, text, data = {}) => api.sendMessage(
 	event.threadID,
 	(err, info) => {
 		if (err || !info) return;
-		global.GoatBot?.onReply?.set?.(info.messageID, {
+		global.KnightBot?.onReply?.set?.(info.messageID, {
 			commandName: module.exports.config.name,
 			type: "chat",
 			messageID: info.messageID,
@@ -476,7 +476,7 @@ module.exports.onReply = async ({ api, event, args, usersData, Reply }) => {
 	if (module.exports.config.author !== "Roni") return;
 	try {
 		const body = String(event.body || "").trim();
-		const prefix = global.GoatBot?.config?.prefix || "!";
+		const prefix = global.KnightBot?.config?.prefix || "!";
 
 		if (body.startsWith(prefix)) return;
 		if (Reply?.author && String(Reply.author) !== String(event.senderID)) return;
@@ -536,7 +536,7 @@ module.exports.onReply = async ({ api, event, args, usersData, Reply }) => {
 					const sticker = pick(list);
 					return api.sendMessage({ sticker }, event.threadID, (err, info) => {
 						if (err || !info) return;
-						global.GoatBot?.onReply?.set?.(info.messageID, {
+						global.KnightBot?.onReply?.set?.(info.messageID, {
 							commandName: module.exports.config.name,
 							type: "chat",
 							messageID: info.messageID,
@@ -584,7 +584,7 @@ module.exports.onChat = async ({ api, event }) => {
 		const rawBody = String(event.body || "").trim();
 		if (!rawBody) return;
 		const body = rawBody.toLowerCase();
-		const prefix = global.GoatBot?.config?.prefix || "!";
+		const prefix = global.KnightBot?.config?.prefix || "!";
 		if (body.startsWith(prefix)) return;
 
 		let matchedTrigger = null;

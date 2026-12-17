@@ -14,7 +14,7 @@ module.exports = {
   config: {
     name: "4k",
     aliases: ["upscale"],
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x (Api by fahim)",
     category: "image",
     shortDescription: "Upscale image to 4K",

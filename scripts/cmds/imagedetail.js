@@ -6,8 +6,8 @@ const { loadImage } = require("canvas"); // dims via canvas (sharp has no androi
 module.exports.config = {
   name: "imagedetail",
   aliases: ["imgdetail"],
-  version: "1.0",
-  author: "0x_mrking_tanin-islam",
+  version: "1.0.0",
+  author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   countDown: 5,
   role: 0,
   description: "Show detailed metadata of an image",

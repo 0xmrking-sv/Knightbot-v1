@@ -9,12 +9,12 @@ module.exports.config = {
     shortDescription: "Generate hug2 frame using Avatar Canvas API",
     longDescription: "Generate hug2 frame using Avatar Canvas API",
     guide: "{pn} [@mention | reply]",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "hug2",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Generate hug2 frame using Avatar Canvas API",
   commandCategory: "banner",
   usePrefix: true,
@@ -85,6 +85,6 @@ module.exports.onStart = async function ({ event, api }) {
     );
 
   } catch {
-    return api.sendMessage({ body: "API Error — Made by 0x_mrking_tanin-islam" }, threadID, messageID);
+    return api.sendMessage({ body: "API Error — ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ" }, threadID, messageID);
   }
 };

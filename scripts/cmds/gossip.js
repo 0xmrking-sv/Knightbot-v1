@@ -95,8 +95,8 @@ module.exports = {
 	config: {
 		name: "gossip",
 		aliases: ["breaking", "news"],
-		version: "2.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		role: 0,
 		shortDescription: "Generate a funny fake news story about a group member",
 		longDescription: "Creates a short, funny, completely fictional breaking news story without repeating recent picks.",

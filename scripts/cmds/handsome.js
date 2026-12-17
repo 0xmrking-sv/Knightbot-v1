@@ -8,7 +8,7 @@ module.exports = {
     name: "handsome",
     aliases: ["hero", "smart"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     cooldown: 5,
     shortDescription: "Handsome meme with profile picture overlay on face",

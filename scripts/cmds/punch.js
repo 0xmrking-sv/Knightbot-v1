@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "punch",
     aliases: ["pnch"],
-    version: "1.5",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     description: "🥊 Generate a punch image for sender and tagged user",

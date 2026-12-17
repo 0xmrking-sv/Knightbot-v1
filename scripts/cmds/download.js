@@ -5,8 +5,8 @@ const path = require("path");
 module.exports = {
   config: {
     name: "download",
-    version: "1.4",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Download media from direct link",

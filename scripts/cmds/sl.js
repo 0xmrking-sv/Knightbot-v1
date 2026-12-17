@@ -5,8 +5,8 @@ module.exports = {
   config: {
     name: "sl",
     aliases: ["selflisten"],
-    version: "2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 3,
     shortDescription: "Toggle selfListen",
     longDescription: "Toggle bot self-listen without restarting",

@@ -8,8 +8,8 @@ module.exports = {
   config: {
     name: "poop",
     aliases: ["dogpoop", "hugu"],
-    version: "1.3.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     category: "troll",
@@ -87,7 +87,7 @@ module.exports = {
           await usersData.set(senderID, { money: currentBalance - cost });
         }
 
-        const successBody = `ঐ দেখ তোর গু-এর দলা! 😂💩\n\nMade by 0x_mrking_tanin-islam`;
+        const successBody = `ঐ দেখ তোর গু-এর দলা! 😂💩\n\nᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ`;
 
         api.sendMessage(
           {

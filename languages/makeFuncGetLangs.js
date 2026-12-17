@@ -1,23 +1,27 @@
+"use strict";
+// KnightBot language loader: requested language merged over English fallback
+
 const fs = require("fs-extra");
 const log = require("../logger/log.js");
 const path = require("path");
+const { resolveLanguage } = require("../knight/languages");
 
-let pathLanguageFile = `${__dirname}/${global.GoatBot.config.language}.lang`;
-if (!fs.existsSync(pathLanguageFile)) {
-	log.warn("LANGUAGE", `Can't find language file ${global.GoatBot.config.language}.lang, using default language file "${__dirname}/en.lang"`);
-	pathLanguageFile = `${__dirname}/en.lang`;
+function readLangFile(code) {
+	const file = path.join(__dirname, code + ".lang");
+	if (!fs.existsSync(file)) {
+		if (code !== "en") log.warn("LANGUAGE", `Can't find language file ${code}.lang, using en.lang`);
+		return [];
+	}
+	return fs.readFileSync(file, "utf-8")
+		.split(/\r?\n|\r/)
+		.filter(line => line && !line.trim().startsWith("#") && !line.trim().startsWith("//") && line != "");
 }
-const readLanguage = fs.readFileSync(pathLanguageFile, "utf-8");
-const languageData = readLanguage
-	.split(/\r?\n|\r/)
-	.filter(line => line && !line.trim().startsWith("#") && !line.trim().startsWith("//") && line != "");
-
-global.language = convertLangObj(languageData);
 
 function convertLangObj(languageData) {
 	const obj = {};
 	for (const sentence of languageData) {
 		const getSeparator = sentence.indexOf('=');
+		if (getSeparator < 0) continue;
 		const itemKey = sentence.slice(0, getSeparator).trim();
 		const itemValue = sentence.slice(getSeparator + 1, sentence.length).trim();
 		const head = itemKey.slice(0, itemKey.indexOf('.'));
@@ -27,24 +31,28 @@ function convertLangObj(languageData) {
 			obj[head] = {};
 		obj[head][key] = value;
 	}
-
 	return obj;
 }
+
+function loadLanguage(code) {
+	const base = convertLangObj(readLangFile("en"));
+	const resolved = resolveLanguage(code);
+	if (resolved === "en") return base;
+	const over = convertLangObj(readLangFile(resolved));
+	for (const head of Object.keys(over))
+		base[head] = { ...(base[head] || {}), ...over[head] };
+	return base;
+}
+
+const configuredLanguage = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.language) || "en";
+global.language = loadLanguage(configuredLanguage);
 
 function getText(head, key, ...args) {
 	let langObj;
 	if (typeof head == "object") {
-		let pathLanguageFile = path.normalize(`${__dirname}/${head.lang}.lang`);
+		const langCode = head.lang;
 		head = head.head;
-		if (!fs.existsSync(pathLanguageFile)) {
-			log.warn("LANGUAGE", `Can't find language file ${pathLanguageFile}, using default language file "${path.normalize(`${__dirname}/en.lang`)}"`);
-			pathLanguageFile = `${__dirname}/en.lang`;
-		}
-		const readLanguage = fs.readFileSync(pathLanguageFile, "utf-8");
-		const languageData = readLanguage
-			.split(/\r?\n|\r/)
-			.filter(line => line && !line.trim().startsWith("#") && !line.trim().startsWith("//") && line != "");
-		langObj = convertLangObj(languageData);
+		langObj = loadLanguage(langCode);
 	}
 	else {
 		langObj = global.language;

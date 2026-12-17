@@ -58,7 +58,7 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   if (ctx.mqttClient) {
     const previous = ctx.mqttClient;
     ctx.mqttClient = null;
-    try { previous.__aliyaAbandoned = true; } catch (_e) { /* frozen object */ }
+    try { previous.__knightbotAbandoned = true; } catch (_e) { /* frozen object */ }
     try { previous.end(true); } catch (_e) { /* already closed */ }
   }
   // Sakura parity: a fresh sid/GUID for every new socket (the previous client
@@ -255,12 +255,12 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   // grace window can never become a 1-second hammer loop.
   let connectCount = 0;
   function scheduleCloseGrace(message) {
-    if (mqttClient && mqttClient.__aliyaAbandoned) return;
-    if (transportTimer) clearTimeout(transportTimer);
+    if (mqttClient && mqttClient.__knightbotAbandoned) return;
+    if (transportTimer) return;
     transportTimer = setTimeout(() => {
       transportTimer = null;
       if (reconnecting || failureReported) return;
-      if (mqttClient && mqttClient.__aliyaAbandoned) return;
+      if (mqttClient && mqttClient.__knightbotAbandoned) return;
       utils.warn("MQTT socket did not resume within 30s; requesting a fresh listener.");
       reportFailure(message);
       try { stopListening(true); }
@@ -271,7 +271,7 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
   function reportFailure(message) {
     if (failureReported || reconnecting) return;
     failureReported = true;
-    ctx.__aliyaMqttFailures = Number(ctx.__aliyaMqttFailures || 0) + 1;
+    ctx.__knightbotMqttFailures = Number(ctx.__knightbotMqttFailures || 0) + 1;
     try {
       if (typeof globalCallback === "function")
         globalCallback({ type: "stop_listen", error: message }, null);
@@ -279,14 +279,28 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     catch (e) { utils.error("listenMqtt callback", e); }
   }
 
+  function isTransientNetworkError(err) {
+    const code = err && err.code;
+    if (typeof code === "string" && ["ENOTFOUND", "EAI_AGAIN", "ECONNRESET", "ECONNABORTED", "ECONNREFUSED", "ETIMEDOUT", "ENETUNREACH", "EHOSTUNREACH", "EPIPE"].includes(code))
+      return true;
+    const text = String((err && err.message) || err || "");
+    return /getaddrinfo (ENOTFOUND|EAI_AGAIN)|socket hang up|read ECONNRESET|connect ETIMEDOUT|network is unreachable/i.test(text);
+  }
+
   mqttClient.on('error', function(err) {
     // A replaced client must never report anything to the bot.
-    if (mqttClient && mqttClient.__aliyaAbandoned) return;
+    if (mqttClient && mqttClient.__knightbotAbandoned) return;
     // Controlled reconnect: this socket is already being replaced.
     if (reconnecting) return;
+    if (isTransientNetworkError(err)) {
+      if (!transportTimer)
+        utils.warn("MQTT socket error (transient network): " + (err && (err.message || err.code) || err) + "; resuming the same session.");
+      scheduleCloseGrace(String((err && (err.message || err.code)) || "Network error"));
+      return;
+    }
     utils.warn("MQTT socket error: " + (err && (err.message || err.code) || err));
     failureReported = true;
-    ctx.__aliyaMqttFailures = Number(ctx.__aliyaMqttFailures || 0) + 1;
+    ctx.__knightbotMqttFailures = Number(ctx.__knightbotMqttFailures || 0) + 1;
     const afterStop = () => {
       if (ctx.globalOptions.autoReconnect) {
         try { getSeqID(); }
@@ -392,7 +406,7 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
         clearTimeout(tmsTimer);
         tmsTimer = null;
       }
-      ctx.__aliyaMqttFailures = 0;
+      ctx.__knightbotMqttFailures = 0;
       if (ctx.tmsWait && typeof ctx.tmsWait == "function") ctx.tmsWait();
       if (jsonMessage.firstDeltaSeqId && jsonMessage.syncToken) {
         ctx.lastSeqId = jsonMessage.firstDeltaSeqId;
@@ -439,20 +453,20 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
     // Controlled stop (stopListening/end), already reported by 'error', or a
     // client replaced by a newer listener.
     if (reconnecting || failureReported) return;
-    if (mqttClient && mqttClient.__aliyaAbandoned) return;
+    if (mqttClient && mqttClient.__knightbotAbandoned) return;
     // Clean server-side close (Facebook closes idle sync sockets every few
     // minutes): mqtt.js reconnects this same client after reconnectPeriod
     // and resumes the queue with the kept sync token — no GraphQL lookup,
     // so no 1357001 knock. Give it 20s (scheduleCloseGrace); only a socket
     // that never comes back is reported to the bot for a fresh listener.
-    utils.warn("MQTT socket closed without an error; resuming the same session.");
+    if (!transportTimer) utils.warn("MQTT socket closed without an error; resuming the same session.");
     scheduleCloseGrace("Connection closed unexpectedly");
   });
   mqttClient.on('disconnect', () => {
     // Broker-sent DISCONNECT is also a silent stop: same resume grace.
     if (reconnecting || failureReported) return;
-    if (mqttClient && mqttClient.__aliyaAbandoned) return;
-    utils.warn("MQTT broker sent DISCONNECT; resuming the same session.");
+    if (mqttClient && mqttClient.__knightbotAbandoned) return;
+    if (!transportTimer) utils.warn("MQTT broker sent DISCONNECT; resuming the same session.");
     scheduleCloseGrace("Connection closed unexpectedly");
   });
 }
@@ -922,7 +936,11 @@ module.exports = function(defaultFuncs, api, ctx) {
           utils.warn("getSeqID: GraphQL blocked; parking the listener until the block lifts.");
           return globalCallback({ type: "facebook-blocked", error: "Facebook temporarily blocked" });
         }
-        return globalCallback(err);
+        if (utils.getType(err) == "Object" && err.error === "Not logged in") {
+          ctx.loggedIn = false;
+          return globalCallback(err);
+        }
+        return globalCallback({ type: "stop_listen", error: text || "getSeqID failed" });
       });
   };
 

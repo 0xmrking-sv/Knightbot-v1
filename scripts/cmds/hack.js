@@ -7,7 +7,7 @@ module.exports = {
   config: {
     name: "hack",
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 0,
     role: 0,
     shortDescription: "Fake FB hack generator 😅",

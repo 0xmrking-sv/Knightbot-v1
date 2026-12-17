@@ -10,8 +10,8 @@ module.exports = {
   config: {
     name: "songfinder",
     aliases: ["shazam", "findsong"],
-    version: "2.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 15,
     role: 0,
     shortDescription: "Recognize a song from an audio/video URL or reply",
@@ -70,7 +70,7 @@ module.exports = {
       `│ 𝐀𝐫𝐭𝐢𝐬𝐭 : ${track.artist}\n` +
       `│ 𝐀𝐥𝐛𝐮𝐦 : ${track.album}\n` +
       `│ 𝐑𝐞𝐥𝐞𝐚𝐬𝐞 : ${track.release}\n` +
-      `│ Made by 0x_mrking_tanin-islam\n` +
+      `│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n` +
       `╰─────────────────────────────────⬣`;
 
     try { api.setMessageReaction("🐇", event.messageID, () => {}, true); } catch (_e) {}

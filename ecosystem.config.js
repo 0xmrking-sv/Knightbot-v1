@@ -1,5 +1,5 @@
 // PM2 entrypoint (Termux/local long-running use).
-// Always starts index.js (the supervisor), never Aliya.js directly.
+// Always starts index.js (the supervisor), never KnightBot.js directly.
 // supervisor (index.js) already caps heap/RSS per host and restarts the
 // bot child with backoff, so PM2 must stay hands-off: slow restarts and
 // a crash-loop stop protect the Facebook account from login hammering
@@ -7,7 +7,7 @@
 // Cloud hosts (Render/Railway/Replit) run `npm start` instead of PM2.
 module.exports = {
 	apps: [{
-		name: "aliya",
+		name: "knightbot",
 		script: "index.js",
 		cwd: __dirname,
 		instances: 1,

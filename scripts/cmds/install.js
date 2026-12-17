@@ -3,7 +3,7 @@ const fs = require("fs-extra");
 const path = require("path");
 const cheerio = require("cheerio");
 
-const { configCommands } = global.GoatBot;
+const { configCommands } = global.KnightBot;
 const { log } = global.utils;
 
 function getDomain(url) {
@@ -63,8 +63,8 @@ function extractCommandName(code) {
 module.exports = {
   config: {
     name: "install",
-    version: "3.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 3,
     role: 2,
     hasPrefix: false,
@@ -120,7 +120,7 @@ module.exports = {
       return message.reply(
         { body: `⚠ ${fileName} already exists.\nReact 👍 to overwrite.` },
         (err, info) => {
-          global.GoatBot.onReaction.set(info.messageID, {
+          global.KnightBot.onReaction.set(info.messageID, {
             commandName: "install",
             author: event.senderID,
             data: { rawCode, fileName }

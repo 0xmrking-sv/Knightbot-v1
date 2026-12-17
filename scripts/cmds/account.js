@@ -13,7 +13,7 @@ module.exports = {
 		name: "account",
 		aliases: ["acc", "accounts"],
 		version: require("../../package.json").version,
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 2,
 		description: "Show the single bot account loaded from account.txt",

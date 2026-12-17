@@ -7,8 +7,8 @@ module.exports = {
   config: {
     name: "fuck2",
     aliases: ["fck2"],
-    version: "3.2",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     description: "Overlay two users’ avatars on another NSFW image template (fun only)",

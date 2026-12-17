@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "Reply to a photo to set it as bot",
     longDescription: "Reply to a photo to set it as bot",
     guide: "{pn} [reply to image]",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "setprofile",
   version: "1.0.0",
   hasPermssion: 2,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Reply to a photo to set it as bot's profile picture",
   commandCategory: "Admin",
   usages: "[reply to image]",
@@ -33,7 +33,7 @@ module.exports.onStart = async function({ api, event }) {
     api.sendMessage({ body: "⏳ প্রোফাইল ছবি সেট করা হচ্ছে..." }, event.threadID, event.messageID);
 
     // Use FCA's built-in function
-    api.changeAvatarV2(imageUrl, "Made by 0x_mrking_tanin-islam", (err, res) => {
+    api.changeAvatarV2(imageUrl, "ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", (err, res) => {
       if (err) {
         console.error(err);
         return api.sendMessage({ body: "❌ প্রোফাইল ছবি পরিবর্তন ব্যর্থ হয়েছে!" }, event.threadID, event.messageID);

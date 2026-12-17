@@ -199,7 +199,7 @@ function styleLine(label, value) {
 
 function currentPrefix() {
 	try {
-		return (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || '(';
+		return (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || '(';
 	}
 	catch (_e) { return '('; }
 }

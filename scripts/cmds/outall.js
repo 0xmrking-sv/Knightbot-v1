@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "সব গ্রুপে লিভ নোটিশ দিয়ে বট লিভ নেবে",
     longDescription: "সব গ্রুপে লিভ নোটিশ দিয়ে বট লিভ নেবে",
     guide: "{pn} outall [নোটিশ টেক্সট (ঐচ্ছিক)]",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
 	name: "outall",
-	version: "1.3.0",
+	version: "1.0.0",
 	hasPermssion: 2,
-	credits: "0x_mrking_tanin-islam",
+	credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 	description: "সব গ্রুপে লিভ নোটিশ দিয়ে বট লিভ নেবে",
 	commandCategory: "Admin",
 	usages: "outall [নোটিশ টেক্সট (ঐচ্ছিক)]",
@@ -49,7 +49,7 @@ module.exports.onStart = async function ({ api, event, args, Threads }) {
 			`📢 ${noticeBody}\n\n` +
 			"👋 সবাইকে ধন্যবাদ, ভালো থাকবেন!\n" +
 			"━━━━━━━━━━━━━━━━━━━\n" +
-			"👑 কেডিট: 0x_mrking_tanin-islam";
+			"👑 কেডিট: 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
 		await say("⏳ গ্রুপ লিস্ট খোঁজা হচ্ছে...");
 

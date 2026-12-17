@@ -13,8 +13,8 @@ module.exports = {
   config: {
     name: "v2a",
     aliases: ["video2audio"],
-    version: "2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 15,
     role: 0,
     description: "Convert replied video to MP3 audio file",

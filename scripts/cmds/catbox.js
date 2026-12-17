@@ -7,7 +7,7 @@ module.exports = {
   config: {
     name: "catbox",
     aliases: ["cb"],
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x",
     role: 0,
     category: "utility",

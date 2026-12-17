@@ -4,8 +4,8 @@ const axios = require("axios");
 module.exports = {
   config: {
     name: "spy",
-    version: "2.3.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     countDown: 5,
     shortDescription: "User profile information",

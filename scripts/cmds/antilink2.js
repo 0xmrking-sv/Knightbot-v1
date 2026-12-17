@@ -7,7 +7,7 @@
 const fs = require("fs-extra");
 const path = require("path");
 
-const CREDIT = "0x_mrking_tanin-islam";
+const CREDIT = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
 module.exports.config = {
     role: 1,
@@ -16,10 +16,10 @@ module.exports.config = {
     shortDescription: "Delete links & bad words from normal users",
     longDescription: "Delete links & bad words from normal users",
     guide: "{pn} antilink2 add|del|list",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "antilink2",
-  version: "2.0.0",
+  version: "1.0.0",
   hasPermssion: 1,
   credits: CREDIT, // একই ভ্যারিয়েবল ব্যবহার, তাই লুকানো অক্ষরের গরমিল হবে না
   description: "Delete links & bad words from normal users",

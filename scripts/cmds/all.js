@@ -1,8 +1,8 @@
 module.exports = {
 	config: {
 		name: "all",
-		version: "4.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 1,
 		description: {

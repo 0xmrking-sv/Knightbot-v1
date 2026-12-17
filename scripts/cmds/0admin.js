@@ -17,12 +17,12 @@ module.exports.config = {
     shortDescription: "Admin Config",
     longDescription: "Admin Config",
     guide: "{pn} Admin",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
     name: "0admin",
-    version: "1.0.6",
+    version: "1.0.0",
     hasPermssion: 3,
-    credits: "0x_mrking_tanin-islam",
+    credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "Admin Config",
     commandCategory: "Admin",
     usages: "Admin",
@@ -64,7 +64,7 @@ module.exports.onStart = async function ({ api, event, args, Users, permssion, g
     const send = (msg) => api.sendMessage(msg, threadID, messageID);
 
     if (args.length == 0) {
-        const p = (global.GoatBot && global.GoatBot.config.prefix) || "(";
+        const p = (global.KnightBot && global.KnightBot.config.prefix) || "(";
         return send(
             B("==== [ ADMIN SETTING ] ====\n━━━━━━━━━━━━━━━\n") +
             B(`MODE - ${p}admin list => View Admin and Supporter list\n`) +

@@ -8,7 +8,7 @@ module.exports = {
     name: "fighter",
     aliases: ["warrior", "tormuj", "yoddha"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     cooldown: 5,
     shortDescription: "Watermelon warrior meme with profile picture overlay",

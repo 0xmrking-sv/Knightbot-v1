@@ -1,7 +1,7 @@
 const num = 6;     // ৬টা কমান্ড দিলেই ব্যান
 const timee = 60;  // ৬০ সেকেন্ড (১ মিনিট) এর মধ্যে
 
-const CREDIT = "0x_mrking_tanin-islam";
+const CREDIT = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
 module.exports.config = {
     role: 0,
@@ -10,10 +10,10 @@ module.exports.config = {
     shortDescription: "Converted command",
     longDescription: "Converted command",
     guide: "{pn} x",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "spamban",
-  version: "2.1.0",
+  version: "1.0.0",
   hasPermssion: 0,
   credits: CREDIT,
   description: `১ মিনিটে ${num}টি কমান্ড দিলে অটো ব্যান`,

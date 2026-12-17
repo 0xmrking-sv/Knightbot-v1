@@ -1,4 +1,4 @@
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const { getTime } = global.utils;
 
 function targetFrom(event, args, offset) {
@@ -17,7 +17,7 @@ module.exports = {
 	config: {
 		name: "user",
 		aliases: ["users"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 5,
 		role: 2,

@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "tiktok",
     aliases: ["tt"],
-    version: "2 0",
+    version: "1.0.0",
     author: "Saimx69x",
     role: 0,
     shortDescription: "Search and download TikTok videos",
@@ -157,7 +157,7 @@ async function sendPage(api, event, allResults, page, query) {
           return resolve();
         }
 
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName: "tiktok",
           author: event.senderID,
           results: allResults,

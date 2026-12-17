@@ -33,7 +33,10 @@
   "vipuser": [
     "61593801485340"
   ],
-  "author": "0x_mrking_tanin-islam",
+  "author": "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+  "botName": "ᴋɴꫝɢʜᴛʙᴏᴛ",
+  "owner": "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+  "version": "V1",
   "address": "Dinajpur, Banglaesh",
   "email": "masterjiraya890@gmail.com",
   "reactBy": {
@@ -81,7 +84,7 @@
     "whiteListIds": [],
     "notes": "if you enable this feature, only the ids in the whiteListIds section can use the bot"
   },
-  "nickNameBot": "Aliya Official",
+  "nickNameBot": "ᴋɴꫝɢʜᴛʙᴏᴛ",
   "prefix": "!",
   "typingIndicator": {
     "enable": true,

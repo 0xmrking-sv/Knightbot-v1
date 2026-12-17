@@ -5,8 +5,8 @@ module.exports = {
 	config: {
 		name: "joke",
 		aliases: ["jokes", "dadjoke", "funny"],
-		version: "1.1.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 0,
 		category: "fun",
@@ -22,7 +22,7 @@ module.exports = {
 			const res = await axios.get("https://icanhazdadjoke.com/", {
 				headers: {
 					Accept: "application/json",
-					"User-Agent": "Aliya-Official-Bot"
+					"User-Agent": "KnightBot-Official-Bot"
 				}
 			});
 

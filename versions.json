@@ -1,88 +1,83 @@
 [
   {
-    "version": "5.2.20",
-    "date": "2026-12-14T15:49:36.747Z",
-    "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
+    "version": "1.0.0",
+    "date": "2026-12-16T22:59:48.387Z",
+    "bot": "ᴋɴꫝɢʜᴛʙᴏᴛ",
+    "versionLabel": "V1",
+    "owner": "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+    "base": "ᴋɴꫝɢʜᴛʙᴏᴛ V1 own structure (index.js supervisor + KnightBot.js engine + knight/ core), one account.txt login.",
     "changes": [
-      "Daily board: the owner design (crimson Itachi card) is kept as pushed, and the task list is completed to exactly 20 tasks totaling $20M (tictactoe, animequiz, quiz, funksong, meme, rps, hangman and highlow added). Render verified 1200x2300 PNG."
-    ]
-  },
-  {
-    "version": "5.2.19",
-    "date": "2026-12-14T15:44:18.937Z",
-    "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
-    "changes": [
-      "Avatar fetching made fast: central fetcher now runs 4 requests in parallel (was 2), applies an 8s default timeout so a hung request cannot stall the queue, retries twice, and caches successful avatar buffers for 10 minutes (LRU 300). Stalk profile URLs are cached for 30 minutes (LRU 500), so repeated cards for the same users skip the API entirely. Daily board file kept at the 20-task $20M version with the terminal strip (the re-uploaded copy was an older snapshot without the design and with the old task list)."
-    ]
-  },
-  {
-    "version": "5.2.18",
-    "date": "2026-12-14T15:26:17.292Z",
-    "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
-    "changes": [
-      "Daily card: terminal console strip added above the footer with the owner's exact terminal session (~/storage/downloads $ cd cmds ... $ nano daily.txt ... $), traffic-light dots, monospace prompt lines and a cursor block - on top of the existing blueprint dashboard layout. Render verified 1200x1944 PNG."
-    ]
-  },
-  {
-    "version": "5.2.17",
-    "date": "2026-12-14T15:19:10.304Z",
-    "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
-    "changes": [
-      "Central avatar fetcher (profileMedia.installAvatarFetcher, installed from Aliya.js): every graph.facebook.com/<id>/picture request in the process now goes through one queue - max 2 in flight, 3 attempts with backoff, then the pfp stalk API as fallback for buffer consumers. Multi-avatar posters (pair/pfp/group member cards) no longer lose random profile pictures; no command needed editing.",
-      "Three new fun games with economy: rps (rock/paper/scissors vs bot, bet default $1k max $1M, win +bet lose -bet tie nothing), hangman (7 lives, reply letters, win +$5k lose -$500), highlow (higher/lower streak, $500 x streak per correct guess).",
-      "Daily board now has exactly 20 tasks with a $20M full-clear reward; sing removed, narutoquiz/wbquiz kept, rps/hangman/highlow/gift/album added.",
-      "Hidden EXP: the +10 EXP for commands without their own EXP reward now reads fresh user data before and after the command instead of the in-memory cache, so it neither misses (user absent from the array) nor doubles (save not reflected yet)."
-    ]
-  },
-  {
-    "version": "5.2.16",
-    "date": "2026-12-14T05:21:02.403Z",
-    "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
-    "changes": [
-      "Attachment upload diagnostics + third attempt: when FB returns empty metadata, log the raw response (truncated) and retry posting to upload.php without the makeDefaults query params. Local probe confirmed the legacy request package streams the file part correctly (filename + content present), so the rejection is FB-side and now visible in logs."
-    ]
-  },
-  {
-    "version": "5.2.15",
-    "date": "2026-12-14T05:14:28.204Z",
-    "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
-    "changes": [
-      "Attachment upload crash fixed (why every canvas command - rank, top, ranktop, pair - produced a card but sent nothing on Render): FB metadata was read as metadata[0] blindly, so an object shape or empty list crashed Object.keys(undefined). sendMessage reads both shapes, retries once without voice_clip with a reopened file stream, and reports a clear error; same guard in sendMessageMqtt/uploadAttachment/changeGroupImage. Local tests: all shapes + rank/top/ranktop/pair send pass."
-    ]
-  },
-  {
-    "version": "5.2.14",
-    "date": "2026-12-12T15:12:29.670Z",
-    "bot": "Aliya Official",
-    "base": "SakuraBot_V2 login flow on the Aliya engine (index.js supervisor + Aliya.js), one-presentation account.txt login.",
-    "changes": [
-      "Fixed canvas crash in 9 commands (guessnumber, gu, bestie, confession, gf, poop, fluxx, pain, fastx2): the installed @napi-rs/canvas has no createPNGStream(), so every one threw TypeError before sending. File outputs now end with canvas.toBuffer(image/png); guessnumber snapshots the live canvas into a readable stream per turn. Verified locally: guessnumber start/wrong/right and gu image send.",
-      "flagquiz: the quiz API catbox image links are dead (404 HTML). The flag image now falls back API -> flagcdn by correct country -> restcountries, with image magic-byte validation, so a quiz always sends a real flag.",
-      "groupmemberpic + pair avatars: profile pictures now try the stalk proxy, then graph at 720/512/256, validating real image bytes (HTML error pages no longer count as avatars). groupmemberpic shows member initials instead of an empty purple circle when every source fails. Verified pair avatar loads 736x736 via stalk.",
-      "config commandSpamGuard.seconds 15 -> 7 so users are not throttled as long between commands.",
-      "Daily task board: added works-based tasks for funksong (5x), album (3x), sing (5x) and meme (5x) alongside the existing tasks; nothing was removed, full-clear reward remains computed from the task list.",
-      "New command funksong added verbatim from the owner file (Google Drive funk audio + sync, 🗿 trigger unchanged).",
-      "apitest -f (reply to a command script): actually executes the replied script (admin/developer only), captures its text output and forwards every attachment it sends (video/image/audio files are snapshotted, sent for real into the thread, then cleaned up). Reply flows registered under fake ids are re-keyed to the real message ids.",
-      "eval out: replying with (eval out inspects the replied message - author name/id, who asked, group/thread name, timestamp, body, attachments and mentions. JS code can also use repliedMessage/targetMessage/inspect(msg). Existing JS eval behavior unchanged.",
-      "ban: rejoin kick now reads both FB participant shapes ({userId,fullName} and {userFbId,fullName}) - previously the id came out empty so nobody was kicked. Banned members who slip back in are also kicked when they speak (onChat, throttled).",
-      "adduser: resolves profile.php?id=, people/UID, m.me and messenger links without network; supports mention/reply targets; checks fresh membership via getThreadInfo instead of the stale cache; retries once and verifies the member list after adding, reporting approval-pending adds honestly instead of fake success.",
-      "cmd install by reply: replying to a group message containing a command script with (cmd install [name] saves the replied code to scripts/cmds/<name>.js (name from the argument, quoted or .js, or derived from the script config.name), syntax-checks before saving, installs missing packages, registers the command and its aliases/hooks live, with the existing react-to-overwrite flow when the file already exists. Verified end-to-end locally (install, run, unload).",
-      "shell upgrades: child stdio stream errors are swallowed so a killed process cannot crash the bot with EPIPE; eval/typing delegation now passes the real usersData/threadsData/globalData context; dbclear balance accepts an optional uid to reset a single user to $10M; cd - goes back to the previous directory; history clear clears command history.",
-      "gift: eligibility is now wallet + bank combined <= $2M (was wallet-only); reward still goes to the wallet, max 3/day unchanged. Messages shortened to the essentials (no balance/threshold explanations in replies, status or guide).",
-      "New game tictactoe (ttt): text board with ❌/🅾️ and keycap numbers. Play vs bot by replying 1-9 (win +5k, tie +2.5k, lose -1k) or challenge a user with (ttt @user / reply - both pay 2k entry on accept, winner takes 7k, tie refunds both. Direct (ttt <1-9> moves also work mid-game.",
-      "Daily task board redesigned to the owner blueprint (daily.txt): dark slate dashboard, profile header with avatar ring + LVL badge, sub-header, rank line, status pills, circular progress ring, 4 stat cards, cycle number + reset countdown, quest grid with numbered cards/status badges/progress bars, and the claim footer. Board tasks rebalanced to mostly games (tictactoe, animequiz and quiz added; msg1/wifuvid/album rotated out).",
-      "Startup banner branding: replaced the remaining GoatBot V2 / Sx69x titles from the Sakura login skeleton with ALIYA ASCII art and Aliya Official V4@<version> subtitle. No other display branding remains in the boot path.",
-      "autodl: stream downloads to a temp file (no whole-file RAM buffering), 64MB cap and API/media timeouts, accepts bare www./http links anywhere in the message, sends a short failure message instead of failing silently, always cleans the temp file, and author branding set to Aliya. Handler onChat flow itself was unchanged - verified end-to-end locally (17MB YouTube download).",
-      "Messenger GC invite link updated everywhere (supportgc default, owner card, bday, pending, botjoin welcome) to the new m.me/j/Zn54g9nr6FhhDAqC link after the old invite was reset."
+      "ᴋɴꫝɢʜᴛʙᴏᴛ V1: full rebrand across engine, supervisor, dashboard, commands and Messenger-facing text. Engine file is KnightBot.js, runtime registry is global.KnightBot, built by the new knight/ core (brand, env, registry, logger, metrics, warn-only config validation).",
+      "Owner details: ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+      "Version reset to V1 (package 1.0.0, fb-chat-api 1.0.0). Per-command version fields stay as authored.",
+      "Env vars renamed to KNIGHTBOT_*; previous ALIYA_* deployment vars still work through the knight/env migration shim, and previously downloaded commands still work through the legacy global alias.",
+      "Command renames: knighttester, knightstore, knightstor, sanda-knight2, knightdemo. External API domains are kept unchanged until they are redeployed under KnightBot names, so no feature breaks on upgrade.",
+      "New serverinfo command with knight/systemInfo + knight/structure: shows where the bot runs (Termux/Render/Railway/Replit/Linux), bot/process uptime, host specs, and the full V1 layer manifest (same manifest stored in this version entry)."
+    ],
+    "structure": [
+      {
+        "layer": "supervisor",
+        "file": "index.js"
+      },
+      {
+        "layer": "engine",
+        "file": "KnightBot.js"
+      },
+      {
+        "layer": "core",
+        "dir": "knight/",
+        "files": 15
+      },
+      {
+        "layer": "login",
+        "dir": "bot/login/",
+        "files": 12
+      },
+      {
+        "layer": "handlers",
+        "dir": "bot/handler/",
+        "files": 6
+      },
+      {
+        "layer": "commands",
+        "dir": "scripts/cmds/",
+        "files": 494
+      },
+      {
+        "layer": "events",
+        "dir": "scripts/events/",
+        "files": 7
+      },
+      {
+        "layer": "pair",
+        "dir": "pair/"
+      },
+      {
+        "layer": "dashboard",
+        "dir": "dashboard/",
+        "serverFiles": 5
+      },
+      {
+        "layer": "database",
+        "dir": "database/",
+        "controllers": 5
+      },
+      {
+        "layer": "messenger-api",
+        "dir": "fb-chat-api/"
+      },
+      {
+        "layer": "languages",
+        "dir": "languages/",
+        "files": 2
+      },
+      {
+        "layer": "version",
+        "file": "version.json + versions.json"
+      }
     ],
     "commands": {
-      "count": 484,
+      "count": 494,
       "files": [
         "0admin.js",
         "4k.js",
@@ -103,7 +98,6 @@
         "age.js",
         "album.js",
         "alert.js",
-        "aliyatester.js",
         "all.js",
         "allbox.js",
         "alldl.js",
@@ -202,6 +196,7 @@
         "ckuser.js",
         "clear.js",
         "cmd.js",
+        "cmdstats.js",
         "cmdstore.js",
         "commandName.js",
         "condom.js",
@@ -286,9 +281,6 @@
         "girl2.js",
         "gist.js",
         "give.js",
-        "goatstor.js",
-        "goatstore.js",
-        "godbotdemo.js",
         "gokgok.js",
         "google.js",
         "googleimage.js",
@@ -310,9 +302,11 @@
         "guessnumber.js",
         "hack.js",
         "handsome.js",
+        "hangman.js",
         "help.js",
         "help2.js",
         "hi.js",
+        "highlow.js",
         "hinata.js",
         "hot.js",
         "hubble.js",
@@ -342,6 +336,10 @@
         "kidnap.js",
         "kill.js",
         "kiss.js",
+        "knightdemo.js",
+        "knightstor.js",
+        "knightstore.js",
+        "knighttester.js",
         "kola.js",
         "latti.js",
         "liner.js",
@@ -353,6 +351,7 @@
         "lock.js",
         "loco.js",
         "lofi.js",
+        "logtail.js",
         "love.js",
         "love1.js",
         "lucca.js",
@@ -368,11 +367,13 @@
         "married3.js",
         "math.js",
         "meme.js",
+        "memory.js",
         "mention.js",
         "menu.js",
         "messi.js",
         "meta.js",
         "mia.js",
+        "mines.js",
         "mistake.js",
         "mix.js",
         "moon.js",
@@ -390,8 +391,6 @@
         "neymar.js",
         "nigga.js",
         "notification.js",
-        "npm.js",
-        "npmtest.js",
         "npx.js",
         "offbot.js",
         "onlyanimevideo.js",
@@ -414,6 +413,7 @@
         "pairing.js",
         "pat.js",
         "patkhet.js",
+        "penalty.js",
         "pending.js",
         "pfp.js",
         "photo.js",
@@ -448,24 +448,27 @@
         "raw.js",
         "rbg.js",
         "refresh.js",
+        "remind.js",
         "repitor.js",
-        "restart.js",
         "rickandmorty.js",
         "rip.js",
         "rip1.js",
         "root.js",
+        "rps.js",
         "rules.js",
+        "run.js",
         "rushia.js",
         "sad.js",
         "sakura.js",
         "sala.js",
-        "sanda-goat2.js",
+        "sanda-knight2.js",
         "say.js",
         "scan.js",
         "self.js",
         "sendmoney.js",
         "sendnoti.js",
         "sendsms.js",
+        "serverinfo.js",
         "setalias.js",
         "setavt.js",
         "setbal.js",
@@ -526,6 +529,7 @@
         "textoff.js",
         "theme.js",
         "thread.js",
+        "tictactoe.js",
         "tid.js",
         "tiktok.js",
         "tiktokdl.js",
@@ -553,6 +557,7 @@
         "weather.js",
         "webinfo.js",
         "webss.js",
+        "wheel.js",
         "whitelists.js",
         "whitelistthread.js",
         "wifuvid.js",

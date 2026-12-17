@@ -17,7 +17,7 @@ module.exports = {
     name: "setbal",
     aliases: ["setmoney", "sb"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 2,
     role: 2,
     category: "admin",
@@ -58,7 +58,7 @@ module.exports = {
       await usersData.set(targetID, { money: amount });
       const name = await usersData.getName(targetID);
 
-      const successText = `✅ 𝐁𝐚𝐥𝐚𝐧𝐜𝐞 𝐒𝐞𝐭 𝐒𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥𝐥𝐲!\n\n👤 𝐔𝐬𝐞𝐫: ${name}\n🆔 𝐔🇮🇩: ${targetID}\n💰 𝐍𝐞𝐰 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${amount.toLocaleString()}৳\n\nMade by 0x_mrking_tanin-islam`;
+      const successText = `✅ 𝐁𝐚𝐥𝐚𝐧𝐜𝐞 𝐒𝐞𝐭 𝐒𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥𝐥𝐲!\n\n👤 𝐔𝐬𝐞𝐫: ${name}\n🆔 𝐔🇮🇩: ${targetID}\n💰 𝐍𝐞𝐰 𝐁𝐚𝐥𝐚𝐧𝐜𝐞: ${amount.toLocaleString()}৳\n\nᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ`;
 
       const videoUrls = [
         "https://files.catbox.moe/st1fzf.mp4",

@@ -2,8 +2,8 @@ const { adminIDs: getAdminIDs, ownerID: getOwnerID } = require("../../func/bot-u
 module.exports = {
   config: {
     name: "gcadmin",
-    version: "1.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 1,
     shortDescription: {
       en: "Make or remove someone as admin"

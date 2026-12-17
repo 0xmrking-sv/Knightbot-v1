@@ -1,4 +1,4 @@
-// Credit : 0x_mrking_tanin-islam
+// Credit : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
@@ -7,7 +7,7 @@ const { Readable } = require("stream");
 const DIRECT_IMAGE_URL = "https://i.imgur.com/q1CYPUA.jpeg";
 
 const ownerInfo = {
-  name: "Aliya Official V4",
+  name: "ᴋɴꫝɢʜᴛʙᴏᴛ V1",
   supportGroup: "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t"
 };
 
@@ -16,7 +16,7 @@ function getPrefix(threadID) {
     if (global.utils && typeof global.utils.getPrefix === "function")
       return global.utils.getPrefix(threadID) || "(";
   } catch (_) {}
-  return (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(";
+  return (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "(";
 }
 
 function contactLink() {
@@ -46,8 +46,8 @@ async function getRemoteImageStream(url) {
 module.exports = {
   config: {
     name: "botjoin",
-    version: "5.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     category: "events"
   },
 
@@ -63,7 +63,7 @@ module.exports = {
     if (!added.some(user => String(user.userFbId) === botID)) return;
 
     const prefix = getPrefix(threadID);
-    const nickNameBot = (global.GoatBot && global.GoatBot.config && global.GoatBot.config.nickNameBot) || "Aliya Official V4";
+    const nickNameBot = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.nickNameBot) || "ᴋɴꫝɢʜᴛʙᴏᴛ V1";
 
     try {
       await api.changeNickname(nickNameBot, threadID, botID);
@@ -76,7 +76,7 @@ module.exports = {
 ᥫ᭡ 𝐁𝐨𝐭 𝐏𝐫𝐞𝐟𝐢𝐱 : ${prefix}
 ᥫ᭡ 𝐔𝐬𝐚𝐠𝐞 : Type ${prefix}help to see all commands
 
-✧─────── ͟͟͞͞Aliya Official V4 ───────✧
+✧─────── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 ───────✧
 👑 𝐎𝐰𝐧𝐞𝐫 : ${ownerInfo.name}
 💬 𝐂𝐨𝐧𝐭𝐚𝐜𝐭 : ${contactLink()}
 🤖 𝐒𝐮𝐩𝐩𝐨𝐫𝐭 𝐆𝐂 : ${ownerInfo.supportGroup}`;

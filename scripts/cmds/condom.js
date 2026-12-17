@@ -9,8 +9,8 @@ const FB_TOKEN = "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
 module.exports = {
   config: {
     name: "condom",
-    version: "3.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Funny condom meme",

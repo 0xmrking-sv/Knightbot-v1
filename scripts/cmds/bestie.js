@@ -7,8 +7,8 @@ module.exports = {
   config: {
     name: "bestie",
     aliases: ["friend", "buddy"],
-    version: "7.3.8",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Bestie edit with template",

@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Bot1: Aliya.js",
+      "name": "Bot1: KnightBot.js",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/index.js",

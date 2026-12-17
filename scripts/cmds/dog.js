@@ -7,7 +7,7 @@ module.exports = {
     name: "dog",
     author: "Saimx69x",
     category: "image",
-    version: "1.0",
+    version: "1.0.0",
     role: 0,
     shortDescription: { en: "🐶 Send a random dog image" },
     longDescription: { en: "Fetches a random dog image." },

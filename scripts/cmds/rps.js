@@ -41,7 +41,7 @@ module.exports = {
 		name: "rps",
 		aliases: ["rockpaperscissors"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 0,
 		category: "game",

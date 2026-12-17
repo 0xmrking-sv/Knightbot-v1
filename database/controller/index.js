@@ -1,10 +1,11 @@
 const { graphQlQueryToJson } = require("graphql-query-to-json");
 const ora = require("ora");
 const { log, getText } = global.utils;
-const { config } = global.GoatBot;
+const { config } = global.KnightBot;
 // sqlite3 is the fast primary store. If its native binding is missing or was built
 // for another Node version, switch to the built-in JSON store instead of exiting.
-let databaseType = config.database.type || "sqlite";
+const databaseConfig = require("../config").resolveDatabaseConfig(config);
+let databaseType = databaseConfig.type;
 
 // with add null if not found data
 function fakeGraphql(query, data, obj = {}) {
@@ -49,7 +50,7 @@ module.exports = async function (api) {
 			process.stderr.clearLine = function () { };
 			spin.start();
 			// Allow Render/Railway to override a bad URI without editing the repository.
-			const mongoUri = process.env.MONGODB_URI || process.env.MONGODB_URL || config.database.uriMongodb;
+			const mongoUri = databaseConfig.mongoUri;
 			try {
 				var { threadModel, userModel, dashBoardModel, globalModel } = await require("../connectDB/connectMongoDB.js")(mongoUri);
 				spin.stop();
@@ -64,7 +65,7 @@ module.exports = async function (api) {
 				const hint = authProblem
 					? `Atlas rejected the database user/password (${detail.slice(0, 120)}). Create a valid Atlas DB user (check its authSource) or set MONGODB_URI in the environment with a working connection string.`
 					: `MongoDB connection failed (${detail.slice(0, 160)}). Check database.uriMongodb / network access.`;
-				if (config.database.fallbackToJson !== false) {
+				if (databaseConfig.fallbackToJson) {
 					log.warn("MONGODB", `${hint} Switching to the built-in JSON database so the bot can start.`);
 					databaseType = "json";
 				}
@@ -102,7 +103,7 @@ module.exports = async function (api) {
 				spin.stop();
 				const detail = String(err && err.message || err);
 				const bindingProblem = /could not locate the bindings file|NODE_MODULE_VERSION|compiled against a different Node|ERR_DLOPEN_FAILED|invalid ELF header|Cannot find module ['"]sqlite3/i.test(detail);
-				if (bindingProblem && config.database.fallbackToJson !== false) {
+				if (bindingProblem && databaseConfig.fallbackToJson) {
 					log.warn("SQLITE", `Native sqlite3 driver is not usable (${detail.slice(0, 140)}). Switching to the built-in JSON database so the bot can start. Repair later with: npm rebuild sqlite3 --build-from-source`);
 					databaseType = "json";
 				}
@@ -133,7 +134,8 @@ module.exports = async function (api) {
 		dashBoardData,
 		globalData,
 		sequelize,
-		databaseType
+		databaseType,
+		databaseConfig
 	};
 
 	return {
@@ -146,6 +148,7 @@ module.exports = async function (api) {
 		dashBoardData,
 		globalData,
 		sequelize,
-		databaseType
+		databaseType,
+		databaseConfig
 	};
 };

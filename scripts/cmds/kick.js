@@ -1,8 +1,8 @@
 module.exports = {
 	config: {
 		name: "kick",
-		version: "1.3",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 1,
 		description: {
@@ -26,16 +26,33 @@ module.exports = {
 	},
 
 	onStart: async function ({ message, event, args, threadsData, api, getLang }) {
-		const adminIDs = ((await threadsData.get(event.threadID, "adminIDs")) || []).map(String);
-		if (!adminIDs.includes(String(api.getCurrentUserID())))
+		const botID = String(api.getCurrentUserID());
+		async function botIsAdmin() {
+			try {
+				await threadsData.refreshInfo(event.threadID);
+			} catch (_e) {}
+			try {
+				const freshAdmins = ((await threadsData.get(event.threadID, "adminIDs")) || []).map(String);
+				return freshAdmins.includes(botID);
+			} catch (_e) {
+				return false;
+			}
+		}
+		if (!await botIsAdmin())
 			return message.reply(getLang("needAdmin"));
 		async function kickAndCheckError(uid) {
 			try {
 				await api.removeUserFromGroup(uid, event.threadID);
 			}
 			catch (e) {
-				message.reply(getLang("needAdmin"));
-				return "ERROR";
+				try { await threadsData.refreshInfo(event.threadID); } catch (_e) {}
+				try {
+					await api.removeUserFromGroup(uid, event.threadID);
+				}
+				catch (_e) {
+					message.reply(getLang("needAdmin"));
+					return "ERROR";
+				}
 			}
 		}
 		if (!args[0]) {
@@ -47,10 +64,10 @@ module.exports = {
 			const uids = Object.keys(event.mentions);
 			if (uids.length === 0)
 				return message.SyntaxError();
-			if (await kickAndCheckError(uids.shift()) === "ERROR")
-				return;
-			for (const uid of uids)
-				api.removeUserFromGroup(uid, event.threadID);
+			for (const uid of uids) {
+				if (await kickAndCheckError(uid) === "ERROR")
+					return;
+			}
 		}
 	}
 };

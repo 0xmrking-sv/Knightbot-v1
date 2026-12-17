@@ -5,7 +5,7 @@ module.exports = {
 		name: "boldtext",
 		aliases: ["bold", "btext", "boldtxt", "boldify"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 4,
 		role: 0,
 		shortDescription: "Convert any text to bold (and 20+ other styles)",

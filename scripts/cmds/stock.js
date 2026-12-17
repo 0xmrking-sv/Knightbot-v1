@@ -147,7 +147,7 @@ function marketBoard() {
 	const status = marketStatus();
 	const line = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
 	let text =
-		"📈 " + bold("ALIYA STOCK EXCHANGE") + "\n" +
+		"📈 " + bold("ᴋɴꫝɢʜᴛʙᴏᴛ STOCK EXCHANGE") + "\n" +
 		status.icon + " " + bold(status.label) + " • " + status.note + "\n" +
 		line + "\n" +
 		"SYMBOL   LAST          CHG        TREND\n";
@@ -249,7 +249,7 @@ module.exports = {
 		name: "stock",
 		aliases: ["stocks", "shares"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		category: "economy",

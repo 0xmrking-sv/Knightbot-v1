@@ -13,8 +13,10 @@
 	</ul>
 </footer>
 
+<script src="/js/knight.js"></script>
+
 <script>
-  document.getElementById('copy-right').innerHTML = `&copy; ${new Date().getFullYear()} Aliya Official V4 · Author: 0x_mrking_tanin-islam`;
+  document.getElementById('copy-right').innerHTML = `&copy; ${new Date().getFullYear()} ᴋɴꫝɢʜᴛʙᴏᴛ V1 · Author: 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ`;
 </script>
 </body>
 

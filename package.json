@@ -1,7 +1,7 @@
 {
-  "name": "aliya-bot",
-  "version": "5.2.20",
-  "description": "Aliya Official — Messenger bot by 0x_mrking_tanin-islam",
+  "name": "knightbot",
+  "version": "1.0.0",
+  "description": "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ — Messenger bot V1",
   "main": "index.js",
   "engines": {
     "node": ">=20 <27",
@@ -56,6 +56,7 @@
     "request": "^2.88.2",
     "searchitunes": "^2.5.4",
     "sequelize": "^6.19.0",
+    "sharp": "^0.35.6",
     "socket.io": "^4.5.1",
     "systeminformation": "^5.21.0",
     "totp-generator": "^0.0.13",
@@ -70,11 +71,13 @@
     "start": "node index.js",
     "dev": "node index.js",
     "prod": "node index.js",
-    "validate": "node scripts/validate.js",
-    "health": "node scripts/api-health.js",
+    "validate": "node scripts/cli/validate.js",
+    "build:version": "node scripts/cli/build-version.js",
+    "health": "node scripts/cli/api-health.js",
+    "db-health": "node scripts/cli/db-health.js",
     "pm2": "pm2 start ecosystem.config.js"
   },
-  "author": "0x_mrking_tanin-islam",
+  "author": "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   "license": "MIT",
   "keywords": []
 }

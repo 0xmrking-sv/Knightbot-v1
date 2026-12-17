@@ -4,7 +4,7 @@ const path = require("path");
 const PAIR_DIR = path.join(__dirname, "..", "..", "pair", "cmds");
 
 /**
- * Aliya V4 Pair auto-loader.
+ * ᴋɴꫝɢʜᴛʙᴏᴛ V1 Pair auto-loader.
  *
  * Usage:
  *   pair        -> loads pair/cmds/pair.js
@@ -18,8 +18,8 @@ module.exports = {
 	config: {
 		name: "pair",
 		aliases: ["pair"],
-		author: "0x_mrking_tanin-islam",
-		version: "2.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+		version: "1.0.0",
 		role: 0,
 		category: "love",
 		shortDescription: { en: "💘 Auto-load pair commands from pair/cmds/" },
@@ -28,6 +28,14 @@ module.exports = {
 	},
 
 	async onStart({ api, event, args, usersData, threadData, global }) {
+		const react = emoji => {
+			try {
+				if (typeof api.setMessageReaction === "function")
+					api.setMessageReaction(emoji, event.messageID, () => {}, true);
+			} catch (_e) {}
+		};
+		react("⏳");
+
 		// Determine which pair file to load
 		let target = "pair";
 		if (args && args.length > 0) {
@@ -76,7 +84,8 @@ module.exports = {
 			);
 		}
 
-		// Run the loaded pair module's onStart with the same context
-		return pairModule.onStart({ api, event, args, usersData, threadData, global });
+		const result = await pairModule.onStart({ api, event, args, usersData, threadData, global });
+		react("🤍");
+		return result;
 	}
 };

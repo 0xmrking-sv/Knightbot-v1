@@ -3,7 +3,7 @@ module.exports = {
     name: "botnick",
     aliases: ["setbotnick", "bnick"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 10,
     role: 2,
     shortDescription: { en: "Change the bot's nickname across all connected groups" },

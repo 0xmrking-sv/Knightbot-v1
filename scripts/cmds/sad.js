@@ -6,8 +6,8 @@ const { tempFile, safeUnlink } = require("../../func/temp-file");
 module.exports = {
   config: {
     name: "sad",
-    version: "2.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Sad video sender 😢",

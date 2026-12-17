@@ -8,8 +8,8 @@ const FOLDER_ID = "1eUv_KwMcNo01wjz-EeXvSIN8px-SLpRU";
 module.exports.config = {
     name: "fun2",
     aliases: ["fun2-base", "girl2-base"],
-    version: "4.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "media",
     guide: { en: "Use {p}fun2, {p}fun2 sync to count files, or comment '🥵' to get a random video." }

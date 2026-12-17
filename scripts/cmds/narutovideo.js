@@ -4,8 +4,8 @@ module.exports = {
   config: {
     name: "narutovideo",
     aliases: ["naruvid", "narutovid", "naruvideo"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     countDown: 5,
     description: "Sends a random naruto video.",

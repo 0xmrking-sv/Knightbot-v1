@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "prompt",
     aliases: ["p"],
-    version: "0.0.1",
+    version: "1.0.0",
     author: "ArYAN",
     category: "ai",
     guide: {

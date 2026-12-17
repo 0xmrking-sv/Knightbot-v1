@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "messi",
     aliases: ["leo"],
-    version: "1.0.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Random Messi Troll Image",

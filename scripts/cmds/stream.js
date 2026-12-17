@@ -158,8 +158,8 @@ function buildFFmpegArgs(inputPath, outputPath, format) {
 module.exports = {
 	config: {
 		name: "stream",
-		version: "1.1.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {
@@ -173,7 +173,7 @@ module.exports = {
 
 	onStart: async ({ api, event, args, message, prefix }) => {
 		const { messageReply, attachments, messageID } = event;
-		const p = prefix || (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "";
+		const p = prefix || (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "";
 
 		let targetFormat = (args[0] || "").toLowerCase().replace(/^\./, "");
 		if (!targetFormat) {

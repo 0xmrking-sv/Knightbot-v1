@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "animesearch",
     aliases: ["anisar", "anisearch-base", "animeedit"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "Search an anime edits video",
     category: "anime",
     role: 0,

@@ -45,8 +45,8 @@ function extensionOf(url, contentType) {
 module.exports = {
   config: {
     name: "autodl",
-    version: "2.2",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     shortDescription: "All-in-one video/media downloader",
     longDescription:

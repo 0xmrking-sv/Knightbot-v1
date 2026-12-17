@@ -3,8 +3,8 @@ const axios = require("axios");
 module.exports = {
 	config: {
 		name: "anihot",
-		version: "0.0.7",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 2,
 		description: {

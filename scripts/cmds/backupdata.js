@@ -1,14 +1,14 @@
 const fs = require("fs-extra");
 const path = require("path");
 
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const tmpDir = path.join(__dirname, "tmp");
 
 module.exports = {
 	config: {
 		name: "backupdata",
 		aliases: ["dbbackup"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 15,
 		role: 2,

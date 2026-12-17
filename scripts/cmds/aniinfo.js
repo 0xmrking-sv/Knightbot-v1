@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "aniinfo",
     aliases: ["animeinfo-base", "a-info"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 0,
     role: 0,
     description: "Get anime information using Jikan API",

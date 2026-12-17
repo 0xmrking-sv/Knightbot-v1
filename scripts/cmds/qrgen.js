@@ -14,8 +14,8 @@ module.exports = {
   config: {
     name: "qrgen",
     aliases: ["qrcode-base"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     longDescription: "Generate a QR code from text, link, or any information.",

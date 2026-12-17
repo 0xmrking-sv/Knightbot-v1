@@ -16,8 +16,8 @@ module.exports = {
   config: {
     name: "googleimage",
     aliases: ["gimg", "googleimg", "gimage"],
-    version: "1.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     countDown: 5,
     description: { en: "Search or get images from Google Images." },

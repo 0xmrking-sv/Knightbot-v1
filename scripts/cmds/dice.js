@@ -52,8 +52,8 @@ module.exports = {
 	config: {
 		name: "dice",
 		aliases: ["roll"],
-		version: "1.3.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 8,
 		role: 0,
 		shortDescription: { en: "Roll the dice with daily win rate and win/loss stats" },

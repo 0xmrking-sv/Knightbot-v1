@@ -2,8 +2,8 @@ module.exports = {
 	config: {
 		name: "ignoreonlyadbox",
 		aliases: ["ignoreadboxonly", "ignoreadminboxonly"],
-		version: "1.2",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 2,
 		description: {
@@ -51,7 +51,7 @@ module.exports = {
 				if (!args[1])
 					return message.reply(getLang("missingCommandNameToAdd"));
 				const commandName = args[1].toLowerCase();
-				const command = global.GoatBot.commands.get(commandName);
+				const command = global.KnightBot.commands.get(commandName);
 				if (!command)
 					return message.reply(getLang("commandNotFound", commandName));
 				if (ignoreList.includes(commandName))
@@ -68,7 +68,7 @@ module.exports = {
 				if (!args[1])
 					return message.reply(getLang("missingCommandNameToDelete"));
 				const commandName = args[1].toLowerCase();
-				const command = global.GoatBot.commands.get(commandName);
+				const command = global.KnightBot.commands.get(commandName);
 				if (!command)
 					return message.reply(getLang("commandNotFound", commandName));
 

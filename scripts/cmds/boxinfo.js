@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "boxinfo",
     aliases: ["groupinfo-base"],
-    version: "2.2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 1,
     shortDescription: "Group info",
     category: "box chat",

@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-// Credit : 0x_mrking_tanin-islam
+// Credit : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 // Script/commands/bot.js — bot on / bot off (শুধু ADMINBOT)
 // ══════════════════════════════════════════════
 module.exports.config = {
@@ -9,15 +9,15 @@ module.exports.config = {
     shortDescription: "Bot ON/OFF — only works with ",
     longDescription: "Bot ON/OFF — only works with ",
     guide: "{pn} bot on | bot off | bot off 30m | bot status",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "bot",
-  version: "3.3.0",
+  version: "1.0.0",
   // IMPORTANT: 0 রাখতে হবে। 2 দিলে ফ্রেমওয়ার্ক run-এর আগেই
   // শুধু "bot" লিখলেও ACCESS DENIED পাঠিয়ে দেয়।
   // অ্যাডমিন চেক নিচে run-এর ভেতরেই আছে।
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Bot ON/OFF — only works with 'bot on' / 'bot off' / 'bot status'",
   commandCategory: "system",
   usages: "bot on | bot off | bot off 30m | bot status",
@@ -38,7 +38,7 @@ module.exports.onStart = ({ api, event, args }) => {
   if (sub !== "on" && sub !== "off" && sub !== "status") return;
 
   if (!power) return api.sendMessage({ body: "❌ includes/power.js not found." }, event.threadID, event.messageID);
-  if (!power.creditOk()) return api.sendMessage({ body: "❌ Credit mismatch, system disabled.\n👑 Credit: 0x_mrking_tanin-islam" }, event.threadID, event.messageID);
+  if (!power.creditOk()) return api.sendMessage({ body: "❌ Credit mismatch, system disabled.\n👑 Credit: 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ" }, event.threadID, event.messageID);
 
   // শুধু on/off/status দিলেই অ্যাডমিন চেক হবে
   // অ্যাডমিন না হলে একদম চুপ — কোনো রিপ্লাই নেই

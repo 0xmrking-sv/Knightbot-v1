@@ -1,11 +1,11 @@
-const allOnEvent = global.GoatBot.onEvent;
+const allOnEvent = global.KnightBot.onEvent;
 
 module.exports = {
 	config: {
 		name: "onEvent",
-		version: "4.0",
-		author: "0x_mrking_tanin-islam",
-		description: "Loop to all events in global.GoatBot.onEvent and run when triggered",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+		description: "Loop to all events in global.KnightBot.onEvent and run when triggered",
 		category: "events"
 	},
 
@@ -33,7 +33,7 @@ module.exports = {
 					});
 				}
 			} catch (err) {
-				console.error(`[ ALIYA v4 EVENT ERROR ] Event ${item.config?.name || "Unknown"} failed:`, err);
+				console.error(`[ ᴋɴꫝɢʜᴛʙᴏᴛ V1 EVENT ERROR ] Event ${item.config?.name || "Unknown"} failed:`, err);
 			}
 		}
 	}

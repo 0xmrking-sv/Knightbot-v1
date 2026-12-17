@@ -27,7 +27,7 @@ function blockedError() {
 	const err = new Error(
 		`Facebook temporarily blocked sending. Paused for another ${blockGuard.describe(blockGuard.remainingMs())}.`
 	);
-	err.code = "ALIYA_SEND_BLOCKED";
+	err.code = "KNIGHTBOT_SEND_BLOCKED";
 	return err;
 }
 
@@ -40,7 +40,7 @@ function wrapReaction(api, name) {
 	// Reactions are a second GraphQL send. Commands react on nearly every
 	// message, so leaving them unthrottled doubled the request rate that
 	// triggers 1357001. Gate them with the same block and a light gap.
-	const REACTION_GAP_MS = Math.max(300, Number(process.env.ALIYA_REACTION_GAP_MS) || 1200);
+	const REACTION_GAP_MS = Math.max(300, Number(process.env.KNIGHTBOT_REACTION_GAP_MS) || 1200);
 	api[name] = function (...args) {
 		if (blockGuard.isBlocked()) {
 			const err = blockedError();
@@ -67,8 +67,8 @@ function wrapReaction(api, name) {
 			return result;
 		};
 		const now = Date.now();
-		const at = Math.max(now, Number(global.__aliyaNextReactionAt) || 0);
-		global.__aliyaNextReactionAt = at + REACTION_GAP_MS;
+		const at = Math.max(now, Number(global.__knightbotNextReactionAt) || 0);
+		global.__knightbotNextReactionAt = at + REACTION_GAP_MS;
 		const delay = at - now;
 		if (delay <= 0) return invoke();
 		const cb = args.find(arg => typeof arg === "function");
@@ -97,16 +97,16 @@ function wrap(api) {
 	// A burst of replies is what triggers Facebook's 1357001 rate limit.
 	// Reserve a slot for every outgoing message so concurrent commands cannot
 	// fire at the same second. The queue is in-process and only delays sends.
-	const SEND_GAP_MS = Math.max(1000, Number(process.env.ALIYA_SEND_GAP_MS) || 3000);
+	const SEND_GAP_MS = Math.max(1000, Number(process.env.KNIGHTBOT_SEND_GAP_MS) || 3000);
 	// Do not let a busy group build an unlimited reply queue. A 60s backlog is
 	// already 30 messages; beyond that the reply is dropped so the account is
 	// not hammered and the process cannot run out of memory.
 	const MAX_BACKLOG_MS = 60000;
 	function reserveSendSlot() {
 		const now = Date.now();
-		const at = Math.max(now, Number(global.__aliyaNextSendAt) || 0);
+		const at = Math.max(now, Number(global.__knightbotNextSendAt) || 0);
 		if (at - now > MAX_BACKLOG_MS) return -1;
-		global.__aliyaNextSendAt = at + SEND_GAP_MS;
+		global.__knightbotNextSendAt = at + SEND_GAP_MS;
 		return at - now;
 	}
 
@@ -118,9 +118,9 @@ function wrap(api) {
 		if (blockGuard.isBlocked()) {
 			const err = blockedError();
 			const until = blockGuard.blockedUntil();
-			if (global.__aliyaSendBlockWarnedUntil !== until) {
-				global.__aliyaSendBlockWarnedUntil = until;
-				console.warn("[ALIYA] Outgoing message suppressed: " + err.message);
+			if (global.__knightbotSendBlockWarnedUntil !== until) {
+				global.__knightbotSendBlockWarnedUntil = until;
+				console.warn("[ᴋɴꫝɢʜᴛʙᴏᴛ] Outgoing message suppressed: " + err.message);
 			}
 			if (typeof rest[0] === "function") {
 				try { rest[0](err); } catch (_e) { /* caller callback must not break the bot */ }
@@ -132,8 +132,8 @@ function wrap(api) {
 		const delay = reserveSendSlot();
 		if (delay < 0) {
 			const err = new Error("Send queue is full; dropping this reply to protect the account from a Facebook block.");
-			err.code = "ALIYA_SEND_QUEUE_FULL";
-			console.warn("[ALIYA] " + err.message);
+			err.code = "KNIGHTBOT_SEND_QUEUE_FULL";
+			console.warn("[ᴋɴꫝɢʜᴛʙᴏᴛ] " + err.message);
 			if (typeof rest[0] === "function") {
 				try { rest[0](err); } catch (_e) { /* ignore */ }
 				return;

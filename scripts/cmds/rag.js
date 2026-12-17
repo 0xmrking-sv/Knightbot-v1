@@ -4,8 +4,8 @@ const { adminIDs: getAdminIDs, ownerID: getOwnerID } = require("../../func/bot-u
 module.exports = {
   config: {
     name: "rag",
-    version: "3.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "fun",
   },

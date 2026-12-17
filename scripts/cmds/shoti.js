@@ -9,13 +9,13 @@ module.exports.config = {
     shortDescription: "Send a random shoti (TikTok short video)",
     longDescription: "Send a random shoti (TikTok short video)",
     guide: "{pn} ",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
  name: "shoti",
  aliases: ["rasian"],
- version: "1.0.2",
+ version: "1.0.0",
  hasPermission: 0,
- credits: "0x_mrking_tanin-islam", // credit: 0x_mrking_tanin-islam
+ credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", // credit: 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
  description: "Send a random shoti (TikTok short video)",
  commandCategory: "media",
  usages: "",

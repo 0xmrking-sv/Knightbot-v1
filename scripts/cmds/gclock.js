@@ -7,8 +7,8 @@ const LOCKED_GROUPS = {
 module.exports = {
   config: {
     name: "gclock",
-    version: "4.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 3,
     role: 2,
     shortDescription: "Group name lock",

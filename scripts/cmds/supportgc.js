@@ -42,7 +42,7 @@ function callApi(fn, args, timeoutMs = 12000) {
 }
 
 function supportSettings() {
-  const cfg = (global.GoatBot && global.GoatBot.config) || {};
+  const cfg = (global.KnightBot && global.KnightBot.config) || {};
   const s = cfg.supportGroup || cfg.supportGc || cfg.supportGroupChat || {};
   return {
     threadID: String(s.threadID || s.threadId || s.groupID || s.id || DEFAULT_THREAD_ID),
@@ -51,15 +51,15 @@ function supportSettings() {
 }
 
 function header() {
-  return "Aliya V4 Support Group\n";
+  return "ᴋɴꫝɢʜᴛʙᴏᴛ V1 Support Group\n";
 }
 
 module.exports = {
   config: {
     name: "supportgc",
     aliases: ["support", "sgc", "supportgroup"],
-    version: "2.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Join the official support group",

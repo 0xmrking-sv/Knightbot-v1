@@ -5,7 +5,7 @@ module.exports = {
 		name: "simpletext",
 		aliases: ["simple", "plaintext", "clean", "normaltext"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 4,
 		role: 0,
 		shortDescription: "Clean / normalize any text (all languages supported)",

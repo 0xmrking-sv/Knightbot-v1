@@ -2,9 +2,13 @@ const fs = require("fs-extra");
 const nullAndUndefined = [undefined, null];
 const leven = require('leven');
 const { createGetText2 } = require("./commandLanguage.js");
+const ringlog = require("../../knight/ringlog");
+const commandStats = require("../../knight/stats");
 
 // Global per-user command throttle — independent of each command's own cooldown.
 const globalCommandTimestamps = new Map();
+const suspensionNoticeAt = new Map();
+const lastThreadRefreshAt = new Map();
 
 // Emoji-trigger guard: 7s per user, then a 30min bot-wide suspension for spam.
 const EMOJI_COOLDOWN_MS = 7000;
@@ -25,7 +29,7 @@ const commandErrorNotice = new Map();
 const COMMAND_ERROR_NOTICE_MS = 5 * 60 * 1000;
 function replyCommandError(message, langCode, key, time, commandName, err, scope) {
 	const stack = err && err.stack ? err.stack : String((err && err.message) || err || "Unknown error");
-	console.error(`[ ALIYA v4 ${scope || "COMMAND"} ERROR ] ${commandName}\n${stack}`);
+	console.error(`[ ᴋɴꫝɢʜᴛʙᴏᴛ V1 ${scope || "COMMAND"} ERROR ] ${commandName}\n${stack}`);
 
 	const cacheKey = `${message && message.threadID}:${commandName}:${key}`;
 	const last = commandErrorNotice.get(cacheKey) || 0;
@@ -110,9 +114,9 @@ function isEmojiCommandBody(body, command) {
 
 function anyEmojiCommandBody(body) {
 	if (!normalizeEmoji(body)) return false;
-	const GoatBot = global.GoatBot;
-	for (const key of (GoatBot?.onChat || [])) {
-		const command = GoatBot.commands.get(key);
+	const KnightBot = global.KnightBot;
+	for (const key of (KnightBot?.onChat || [])) {
+		const command = KnightBot.commands.get(key);
 		if (command && isEmojiCommandBody(body, command)) return true;
 	}
 	return false;
@@ -220,7 +224,7 @@ async function resolveSenderName(api, usersData, userData, senderID) {
 }
 
 function getRole(threadData, senderID) {
-	const config = global.GoatBot.config;
+	const config = global.KnightBot.config;
 	const adminBot = config.adminBot || [];
 	const developer = config.developer || [];
 	const vipuser = config.vipuser || []; 
@@ -272,13 +276,22 @@ function safeReply(message, text) {
 	catch (_e) { /* ignore */ }
 }
 
+function wrapOnce(command, key) {
+	const flag = "__wrapped_" + key;
+	if (command[flag]) return;
+	const original = command[key];
+	if (typeof original !== "function") return;
+	command[flag] = true;
+	command[key] = async function () { return original.apply(this, arguments); };
+}
+
 function getRoleConfig(utils, command, isGroup, threadData, commandName) {
 	let roleConfig;
 	if (utils.isNumber(command.config.role)) {
 		roleConfig = { onStart: command.config.role };
 	} else if (typeof command.config.role == "object" && !Array.isArray(command.config.role)) {
-		if (!command.config.role.onStart) command.config.role.onStart = 0;
-		roleConfig = command.config.role;
+		roleConfig = { ...command.config.role };
+		if (!roleConfig.onStart) roleConfig.onStart = 0;
 	} else {
 		roleConfig = { onStart: 0 };
 	}
@@ -295,7 +308,7 @@ function getRoleConfig(utils, command, isGroup, threadData, commandName) {
 }
 
 function isBannedOrOnlyAdmin(userData, threadData, senderID, threadID, isGroup, commandName, message, lang) {
-	const config = global.GoatBot.config;
+	const config = global.KnightBot.config;
 	const { adminBot, hideNotiMessage = {}, developerOnly, vipOnly } = config; 
     const role = getRole(threadData, senderID); 
 
@@ -364,9 +377,9 @@ function isBannedOrOnlyAdmin(userData, threadData, senderID, threadID, isGroup, 
 module.exports = function (api, threadModel, userModel, dashBoardModel, globalModel, usersData, threadsData, dashBoardData, globalData) {
 	return async function (event, message) {
 
-		const { utils, client, GoatBot } = global;
+		const { utils, client, KnightBot } = global;
 		const { getPrefix, removeHomeDir, log, getTime } = utils;
-		const { config, configCommands: { envGlobal, envCommands, envEvents } } = GoatBot;
+		const { config, configCommands: { envGlobal, envCommands, envEvents } } = KnightBot;
 		const { autoRefreshThreadInfoFirstTime } = config.database;
 		let { hideNotiMessage = {} } = config;
 		hideNotiMessage = hideNotiMessage || {};
@@ -391,20 +404,41 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		let threadData = global.db.allThreadData.find(t => t.threadID == threadID);
 		let userData = global.db.allUserData.find(u => u.userID == senderID);
 
-		if (!userData && !isNaN(senderID))
-			userData = await createOnce(pendingUserCreate, senderID, () => usersData.create(senderID));
+		if (!userData && !isNaN(senderID)) {
+			try {
+				userData = await createOnce(pendingUserCreate, senderID, () => usersData.create(senderID));
+			} catch (_e) {
+				userData = global.db.allUserData.find(u => u.userID == senderID);
+			}
+		}
 
 		if (!threadData && !isNaN(threadID)) {
 			if (global.temp.createThreadDataError.includes(threadID)) return;
-			threadData = await createOnce(pendingThreadCreate, threadID, () => threadsData.create(threadID));
+			try {
+				threadData = await createOnce(pendingThreadCreate, threadID, () => threadsData.create(threadID));
+			} catch (_e) {
+				threadData = global.db.allThreadData.find(t => t.threadID == threadID);
+				if (!threadData) {
+					global.temp.createThreadDataError.push(threadID);
+					return;
+				}
+			}
 			global.db.receivedTheFirstMessage[threadID] = true;
 		} else {
+			const lastRefreshedAt = lastThreadRefreshAt.get(String(threadID)) || 0;
 			if (
 				autoRefreshThreadInfoFirstTime === true
-				&& !global.db.receivedTheFirstMessage[threadID]
+				&& (
+					!global.db.receivedTheFirstMessage[threadID]
+					|| Date.now() - lastRefreshedAt > 5 * 60 * 1000
+				)
 			) {
 				global.db.receivedTheFirstMessage[threadID] = true;
-				await threadsData.refreshInfo(threadID);
+				lastThreadRefreshAt.set(String(threadID), Date.now());
+				try {
+					await threadsData.refreshInfo(threadID);
+					threadData = global.db.allThreadData.find(t => t.threadID == threadID) || threadData;
+				} catch (_e) {}
 			}
 		}
 		if (threadData?.settings?.hideNotiMessage && typeof threadData.settings.hideNotiMessage == "object")
@@ -430,13 +464,17 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		if (suspendedUntil > Date.now() && role < 3) {
 			const triesToUseBot = String(body || "").trim().startsWith(prefix) || anyEmojiCommandBody(body);
 			if (triesToUseBot) {
-				await notifySuspension(message, GoatBot.onReply, senderID, suspendedUntil, "emoji spam");
+				const noticeKey = String(senderID);
+				if (Date.now() - (suspensionNoticeAt.get(noticeKey) || 0) > 60000) {
+					suspensionNoticeAt.set(noticeKey, Date.now());
+					await notifySuspension(message, KnightBot.onReply, senderID, suspendedUntil, "emoji spam");
+				}
 				return;
 			}
 		}
 
 		// Old-style commands (casino, setexp, self, spamban, fixspam, ...) call
-		// the classic Currencies/Users helpers. GoatBot v2 never provided them,
+		// the classic Currencies/Users helpers. KnightBot V1 never provided them,
 		// so every one of those commands threw "Cannot read properties of
 		// undefined". Map the classic calls onto the real usersData controller.
 		const Users = {
@@ -513,7 +551,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				// Prefix is required for EVERY user (developer included).
 				// Prefix-less calls only work when the group admin enabled them via npx.
 				const firstWord = body.trim().split(/ +/)[0].toLowerCase();
-				const targetCmd = GoatBot.commands.get(firstWord) || GoatBot.commands.get(GoatBot.aliases.get(firstWord));
+				const targetCmd = KnightBot.commands.get(firstWord) || KnightBot.commands.get(KnightBot.aliases.get(firstWord));
 				
 				if (targetCmd) {
 					const realName = targetCmd.config.name;
@@ -535,12 +573,12 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 			const dateNow = Date.now();
 			const args = cleanBody.split(/ +/);
 			let commandName = args.shift().toLowerCase();
-			let command = GoatBot.commands.get(commandName) || GoatBot.commands.get(GoatBot.aliases.get(commandName));
+			let command = KnightBot.commands.get(commandName) || KnightBot.commands.get(KnightBot.aliases.get(commandName));
 
 			const aliasesData = threadData?.data?.aliases || {};
 			for (const cmdName in aliasesData) {
 				if (aliasesData[cmdName].includes(commandName)) {
-					command = GoatBot.commands.get(cmdName);
+					command = KnightBot.commands.get(cmdName);
 					break;
 				}
 			}
@@ -557,7 +595,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
 			if (!command) {
 				if (!hideNotiMessage.commandNotFound && !isPrefixlessCall) {
-					const allCommands = Array.from(GoatBot.commands.keys());
+					const allCommands = Array.from(KnightBot.commands.keys());
 					let closestCommand = null;
 					let minDistance = 999;
 					const distanceThreshold = 2;
@@ -634,11 +672,13 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 			if (timestamps[senderID]) {
 				const expirationTime = timestamps[senderID] + cooldownCommand;
 				if (dateNow < expirationTime)
-					return await message.reply(utils.getText({ lang: langCode, head: "handlerEvents" }, "waitingForCommand", ((expirationTime - dateNow) / 1000).toString().slice(0, 3)));
+					return await message.reply(utils.getText({ lang: langCode, head: "handlerEvents" }, "waitingForCommand", Math.ceil((expirationTime - dateNow) / 1000).toString()));
 			}
+			timestamps[senderID] = dateNow;
 
 			const time = getTime("DD/MM/YYYY HH:mm:ss");
 			isUserCallCommand = true;
+			let __cmdStatsToken = null;
 
 			try {
 				trackAnalytics(globalData, commandName);
@@ -661,6 +701,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 					catch (_e) { return Number(global.db?.allUserData?.find(u => u.userID == senderID)?.exp) || 0; }
 				})();
 
+				try { __cmdStatsToken = commandStats.begin(commandName); } catch (e) { /* stats must never break dispatch */ }
 				await command.onStart({
 					...parameters,
 					message,
@@ -669,6 +710,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 					getLang: getText2,
 					removeCommandNameFromBody
 				});
+				try { commandStats.end(__cmdStatsToken); __cmdStatsToken = null; } catch (e) { /* stats must never break dispatch */ }
 
 				// Hidden EXP: no message is sent, the user only sees it in
 				// /rank or /balance later.
@@ -692,18 +734,20 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				timestamps[senderID] = dateNow;
 				log.info("CALL COMMAND", `${commandName} | ${senderName} | ${senderID} | ${threadID} | ${args.join(" ")}`);
 			} catch (err) {
+				try { commandStats.end(__cmdStatsToken, err); } catch (e) { /* stats must never break dispatch */ }
+				try { ringlog.record("error", commandName, err && err.message ? err.message : err); } catch (e) { /* logging must never break dispatch */ }
 				log.err("CALL COMMAND", `An error occurred when calling the command ${commandName}`, err);
 				return await replyCommandError(message, langCode, "errorOccurred", time, commandName, err, "CALL COMMAND");
 			}
 		}
 
 		async function onChat() {
-			const allOnChat = GoatBot.onChat || [];
+			const allOnChat = KnightBot.onChat || [];
 			const args = body ? body.split(/ +/) : [];
 			const emojiCommands = new Set();
 
 			for (const key of allOnChat) {
-				const command = GoatBot.commands.get(key);
+				const command = KnightBot.commands.get(key);
 				if (command && isEmojiCommandBody(body, command))
 					emojiCommands.add(String(command.config.name).toLowerCase());
 			}
@@ -722,7 +766,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
 					if (count >= EMOJI_SPAM_LIMIT) {
 						const until = await suspendUser(usersData, userData, senderID, "emoji spam");
-						await notifySuspension(message, GoatBot.onReply, senderID, until, "emoji spam");
+						await notifySuspension(message, KnightBot.onReply, senderID, until, "emoji spam");
 					}
 				} else {
 					emojiLastUsed.set(key, now);
@@ -731,7 +775,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 			}
 
 			for (const key of allOnChat) {
-				const command = GoatBot.commands.get(key);
+				const command = KnightBot.commands.get(key);
 				if (!command) continue;
 				const commandName = command.config.name;
 
@@ -745,10 +789,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				const time = getTime("DD/MM/YYYY HH:mm:ss");
 				createMessageSyntaxError(commandName);
 
-				if (getType(command.onChat) == "Function") {
-					const defaultOnChat = command.onChat;
-					command.onChat = async function () { return defaultOnChat(...arguments); };
-				}
+				wrapOnce(command, "onChat");
 
 				command.onChat({
 					...parameters,
@@ -774,14 +815,14 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		}
 
 		async function onAnyEvent() {
-			const allOnAnyEvent = GoatBot.onAnyEvent || [];
+			const allOnAnyEvent = KnightBot.onAnyEvent || [];
 			let args = [];
 			if (typeof event.body == "string" && event.body.startsWith(prefix))
 				args = event.body.split(/ +/);
 
 			for (const key of allOnAnyEvent) {
 				if (typeof key !== "string") continue;
-				const command = GoatBot.commands.get(key);
+				const command = KnightBot.commands.get(key);
 				if (!command) continue;
 				const commandName = command.config.name;
 				const time = getTime("DD/MM/YYYY HH:mm:ss");
@@ -789,10 +830,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
 				const getText2 = createGetText2(langCode, `${process.cwd()}/languages/events/${langCode}.js`, prefix, command);
 
-				if (getType(command.onAnyEvent) == "Function") {
-					const defaultOnAnyEvent = command.onAnyEvent;
-					command.onAnyEvent = async function () { return defaultOnAnyEvent(...arguments); };
-				}
+				wrapOnce(command, "onAnyEvent");
 
 				command.onAnyEvent({
 					...parameters,
@@ -815,13 +853,13 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		}
 
 		async function onFirstChat() {
-			const allOnFirstChat = GoatBot.onFirstChat || [];
+			const allOnFirstChat = KnightBot.onFirstChat || [];
 			const args = body ? body.split(/ +/) : [];
 
 			for (const itemOnFirstChat of allOnFirstChat) {
 				const { commandName, threadIDsChattedFirstTime } = itemOnFirstChat;
 				if (threadIDsChattedFirstTime.includes(threadID)) continue;
-				const command = GoatBot.commands.get(commandName);
+				const command = KnightBot.commands.get(commandName);
 				if (!command) continue;
 
 				itemOnFirstChat.threadIDsChattedFirstTime.push(threadID);
@@ -829,10 +867,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				const time = getTime("DD/MM/YYYY HH:mm:ss");
 				createMessageSyntaxError(commandName);
 
-				if (getType(command.onFirstChat) == "Function") {
-					const defaultOnFirstChat = command.onFirstChat;
-					command.onFirstChat = async function () { return defaultOnFirstChat(...arguments); };
-				}
+				wrapOnce(command, "onFirstChat");
 
 				command.onFirstChat({
 					...parameters,
@@ -859,7 +894,14 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
 		async function onReply() {
 			if (!event.messageReply) return;
-			const { onReply } = GoatBot;
+			const { onReply } = KnightBot;
+			if (onReply && onReply.size > 5000) {
+				let drop = onReply.size - 4000;
+				for (const oldKey of onReply.keys()) {
+					onReply.delete(oldKey);
+					if (--drop <= 0) break;
+				}
+			}
 			const repliedMessageID = event.messageReply.messageID;
 			let Reply = onReply.get(repliedMessageID);
 			let fromLegacyList = false;
@@ -905,7 +947,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 			}
 			const commandName = Reply.commandName || Reply.name;
 			if (!commandName) return;
-			const command = GoatBot.commands.get(commandName);
+			const command = KnightBot.commands.get(commandName);
 			if (!command) return;
 
 			const replyHandlerName = typeof command.onReply === "function"
@@ -941,13 +983,13 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		}
 
 		async function onReaction() {
-			const { onReaction } = GoatBot;
+			const { onReaction } = KnightBot;
 			const Reaction = onReaction.get(messageID);
 			if (!Reaction) return;
 			Reaction.delete = () => onReaction.delete(messageID);
 			const commandName = Reaction.commandName;
 			if (!commandName) return;
-			const command = GoatBot.commands.get(commandName);
+			const command = KnightBot.commands.get(commandName);
 			if (!command) return;
 
 			const roleConfig = getRoleConfig(utils, command, isGroup, threadData, commandName);
@@ -976,9 +1018,9 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		}
 		async function handlerEvent() {
 			const { author } = event;
-			const allEventCommand = GoatBot.eventCommands.entries();
+			const allEventCommand = KnightBot.eventCommands.entries();
 			for (const [key] of allEventCommand) {
-				const getEvent = GoatBot.eventCommands.get(key);
+				const getEvent = KnightBot.eventCommands.get(key);
 				if (!getEvent) continue;
 				const commandName = getEvent.config.name;
 				const getText2 = createGetText2(langCode, `${process.cwd()}/languages/events/${langCode}.js`, prefix, getEvent);
@@ -1000,12 +1042,12 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		}
 
 		async function onEvent() {
-			const allOnEvent = GoatBot.onEvent || [];
+			const allOnEvent = KnightBot.onEvent || [];
 			const args = [];
 			const { author } = event;
 			for (const key of allOnEvent) {
 				if (typeof key !== "string") continue;
-				const command = GoatBot.commands.get(key);
+				const command = KnightBot.commands.get(key);
 				if (!command) continue;
 				const commandName = command.config.name;
 				const time = getTime("DD/MM/YYYY HH:mm:ss");
@@ -1013,10 +1055,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
 				const getText2 = createGetText2(langCode, `${process.cwd()}/languages/events/${langCode}.js`, prefix, command);
 
-				if (getType(command.onEvent) == "Function") {
-					const defaultOnEvent = command.onEvent;
-					command.onEvent = async function () { return defaultOnEvent(...arguments); };
-				}
+				wrapOnce(command, "onEvent");
 
 				command.onEvent({
 					...parameters,

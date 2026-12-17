@@ -3,7 +3,7 @@ module.exports = {
     name: "everyone",
     aliases: ["every", "alltag"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 10,
     role: 2, // 2 = শুধু Bot Admin ব্যবহার করতে পারবে
     shortDescription: {

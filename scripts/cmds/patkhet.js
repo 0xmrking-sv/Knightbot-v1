@@ -7,8 +7,8 @@ module.exports = {
   config: {
     name: "patkhet",
     aliases: ["patkhete"],
-    version: "1.0.5",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     cooldown: 5,
     shortDescription: "Patkhet doge image overlay with user profile pic on left side",
@@ -53,7 +53,7 @@ module.exports = {
       let avtBuffer = null;
       const avatarSources = [];
 
-      // GoatBot UserData Avatar Check
+      // KnightBot UserData Avatar Check
       if (usersData && typeof usersData.getAvatarUrl === "function") {
         try {
           const goatAvatar = await usersData.getAvatarUrl(targetID);

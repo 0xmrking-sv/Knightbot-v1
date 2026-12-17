@@ -9,12 +9,12 @@ module.exports.config = {
     shortDescription: "Fixed auto birthday system",
     longDescription: "Fixed auto birthday system",
     guide: "{pn} ",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "birthdayAuto",
-  version: "3.0.1",
+  version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Fixed auto birthday system",
   commandCategory: "system",
   cooldowns: 5

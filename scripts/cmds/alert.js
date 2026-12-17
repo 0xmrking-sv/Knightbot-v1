@@ -8,8 +8,8 @@ const CMD_NAME = "alert";
 module.exports = {
   config: {
     name: "alert",
-    version: "2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: { en: "Create an alert style image with custom text" },

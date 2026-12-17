@@ -47,7 +47,7 @@ module.exports = function ({
 
 			const code = randomNumberApikey(6);
 			await transporter.sendMail({
-				from: "Aliya Official V4",
+				from: "ᴋɴꫝɢʜᴛʙᴏᴛ V1",
 				to: email,
 				subject: "Verify your account",
 				html: generateEmailVerificationCode(code)
@@ -84,7 +84,7 @@ module.exports = function ({
 
 			try {
 				await transporter.sendMail({
-					from: "Aliya Official V4",
+					from: "ᴋɴꫝɢʜᴛʙᴏᴛ V1",
 					to: email,
 					subject: "Verify your account",
 					html: generateEmailVerificationCode(code)

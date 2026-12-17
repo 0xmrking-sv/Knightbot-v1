@@ -11,3 +11,6 @@ bin/
 
 # Runtime login guard (rewritten by bot/login/login.js at runtime)
 database/data/login-guard.json
+
+# KnightBot V1 database backups (contain user data)
+database/backups/

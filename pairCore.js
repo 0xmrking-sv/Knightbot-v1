@@ -17,7 +17,7 @@ const PAIR_MENTION_COST = 2000;
 const PAIR_CUSTOM_COST = 5000000;
 
 function isBotAdmin(userID) {
-	const cfg = (global.GoatBot && global.GoatBot.config) || {};
+	const cfg = (global.KnightBot && global.KnightBot.config) || {};
 	const ids = [].concat(cfg.adminBot || [], cfg.developer || []).map(String);
 	return ids.includes(String(userID));
 }
@@ -164,6 +164,39 @@ async function loadImageSafe(url) {
 	catch (_e) { return null; }
 }
 
+const PAIR_URL_NAMES = {
+	'https://i.imgur.com/J8gy1tA.jpeg': 'pair',
+	'https://i.pinimg.com/736x/15/fa/9d/15fa9d71cdd07486bb6f728dae2fb264.jpg': 'pair1',
+	'https://i.imgur.com/fLcxkVF.jpeg': 'pair3',
+	'https://i.imgur.com/cuwycjP.jpeg': 'pair4',
+	'https://i.imgur.com/foStrgV.jpeg': 'pair5',
+	'https://i.imgur.com/4r1eplj.jpeg': 'pair6',
+	'https://i.imgur.com/jhg6u7K.jpeg': 'pair7',
+	'https://i.imgur.com/6BF4EVq.jpeg': 'pair8',
+	'https://i.imgur.com/pUVpWbb.jpeg': 'pair9'
+};
+
+function findPairImage(name) {
+	if (!name) return null;
+	for (const ext of ['.jpg', '.jpeg', '.png', '.webp', '.gif']) {
+		const p = path.join(__dirname, 'pair', 'images', name + ext);
+		try {
+			if (fs.statSync(p).size > 0) return p;
+		} catch (_e) {}
+	}
+	return null;
+}
+
+async function loadBackground(style) {
+	const url = style && style.background;
+	const name = (style && style.imageName) || PAIR_URL_NAMES[url] || null;
+	const local = findPairImage(name);
+	if (local) {
+		try { return await loadImage(local); } catch (_e) {}
+	}
+	return loadImageSafe(url);
+}
+
 // Profile pictures come from the same stalk API that pfp.js uses.
 // Falls back to the old Graph URL if that API has no usable image.
 async function loadProfileAvatar(id) {
@@ -232,6 +265,72 @@ function drawAvatar(ctx, img, x, y, size, border, shape, letter) {
 	}
 }
 
+function drawSmallHeart(ctx, cx, cy, s, color) {
+	ctx.save();
+	ctx.fillStyle = color;
+	ctx.beginPath();
+	ctx.moveTo(cx, cy + s * 0.35);
+	ctx.bezierCurveTo(cx - s, cy - s * 0.25, cx - s * 0.45, cy - s * 0.95, cx, cy - s * 0.35);
+	ctx.bezierCurveTo(cx + s * 0.45, cy - s * 0.95, cx + s, cy - s * 0.25, cx, cy + s * 0.35);
+	ctx.fill();
+	ctx.restore();
+}
+
+function drawFlowerAvatar(ctx, img, x, y, size, letter, palette) {
+	const cx = x + size / 2;
+	const cy = y + size / 2;
+	const r = size / 2;
+	ctx.save();
+	ctx.beginPath();
+	ctx.arc(cx, cy, r, 0, Math.PI * 2);
+	ctx.clip();
+	if (img) ctx.drawImage(img, x, y, size, size);
+	else placeholder(ctx, x, y, size, letter);
+	ctx.restore();
+	ctx.save();
+	ctx.beginPath();
+	ctx.arc(cx, cy, r - 1, 0, Math.PI * 2);
+	ctx.strokeStyle = '#ffffff';
+	ctx.lineWidth = Math.max(2, size * 0.016);
+	ctx.stroke();
+	const ringR = r + size * 0.045;
+	ctx.beginPath();
+	ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+	ctx.strokeStyle = '#ffd166';
+	ctx.lineWidth = Math.max(2, size * 0.015);
+	ctx.stroke();
+	const cols = (palette && palette.length) ? palette : ['#ffffff', '#ffd166', '#ff8fab'];
+	const count = Math.max(12, Math.min(24, Math.round(size / 20)));
+	const bead = Math.max(2.5, size * 0.03);
+	for (let i = 0; i < count; i++) {
+		const a = (i / count) * Math.PI * 2 - Math.PI / 2;
+		const fx = cx + Math.cos(a) * ringR;
+		const fy = cy + Math.sin(a) * ringR;
+		ctx.fillStyle = cols[i % cols.length];
+		ctx.beginPath();
+		ctx.arc(fx, fy, bead, 0, Math.PI * 2);
+		ctx.fill();
+		ctx.fillStyle = 'rgba(255,255,255,0.85)';
+		ctx.beginPath();
+		ctx.arc(fx - bead * 0.3, fy - bead * 0.3, bead * 0.35, 0, Math.PI * 2);
+		ctx.fill();
+	}
+	drawSmallHeart(ctx, cx, cy - ringR, size * 0.09, '#ff5b8d');
+	ctx.restore();
+}
+
+function drawRightFlowerAvatars(ctx, one, two, w, h, palette) {
+	const marginX = Math.max(14, Math.round(w * 0.055));
+	const marginY = Math.max(12, Math.round(h * 0.07));
+	let size = Math.round(Math.min(w * 0.24, h * 0.36));
+	size = Math.max(80, Math.min(size, 320));
+	const x = w - size - marginX;
+	const topY = marginY;
+	const botY = Math.max(topY + size + 8, h - size - marginY);
+	drawFlowerAvatar(ctx, one, x, topY, size, 'A', palette);
+	drawFlowerAvatar(ctx, two, x, botY, size, 'B', palette);
+}
+
 async function run({ api, event, style, usersData }) {
 	let outputPath = null;
 	const reply = text => api.sendMessage(bold(text), event.threadID, event.messageID);
@@ -245,6 +344,7 @@ async function run({ api, event, style, usersData }) {
 		const customID = await resolveCustomTarget(event);
 		const mentionID = Object.keys(event.mentions || {})
 			.find(id => String(id) !== String(event.senderID));
+		const replyID = event.messageReply && (event.messageReply.senderID || event.messageReply.author);
 		let match = null;
 		let paidCost = 0;
 
@@ -266,6 +366,18 @@ async function run({ api, event, style, usersData }) {
 		else if (mentionID) {
 			match = users.find(u => String(u.id) === String(mentionID)) ||
 				{ id: mentionID, name: event.mentions[mentionID] };
+			paidCost = PAIR_MENTION_COST;
+		}
+		else if (replyID && String(replyID) !== String(event.senderID)) {
+			match = users.find(u => String(u.id) === String(replyID)) || { id: replyID, name: null };
+			if (!match.name && usersData && typeof usersData.get === 'function') {
+				try {
+					const targetData = await usersData.get(replyID);
+					match.name = targetData && targetData.name;
+				}
+				catch (_e) {}
+			}
+			if (!match.name) match.name = replyID;
 			paidCost = PAIR_MENTION_COST;
 		}
 		else {
@@ -297,7 +409,7 @@ async function run({ api, event, style, usersData }) {
 		const canvas = createCanvas(width, height);
 		const ctx = canvas.getContext('2d');
 
-		const bg = await loadImageSafe(style.background);
+		const bg = await loadBackground(style);
 		if (bg) ctx.drawImage(bg, 0, 0, width, height);
 		else gradient(ctx, width, height, style.from || '#ff9a9e', style.to || '#fad0c4');
 
@@ -324,12 +436,12 @@ async function run({ api, event, style, usersData }) {
 		if (typeof style.mentions === 'function')
 			payload.mentions = style.mentions(event.senderID, match.id, me.name, match.name);
 
-		return api.sendMessage(
-			payload,
-			event.threadID,
-			() => { try { if (outputPath && fs.existsSync(outputPath)) fs.unlinkSync(outputPath); } catch (_e) {} },
-			event.messageID
-		);
+		try {
+			return await api.sendMessage(payload, event.threadID, event.messageID);
+		}
+		finally {
+			try { if (outputPath && fs.existsSync(outputPath)) fs.unlinkSync(outputPath); } catch (_e) {}
+		}
 	}
 	catch (error) {
 		try { if (outputPath && fs.existsSync(outputPath)) fs.unlinkSync(outputPath); } catch (_e) {}
@@ -341,7 +453,7 @@ async function run({ api, event, style, usersData }) {
 }
 
 module.exports = {
-	resolveGender, pickMatch, convertName, loadImageSafe, loadProfileAvatar,
-	gradient, drawAvatar, avatarUrl, extractUidFromToken, resolveCustomTarget,
+	resolveGender, pickMatch, convertName, loadImageSafe, loadBackground, loadProfileAvatar,
+	gradient, drawAvatar, drawFlowerAvatar, drawRightFlowerAvatars, avatarUrl, extractUidFromToken, resolveCustomTarget,
 	isBotAdmin, run
 };

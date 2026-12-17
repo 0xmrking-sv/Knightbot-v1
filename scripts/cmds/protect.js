@@ -1,9 +1,9 @@
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
 const lastWarning = new Map();
 
 function globalEnabled() {
-	const guard = global.GoatBot && global.GoatBot.config && global.GoatBot.config.advancedGuard;
+	const guard = global.KnightBot && global.KnightBot.config && global.KnightBot.config.advancedGuard;
 	return !guard || guard.enable !== false;
 }
 
@@ -51,7 +51,7 @@ module.exports = {
 	config: {
 		name: "protect",
 		aliases: ["lockgroup", "grouplock"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 5,
 		role: 1,

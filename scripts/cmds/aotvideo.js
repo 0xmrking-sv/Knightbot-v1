@@ -4,8 +4,8 @@ module.exports = {
   config: {
     name: "aotvideo",
     aliases: ["aotvid", "attackontitanvid", "attackontitanvideo"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     countDown: 5,
     description: "Sends a random attack on titan video.",

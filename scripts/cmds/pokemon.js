@@ -5,7 +5,7 @@ module.exports = {
     name: "pokemon",
     aliases: ["poke", "pokedex"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "games",
     shortDescription: "Get Pokemon details from PokeAPI",

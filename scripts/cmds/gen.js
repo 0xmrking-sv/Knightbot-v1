@@ -11,8 +11,8 @@
 const config = {
   name: "gen",
   aliases: ["xdis"],
-  version: "2.2",
-  author: "0x_mrking_tanin-islam",
+  version: "1.0.0",
+  author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   role: 0,
   description: "Generate AI video using your own prompt",
   category: "fun",

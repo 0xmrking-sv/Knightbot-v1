@@ -14,7 +14,7 @@ async function getApiBase() {
 module.exports.config = {
   name: "ss",
   aliases: ["screenshot"],
-  version: "1.0",
+  version: "1.0.0",
   author: "Saimx69x",
   role: 0,
   description: "Take a screenshot of a website",

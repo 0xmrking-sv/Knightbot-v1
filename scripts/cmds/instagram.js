@@ -52,7 +52,7 @@ const defaultQueries = [
   "lofi edit",
   "viral reel",
   "goku aura editz",
-  "aliya anime"
+  "knightbot anime"
 ];
 
 module.exports = {
@@ -60,11 +60,11 @@ module.exports = {
     name: "instagram",
     aliases: ["ig"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Fetch and send random or searched Instagram reels",
-    longDescription: "Sends random or searched Instagram reel videos using 0x_mrking_tanin-islam API.",
+    longDescription: "Sends random or searched Instagram reel videos using 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ API.",
     category: "media",
     guide: "{pn} [optional query]"
   },
@@ -113,7 +113,7 @@ module.exports = {
 
       const infoCard =
         `╭─────────────────────────────────⬣\n` +
-        `│ Made by 0x_mrking_tanin-islam\n` +
+        `│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n` +
         `╰─────────────────────────────────⬣`;
 
       return message.reply(

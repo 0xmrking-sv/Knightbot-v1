@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "allbox",
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 60,
     role: 2,
     shortDescription: "Manage all joined groups",
@@ -37,7 +37,7 @@ module.exports = {
       msg += "Reply to this message with: <ban | unban | del | out> + number or 'all'";
 
       api.sendMessage(msg, threadID, (err, info) => {
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName,
           messageID: info.messageID,
           author: event.senderID,
@@ -80,7 +80,7 @@ module.exports = {
     async function processGroup(act, i) {
       const idgr = groupid[i];
       const gName = groupName[i];
-      const Threads = global.GoatBot.Threads;
+      const Threads = global.KnightBot.Threads;
 
       if (act === "ban") {
         const data = (await Threads.getData(idgr)).data || {};

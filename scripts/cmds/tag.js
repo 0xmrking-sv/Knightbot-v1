@@ -3,7 +3,7 @@ module.exports = {
     name: "tag",
     aliases: ["tags"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 3,
     role: 0,
     shortDescription: "Tag a user with custom message by replying to them",
@@ -15,14 +15,14 @@ module.exports = {
     try {
       // Check if the user replied to someone
       if (!event.messageReply || !event.messageReply.senderID) {
-        return message.reply({ body: "⚠️ Kono user-er message-e reply diye tag command use koro!\nJemon: `tag Hello Aliya 🐇🌸`" });
+        return message.reply({ body: "⚠️ Kono user-er message-e reply diye tag command use koro!\nJemon: `tag Hello ᴋɴꫝɢʜᴛʙᴏᴛ 🐇🌸`" });
       }
 
       const targetUserID = event.messageReply.senderID;
       const customText = args.join(" ");
 
       if (!customText) {
-        return message.reply({ body: "⚠️ Sathi ke ki message dite chao seta lekho!\nJemon: `tag Hello Aliya 🐇🌸`" });
+        return message.reply({ body: "⚠️ Sathi ke ki message dite chao seta lekho!\nJemon: `tag Hello ᴋɴꫝɢʜᴛʙᴏᴛ 🐇🌸`" });
       }
 
       if (api && typeof api.setMessageReaction === "function") {
@@ -34,7 +34,7 @@ module.exports = {
       // Fetch target user's name (who is being tagged)
       const targetName = await usersData.getName(targetUserID) || "User";
 
-      const signature = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
+      const signature = `╭─────────────────────────────────⬣\n│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n╰─────────────────────────────────⬣`;
       
       const body = `@${targetName} ${customText} 🐇🌸\n\n- From: ${senderName}\n\n${signature}`;
 

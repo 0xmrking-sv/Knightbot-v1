@@ -4,8 +4,8 @@ module.exports = {
 	config: {
 		name: "logsbot",
 		isBot: true,
-		version: "4.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		envConfig: {
 			allow: true
 		},
@@ -14,9 +14,9 @@ module.exports = {
 
 	langs: {
 		en: {
-			title: "====== Aliya v4 Logs ======",
-			added: "\n✅\nEvent: Aliya v4 has been added to a new group\n- Added by: %1",
-			kicked: "\n❌\nEvent: Aliya v4 has been kicked\n- Kicked by: %1",
+			title: "====== ᴋɴꫝɢʜᴛʙᴏᴛ V1 Logs ======",
+			added: "\n✅\nEvent: ᴋɴꫝɢʜᴛʙᴏᴛ V1 has been added to a new group\n- Added by: %1",
+			kicked: "\n❌\nEvent: ᴋɴꫝɢʜᴛʙᴏᴛ V1 has been kicked\n- Kicked by: %1",
 			footer: "\n- User ID: %1\n- Group: %2\n- Group ID: %3\n- Time: %4"
 		}
 	},
@@ -36,7 +36,7 @@ module.exports = {
 			let msg = getLang("title");
 			let threadName = "";
 			const authorName = await usersData.getName(author);
-			const { config } = global.GoatBot;
+			const { config } = global.KnightBot;
 
 			if (isAdded) {
 				try {
@@ -62,7 +62,7 @@ module.exports = {
 				} catch (_) {}
 			}
 		} catch (err) {
-			console.error("[ ALIYA v4 LOGSBOT ERROR ]", err);
+			console.error("[ ᴋɴꫝɢʜᴛʙᴏᴛ V1 LOGSBOT ERROR ]", err);
 		}
 	}
 };

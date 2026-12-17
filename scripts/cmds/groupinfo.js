@@ -5,7 +5,7 @@ module.exports = {
     name: "groupinfo",
     aliases: ["gcinfo"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Get detailed information about the group",
@@ -54,7 +54,7 @@ ${unknownGenderCount > 0 ? `ᥫ᭡ 𝚄𝚗𝚔𝚗𝚘𝚠𝚗 𝙶𝚎𝚗𝚍
 ✧─────── ͟͟͞͞Admin List──────✧
 ${adminListText}
 
-✧─────── ͟͟͞͞Aliya Bot System ───────✧`;
+✧─────── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ System ───────✧`;
 
       if (imageSrc) {
         const imageStream = (await axios.get(imageSrc, { responseType: "stream" })).data;

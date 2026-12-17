@@ -8,7 +8,7 @@ module.exports.config = {
     name: "friends",
     version: "1.0.0",
     permission: 3,
-    credits: "0x_mrking_tanin-islam",
+    credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "list friends",
     prefix: true,
     category: "operator",

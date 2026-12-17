@@ -10,9 +10,10 @@
 	<link rel="stylesheet" href="/css/phoenix.css">
 	<link rel="stylesheet" href="/css/dropzone.css">
 	<link rel="stylesheet" href="/css/custom.css">
+	<link rel="stylesheet" href="/css/knight-v1.css">
 
-	<title>Aliya Official V4</title>
-	<link rel="icon" href="/images/aliya-logo.svg" type="image/svg+xml">
+	<title>ᴋɴꫝɢʜᴛʙᴏᴛ V1</title>
+	<link rel="icon" href="/images/knight-logo.jpg" type="image/jpeg">
 	
 	<!-- <script src="/js/bootstrap.min.js"></script> -->
 	<!-- <script src="/js/bootstrap.bundle.min.js"></script> -->

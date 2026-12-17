@@ -1,6 +1,6 @@
 // =============================================================================
-// ALIYA OFFICIAL V4 - SUPERVISOR / UNIVERSAL LAUNCHER (index.js)
-// Maintained by 0x_mrking_tanin-islam
+// ᴋɴꫝɢʜᴛʙᴏᴛ V1 - SUPERVISOR / UNIVERSAL LAUNCHER (index.js)
+// Maintained by 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 //
 // Runs the same way on: Render, Railway, Replit, Termux, Linux, Ubuntu, VPS,
 // VS Code terminal, Windows. (Vercel is serverless: a Messenger bot cannot stay
@@ -10,7 +10,7 @@
 //   1. Opens the public PORT within ~100 ms, so host health checks pass while
 //      the bot is still logging in. The bot runs on a private port and the
 //      public server proxies the dashboard to it.
-//   2. Starts Aliya.js (main engine) with an IPC channel and understands its
+//   2. Starts KnightBot.js (main engine) with an IPC channel and understands its
 //      exit codes (table below). It restarts the bot after ANY exit, with a
 //      smart back-off, so the server never stays off by accident.
 //   3. Uses exactly one Facebook account from account.txt: no rotation, no fallback engine.
@@ -19,7 +19,7 @@
 //   5. Detects a frozen bot (no heartbeat) and kills + restarts it.
 //   6. Installs missing npm packages by itself (first boot and exit code 6).
 //
-// Exit codes (same table in Aliya.js):
+// Exit codes (same table in KnightBot.js):
 //   0  clean exit              -> restart in 1s
 //   1  crash                   -> restart with back-off on the same single account
 //   2  planned restart         -> restart in 1s (memory guard, schedule, MQTT unstable)
@@ -33,17 +33,20 @@
 //
 // Optional environment variables:
 //   PORT                     public port (default 8080)
-//   ALIYA_NO_PROXY=1         the bot owns the public port itself
-//   ALIYA_MEM_LIMIT_MB       real container memory in MB (auto-detected from cgroup/Render/Railway)
-//   ALIYA_MAX_MEM_MB         Node heap cap (auto: 384MB on <4GB hosts, else 60% of the limit)
-//   ALIYA_RSS_LIMIT_MB       bot restarts itself above this RSS (auto: 600MB on <4GB hosts, else 85%)
-//   ALIYA_OFFLINE_DELAYS_S   retry delays when the single account is unavailable (default 1800,3600,7200,21600)
-//   ALIYA_HEARTBEAT_TIMEOUT_MS  freeze limit (default 120000)
-//   ALIYA_SELF_URL           public URL used for the keep-awake ping (auto-detected on Render/Railway/Replit)
-//   ALIYA_SELF_PING=0        disable the keep-awake ping
+//   KNIGHTBOT_NO_PROXY=1         the bot owns the public port itself
+//   KNIGHTBOT_MEM_LIMIT_MB       real container memory in MB (auto-detected from cgroup/Render/Railway)
+//   KNIGHTBOT_MAX_MEM_MB         Node heap cap (auto: 384MB on <4GB hosts, else 60% of the limit)
+//   KNIGHTBOT_RSS_LIMIT_MB       bot restarts itself above this RSS (auto: 600MB on <4GB hosts, else 85%)
+//   KNIGHTBOT_OFFLINE_DELAYS_S   retry delays when the single account is unavailable (default 1800,3600,7200,21600)
+//   KNIGHTBOT_HEARTBEAT_TIMEOUT_MS  freeze limit (default 120000)
+//   KNIGHTBOT_SELF_URL           public URL used for the keep-awake ping (auto-detected on Render/Railway/Replit)
+//   KNIGHTBOT_SELF_PING=0        disable the keep-awake ping
 // =============================================================================
 
 "use strict";
+
+// V1 own core: copy legacy ALIYA_* deployment vars to KNIGHTBOT_* once.
+require("./knight/env").applyLegacyEnvAliases();
 
 const { spawn, spawnSync } = require("child_process");
 const http = require("http");
@@ -54,10 +57,26 @@ const os = require("os");
 const path = require("path");
 
 const ROOT = __dirname;
-const PKG_VERSION = require("./package.json").version;
-const MAIN_FILE = "Aliya.js";
+const knightBrand = require("./knight/brand");
+const knightMetrics = require("./knight/metrics");
+const knightLog = require("./knight/logger");
+const knightSystem = require("./knight/systemInfo");
+const knightVersionInfo = require("./knight/version").getVersionInfo();
+const PKG_VERSION = knightVersionInfo.version;
+const licenseCheck = require("./knight/license").checkLicense();
+
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+	console.log(knightVersionInfo.bot + " " + knightVersionInfo.versionLabel + " (" + knightVersionInfo.version + ") \u2014 " + knightVersionInfo.owner);
+	process.exit(0);
+}
+const MAIN_FILE = "KnightBot.js";
 const SYNTAX_CHECK_FILES = [
 	MAIN_FILE,
+	path.join("knight", "brand.js"),
+	path.join("knight", "env.js"),
+	path.join("knight", "license.js"),
+	path.join("knight", "registry.js"),
+	path.join("knight", "version.js"),
 	path.join("bot", "login", "login.js"),
 	path.join("bot", "handler", "handlerEvents.js"),
 	path.join("bot", "handler", "handlerAction.js"),
@@ -74,31 +93,30 @@ function envMs(name, fallback) {
 }
 
 const REQUESTED_PORT = Number(process.env.PORT) || 8080;
-let useProxy = process.env.ALIYA_NO_PROXY !== "1";
-const QUICK_RESTART_MS = envMs("ALIYA_QUICK_RESTART_MS", 1000);
-const BASE_BACKOFF_MS = envMs("ALIYA_BASE_BACKOFF_MS", 2000);
-const MAX_BACKOFF_MS = envMs("ALIYA_MAX_BACKOFF_MS", 300000);
-const STABLE_AFTER_MS = envMs("ALIYA_STABLE_AFTER_MS", 120000);
-const HEARTBEAT_TIMEOUT_MS = envMs("ALIYA_HEARTBEAT_TIMEOUT_MS", 300000);
+let useProxy = process.env.KNIGHTBOT_NO_PROXY !== "1";
+const QUICK_RESTART_MS = envMs("KNIGHTBOT_QUICK_RESTART_MS", 5000);
+const BASE_BACKOFF_MS = envMs("KNIGHTBOT_BASE_BACKOFF_MS", 2000);
+const MAX_BACKOFF_MS = envMs("KNIGHTBOT_MAX_BACKOFF_MS", 300000);
+const STABLE_AFTER_MS = envMs("KNIGHTBOT_STABLE_AFTER_MS", 120000);
+const HEARTBEAT_TIMEOUT_MS = envMs("KNIGHTBOT_HEARTBEAT_TIMEOUT_MS", 300000);
 // A child that is alive but never sends READY is stuck in login/loading. Kill it
 // instead of leaving the server in "starting" forever.
-const STARTUP_TIMEOUT_MS = envMs("ALIYA_STARTUP_TIMEOUT_MS", 6 * 60 * 1000);
-const ACCOUNT_POLL_MS = envMs("ALIYA_ACCOUNT_POLL_MS", 5000);
-const FREEZE_CHECK_MS = Math.max(200, envMs("ALIYA_FREEZE_CHECK_MS", 15000));
+const STARTUP_TIMEOUT_MS = envMs("KNIGHTBOT_STARTUP_TIMEOUT_MS", 6 * 60 * 1000);
+const ACCOUNT_POLL_MS = envMs("KNIGHTBOT_ACCOUNT_POLL_MS", 5000);
+const FREEZE_CHECK_MS = Math.max(200, envMs("KNIGHTBOT_FREEZE_CHECK_MS", 15000));
 // A rejected/blocked session must not be retried every few minutes: each
 // attempt is another Facebook login that can extend the restriction. Wait
 // hours, and retry instantly only when the owner pastes a new account.txt.
-const OFFLINE_DELAYS_MS = (process.env.ALIYA_OFFLINE_DELAYS_S || "1800,3600,7200,21600")
+const OFFLINE_DELAYS_MS = (process.env.KNIGHTBOT_OFFLINE_DELAYS_S || "1800,3600,7200,21600")
 	.split(",").map(s => Number(s.trim()) * 1000).filter(n => Number.isFinite(n) && n >= 0);
 if (!OFFLINE_DELAYS_MS.length) OFFLINE_DELAYS_MS.push(60000);
 
 const BANNER = `
-  █████╗ ██╗     ██╗██╗   ██╗ █████╗     ██╗   ██╗██╗  ██╗
- ██╔══██╗██║     ██║╚██╗ ██╔╝██╔══██╗    ██║   ██║██║  ██║
- ███████║██║     ██║ ╚████╔╝ ███████║    ██║   ██║███████║
- ██╔══██║██║     ██║  ╚██╔╝  ██╔══██║    ╚██╗ ██╔╝╚════██║
- ██║  ██║███████╗██║   ██║   ██║  ██║     ╚████╔╝      ██║
- ╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝   ╚═╝  ╚═╝      ╚═══╝       ╚═╝
+█  █ █  █ ███  ███  █  █ █████ ███   ███  █████
+█ █  ██ █  █  █     █  █   █   █  █ █   █   █
+██   █ ██  █  █  ██ ████   █   ███  █   █   █
+█ █  █  █  █  █   █ █  █   █   █  █ █   █   █
+█  █ █  █ ███  ███  █  █   █   ███   ███    █
 `;
 
 // ───────────────────────────── state ───────────────────────────── //
@@ -136,7 +154,7 @@ function now() {
 }
 
 function log(tag, msg) {
-	console.log(`[${now()}] [${tag}] ${msg}`);
+	console.log(knightLog.format("info", tag, msg));
 }
 
 function formatUptime(sec) {
@@ -189,8 +207,8 @@ function detectMemLimitMB() {
 	let limit = os.totalmem();
 	let known = false;
 
-	// Explicit values win and are in MB: ALIYA_MEM_LIMIT_MB / MEMORY_LIMIT / MEM_LIMIT_MB.
-	for (const name of ["ALIYA_MEM_LIMIT_MB", "MEMORY_LIMIT", "MEM_LIMIT_MB"]) {
+	// Explicit values win and are in MB: KNIGHTBOT_MEM_LIMIT_MB / MEMORY_LIMIT / MEM_LIMIT_MB.
+	for (const name of ["KNIGHTBOT_MEM_LIMIT_MB", "MEMORY_LIMIT", "MEM_LIMIT_MB"]) {
 		const mb = Number(process.env[name]);
 		if (Number.isFinite(mb) && mb > 0 && mb * 1048576 < limit) {
 			limit = mb * 1048576;
@@ -212,7 +230,7 @@ function detectMemLimitMB() {
 	}
 
 	// Some PaaS sandboxes hide cgroup and return the host's huge RAM. Assume the
-	// smallest common plan instead of a multi-GB heap; ALIYA_MEM_LIMIT_MB overrides.
+	// smallest common plan instead of a multi-GB heap; KNIGHTBOT_MEM_LIMIT_MB overrides.
 	const cloud = process.env.RENDER || process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_SERVICE_ID;
 	if (!known && cloud && limit > 1024 * 1048576) {
 		limit = 512 * 1048576;
@@ -235,9 +253,9 @@ const DEFAULT_RSS_MB = LOW_MEMORY
 	? Math.min(600, Math.max(300, Math.floor(MEM_LIMIT_MB * 0.8)))
 	: Math.min(6144, Math.max(256, Math.floor(MEM_LIMIT_MB * 0.85)));
 // Heap cap: Node runs GC harder instead of being OOM-killed.
-const HEAP_MB = envMs("ALIYA_MAX_MEM_MB", DEFAULT_HEAP_MB);
-// The bot restarts itself cleanly above this RSS (see Aliya.js memory guard).
-const RSS_LIMIT_MB = envMs("ALIYA_RSS_LIMIT_MB", DEFAULT_RSS_MB);
+const HEAP_MB = envMs("KNIGHTBOT_MAX_MEM_MB", DEFAULT_HEAP_MB);
+// The bot restarts itself cleanly above this RSS (see KnightBot.js memory guard).
+const RSS_LIMIT_MB = envMs("KNIGHTBOT_RSS_LIMIT_MB", DEFAULT_RSS_MB);
 
 // Single account state file.
 function accountSnapshot() {
@@ -278,7 +296,7 @@ function renderPage({ heading, color, message, rows = [], refresh = 10 }) {
 	const rowHtml = rows.length
 		? `<div class="rows">${rows.map(r => `<div class="row">${esc(r)}</div>`).join("")}</div>`
 		: "";
-	return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="${refresh}"><title>Aliya Official V4</title>
+	return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="${refresh}"><title>${knightBrand.BRAND_NAME} ${knightBrand.BRAND_VERSION_LABEL}</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -293,14 +311,14 @@ p{margin:0 auto 18px;max-width:44ch;opacity:.85;line-height:1.6;font-size:15px}
 .dot{width:8px;height:8px;border-radius:50%;background:${color};box-shadow:0 0 12px ${color}}
 .brand{font-size:12px;opacity:.45;margin-top:16px;letter-spacing:.12em;text-transform:uppercase}
 </style></head>
-<body><main class="card"><div class="logo">A</div><h1>${esc(heading)}</h1><p>${esc(message)}</p>${rowHtml}<div class="pill"><span class="dot"></span>auto-refresh every ${refresh}s</div><div class="brand">Aliya Official V4</div></main></body></html>`;
+<body><main class="card"><div class="logo">K</div><h1>${esc(heading)}</h1><p>${esc(message)}</p>${rowHtml}<div class="pill"><span class="dot"></span>auto-refresh every ${refresh}s</div><div class="brand">${knightBrand.BRAND_NAME} ${knightBrand.BRAND_VERSION_LABEL}</div></main></body></html>`;
 }
 
 function currentPage() {
 	if (offline && !ready) {
 		if (offline.temporary) {
 			return renderPage({
-				heading: "Aliya is reconnecting",
+				heading: "ᴋɴꫝɢʜᴛʙᴏᴛ is reconnecting",
 				color: "#ffd166",
 				message: "Facebook dropped the live listener. The saved session in account.txt is still valid — you do NOT need a new state. The bot reconnects automatically.",
 				rows: [
@@ -310,7 +328,7 @@ function currentPage() {
 			});
 		}
 		return renderPage({
-			heading: "Aliya Bot Server Restarting / Offline",
+			heading: "ᴋɴꫝɢʜᴛʙᴏᴛ Server Restarting / Offline",
 			color: "#ff4d6d",
 			message: "The single Facebook account in account.txt is not available. The bot retries automatically, and immediately after you update the state file.",
 			rows: [
@@ -320,7 +338,7 @@ function currentPage() {
 		});
 	}
 	return renderPage({
-		heading: "ALIYA V4",
+		heading: knightBrand.BRAND_NAME + " " + knightBrand.BRAND_VERSION_LABEL,
 		color: "#4cc9f0",
 		message: "Bot is starting. This page refreshes by itself.",
 		rows: [`Version: ${PKG_VERSION}`],
@@ -370,7 +388,13 @@ function handleHealth(res) {
 		memoryMB: Math.round(process.memoryUsage().rss / 1048576),
 		platform: `${process.platform}/${process.arch}`,
 		node: process.version,
-		version: PKG_VERSION
+		version: PKG_VERSION,
+		host: knightSystem.detectPlatform(),
+		licenseOk: licenseCheck.ok,
+		startedAt: new Date(knightMetrics.startedAt).toISOString(),
+		name: knightBrand.BRAND_NAME,
+		versionLabel: knightBrand.BRAND_VERSION_LABEL,
+		knightbot: knightMetrics.snapshot({ launches: launchCount, crashes: totalCrashes, stateReloads })
 	}));
 }
 
@@ -394,7 +418,9 @@ const DASHBOARD_STATIC_MIME = {
 	".woff2": "font/woff2",
 	".ttf": "font/ttf",
 	".map": "application/json; charset=utf-8",
-	".json": "application/json; charset=utf-8"
+	".json": "application/json; charset=utf-8",
+	".mp4": "video/mp4",
+	".webm": "video/webm"
 };
 function serveDashboardAsset(req, res, cleanUrl) {
 	if (req.method !== "GET" && req.method !== "HEAD") return false;
@@ -406,6 +432,7 @@ function serveDashboardAsset(req, res, cleanUrl) {
 	else if (cleanUrl.startsWith("/js/")) { base = path.join(ROOT, "dashboard", "js"); rel = cleanUrl.slice(4); }
 	else if (cleanUrl.startsWith("/images/")) { base = path.join(ROOT, "dashboard", "images"); rel = cleanUrl.slice(8); }
 	else if (cleanUrl.startsWith("/img/")) { base = path.join(ROOT, "dashboard", "images"); rel = cleanUrl.slice(5); }
+	else if (cleanUrl.startsWith("/media/")) { base = path.join(ROOT, "dashboard", "media"); rel = cleanUrl.slice(7); }
 	else return false;
 	let decoded;
 	try { decoded = decodeURIComponent(rel); } catch (_) { return false; }
@@ -418,13 +445,15 @@ function serveDashboardAsset(req, res, cleanUrl) {
 	fs.stat(filePath, (err, stat) => {
 		if (err || !stat.isFile()) {
 			res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
-			return res.end("Aliya Official V4");
+			return res.end("ᴋɴꫝɢʜᴛʙᴏᴛ V1");
 		}
 		const type = DASHBOARD_STATIC_MIME[path.extname(filePath).toLowerCase()] || "application/octet-stream";
+		const extLower = path.extname(filePath).toLowerCase();
+		const cacheControl = cleanUrl.startsWith("/media/") ? "public, max-age=604800" : [".jpg", ".jpeg", ".png", ".svg", ".gif", ".webp", ".ico"].includes(extLower) ? "public, max-age=86400" : "no-cache";
 		res.writeHead(200, {
 			"Content-Type": type,
 			"Content-Length": stat.size,
-			"Cache-Control": "no-cache",
+			"Cache-Control": cacheControl,
 			"Last-Modified": stat.mtime.toUTCString()
 		});
 		if (req.method === "HEAD") return res.end();
@@ -606,12 +635,16 @@ async function startBot() {
 	startupSlowLogged = false;
 	lastHeartbeat = Date.now();
 	console.log("\n" + BANNER);
-	console.log(" ╔═══════════════════════════════════════════════════════════╗");
-	console.log(" ║              ALIYA OFFICIAL V4 ENGINE                     ║");
-	console.log(" ║              DEVELOPER : 0x_mrking_tanin-islam                              ║");
-	console.log(` ║              ENGINE    : ${targetFile.padEnd(33)}║`);
-	console.log(` ║              LAUNCH    : ${String(launchCount).padEnd(33)}║`);
-	console.log(" ╚═══════════════════════════════════════════════════════════╝\n");
+	const BW = 54;
+	const brow = s => " ║" + (" " + s).padEnd(BW) + "║";
+	console.log(" ╔" + "═".repeat(BW) + "╗");
+	console.log(brow("✦  " + knightBrand.BRAND_NAME + " " + knightBrand.BRAND_VERSION_LABEL + " ENGINE  ✦"));
+	console.log(" ╠" + "═".repeat(BW) + "╣");
+	console.log(brow("Developer : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ"));
+	console.log(brow("Engine    : " + targetFile));
+	console.log(brow("Launch    : " + launchCount));
+	console.log(brow("Status    : Logging in to account.txt"));
+	console.log(" ╚" + "═".repeat(BW) + "╝\n");
 
 	try {
 		child = spawn(process.execPath, [`--max-old-space-size=${HEAP_MB}`, "--expose-gc", targetFile], {
@@ -622,9 +655,9 @@ async function startBot() {
 				NODE_NO_WARNINGS: "1",
 				...process.env,
 				PORT: String(privatePort),
-				ALIYA_PUBLIC_PORT: String(publicPort),
-				ALIYA_SUPERVISED: "1",
-				ALIYA_RSS_LIMIT_MB: String(RSS_LIMIT_MB)
+				KNIGHTBOT_PUBLIC_PORT: String(publicPort),
+				KNIGHTBOT_SUPERVISED: "1",
+				KNIGHTBOT_RSS_LIMIT_MB: String(RSS_LIMIT_MB)
 			}
 		});
 	}
@@ -871,7 +904,7 @@ setInterval(() => {
 
 // Keep-awake ping for free hosts that sleep without incoming traffic (Render free, Replit).
 function selfUrl() {
-	if (process.env.ALIYA_SELF_URL) return process.env.ALIYA_SELF_URL;
+	if (process.env.KNIGHTBOT_SELF_URL) return process.env.KNIGHTBOT_SELF_URL;
 	if (process.env.RENDER_EXTERNAL_URL) return process.env.RENDER_EXTERNAL_URL;
 	if (process.env.RAILWAY_PUBLIC_DOMAIN) return `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`;
 	if (process.env.REPLIT_DEV_DOMAIN) return `https://${process.env.REPLIT_DEV_DOMAIN}`;
@@ -881,7 +914,7 @@ function selfUrl() {
 
 function startSelfPing() {
 	const url = selfUrl();
-	if (!url || process.env.ALIYA_SELF_PING === "0" || !useProxy) return;
+	if (!url || process.env.KNIGHTBOT_SELF_PING === "0" || !useProxy) return;
 	const target = url.replace(/\/+$/, "") + "/health";
 	const client = target.startsWith("https") ? https : http;
 	log("KEEP_AWAKE", `Self-ping every 4 minutes: ${target}`);
@@ -930,7 +963,7 @@ process.stderr.on("error", () => { /* same */ });
 
 (async () => {
 	log("ENV", `Node ${process.version} | ${process.platform}/${process.arch} | memory limit ${MEM_LIMIT_MB}MB | ${LOW_MEMORY ? "low-memory profile" : "standard profile"} | heap ${HEAP_MB}MB | restart at ${RSS_LIMIT_MB}MB`);
-	if (process.env.VERCEL === "1" && process.env.ALIYA_SERVERLESS_BOT !== "1") {
+	if (process.env.VERCEL === "1" && process.env.KNIGHTBOT_SERVERLESS_BOT !== "1") {
 		log("SERVERLESS", "Vercel uses api/status.js for the status page. A Messenger bot cannot stay online on a serverless function; deploy the bot on Render/Railway/Replit/VPS.");
 		return; // never spawn a long-running child inside a serverless invocation
 	}
@@ -946,6 +979,10 @@ process.stderr.on("error", () => { /* same */ });
 		}
 	}
 	else publicPort = REQUESTED_PORT; // proxy off: the bot opens PORT itself
+	if (!licenseCheck.ok) {
+		log("LICENSE", "Owner credit missing (" + licenseCheck.missing.join(", ") + ") - bot will not start. Expected: " + require("./knight/license").EXPECTED_LINE);
+		return;
+	}
 	startSelfPing();
 	await ensureDependencies();
 	startBot();

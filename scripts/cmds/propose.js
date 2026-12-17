@@ -6,8 +6,8 @@ const { createCanvas, loadImage } = require('canvas');
 module.exports = {
     config: {
         name: "propose",
-        version: "3.0",
-        author: "0x_mrking_tanin-islam",
+        version: "1.0.0",
+        author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
         countDown: 10,
         role: 0,
         description: "Propose someone with gender-based images",

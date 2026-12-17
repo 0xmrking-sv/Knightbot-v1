@@ -5,8 +5,8 @@ const path = require("path");
 module.exports = {
   config: {
     name: "anisr",
-    version: "3.2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     shortDescription: "Search and auto download TikTok video randomly from results",
     longDescription: "Searches TikTok videos using a query and randomly picks a video from the top results.",
@@ -49,7 +49,7 @@ module.exports = {
 
       const infoCard = 
         `╭─────────────────────────────────⬣\n` +
-        `│ Made by 0x_mrking_tanin-islam\n` +
+        `│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n` +
         `╰─────────────────────────────────⬣`;
 
       api.sendMessage(

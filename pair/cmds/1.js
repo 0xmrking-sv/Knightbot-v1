@@ -5,7 +5,8 @@ const ODDS = ['21%', '67%', '19%', '37%', '17%', '96%', '52%', '62%', '76%', '83
 const STYLE = {
 	width: 800,
 	height: 450,
-	background: "https://i.pinimg.com/736x/15/fa/9d/15fa9d71cdd07486bb6f728dae2fb264.jpg",
+	background: null,
+	imageName: "pair1",
 	from: "#ff9a9e",
 	to: "#fecfef",
 	percent: () => ODDS[Math.floor(Math.random() * ODDS.length)],
@@ -26,20 +27,21 @@ const STYLE = {
 
 module.exports = {
 	config: {
-		role: 0,
-		countDown: 5,
-		category: "love",
-		shortDescription: "Pair with people in the group",
-		longDescription: "Pair with people in the group",
-		guide: "{pn} ",
-		author: "0x_mrking_tanin-islam",
 		name: "pair1",
-		version: "1.0.2",
+		aliases: ["lovepair1", "match1"],
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+		version: "1.0.0",
+		role: 0,
+		category: "love",
 		hasPermssion: 0,
-		credits: "0x_mrking_tanin-islam",
+		credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		description: "Pair with people in the group",
 		commandCategory: "love",
-		cooldowns: 5
+		cooldowns: 5,
+		countDown: 5,
+		shortDescription: { en: "Pair with people in the group" },
+		longDescription: { en: "Pair with a group member. Mention, reply, UID, Facebook URL or Messenger URL also work." },
+		guide: { en: "{p}pair 1 — Pair with a random group member" }
 	},
 	onStart: ({ api, event, usersData }) => core.run({ api, event, usersData, style: STYLE })
 };

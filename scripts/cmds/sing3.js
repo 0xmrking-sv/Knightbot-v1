@@ -76,7 +76,7 @@ function getFfmpegLocation() {
 function downloadFile(url, dest, redirects = 0) {
   return new Promise((resolve, reject) => {
     if (redirects > 5) return reject(new Error("Too many redirects while downloading yt-dlp"));
-    const req = https.get(url, { timeout: 60000, headers: { "User-Agent": "aliya-bot" } }, res => {
+    const req = https.get(url, { timeout: 60000, headers: { "User-Agent": "knightbot" } }, res => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         res.resume();
         return resolve(downloadFile(new URL(res.headers.location, url).toString(), dest, redirects + 1));
@@ -314,8 +314,8 @@ module.exports = {
   config: {
     name: "sing3",
     aliases: ["s3", "ytmp3"],
-    version: "2.2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: { en: "Search YouTube and send the first result as audio" },

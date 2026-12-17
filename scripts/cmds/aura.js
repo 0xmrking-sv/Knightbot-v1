@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "aura",
     aliases: ["auravid", "auravideo", "tawhid"],
-    version: "4.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "media",
     guide: { en: "Use {p}aura, {p}aura sync to count files, or comment '😈' to get a random video." }

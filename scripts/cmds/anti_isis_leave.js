@@ -1,8 +1,8 @@
 module.exports = {
   config: {
     name: "anti_isis_leave",
-    author: "0x_mrking_tanin-islam",
-    version: "7.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+    version: "1.0.0",
     shortDescription: "ISIS সংশ্লিষ্ট শব্দ পেলেই স্বয়ংক্রিয় লিভ",
     category: "system"
   },

@@ -15,8 +15,8 @@ async function loadImageSafe(url) {
 module.exports = {
 	config: {
 		name: "cry",
-		version: "1.1",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 0,
 		shortDescription: "Cry meme with someone's avatar",

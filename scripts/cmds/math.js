@@ -59,8 +59,8 @@ function generateMath() {
 module.exports = {
   config: {
     name: "math",
-    version: "1.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "economy",
     shortDescription: "Math Game (Reply Based)"
@@ -92,7 +92,7 @@ ${math.question} = ?
       (err, info) => {
         if (err) return;
 
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           commandName: "math",
           author: senderID,
           answer: math.answer,
@@ -101,7 +101,7 @@ ${math.question} = ?
 
         // Auto timeout (20s)
         setTimeout(() => {
-          global.GoatBot.onReply.delete(info.messageID);
+          global.KnightBot.onReply.delete(info.messageID);
           api.unsendMessage(info.messageID).catch(() => {});
         }, 20000);
       },
@@ -117,7 +117,7 @@ ${math.question} = ?
     if (isNaN(userAns)) return;
 
     await api.unsendMessage(Reply.messageID);
-    global.GoatBot.onReply.delete(Reply.messageID);
+    global.KnightBot.onReply.delete(Reply.messageID);
 
     // ✅ current balance fallback
     const currentBalance = await getBalance(senderID);

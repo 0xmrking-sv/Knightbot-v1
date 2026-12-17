@@ -6,7 +6,7 @@ const SEARCH_URL = "https://azadx69x.is-a.dev/api/youtube-search";
 const AUTODL_URL = "https://xsaim8x-xxx-api.onrender.com/api/auto";
 const MAX_SIZE = 25 * 1024 * 1024; // Messenger attachment limit
 const HTTP = { timeout: 30000, headers: { "User-Agent": "Mozilla/5.0" } };
-const SIGNATURE = `╭─────────────────────────────────⬣\n│ Made by 0x_mrking_tanin-islam\n╰─────────────────────────────────⬣`;
+const SIGNATURE = `╭─────────────────────────────────⬣\n│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n╰─────────────────────────────────⬣`;
 
 const react = (api, event, emoji) => {
   try {
@@ -19,8 +19,8 @@ module.exports = {
   config: {
     name: "yt",
     aliases: ["yts", "youtubesearch", "ytsearch"],
-    version: "2.2.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 3,
     role: 0,
     shortDescription: "Search YouTube and download audio/video with autodl engine",
@@ -61,7 +61,7 @@ module.exports = {
 
       return message.reply(msg, (err, info) => {
         if (err || !info) return;
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
           // literal name on purpose: `this` is undefined when the loader calls onStart detached
           commandName: "yt",
           messageID: info.messageID,
@@ -77,7 +77,7 @@ module.exports = {
     }
   },
 
-  // GoatBot passes the stored data as `Reply` (capital R). Older code used `reply`; accept both.
+  // KnightBot passes the stored data as `Reply` (capital R). Older code used `reply`; accept both.
   onReply: async function ({ message, event, api, Reply, reply }) {
     let filePath;
     try {
@@ -101,7 +101,7 @@ module.exports = {
 
       react(api, event, "⌛️");
 
-      if (data.messageID) global.GoatBot.onReply.delete(data.messageID);
+      if (data.messageID) global.KnightBot.onReply.delete(data.messageID);
 
       // Autodl API fallback if the primary download url is missing
       if (!downloadUrl && selectedItem.url) {

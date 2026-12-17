@@ -6,8 +6,8 @@ const path = require("path");
 module.exports = {
   config: {
     name: "confession",
-    version: "1.1.2",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 50,
     role: 0,
     category: "love",
@@ -21,7 +21,7 @@ module.exports = {
     const senderData = await usersData.get(senderID);
     const currentBalance = senderData.money || 0;
     if (currentBalance < cost) {
-      return api.sendMessage({ body: "❌ confession Korte to chaccho But onak e spam Kore tai 0x_mrking_tanin-islam re bolo Balance dite tylei hobe" }, threadID, messageID);
+      return api.sendMessage({ body: "❌ confession Korte to chaccho But onak e spam Kore tai 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ re bolo Balance dite tylei hobe" }, threadID, messageID);
     }
 
     let targetID;
@@ -116,7 +116,7 @@ module.exports = {
             `🎯 To: ${user2Name}\n\n` +
             `✨ ❝ My heart dances whenever you are around. You are the rhythm to my life's melody. Will you be mine forever? ❞ ✨\n\n` +
             `✨ ❝ হাজারো মানুষের মাঝে আমার এই চোখ শুধু তোমাকেই খোঁজে। আমার ছোট্ট এই জীবনে তুমি আসবে কি জড়িয়ে হাতটি ধরে? ❞ ✨\n\n` +
-            `💝 0x_mrking_tanin-islam 𝓒𝓨𝓑𝓔𝓡 𝓦𝓞𝓡𝓛𝓓 𝓛𝓞𝓥𝓔 𝓔𝓝𝓖𝓘𝓝𝓔 💝`;
+            `💝 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ 𝓒𝓨𝓑𝓔𝓡 𝓦𝓞𝓡𝓛𝓓 𝓛𝓞𝓥𝓔 𝓔𝓝𝓖𝓘𝓝𝓔 💝`;
 
         api.sendMessage(
           {

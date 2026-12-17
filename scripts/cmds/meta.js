@@ -2,9 +2,9 @@ const axios = require('axios');
 
 module.exports.config = {
   name: "meta",
-  version: "0.0.1",
+  version: "1.0.0",
   role: 0,
-  author: "0x_mrking_tanin-islam",
+  author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Meta AI",
   category: "ai",
   cooldowns: 2,

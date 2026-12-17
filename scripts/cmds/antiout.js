@@ -3,8 +3,8 @@ module.exports = {
   config: {
     name: "antiout",
     aliases: ["anti", "antileave"],
-    version: "3.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 1,
     category: "group",
     shortDescription: "Re-add members who leave the group",

@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "nanobanana",
     aliases: ["nb"],
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x | API Renz",
     countDown: 5,
     role: 0,

@@ -7,7 +7,7 @@ const { createCanvas, loadImage } = require('canvas');
 module.exports = {
   config: {
     name: "fluxx",
-    version: "1.0",
+    version: "1.0.0",
     author: "Redwan",
     countDown: 20,
     longDescription: {
@@ -64,7 +64,7 @@ module.exports = {
           };
           message.reply(msg, (err, info) => {
             if (!err) {
-              global.GoatBot.onReply.set(info.messageID, {
+              global.KnightBot.onReply.set(info.messageID, {
                 commandName: this.config.name,
                 messageID: info.messageID,
                 author: event.senderID,

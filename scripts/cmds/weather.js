@@ -19,7 +19,7 @@ function formatHours(hours) {
 module.exports = {
 	config: {
 		name: "weather",
-		version: "1.2",
+		version: "1.0.0",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,

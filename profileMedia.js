@@ -151,14 +151,14 @@ function createAvatarFetcher(options = {}) {
 }
 
 function installAvatarFetcher() {
-	if (axios.__aliyaAvatarPatched) return;
+	if (axios.__knightbotAvatarPatched) return;
 	const original = axios.get.bind(axios);
 	const fetcher = createAvatarFetcher({ get: original });
 	axios.get = function (url, config) {
 		if (isAvatarUrl(url)) return fetcher.get(url, config);
 		return original(url, config);
 	};
-	axios.__aliyaAvatarPatched = true;
+	axios.__knightbotAvatarPatched = true;
 }
 
 module.exports = {

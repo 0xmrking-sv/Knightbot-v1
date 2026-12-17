@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════
-// Credit : 0x_mrking_tanin-islam
+// Credit : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 // ══════════════════════════════════════════════
 const silent = require("../../includes/silent");
 
@@ -10,12 +10,12 @@ module.exports.config = {
     shortDescription: "Silent Mode: যে গ্রুপে চালু করবেন শুধু ওই গ্রুপে বট বন্ধের মতো হবে, শুধু বট অ্যাডমিনের কমান্ড কাজ কর",
     longDescription: "Silent Mode: যে গ্রুপে চালু করবেন শুধু ওই গ্রুপে বট বন্ধের মতো হবে, শুধু বট অ্যাডমিনের কমান্ড কাজ কর",
     guide: "{pn} on / off / status",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "silent",
-  version: "2.0.1",
+  version: "1.0.0",
   hasPermssion: 2,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Silent Mode: যে গ্রুপে চালু করবেন শুধু ওই গ্রুপে বট বন্ধের মতো হবে, শুধু বট অ্যাডমিনের কমান্ড কাজ করবে",
   commandCategory: "Admin",
   usages: "on / off / status",

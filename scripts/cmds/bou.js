@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "bou",
     aliases: ["bow"],
-    version: "0.0.8",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: { en: "oilo bou / bow" },

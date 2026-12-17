@@ -4,8 +4,8 @@ module.exports = {
 	config: {
 		name: "loadconfig",
 		aliases: ["loadcf"],
-		version: "1.4",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 2,
 		description: {
@@ -26,8 +26,8 @@ module.exports = {
 	},
 
 	onStart: async function ({ message, getLang }) {
-		global.GoatBot.config = fs.readJsonSync(global.client.dirConfig);
-		global.GoatBot.configCommands = fs.readJsonSync(global.client.dirConfigCommands);
+		global.KnightBot.config = fs.readJsonSync(global.client.dirConfig);
+		global.KnightBot.configCommands = fs.readJsonSync(global.client.dirConfigCommands);
 		message.reply(getLang("success"));
 	}
 };

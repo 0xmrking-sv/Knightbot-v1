@@ -17,7 +17,7 @@ const apiClient = axios.create({
 const STATIC_CAPTION = 
 `🎀 ••••••Owner Info•••••🐇
 
-🦢 𝖭𝖺𝗆𝖾 : 0x_mrking_tanin-islam
+🦢 𝖭𝖺𝗆𝖾 : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 🐦‍🔥 𝖱𝗈𝗅𝖾 : 𝖠𝖽𝗆𝗂𝗇 / 𝖮𝗐𝗇𝖾𝗋
 🐇 𝖡𝗂𝗈 : 𝖲𝗂𝗇𝗀𝗅𝖾 ⚡
 🪐 Messenger Id : https://m.me/0xmrking
@@ -27,7 +27,7 @@ const STATIC_CAPTION =
 🔢 𝖨𝖖 : 2251640751 (19633)
 ⚔️ 𝖬𝖺𝗍𝖼𝗁𝖾𝗌 : Played for fun 
 👍 𝖫𝗂𝗄𝖾𝗌 : Day by day Up and Uping
-🏅 𝖧𝖾𝗋𝗈𝖾𝗌 : no need for others; 0x_mrking_tanin-islam is a legend 🗿
+🏅 𝖧𝖾𝗋𝗈𝖾𝗌 : no need for others; 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ is a legend 🗿
 🛡️ MesengerGc :https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t 
 
 🪽••••••••••••••🪽`;
@@ -35,7 +35,7 @@ const STATIC_CAPTION =
 module.exports.config = {
     name: "owner",
     aliases: ["own"],
-    version: "2.0.0",
+    version: "1.0.0",
     author: "0x_mrking_tanin-islam",
     role: 0,
     category: "info",

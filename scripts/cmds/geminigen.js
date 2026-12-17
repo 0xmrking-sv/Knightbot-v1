@@ -17,7 +17,7 @@ async function urlToBase64(url) {
 module.exports = {
  config: {
  name: "geminigen",
- version: "1.0",
+ version: "1.0.0",
  author: "Saimx69x (Api by Kay)",
  countDown: 5,
  role: 0,

@@ -5,7 +5,7 @@ const axios = require("axios");
 module.exports = {
   config: {
     name: "blur",
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x",
     countDown: 5,
     role: 0,

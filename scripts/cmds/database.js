@@ -97,7 +97,7 @@ module.exports = {
 		name: "database",
 		aliases: ["data"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 4,
 		category: "System",
@@ -108,7 +108,7 @@ module.exports = {
 
 	onStart: async function ({ api, event, args, usersData, message }) {
 		const senderID = String(event.senderID || "");
-		const developers = (global.GoatBot && global.GoatBot.config && global.GoatBot.config.developer) || [];
+		const developers = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.developer) || [];
 		const reply = (body) => message && typeof message.reply === "function"
 			? message.reply(body)
 			: api.sendMessage(body, event.threadID, event.messageID);

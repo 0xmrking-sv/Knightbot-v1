@@ -4,7 +4,7 @@ module.exports = {
   config: {
     name: "quiz",
     aliases: ["qz"],
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x",
     countDown: 10,
     role: 0,
@@ -41,7 +41,7 @@ module.exports = {
         async (err, info) => {
           if (err) return;
 
-          global.GoatBot.onReply.set(info.messageID, {
+          global.KnightBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             type: "reply",
             messageID: info.messageID,
@@ -94,13 +94,13 @@ module.exports = {
 │ 🏆 তুমি দুর্দান্ত করেছো!
 ╰───────────────╯`;
 
-      global.GoatBot.onReply.delete(messageID);
+      global.KnightBot.onReply.delete(messageID);
       return api.sendMessage(correctMsg, event.threadID, event.messageID);
     } else {
       chances--;
 
       if (chances > 0) {
-        global.GoatBot.onReply.set(messageID, { ...Reply, chances });
+        global.KnightBot.onReply.set(messageID, { ...Reply, chances });
         const wrongTryMsg = `❌ ভুল উত্তর!
 🔁 তোমার হাতে আছে ${chances} বার সুযোগ! আবার চেষ্টা করো!`;
         return api.sendMessage(wrongTryMsg, event.threadID, event.messageID);

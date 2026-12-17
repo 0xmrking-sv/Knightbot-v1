@@ -1,4 +1,4 @@
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
 function applyTemplate(template, uid, name) {
 	return String(template || "")
@@ -11,7 +11,7 @@ module.exports = {
 	config: {
 		name: "autosetname",
 		aliases: ["autonick"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 5,
 		role: 1,

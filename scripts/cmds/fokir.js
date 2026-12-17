@@ -4,7 +4,7 @@ const { createCanvas, loadImage } = require("canvas");
 
 const API_BASE = "https://hridoy-api.vercel.app";
 const CMD_NAME = "fokir";
-const ORIGINAL_AUTHOR = "0x_mrking_tanin-islam";
+const ORIGINAL_AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
 function verifyAuthor(configAuthor) {
   return configAuthor === ORIGINAL_AUTHOR;
@@ -13,7 +13,7 @@ function verifyAuthor(configAuthor) {
 module.exports = {
   config: {
     name: "fokir",
-    version: "2.3.0",
+    version: "1.0.0",
     author: ORIGINAL_AUTHOR, // 🔒 LOCKED
     countDown: 5,
     role: 0,

@@ -7,9 +7,9 @@ const apikey = "66e0cfbb-62b8-4829-90c7-c78cacc72ae2";
 module.exports = {
   config: {
     name: "nc",
-    version: "1.2",
+    version: "1.0.0",
     role: 2,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     category: "fun",
     shortDescription: "Send random nude cosplay by page",
     longDescription: "Get a cosplay profile with 3 images; use page like: {pn} 2",

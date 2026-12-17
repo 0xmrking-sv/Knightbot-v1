@@ -1,6 +1,6 @@
 const axios = require("axios");
 const { getPrefix } = global.utils;
-const { commands } = global.GoatBot;
+const { commands } = global.KnightBot;
 
 const FOLDER_ID = "1Z7l0gyGeoladQdvVsJpwG8W16UXTMhOX";
 const CATEGORIES_PER_PAGE = 5;
@@ -117,7 +117,7 @@ async function sendAutoDeleteMessage(api, event, message, body, replyMeta = null
 		if (messageID) api.setMessageReaction("🍃", messageID, () => {}, true);
 
 		if (replyMeta) {
-			global.GoatBot.onReply.set(info.messageID, {
+			global.KnightBot.onReply.set(info.messageID, {
 				commandName: "help",
 				messageID: info.messageID,
 				author: replyMeta.author,
@@ -129,7 +129,7 @@ async function sendAutoDeleteMessage(api, event, message, body, replyMeta = null
 		setTimeout(() => {
 			api.unsendMessage(info.messageID, () => {});
 			if (replyMeta) {
-				global.GoatBot.onReply.delete(info.messageID);
+				global.KnightBot.onReply.delete(info.messageID);
 			}
 		}, AUTO_DELETE_MS);
 	});
@@ -137,7 +137,7 @@ async function sendAutoDeleteMessage(api, event, message, body, replyMeta = null
 
 function buildDetailMessage(c, prefix) {
 	const aliasText = c.aliases.length ? c.aliases.join(", ") : "None";
-	const usage = clean(c.guide).replace(/\{pn\}|\{p\}/g, `${prefix}${c.name}`) || `${prefix}${c.name}`;
+	const usage = clean(c.guide).replace(/\{pn\}/g, `${prefix}${c.name}`).replace(/\{(?:p|prefix)\}/g, prefix).replace(/\{(?:n|name)\}/g, c.name) || `${prefix}${c.name}`;
 
 	return `*ੈ✩‧₊˚ 𝐂𝐨𝐦𝐦𝐚𝐧𝐝 𝐃𝐞𝐭𝐚𝐢𝐥𝐬 *ੈ✩‧₊˚  
 
@@ -183,8 +183,8 @@ module.exports = {
 	config: {
 		name: "help",
 		aliases: ["menu-base", "cmds-base"],
-		version: "4.1.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		category: "info",

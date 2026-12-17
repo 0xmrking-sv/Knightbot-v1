@@ -1,8 +1,8 @@
 # index.js
-Goat.newVersionDetected=আপনি %1 ভার্সন ব্যবহার করছেন, লেটেস্ট ভার্সন হলো %2। আরও ভালোভাবে বট ব্যবহার করার জন্য কনসোল/সিএমডি কমান্ডে %3 লিখে আপডেট করুন
-Goat.autoRestart1=বটটি %1 এর মধ্যে অটো রিস্টার্ট হবে
-Goat.autoRestart2=বটটি ক্রন জবের মাধ্যমে অটো রিস্টার্ট হবে: %1
-Goat.googleApiTokenExpired=Google API রিফ্রেশ টোকেন মেয়াদ উত্তীর্ণ হয়েছে অথবা বাতিল করা হয়েছে, অনুগ্রহ করে নতুন টোকেন নিন: https://developers.google.com/oauthplayground/ থেকে
+KnightBot.newVersionDetected=আপনি %1 ভার্সন ব্যবহার করছেন, লেটেস্ট ভার্সন হলো %2। আরও ভালোভাবে বট ব্যবহার করার জন্য কনসোল/সিএমডি কমান্ডে %3 লিখে আপডেট করুন
+KnightBot.autoRestart1=বটটি %1 এর মধ্যে অটো রিস্টার্ট হবে
+KnightBot.autoRestart2=বটটি ক্রন জবের মাধ্যমে অটো রিস্টার্ট হবে: %1
+KnightBot.googleApiTokenExpired=Google API রিফ্রেশ টোকেন মেয়াদ উত্তীর্ণ হয়েছে অথবা বাতিল করা হয়েছে, অনুগ্রহ করে নতুন টোকেন নিন: https://developers.google.com/oauthplayground/ থেকে
 
 # bot/login/login.js
 login.currentlyLogged=লগইন প্রক্রিয়া চলছে
@@ -42,11 +42,11 @@ login.changeGbanData=ডেটা পরিবর্তন করা হয়�
 login.errorNoti=বার্তা পুনরুদ্ধার করার সময় একটি ত্রুটি হয়েছে
 login.refreshFbstateSuccess=%1 ফাইলটি সফলভাবে রিফ্রেশ করা হয়েছে
 login.refreshFbstateError=%1 ফাইলটি রিফ্রেশ করার সময় একটি ত্রুটি হয়েছে
-login.youAreBanned=আপনাকে Goat-Bot প্রোজেক্ট থেকে নিষিদ্ধ করা হয়েছে
+login.youAreBanned=আপনাকে ᴋɴꫝɢʜᴛʙᴏᴛ-Bot প্রোজেক্ট থেকে নিষিদ্ধ করা হয়েছে
 login.checkGbanError=GBAN চেক করার সময় একটি ত্রুটি হয়েছে, সোর্স কোড লেটেস্ট ভার্সনে আপডেট করার চেষ্টা করুন (cmd খুলে টাইপ করুন: node update)
-login.gbanMessage=আপনাকে Goat-Bot প্রোজেক্ট থেকে %1 তারিখে এই কারণে নিষিদ্ধ করা হয়েছে: %2\n» সময়: %3
-login.gbanMessageToDate=আপনাকে Goat-Bot প্রোজেক্ট থেকে %1 তারিখে এই কারণে নিষিদ্ধ করা হয়েছে: %2\n» সময়: %3\n» তারিখ পর্যন্ত: %4
-login.gbanAdminMessage=ব্যবহারকারী %1 কে Goat-Bot প্রোজেক্ট থেকে %2 তারিখে এই কারণে নিষিদ্ধ করা হয়েছে: %3
+login.gbanMessage=আপনাকে ᴋɴꫝɢʜᴛʙᴏᴛ-Bot প্রোজেক্ট থেকে %1 তারিখে এই কারণে নিষিদ্ধ করা হয়েছে: %2\n» সময়: %3
+login.gbanMessageToDate=আপনাকে ᴋɴꫝɢʜᴛʙᴏᴛ-Bot প্রোজেক্ট থেকে %1 তারিখে এই কারণে নিষিদ্ধ করা হয়েছে: %2\n» সময়: %3\n» তারিখ পর্যন্ত: %4
+login.gbanAdminMessage=ব্যবহারকারী %1 কে ᴋɴꫝɢʜᴛʙᴏᴛ-Bot প্রোজেক্ট থেকে %2 তারিখে এই কারণে নিষিদ্ধ করা হয়েছে: %3
 login.openServerUptimeSuccess=🚀 আপটাইম সার্ভার খোলা হয়েছে: %1
 login.openServerUptimeError=একটি ত্রুটি হয়েছে, আপটাইম সার্ভার খোলা যাচ্ছে না
 login.restartListenMessage=ListenMQTT রিস্টার্ট প্রতি %1 এ সক্রিয় করা হয়েছে
@@ -61,7 +61,7 @@ login.startBotSuccess=বট সফলভাবে শুরু হয়েছ�
 login.notLoggedIn=বটটি ফেসবুকে লগইন করা নেই। account.txt-এর কুকি চেক করুন।
 login.userBanned=আপনি এই বট ব্যবহার থেকে নিষিদ্ধ।
 
-version.tooOldVersion=আপনি Goat-Bot এর একটি অনেক পুরোনো ভার্সন ব্যবহার করছেন, অনুগ্রহ করে cmd/console/terminal/shell এ এই কমান্ডটি টাইপ করে লেটেস্ট ভার্সনে আপডেট করুন: %1
+version.tooOldVersion=আপনি ᴋɴꫝɢʜᴛʙᴏᴛ-Bot এর একটি অনেক পুরোনো ভার্সন ব্যবহার করছেন, অনুগ্রহ করে cmd/console/terminal/shell এ এই কমান্ডটি টাইপ করে লেটেস্ট ভার্সনে আপডেট করুন: %1
 
 # bot/custom.js
 custom.refreshedFb_dtsg=fb_dtsg এবং jazoest সফলভাবে রিফ্রেশ করা হয়েছে

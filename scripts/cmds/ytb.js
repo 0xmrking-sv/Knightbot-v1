@@ -14,11 +14,11 @@ const SNAPTUBE = "https://snaptube.vercel.app";
 // single 200MB video filled it, the next state save failed, the supervisor
 // restarted the bot, the fresh deploy presented the old committed cookies and
 // Facebook called it a logout. The OS temp dir is cleaned by the host.
-const CACHE_DIR = path.join(os.tmpdir(), "aliya-ytb");
+const CACHE_DIR = path.join(os.tmpdir(), "knightbot-ytb");
 const VIDEO_QUALITY = 480;
 // Messenger upload endpoint refuses large attachments and a big file only
 // wastes the host's disk. Cap the stream while it downloads, in bytes.
-const MAX_DOWNLOAD_BYTES = Math.max(5, Number(process.env.ALIYA_YTB_MAX_MB) || 24) * 1024 * 1024;
+const MAX_DOWNLOAD_BYTES = Math.max(5, Number(process.env.KNIGHTBOT_YTB_MAX_MB) || 24) * 1024 * 1024;
 const MAX_LABEL = `${Math.round(MAX_DOWNLOAD_BYTES / 1048576)}MB`;
 
 function tooLargeError() {
@@ -325,7 +325,7 @@ module.exports = {
   config: {
     name: "ytb",
     aliases: ["ytdl"],
-    version: "2.1.0",
+    version: "1.0.0",
     author: "Rafix4x",
     countDown: 5,
     role: 0,
@@ -368,7 +368,7 @@ module.exports = {
         ...(thumbnails.length ? { attachment: thumbnails } : {})
       };
       const info = await sendMessage(api, event, payload);
-      global.GoatBot.onReply.set(info.messageID, {
+      global.KnightBot.onReply.set(info.messageID, {
         commandName,
         messageID: info.messageID,
         author: event.senderID,
@@ -393,7 +393,7 @@ module.exports = {
     // One reply per result list: drop the entry so a later reply to the
     // same message cannot trigger a second download.
     if (typeof Reply.delete === "function") Reply.delete();
-    else global.GoatBot.onReply.delete(Reply.messageID);
+    else global.KnightBot.onReply.delete(Reply.messageID);
     try { api.unsendMessage(Reply.messageID, () => {}); } catch (_) { }
     react(api, event, "⏳");
 

@@ -1,8 +1,8 @@
 services:
   - type: web
-    name: Aliya-bot2
+    name: KnightBot-bot2
     runtime: node
-    # free plan: supervisor self-ping (ALIYA_SELF_PING below) keeps it awake;
+    # free plan: supervisor self-ping (KNIGHTBOT_SELF_PING below) keeps it awake;
     # for guaranteed 24/7 without spin-down delays use plan: starter
     plan: free
     nodeVersion: "26.13.1"
@@ -20,7 +20,7 @@ services:
         sync: false
       - key: GMAIL_REFRESH_TOKEN
         sync: false
-      - key: ALIYA_SELF_PING
+      - key: KNIGHTBOT_SELF_PING
         value: "1"
       - key: NODE_ENV
         value: "production"

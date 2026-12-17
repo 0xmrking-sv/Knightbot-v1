@@ -114,10 +114,10 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
                 }
             } catch { }
             if (fb_dtsg) {
-                console.log("[Aliya Official] Facebook session token found.");
+                console.log("[ᴋɴꫝɢʜᴛʙᴏᴛ] Facebook session token found.");
             }
         } catch (e) {
-            console.log("[Aliya Official] Could not read the Facebook session token:", e);
+            console.log("[ᴋɴꫝɢʜᴛʙᴏᴛ] Could not read the Facebook session token:", e);
         }
     }
     extractFromHTML();
@@ -129,12 +129,12 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
         const expiredHint = diagnostics.appStateHadUserCookie
             ? " Facebook deleted c_user/xs in the login response, so the cookies in account.txt are expired or invalid. Replace account.txt with a fresh appState/cookie array."
             : " Check the cookies in account.txt / appState.";
-        const err = new Error("[Aliya Official] No user cookie was found in the saved Facebook session. Check account.txt and log in again." + expiredHint);
+        const err = new Error("[ᴋɴꫝɢʜᴛʙᴏᴛ] No user cookie was found in the saved Facebook session. Check account.txt and log in again." + expiredHint);
         log.error('login', err.message);
         throw err;
     }
     if (html.includes("/checkpoint/block/?next")) {
-        const err = new Error("[Aliya Official] Facebook checkpoint/blocked: this saved session is no longer valid. Please provide a fresh account.txt appState.");
+        const err = new Error("[ᴋɴꫝɢʜᴛʙᴏᴛ] Facebook checkpoint/blocked: this saved session is no longer valid. Please provide a fresh account.txt appState.");
         log.error('login', err.message);
         throw err;
     }
@@ -151,7 +151,7 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
     try {
         const endpointMatch = html.match(/"endpoint":"([^"]+)"/);
         if (endpointMatch && endpointMatch.input.includes("601051028565049")) {
-          console.log("[Aliya Official] Facebook flagged this account as automated. Using the safer login path.");
+          console.log("[ᴋɴꫝɢʜᴛʙᴏᴛ] Facebook flagged this account as automated. Using the safer login path.");
           ditconmemay = true;
         }
         if (endpointMatch) {
@@ -162,7 +162,7 @@ function buildAPI(globalOptions, html, jar, diagnostics = {}) {
     } catch (e) {
         console.log('Using default MQTT endpoint');
     }
-    log.info('login', 'Aliya Official - Made By Mr.king');
+    log.info('login', 'ᴋɴꫝɢʜᴛʙᴏᴛ - ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ');
     var ctx = {
         userID: userID,
         jar: jar,
@@ -441,7 +441,7 @@ function loginHelper(appState, email, password, globalOptions, callback, prCallb
 
     mainPromise
         .then(async () => {
-            log.info('Aliya Official', 'Login successful');
+            log.info('ᴋɴꫝɢʜᴛʙᴏᴛ', 'Login successful');
             callback(null, api);
         })
         .catch(e => {

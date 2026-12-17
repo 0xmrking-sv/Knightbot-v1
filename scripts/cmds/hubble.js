@@ -12,8 +12,8 @@ let hubbleData;
 module.exports = {
 	config: {
 		name: "hubble",
-		version: "1.3",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {

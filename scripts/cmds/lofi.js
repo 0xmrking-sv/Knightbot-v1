@@ -5,8 +5,8 @@ const FOLDER_ID = "1OQa6BpIu6zpKPufvhBQivbpOs8m32YuY";
 module.exports.config = {
     name: "lofi",
     aliases: ["lofisong", "🎶", "🎵"],
-    version: "2.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "media",
     guide: { en: "Use {p}lofi, {p}lofi sync, or comment '🎶' / '🎵' to get a random lofi video (VIP Only)." }

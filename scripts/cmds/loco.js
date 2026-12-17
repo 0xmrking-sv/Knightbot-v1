@@ -6,8 +6,8 @@ const FOLDER_ID = "1t9pkb0h51tyk3Oa2auPoldveKZFqCUBo";
 module.exports.config = {
     name: "loco",
     aliases: ["localvideo"],
-    version: "4.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "media",
     guide: { en: "Use {p}loco, {p}loco sync to count files, or comment '😌' to get a random video." }

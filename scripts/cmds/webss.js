@@ -5,8 +5,8 @@ const path = require("path");
 module.exports = {
   config: {
     name: "webss",
-    version: "1.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: {

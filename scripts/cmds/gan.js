@@ -7,9 +7,9 @@ let lastPlayed = -1;
 module.exports = {
   config: {
     name: "gan",
-    version: "1.0.2",
+    version: "1.0.0",
     role: 0,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     shortDescription: "Play random song with command 🎶",
     longDescription: "Sends a random mp3 song from preset Catbox links.",
     category: "media",

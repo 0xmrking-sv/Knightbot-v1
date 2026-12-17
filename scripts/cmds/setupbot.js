@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "সহজ বট সেটআপ গাইড",
     longDescription: "সহজ বট সেটআপ গাইড",
     guide: "{pn} ",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "setupbot",
-  version: "2.1.0",
+  version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "সহজ বট সেটআপ গাইড",
   commandCategory: "system",
   cooldowns: 3

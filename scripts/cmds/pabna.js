@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "pabna template memes",
     longDescription: "pabna template memes",
     guide: "{pn} [@mention / reply]",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "pabna",
-  version: "1.2.0",
+  version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "pabna template memes",
   commandCategory: "Picture",
   usages: "[@mention / reply]",
@@ -24,7 +24,7 @@ module.exports.config = {
 
 // ===== সেটিংস =====
 const COOLDOWN_MS = 60 * 1000; // ১ জন ইউজার ১ মিনিটে ১ বার
-const BOSS_NOTICE = "0x_mrking_tanin-islam বসকে পাবনা পাঠানো জাবে না রে পাগলা";
+const BOSS_NOTICE = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ বসকে পাবনা পাঠানো জাবে না রে পাগলা";
 // প্রতিবার র‍্যান্ডমভাবে একটা ক্যাপশন যাবে
 const CAPTIONS = [
   "🤣😂 তুই তো পুরাই লেভেল-১০০ পাগল!\nতোর নামে পাবনার পাগলা গারদে লাইফটাইম মেম্বারশিপ কার্ড রেডি! 🏥🪪\nগেট খুলে পালাইছস নাকি, নাকি গার্ড ঘুমাইতেছিল? 🏃💨🤪",

@@ -7,8 +7,8 @@ const cacheDirectory = path.join(__dirname, "cache");
 module.exports = {
   config: {
     name: "calendar",
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     shortDescription: "🗓️ Stylish English Calendar via API",
     longDescription: "Fetches calendar image from API for Asia/Dhaka",
     category: "utility",

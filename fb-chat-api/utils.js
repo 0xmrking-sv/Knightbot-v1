@@ -3,8 +3,8 @@
 
 const chalk = require("chalk");
 const gradient = require("gradient-string");
-const echaceb = gradient(["#0061ff", "#681297"]);
-const ws = echaceb("Aliya Official");
+const brandGradient = gradient(["#0061ff", "#681297"]);
+const ws = brandGradient("ᴋɴꫝɢʜᴛʙᴏᴛ");
 const getRandom = arr => arr[Math.floor(Math.random() * arr.length)];
 const defaultUserAgent = "facebookexternalhit/1.1";
 const windowsUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3";
@@ -1061,7 +1061,7 @@ function parseAndCheckLogin(ctx, http, retryCount) {
                 const method = data.request && data.request.method ? data.request.method : "request";
                 const pathname = data.request && data.request.uri && data.request.uri.pathname ? data.request.uri.pathname : "unknown";
                 try {
-                    process.emit('aliyaFacebookBlocked', method + ' ' + pathname);
+                    process.emit('knightbotFacebookBlocked', method + ' ' + pathname);
                 } catch (e) { /* no listener */ }
                 const blockedErr = new Error('Facebook blocked login');
                 blockedErr.code = 1357001;

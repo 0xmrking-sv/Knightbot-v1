@@ -5,7 +5,7 @@ const path = require("path");
 module.exports = {
   config: {
     name: "lumin",
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x (API by Renz)",
     countDown: 5,
     role: 0,
@@ -25,7 +25,7 @@ module.exports = {
       prefix =
         (global.utils?.getPrefix &&
           (await global.utils.getPrefix(event.threadID))) ||
-        global.GoatBot?.config?.prefix ||
+        global.KnightBot?.config?.prefix ||
         "/";
     } catch {
       prefix = "/";

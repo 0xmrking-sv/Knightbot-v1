@@ -10,8 +10,8 @@ module.exports = {
     config: {
         name: "meme",
         aliases: ["memevid"],
-        version: "2.0.0",
-        author: "0x_mrking_tanin-islam",
+        version: "1.0.0",
+        author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
         countDown: 3,
         role: 0,
         category: "media",

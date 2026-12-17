@@ -2,8 +2,8 @@
 
 /*
  * Legacy entry point kept for compatibility.
- * The old version downloaded and eval()'d remote code from Goat-Bot-V2.
- * It now only delegates to the local read-only Aliya update checker.
+ * The old version downloaded and eval()'d remote code from KnightBot-Bot-V2.
+ * It now only delegates to the local read-only ᴋɴꫝɢʜᴛʙᴏᴛ update checker.
  */
 
 module.exports = require("./updater.js");

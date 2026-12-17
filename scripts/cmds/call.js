@@ -7,8 +7,8 @@ function expToLevel(exp) {
 
 module.exports.config = {
   name: "call",
-  version: "1.0.2",
-  author: "0x_mrking_tanin-islam",
+  version: "1.0.0",
+  author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   countDown: 15,
   role: 0,
   shortDescription: "Call bomber (BD only)",

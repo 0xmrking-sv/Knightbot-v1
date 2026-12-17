@@ -4,8 +4,8 @@ const { getStreamFromURL } = global.utils;
 module.exports = {
 	config: {
 		name: "dhbc",
-		version: "1.3",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {
@@ -49,7 +49,7 @@ module.exports = {
 				await getStreamFromURL(image2)
 			]
 		}, (err, info) => {
-			global.GoatBot.onReply.set(info.messageID, {
+			global.KnightBot.onReply.set(info.messageID, {
 				commandName,
 				messageID: info.messageID,
 				author: event.senderID,
@@ -64,7 +64,7 @@ module.exports = {
 			return message.reply(getLang("notPlayer"));
 
 		if (formatText(event.body) == formatText(wordcomplete)) {
-			global.GoatBot.onReply.delete(messageID);
+			global.KnightBot.onReply.delete(messageID);
 			await usersData.addMoney(event.senderID, envCommands[commandName].reward);
 			const rewardText = global.utils?.formatCompact ? global.utils.formatCompact(envCommands[commandName].reward) : envCommands[commandName].reward;
 			message.reply(getLang("correct", rewardText));

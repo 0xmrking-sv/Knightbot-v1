@@ -17,8 +17,8 @@
 module.exports = {
 	config: {
 		name: "commandName", // Name of command, it must be unique to identify with other commands
-		version: "1.1", // Version of command
-		author: "0x_mrking_tanin-islam", // Author of command
+		version: "1.0.0", // Version of command
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", // Author of command
 		countDown: 5, // Time to wait before HINATAcuting command again (seconds)
 		role: 0, // Role of user to use this command (0: normal user, 1: admin box chat, 2: owner bot)
 		shortDescription: {

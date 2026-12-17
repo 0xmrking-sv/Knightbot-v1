@@ -104,7 +104,7 @@ function bankCard(user, bank, wallet, userID) {
 		? new Date(bank.lastInterest + 86400000).toLocaleString("en-GB", { timeZone: "Asia/Dhaka" })
 		: "Ready now";
 	return line + "\n" +
-		"🏦  " + bold("ALIYA NATIONAL BANK") + "\n" +
+		"🏦  " + bold("ᴋɴꫝɢʜᴛʙᴏᴛ NATIONAL BANK") + "\n" +
 		line + "\n" +
 		"👤 " + bold("Account") + ": " + bold(shortName(user.name || "Facebook User", 24)) + "\n" +
 		"🔢 " + bold("ID") + ": ••••" + String(userID || "").slice(-4) + "\n\n" +
@@ -116,7 +116,7 @@ function bankCard(user, bank, wallet, userID) {
 		"🧾 " + bold("Active loan") + ": $" + bold(compact(bank.loan)) + (bank.loan ? " (+5% on repay)" : "") + "\n" +
 		line + "\n" +
 		"💡 " + bold("Help") + ": " + bold("bank help") + "\n" +
-		bold("Made with 🤍 by 0x_mrking_tanin-islam");
+		bold("Made with 🤍 by 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ");
 }
 
 const BANK_HELP =
@@ -194,7 +194,7 @@ async function sendBankTop(api, event, messageID, usersData) {
 	ctx.fillStyle = "#ffe9a8";
 	ctx.font = "30px Arial";
 	ctx.shadowBlur = 8;
-	ctx.fillText("RICHEST VAULTS IN ALIYA ECONOMY", width / 2, 150);
+	ctx.fillText("RICHEST VAULTS IN KNIGHTBOT ECONOMY", width / 2, 150);
 	ctx.shadowBlur = 0;
 
 	const drawNeonCircle = (x, y, radius, color) => {
@@ -318,7 +318,7 @@ module.exports = {
 		name: "bank",
 		aliases: ["banking", "vault"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		category: "economy",

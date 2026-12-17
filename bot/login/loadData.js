@@ -12,7 +12,7 @@ module.exports = async function (api, createLine) {
 	log.info('DATABASE', getText('loadData', 'loadUserDataSuccess', global.db.allUserData.length));
 	// Throttle the full getThreadList pull so frequent restarts do not hammer Facebook.
 	// Persisted independently of the database type.
-	const autoSyncMinIntervalMs = Math.max(0, Number(global.GoatBot.config.database.autoSyncMinIntervalMs) || 6 * 60 * 60 * 1000);
+	const autoSyncMinIntervalMs = Math.max(0, Number(global.KnightBot.config.database.autoSyncMinIntervalMs) || 6 * 60 * 60 * 1000);
 	const lastAutoSyncPath = path.join(__dirname, '..', '..', 'database/data/lastAutoSync.json');
 	let shouldAutoSync = true;
 	let lastAutoSyncAt = 0;
@@ -26,7 +26,7 @@ module.exports = async function (api, createLine) {
 		shouldAutoSync = true;
 	}
 
-	if (api && global.GoatBot.config.database.autoSyncWhenStart == true && shouldAutoSync) {
+	if (api && global.KnightBot.config.database.autoSyncWhenStart == true && shouldAutoSync) {
 		console.log(chalk.hex("#f5ab00")(createLine("AUTO SYNC")));
 		const spin = createOraDots(getText('loadData', 'refreshingThreadData'));
 		try {
@@ -74,11 +74,11 @@ module.exports = async function (api, createLine) {
 		}
 		finally {
 			api.setOptions({
-				logLevel: global.GoatBot.config.optionsFca.logLevel
+				logLevel: global.KnightBot.config.optionsFca.logLevel
 			});
 		}
 	}
-	else if (api && global.GoatBot.config.database.autoSyncWhenStart == true && !shouldAutoSync) {
+	else if (api && global.KnightBot.config.database.autoSyncWhenStart == true && !shouldAutoSync) {
 		log.info('DATABASE', `Auto sync skipped; last ran ${Math.round((Date.now() - lastAutoSyncAt) / 60000)}m ago (minimum interval ${Math.round(autoSyncMinIntervalMs / 60000)}m)`);
 	}
 	// ————————————— ——————————— ———————————— ——————————— //

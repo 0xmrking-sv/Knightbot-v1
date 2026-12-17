@@ -15,8 +15,8 @@ module.exports = {
 	config: {
 		name: "emojimean",
 		alias: ["em", "emojimeaning", "emojimean"],
-		version: "1.4",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {
@@ -54,7 +54,7 @@ module.exports = {
 		if (!emoji)
 			return message.reply(getLang("missingEmoji"));
 		const threadData = await threadsData.get(event.threadID);
-		let myLang = threadData.data.lang ? threadData.data.lang : global.GoatBot.config.language;
+		let myLang = threadData.data.lang ? threadData.data.lang : global.KnightBot.config.language;
 		myLang = langsSupported.includes(myLang) ? myLang : "en";
 
 		let getMeaning;
@@ -181,7 +181,7 @@ module.exports = {
 		}, (err, info) => {
 			fs.unlinkSync(pahtSave);
 			if (wikiText)
-				global.GoatBot.onReaction.set(info.messageID, {
+				global.KnightBot.onReaction.set(info.messageID, {
 					commandName,
 					author: event.senderID,
 					messageID: info.messageID,

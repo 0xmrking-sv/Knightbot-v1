@@ -6,8 +6,8 @@ module.exports = {
         config: {
                 name: "cmdstore",
                 aliases: ["cmds"],
-                version: "2.7",
-                author: "0x_mrking_tanin-islam",
+                version: "1.0.0",
+                author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
                 countDown: 5,
                 role: 0,
                 category: "utility",
@@ -37,7 +37,7 @@ module.exports = {
         },
 
         onStart: async function ({ api, event, args, getLang }) {
-                const authorName = "0x_mrking_tanin-islam";
+                const authorName = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
                 if (this.config.author !== authorName) {
                         return api.sendMessage({ body: "You are not authorized to change the author name." }, event.threadID, event.messageID);
                 }
@@ -88,7 +88,7 @@ module.exports = {
                         api.setMessageReaction("✅", event.messageID, () => {}, true);
                         api.sendMessage(data.displayText, event.threadID, (err, info) => {
                                 if (!err) {
-                                        global.GoatBot.onReply.set(info.messageID, {
+                                        global.KnightBot.onReply.set(info.messageID, {
                                                 commandName: this.config.name,
                                                 messageID: info.messageID,
                                                 author: event.senderID,

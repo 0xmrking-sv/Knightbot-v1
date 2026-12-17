@@ -2,7 +2,7 @@ module.exports = {
     config: {
         name: "imgbb",
         aliases: [],
-        version: "1.0",
+        version: "1.0.0",
         author: "Saimx69x",
         category: "utility",
         countDown: 5,

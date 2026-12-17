@@ -6,9 +6,9 @@ const baseApiUrl = async () => require("./baseApiUrl.json").gist;
 module.exports = {
   config: {
     name: "gist",
-    version: "2.0",
+    version: "1.0.0",
     role: 4,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     usePrefix: true,
     description: "Generate a Gist link from replied code or from local bot files",
     category: "convert",

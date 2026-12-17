@@ -1,11 +1,11 @@
 const { getPrefix } = global.utils;
-const { commands, aliases } = global.GoatBot;
+const { commands, aliases } = global.KnightBot;
 
 module.exports = {
         config: {
                 name: "help2",
-                version: "1.7",
-                author: "0x_mrking_tanin-islam",
+                version: "1.0.0",
+                author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
                 countDown: 5,
                 role: 0,
                 shortDescription: {
@@ -31,7 +31,7 @@ module.exports = {
                 const { threadID } = event;
                 const threadData = await threadsData.get(threadID);
                 const prefix = getPrefix(threadID);
-                const langCode = threadData.data.lang || global.GoatBot.config.language || "en";
+                const langCode = threadData.data.lang || global.KnightBot.config.language || "en";
 
                 if (args.length === 0) {
                         const categories = {};
@@ -87,9 +87,9 @@ module.exports = {
                         const roleText = roleTextToString(config.role, langCode);
 
                         const labels = {
-                                bn: { name: "নাম", alias: "ডাকনাম", info: "তথ্য", desc: "বর্ণনা", author: "0x_mrking_tanin-islam", guide: "নির্দেশনা", usage: "ভার্সন ও পারমিশন", ver: "ভার্সন", role: "অনুমতি", none: "নেই", unknown: "অজানা" },
-                                vi: { name: "Tên", alias: "Tên khác", info: "Thông tin", desc: "Mô tả", author: "0x_mrking_tanin-islam", guide: "Hướng dẫn", usage: "Phiên bản & Quyền", ver: "Phiên bản", role: "Quyền hạn", none: "Không có", unknown: "Không xác định" },
-                                en: { name: "NAME", alias: "Aliases", info: "INFO", desc: "Description", author: "0x_mrking_tanin-islam", guide: "Guide", usage: "Details", ver: "Version", role: "Role", none: "None", unknown: "Unknown" }
+                                bn: { name: "নাম", alias: "ডাকনাম", info: "তথ্য", desc: "বর্ণনা", author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", guide: "নির্দেশনা", usage: "ভার্সন ও পারমিশন", ver: "ভার্সন", role: "অনুমতি", none: "নেই", unknown: "অজানা" },
+                                vi: { name: "Tên", alias: "Tên khác", info: "Thông tin", desc: "Mô tả", author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", guide: "Hướng dẫn", usage: "Phiên bản & Quyền", ver: "Phiên bản", role: "Quyền hạn", none: "Không có", unknown: "Không xác định" },
+                                en: { name: "NAME", alias: "Aliases", info: "INFO", desc: "Description", author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", guide: "Guide", usage: "Details", ver: "Version", role: "Role", none: "None", unknown: "Unknown" }
                         };
 
                         const lb = labels[langCode] || labels.en;

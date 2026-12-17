@@ -9,7 +9,7 @@ module.exports = {
  aliases: ["mp3", "convertmp3-base"],
     version: "1.0.0",
     role: 0,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     shortDescription: "Convert video to MP3 🎧",
     longDescription: "Download video from URL and convert to MP3.",
     category: "media",

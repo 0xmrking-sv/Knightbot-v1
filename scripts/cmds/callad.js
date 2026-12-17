@@ -1,4 +1,4 @@
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const { getStreamsFromAttachment } = global.utils;
 const MEDIA = ["photo", "png", "animated_image", "video", "audio"];
 const cooldown = new Map();
@@ -11,7 +11,7 @@ module.exports = {
 	config: {
 		name: "callad",
 		aliases: ["report", "feedback"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 10,
 		role: 0,
@@ -26,7 +26,7 @@ module.exports = {
 		const body = textOf(args);
 		if (!body) return message.reply({ body: `Please write your message. Usage: ${prefix}callad <message>` });
 
-		const cfg = global.GoatBot.config;
+		const cfg = global.KnightBot.config;
 		const adminIDs = (cfg.adminBot || []).map(String);
 		if (!adminIDs.length) return message.reply({ body: "No bot admin is configured." });
 
@@ -59,8 +59,8 @@ module.exports = {
 					adminID
 				);
 				sent++;
-				if (out && out.messageID && global.GoatBot.onReply)
-					global.GoatBot.onReply.set(out.messageID, {
+				if (out && out.messageID && global.KnightBot.onReply)
+					global.KnightBot.onReply.set(out.messageID, {
 						commandName,
 						type: "toUser",
 						senderUID: uid,
@@ -80,7 +80,7 @@ module.exports = {
 		if (!Reply || !["toUser", "toAdmin"].includes(Reply.type)) return;
 
 		if (Reply.type === "toUser") {
-			const admins = (global.GoatBot.config.adminBot || []).map(String);
+			const admins = (global.KnightBot.config.adminBot || []).map(String);
 			if (!admins.includes(String(event.senderID))) return;
 			const body = args.join(" ").trim();
 			if (!body) return message.reply({ body: "Write a reply first." });
@@ -92,8 +92,8 @@ module.exports = {
 					undefined,
 					Reply.messageIDSender
 				);
-				if (out && out.messageID && global.GoatBot.onReply)
-					global.GoatBot.onReply.set(out.messageID, {
+				if (out && out.messageID && global.KnightBot.onReply)
+					global.KnightBot.onReply.set(out.messageID, {
 						commandName,
 						type: "toAdmin",
 						adminID: event.senderID,
@@ -118,8 +118,8 @@ module.exports = {
 				undefined,
 				Reply.messageIDSender
 			);
-			if (out && out.messageID && global.GoatBot.onReply)
-				global.GoatBot.onReply.set(out.messageID, {
+			if (out && out.messageID && global.KnightBot.onReply)
+				global.KnightBot.onReply.set(out.messageID, {
 					commandName,
 					type: "toUser",
 					senderUID: event.senderID,

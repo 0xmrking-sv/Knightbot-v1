@@ -19,9 +19,9 @@
     <div class="navbar-logo">
       <a class="navbar-brand" href="/">
         <div class="d-flex align-items-center">
-          <img src="/images/aliya-logo.svg" height="40px" width="40px" class="d-inline-block align-top rounded" alt="Aliya Official V4">
-          <span class="h4 mb-0 text-uppercase d-sm-block ms-2 aliya-brand">Aliya&nbsp;V4</span>
-          <span class="d-none d-sm-inline ms-1 small text-muted" style="font-size:.65rem;">by 0x_mrking_tanin-islam</span>
+          <img src="/images/knight-logo.jpg" height="40px" width="40px" class="d-inline-block align-top rounded knight-logo-img" alt="ᴋɴꫝɢʜᴛʙᴏᴛ V1">
+          <span class="h4 mb-0 text-uppercase d-sm-block ms-2 knightbot-brand">ᴋɴꫝɢʜᴛʙᴏᴛ&nbsp;V1</span>
+          <span class="d-none d-sm-inline ms-1 small text-muted" style="font-size:.65rem;">by 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ</span>
         </div>
       </a>
     </div>
@@ -44,6 +44,12 @@
             Bot stats
           </a>
         </li>
+        <li class="nav-item">
+          <a href="/knight3d" class="nav-link px-2">
+            <i class="fas fa-cube"></i>
+            Knight 3D
+          </a>
+        </li>
 
         <li class="nav-item">
           <a href="/donate" class="nav-link px-2">
@@ -55,9 +61,9 @@
 
       <ul class="navbar-nav ml-auto">
         <li class="nav-item">
-          <a class="nav-link px-2" id="aliya-lang-toggle" role="button" title="Translate this page">
+          <a class="nav-link px-2" id="knightbot-lang-toggle" role="button" title="Translate this page">
             <i class="fas fa-language"></i>
-            <span id="aliya-lang-text">EN</span>
+            <span id="knightbot-lang-text">EN</span>
           </a>
         </li>
         <li class="nav-item">
@@ -108,7 +114,7 @@
     </div>
   </div>
 </nav>
-<div id="google_translate_element" class="aliya-google-translate" aria-hidden="true"></div>
+<div id="google_translate_element" class="knightbot-google-translate" aria-hidden="true"></div>
 <script type="text/javascript">
   function googleTranslateElementInit() {
     new google.translate.TranslateElement({
@@ -129,22 +135,22 @@
         sel.dispatchEvent(new Event('change'));
         document.cookie = 'googtrans=/en/' + (lang || 'en') + '; path=/';
         document.cookie = 'googtrans=/en/' + (lang || 'en') + '; path=/; domain=' + location.hostname;
-        $('#aliya-lang-text').text(lang ? lang.toUpperCase() : 'EN');
-        localStorage.setItem('aliya-lang', lang || 'en');
+        $('#knightbot-lang-text').text(lang ? lang.toUpperCase() : 'EN');
+        localStorage.setItem('knightbot-lang', lang || 'en');
         return true;
       }
-      var saved = localStorage.getItem('aliya-lang');
+      var saved = localStorage.getItem('knightbot-lang');
       if (saved && saved !== 'en') {
         var tries = 0;
         var iv = setInterval(function() {
           if (setLang(saved) || ++tries > 20) clearInterval(iv);
         }, 300);
       }
-      $('#aliya-lang-toggle').click(function() {
-        var cur = localStorage.getItem('aliya-lang') || 'en';
+      $('#knightbot-lang-toggle').click(function() {
+        var cur = localStorage.getItem('knightbot-lang') || 'en';
         var next = cur === 'en' ? 'vi' : (cur === 'vi' ? 'bn' : 'en');
         if (!setLang(next)) {
-          localStorage.setItem('aliya-lang', next);
+          localStorage.setItem('knightbot-lang', next);
           location.reload();
           return;
         }

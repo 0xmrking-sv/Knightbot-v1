@@ -14,9 +14,9 @@ module.exports.config = {
     guide: "{pn} ",
   
     name: "casino",
-    version: "0.0.1",
+    version: "1.0.0",
     hasPermssion: 0,
-    credits: "0x_mrking_tanin-islam",
+    credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "Collection of Gambling Games",
     commandCategory: "Games",
     usages: "",

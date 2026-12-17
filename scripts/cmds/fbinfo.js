@@ -2,8 +2,8 @@ module.exports = {
   config: {
     name: "fbinfo",
     aliases: ["fb", "userinfo"],
-    version: "4.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     shortDescription: "Facebook user info",
     longDescription: "Get Facebook user information safely",

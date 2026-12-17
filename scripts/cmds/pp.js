@@ -6,8 +6,8 @@ const { tempFile, safeUnlink } = require("../../func/temp-file");
 module.exports = {
   config: {
     name: "pp",
-    version: "2.5.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 3,
     role: 0,
     shortDescription: "View Facebook profile picture 📸",

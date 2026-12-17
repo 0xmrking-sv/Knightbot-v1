@@ -1,13 +1,13 @@
 const { writeFileSync } = require("fs-extra");
-const { config } = global.GoatBot;
+const { config } = global.KnightBot;
 const { client } = global;
 
 module.exports = {
 	config: {
 		name: "whitelists",
 		aliases: ["whitelist"],
-		version: "4.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 2,
 		role: 4, // Strictly Bot Dev (Role 4)
 		description: {

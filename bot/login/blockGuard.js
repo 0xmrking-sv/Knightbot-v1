@@ -24,17 +24,17 @@ const STEPS_MS = [15, 30, 60, 120, 240, 480].map(min => min * 60 * 1000);
 const BURST_MS = 45 * 1000;
 const RESET_AFTER_MS = 6 * 60 * 60 * 1000;
 const MAX_BLOCK_MS = 12 * 60 * 60 * 1000;
-const STATE_FILE = path.join(os.tmpdir(), "aliya-fb-block.json");
+const STATE_FILE = path.join(os.tmpdir(), "knightbot-fb-block.json");
 
 function state() {
-	if (!global.__aliyaFbBlock)
-		global.__aliyaFbBlock = { level: 0, blockedUntil: 0, lastAt: 0 };
-	return global.__aliyaFbBlock;
+	if (!global.__knightbotFbBlock)
+		global.__knightbotFbBlock = { level: 0, blockedUntil: 0, lastAt: 0 };
+	return global.__knightbotFbBlock;
 }
 
 function publish(s) {
-	global.__aliyaSendBlockedUntil = Math.max(Number(global.__aliyaSendBlockedUntil || 0), s.blockedUntil);
-	global.__aliyaListenerBlockedUntil = Math.max(Number(global.__aliyaListenerBlockedUntil || 0), s.blockedUntil);
+	global.__knightbotSendBlockedUntil = Math.max(Number(global.__knightbotSendBlockedUntil || 0), s.blockedUntil);
+	global.__knightbotListenerBlockedUntil = Math.max(Number(global.__knightbotListenerBlockedUntil || 0), s.blockedUntil);
 }
 
 function persist(s) {
@@ -129,15 +129,15 @@ function noteSuccess() {
 	s.level = 0;
 	s.blockedUntil = 0;
 	s.lastAt = 0;
-	global.__aliyaSendBlockedUntil = 0;
-	global.__aliyaSendBlockWarnedUntil = 0;
+	global.__knightbotSendBlockedUntil = 0;
+	global.__knightbotSendBlockWarnedUntil = 0;
 	persist(s);
 }
 
 /** The MQTT listener connected; GraphQL is reachable again. */
 function noteListenerSuccess() {
 	const s = state();
-	global.__aliyaListenerBlockedUntil = 0;
+	global.__knightbotListenerBlockedUntil = 0;
 	if (s.blockedUntil && s.blockedUntil <= Date.now()) {
 		s.blockedUntil = 0;
 		s.lastAt = 0;

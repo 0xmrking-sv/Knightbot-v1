@@ -8,8 +8,8 @@ const FOLDER_ID = "1iodRH_P8XXbLeqkTzU0Km8JnKCy_Uiw3";
 module.exports.config = {
     name: "root",
     aliases: ["rt", "drivecount"],
-    version: "4.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "media",
     guide: { en: "Use {p}root, {p}root sync to count files, or comment '🌝' to get a random video." }

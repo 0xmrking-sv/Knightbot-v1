@@ -5,9 +5,9 @@ module.exports = function handler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.status(200).end(JSON.stringify({
     status: "online",
-    engine: "Aliya.js",
+    engine: "KnightBot.js",
     mode: "vercel-status",
-    credit: "Made by 0x_mrking_tanin-islam",
+    credit: "ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     note: "Bot process runs on Render/Railway/VPS, not on serverless."
   }));
 };

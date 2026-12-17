@@ -4,8 +4,8 @@ const u = "http://65.109.80.126:20409/aryan/drive";
 module.exports = {
   config: {
     name: "drive",
-    version: "0.0.2",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 2,
     description: "Upload videos to Google Drive easily!",

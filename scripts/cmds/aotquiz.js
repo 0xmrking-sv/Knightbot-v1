@@ -19,8 +19,8 @@ module.exports = {
   config: {
     name: "aotquiz",
     aliases: ["attackontitanquiz", "aotqz", "attackontitankqz"],
-    version: "1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 10,
     role: 0,
     category: "game",
@@ -56,7 +56,7 @@ module.exports = {
         async (err, info) => {
           if (err) return console.error(err);
 
-          global.GoatBot.onReply.set(info.messageID, {
+          global.KnightBot.onReply.set(info.messageID, {
             commandName: this.config.name,
             type: "reply",
             messageID: info.messageID,
@@ -67,11 +67,11 @@ module.exports = {
           });
 
           setTimeout(async () => {
-            const quizData = global.GoatBot.onReply.get(info.messageID);
+            const quizData = global.KnightBot.onReply.get(info.messageID);
             if (quizData && !quizData.answered) {
               try {
                 await api.unsendMessage(info.messageID);
-                global.GoatBot.onReply.delete(info.messageID);
+                global.KnightBot.onReply.delete(info.messageID);
               } catch (e) {
                 console.error("Failed to unsend quiz message:", e.message);
               }
@@ -124,9 +124,9 @@ module.exports = {
 
 🔥 You're a true Scout Regiment warrior!`);
 
-      if (global.GoatBot.onReply.has(messageID)) {
-        global.GoatBot.onReply.get(messageID).answered = true;
-        global.GoatBot.onReply.delete(messageID);
+      if (global.KnightBot.onReply.has(messageID)) {
+        global.KnightBot.onReply.get(messageID).answered = true;
+        global.KnightBot.onReply.delete(messageID);
       }
 
       return api.sendMessage(correctMsg, event.threadID, event.messageID);
@@ -134,7 +134,7 @@ module.exports = {
       chances--;
 
       if (chances > 0) {
-        global.GoatBot.onReply.set(messageID, { ...Reply, chances });
+        global.KnightBot.onReply.set(messageID, { ...Reply, chances });
         const wrongTryMsg = await toFont(`❌ Wrong answer!
 ⏳ You still have ${chances} chance(s) left. Try again!`);
         return api.sendMessage(wrongTryMsg, event.threadID, event.messageID);

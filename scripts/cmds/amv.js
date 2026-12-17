@@ -52,7 +52,7 @@ const defaultQueries = [
   "anime 4k edits",
   "anime x phonk",
   "goku aura",
-  "anime aliya 4k editz",
+  "anime knightbot 4k editz",
   "anime amv 4k",
   "best anime edit"
 ];
@@ -60,8 +60,8 @@ const defaultQueries = [
 module.exports = {
   config: {
     name: "amv",
-    version: "2.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "High quality anime 4K edits and AMV videos",
@@ -117,7 +117,7 @@ module.exports = {
 
       const infoCard =
         `╭─────────────────────────────────⬣\n` +
-        `│ Made by 0x_mrking_tanin-islam\n` +
+        `│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n` +
         `╰─────────────────────────────────⬣`;
 
       return message.reply(

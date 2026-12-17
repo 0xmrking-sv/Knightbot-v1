@@ -17,8 +17,8 @@ const apiClient = axios.create({
 module.exports.config = {
     name: "bike",
     aliases: ["bk", "bikecount"],
-    version: "5.0.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "media",
     guide: { en: "Use {p}bike, {p}bike sync to count files, or send '🐇' to get a random video." }
@@ -135,7 +135,7 @@ async function handleDriveMedia(api, event) {
         const stream = await global.utils.getStreamFromURL(downloadUrl);
 
         api.sendMessage({
-            body: `ₕₑᵣₑ ᵢₛ ₐ ᵥᵢdₑₒ Fᵣ₏ₘ 0x_mrking_tanin-islam ☠️✌🏼`,
+            body: `ₕₑᵣₑ ᵢₛ ₐ ᵥᵢdₑₒ Fᵣ₏ₘ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ ☠️✌🏼`,
             attachment: [stream]
         }, threadID, (err) => {
             if (!err) {

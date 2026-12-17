@@ -49,15 +49,15 @@ async function flush(ctx, threadID) {
 	}
 	catch (e) {
 		try { await api.sendMessage(payload, threadID); }
-		catch (err) { console.error("[ ALIYA v4 WELCOME SEND ERROR ]", err && (err.message || err)); }
+		catch (err) { console.error("[ ᴋɴꫝɢʜᴛʙᴏᴛ V1 WELCOME SEND ERROR ]", err && (err.message || err)); }
 	}
 }
 
 module.exports = {
 	config: {
 		name: "welcome",
-		version: "7.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		category: "events"
 	},
 
@@ -70,7 +70,7 @@ module.exports = {
 				"🔗 𝗴𝗿𝗼𝘂𝗽 𝗽𝗿𝗲𝗳𝗶𝘅 : %3\n\n" +
 				"👋 𝖍𝖊𝖑𝖑𝖔 %4, welcome to the family! Enjoy your time here. 🎉\n\n" +
 				"╭───────────────⬣\n" +
-				"│ Made by 0x_mrking_tanin-islam\n" +
+				"│ ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\n" +
 				"╰───────────────⬣"
 		}
 	},
@@ -102,7 +102,7 @@ module.exports = {
 				// spam the process.
 				Promise.resolve()
 					.then(() => flush(ctx, threadID))
-					.catch(err => console.error("[ ALIYA v4 WELCOME ERROR ]", err && (err.message || err)));
+					.catch(err => console.error("[ ᴋɴꫝɢʜᴛʙᴏᴛ V1 WELCOME ERROR ]", err && (err.message || err)));
 			}, COOLDOWN_MS);
 		}
 		for (const user of fresh) bucket.users.set(user.id, user);

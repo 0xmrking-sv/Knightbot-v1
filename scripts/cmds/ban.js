@@ -1,4 +1,4 @@
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const { findUid } = global.utils;
 
 const lastNotice = new Map();
@@ -33,7 +33,7 @@ module.exports = {
 	config: {
 		name: "ban",
 		aliases: ["gban"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 5,
 		role: 1,

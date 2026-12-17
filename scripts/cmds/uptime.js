@@ -9,8 +9,8 @@ module.exports = {
   config: {
     name: "uptime",
     aliases: ["upt"],
-    version: "4.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 2,
     role: 0,
     shortDescription: "Check bot uptime status card",
@@ -71,7 +71,7 @@ module.exports = {
       ctx.font = "bold 45px Arial";
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
-      ctx.fillText("🌸 ALIYA v4 SYSTEM STATUS", 80, 70);
+      ctx.fillText("🌸 KNIGHTBOT V1 SYSTEM STATUS", 80, 70);
 
       // Divider Line
       ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
@@ -103,7 +103,7 @@ module.exports = {
       // Owner & Maintainer Info
       ctx.fillStyle = "#E0E0E0";
       ctx.font = "bold 26px Arial";
-      ctx.fillText(`👑 Developer : 0x_mrking_tanin-islam`, 80, 390);
+      ctx.fillText(`👑 Developer : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ`, 80, 390);
 
       // Save canvas buffer
       const buffer = canvas.toBuffer("image/png");
@@ -111,12 +111,12 @@ module.exports = {
 
       // Send Response
       const captionText = 
-`𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 System Status ── ✧🌸𓍢ִ໋🌷͙֒  
+`𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 System Status ── ✧🌸𓍢ִ໋🌷͙֒  
 
 ᥫ᭡ Group : ${groupName}
 ᥫ᭡ Uptime : ${upTimeStr}
 ᥫ᭡ Ping : ${ping}ms
-ᥫ᭡ Maintainer : 0x_mrking_tanin-islam ☠️✌🏼`;
+ᥫ᭡ Maintainer : 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ ☠️✌🏼`;
 
       await message.reply({
         body: captionText,
@@ -128,7 +128,7 @@ module.exports = {
       // If Facebook is temporarily blocking sends (1357001), a second reply
       // only extends the block. blockGuard has already paused outgoing
       // messages; skip the fallback text instead of failing again.
-      if (Number(global.__aliyaSendBlockedUntil || 0) > Date.now())
+      if (Number(global.__knightbotSendBlockedUntil || 0) > Date.now())
         return;
       return message.reply({ body: "❌ Error generating uptime status card!" }).catch(() => {});
     } finally {

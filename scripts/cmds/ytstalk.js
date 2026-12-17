@@ -6,8 +6,8 @@ module.exports = {
   config: {
     name: "ytstalk",
     aliases: ["ytinfo"],
-    author: "0x_mrking_tanin-islam",
-    version: "1.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+    version: "1.0.0",
     role: 0,
     countDown: 5,
     description: "Fetch YouTube channel info including subscribers, views, join date, description, thumbnail.",

@@ -8,7 +8,7 @@ const { exec, execSync } = require("child_process");
 let axios;
 try { axios = require("axios"); } catch (_) { axios = null; }
 
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const MAX_LENGTH = 3800;
 const TIMEOUT_MS = 60000;
 
@@ -50,12 +50,12 @@ function loadCommand(file) {
   const cmd = (mod && mod.config) ? mod : (mod && mod.default) || mod;
   if (!cmd || !cmd.config || !cmd.config.name) throw new Error(`No command config in ${abs}`);
   const name = String(cmd.config.name).toLowerCase();
-  if (!global.GoatBot) throw new Error("GoatBot registry is not ready.");
-  if (!global.GoatBot.commands) global.GoatBot.commands = new Map();
-  if (!global.GoatBot.aliases) global.GoatBot.aliases = new Map();
-  global.GoatBot.commands.set(name, cmd);
+  if (!global.KnightBot) throw new Error("KnightBot registry is not ready.");
+  if (!global.KnightBot.commands) global.KnightBot.commands = new Map();
+  if (!global.KnightBot.aliases) global.KnightBot.aliases = new Map();
+  global.KnightBot.commands.set(name, cmd);
   const aliases = (cmd.config.aliases || []).map(a => String(a).toLowerCase());
-  for (const alias of aliases) global.GoatBot.aliases.set(alias, name);
+  for (const alias of aliases) global.KnightBot.aliases.set(alias, name);
   return `Loaded ${cmd.config.name}${aliases.length ? ` (${aliases.join(", ")})` : ""} from ${abs}`;
 }
 
@@ -233,18 +233,19 @@ async function runCode({ api, event, code, args, role, context = {} }) {
     threadsData: context.threadsData || db.threadsData,
     globalData: context.globalData || db.globalData,
     dashBoardData: context.dashBoardData || db.dashBoardData,
-    envCommands: global.GoatBot?.envCommands,
-    envGlobal: global.GoatBot?.envGlobal,
-    envEvents: global.GoatBot?.envEvents,
-    envReplies: global.GoatBot?.envReplies,
+    envCommands: global.KnightBot?.envCommands,
+    envGlobal: global.KnightBot?.envGlobal,
+    envEvents: global.KnightBot?.envEvents,
+    envReplies: global.KnightBot?.envReplies,
     utils: global.utils,
-    GoatBot: global.GoatBot,
+    KnightBot: global.KnightBot,
+		GoatBot: global.KnightBot, // legacy alias for old eval snippets
     client: global.client,
     db,
     textEngine: global.textEngine,
     getPrefix: tid => {
-      try { return global.utils?.getPrefix ? global.utils.getPrefix(tid || threadID) : (global.GoatBot?.config?.prefix || "("); }
-      catch (_) { return global.GoatBot?.config?.prefix || "("; }
+      try { return global.utils?.getPrefix ? global.utils.getPrefix(tid || threadID) : (global.KnightBot?.config?.prefix || "("); }
+      catch (_) { return global.KnightBot?.config?.prefix || "("; }
     },
     sleep: ms => new Promise(resolve => setTimeout(resolve, Math.max(0, Number(ms) || 0))),
     out, output, react, reply, send,
@@ -276,7 +277,7 @@ async function runCode({ api, event, code, args, role, context = {} }) {
 module.exports = {
   config: {
     name: "eval",
-    version: "7.2.0",
+    version: "1.0.0",
     author: AUTHOR,
     countDown: 0,
     role: 2,
@@ -299,7 +300,7 @@ module.exports = {
         `CONTEXT\n` +
         `api, event, args, message, role, threadID, messageID, senderID\n` +
         `usersData, threadsData, globalData, dashBoardData, models, db\n` +
-        `utils, GoatBot, client, textEngine, envCommands, envGlobal\n` +
+        `utils, KnightBot, client, textEngine, envCommands, envGlobal\n` +
         `axios, fs, path, exec, execSync, util, require, process, global\n` +
         `out(data), output(data), reply(text), send(text, threadID), react(emoji)\n` +
         `sleep(ms), getPrefix(threadID), expandHome(path), loadCommand(path)\n\n` +
@@ -321,8 +322,8 @@ module.exports = {
     }
 
     const code = args.join(" ");
-    if (global.GoatBot?.onReply && event?.messageID) {
-      global.GoatBot.onReply.set(event.messageID, {
+    if (global.KnightBot?.onReply && event?.messageID) {
+      global.KnightBot.onReply.set(event.messageID, {
         commandName: this.config.name,
         messageID: event.messageID,
         author: event.senderID

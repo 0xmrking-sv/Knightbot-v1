@@ -4,8 +4,8 @@ const { sequelize } = global.db;
 module.exports = {
 	config: {
 		name: "jsontosqlite",
-		version: "1.4",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 2,
 		description: {
@@ -43,7 +43,7 @@ module.exports = {
 	},
 
 	onStart: async function ({ args, message, threadModel, userModel, dashBoardModel, globalModel, getLang }) {
-		if (global.GoatBot.config.database.type !== "sqlite")
+		if (global.KnightBot.config.database.type !== "sqlite")
 			return message.reply(getLang("invalidDatabase"));
 
 		switch (args[0]) {

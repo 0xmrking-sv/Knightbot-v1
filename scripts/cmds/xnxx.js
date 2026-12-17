@@ -4,7 +4,7 @@ const path = require("path");
 const API_BASE = "https://hridoy-api.vercel.app";
 
 module.exports = {
-  config: { name: "xnxx", aliases: ["xn"], version: "2.0", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, shortDescription: "XNXX style meme image", category: "Tag Fun", guide: "{pn} tag or reply msg" },
+  config: { name: "xnxx", aliases: ["xn"], version: "1.0.0", author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", countDown: 5, role: 0, shortDescription: "XNXX style meme image", category: "Tag Fun", guide: "{pn} tag or reply msg" },
   onStart: async function ({ api, event, args }) {
     const cacheDir = path.join(__dirname, "cache");
     await fs.ensureDir(cacheDir);

@@ -5,7 +5,7 @@ module.exports = {
     name: "chess",
     aliases: ["puzz", "puzzles"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     category: "games",
     shortDescription: "Get Chess.com player profile, stats or daily puzzle",
@@ -19,7 +19,7 @@ module.exports = {
       return message.reply({ body: "𓍢ִ໋🌸✧ Pʟᴇᴀsᴇ ᴘʀᴏᴠɪᴅᴇ a Chess.com ᴜsᴇʀɴᴀᴍᴇ ᴏʀ ᴛʏᴘᴇ \"chess puzzle\"! ✧🌸𓍢ִ໋" });
     }
 
-    const headers = { "User-Agent": "GoatBot-ChessPlugin/1.0" };
+    const headers = { "User-Agent": "KnightBot-ChessPlugin/1.0" };
 
     /* ───── Daily Puzzle ───── */
     if (input.toLowerCase() === "puzzle") {

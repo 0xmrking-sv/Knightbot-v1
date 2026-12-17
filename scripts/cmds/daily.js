@@ -112,7 +112,7 @@ function dayKey() {
 }
 
 function safePrefix(prefix) {
-	return String(prefix || (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(");
+	return String(prefix || (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "(");
 }
 
 function moneyText(n) {
@@ -174,8 +174,8 @@ function bump(userID, keys, providedUsersData) {
 	}).catch(err => console.error("[DAILY_TRACKER] save failed:", err && err.message ? err.message : err));
 }
 
-if (!global.__aliyaDailyTaskTracker) {
-	global.__aliyaDailyTaskTracker = true;
+if (!global.__knightbotDailyTaskTracker) {
+	global.__knightbotDailyTaskTracker = true;
 	global.dailyTaskTracker = function (userID, commandName, usersData) {
 		try {
 			const name = String(commandName || "").toLowerCase();
@@ -516,7 +516,7 @@ async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
 
 	ctx.fillStyle = "rgba(254, 202, 202, 0.85)";
 	ctx.font = font(21, "600", "BeVietnamPro-SemiBold");
-	ctx.fillText("ALIYA V4  •  TODAY'S CHALLENGES", W / 2, titleY + 38);
+	ctx.fillText("KNIGHTBOT V1  •  TODAY'S CHALLENGES", W / 2, titleY + 38);
 
 	// ---------------- Profile & Progress Ring ----------------
 	const doneCount = tasks.filter(t => Number(state.progress[t.key] || 0) >= t.target || state.claimed[t.key]).length;
@@ -814,7 +814,7 @@ async function imageCard(name, uid, tasks, state, prefix, avatarBuf) {
 
 	ctx.fillStyle = "rgba(254, 202, 202, 0.72)";
 	ctx.font = font(13, "600", "BeVietnamPro-SemiBold");
-	ctx.fillText("ALIYA V4  •  DAILY RESET  •  Made with 🤍 by 0x_mrking_tanin-islam", W / 2, footerY + 56);
+	ctx.fillText("KNIGHTBOT V1  •  DAILY RESET  •  Made with 🤍 by 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", W / 2, footerY + 56);
 
 	return canvas.toBuffer("image/png");
 }
@@ -823,8 +823,8 @@ module.exports = {
 	config: {
 		name: "daily",
 		aliases: ["dailyreward", "dly"],
-		version: "4.2.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: { en: "Daily reward and daily task card" },
@@ -875,7 +875,7 @@ module.exports = {
 					bold("User") + ": " + (user.name || "Facebook User") + "\n" +
 					bold("Coin") + ": +" + moneyText(DAILY_REWARD.coin) + "\n" +
 					bold("Exp") + ": +" + DAILY_REWARD.exp + "\n" +
-					bold("Made with") + " 🤍 " + bold("by") + " 0x_mrking_tanin-islam"
+					bold("Made with") + " 🤍 " + bold("by") + " 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ"
 				);
 			}
 
@@ -948,7 +948,7 @@ module.exports = {
 				let out = bold("TASK REWARD CLAIMED") + "\n";
 				for (const t of doneNames) out += `  ${t.title} -> +${moneyText(t.reward)}\n`;
 				out += bold("Total") + `: +${moneyText(coin)}\n`;
-				out += bold("Made with") + " 🤍 " + bold("by") + " 0x_mrking_tanin-islam";
+				out += bold("Made with") + " 🤍 " + bold("by") + " 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 				return reply(out);
 			}
 

@@ -1,7 +1,7 @@
 "use strict";
 
 const WORDS = [
-	"aliya", "king", "messenger", "reward", "daily", "slot", "dice", "magic",
+	"knightbot", "king", "messenger", "reward", "daily", "slot", "dice", "magic",
 	"queen", "prince", "friend", "happy", "smile", "sweet", "baby", "romance",
 	"flower", "nature", "school", "college", "music", "dance", "movie", "anime",
 	"memory", "future", "dream", "light", "night", "river", "forest", "sunset",
@@ -55,7 +55,7 @@ module.exports = {
 		name: "word",
 		aliases: ["wordle", "unscramble"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		shortDescription: { en: "Unscramble the word and win" },
@@ -93,8 +93,8 @@ module.exports = {
 
 		return message.reply(body, (err, info) => {
 			if (err || !info || !info.messageID) return;
-			if (!global.GoatBot || !global.GoatBot.onReply) return;
-			global.GoatBot.onReply.set(info.messageID, {
+			if (!global.KnightBot || !global.KnightBot.onReply) return;
+			global.KnightBot.onReply.set(info.messageID, {
 				commandName: module.exports.config.name,
 				messageID: info.messageID,
 				author: senderID,
@@ -107,7 +107,7 @@ module.exports = {
 
 	onReply: async function ({ Reply, event, message, usersData }) {
 		if (String(event.senderID) !== String(Reply.author)) return;
-		if (global.GoatBot && global.GoatBot.onReply) global.GoatBot.onReply.delete(Reply.messageID);
+		if (global.KnightBot && global.KnightBot.onReply) global.KnightBot.onReply.delete(Reply.messageID);
 
 		const guess = String(event.body || "").trim().toLowerCase();
 		const answer = String(Reply.word || "").toLowerCase();

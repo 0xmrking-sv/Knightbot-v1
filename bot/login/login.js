@@ -1,5 +1,6 @@
 // set bash title
-process.stdout.write("\x1b]2;ALIYA OFFICIAL V4 - Made by 0x_mrking_tanin-islam\x1b\x5c");
+process.stdout.write("\x1b]2;ᴋɴꫝɢʜᴛʙᴏᴛ V1 - ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ\x1b\x5c");
+require("../../knight/license").assertKnightBotLicense();
 const defaultRequire = require;
 
 function decode(text) {
@@ -47,9 +48,14 @@ const { writeFileSync, readFileSync, existsSync, watch } = require("fs-extra");
 const handlerWhenListenHasError = require("./handlerWhenListenHasError.js");
 const blockGuard = require("./blockGuard.js");
 const checkLiveCookie = require("./checkLiveCookie.js");
-const { callbackListenTime, storage5Message } = global.GoatBot;
+const { callbackListenTime, storage5Message } = global.KnightBot;
 const { log, logColor, getPrefix, createOraDots, jsonStringifyColor, getText, convertTime, colors, randomString } = global.utils;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+// Use .dev variant in development only when present.
+function devRequire(name) {
+	const dev = name.replace(/\.js$/, ".dev.js");
+	return require(process.env.NODE_ENV === 'development' && existsSync(path.join(__dirname, dev)) ? dev : name);
+}
 
 const currentVersion = require(`${process.cwd()}/package.json`).version;
 
@@ -66,22 +72,20 @@ function centerText(text, length) {
 // logo
 const titles = [
 	[
-		" █████╗ ██╗     ██╗██╗   ██╗ █████╗ ",
-		"██╔══██╗██║     ██║╚██╗ ██╔╝██╔══██╗",
-		"███████║██║     ██║ ╚███╔╝ ███████║",
-		"██╔══██║██║     ██║  ╚██╔╝  ██╔══██║",
-		"██║  ██║███████╗██║   ██║  ██║  ██║",
-		"╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝  ╚═╝"
+		"█  █ █  █ ███  ███  █  █ █████ ███   ███  █████",
+		"█ █  ██ █  █  █     █  █   █   █  █ █   █   █",
+		"██   █ ██  █  █  ██ ████   █   ███  █   █   █",
+		"█ █  █  █  █  █   █ █  █   █   █  █ █   █   █",
+		"█  █ █  █ ███  ███  █  █   █   ███   ███    █"
 	],
 	[
-		"▄▀█ █   █ ▀█▀ ▄▀█",
-		"█▀█ █▄▄ █ ░█░ █▀█"
+		"ᴋɴꫝɢʜᴛʙᴏᴛ V1"
 	],
 	[
-		"A L I Y A  V 4 @" + currentVersion
+		"KNIGHTBOT @" + currentVersion
 	],
 	[
-		"ALIYA V4"
+		"KNIGHTBOT"
 	]
 ];
 const maxWidth = process.stdout.columns;
@@ -99,7 +103,7 @@ for (const text of title) {
 	const textColor = gradient("#FA8BFF", "#2BD2FF", "#2BFF88")(text);
 	centerText(textColor, text.length);
 }
-let subTitle = `Aliya Official V4@${currentVersion} - A simple Bot chat messenger use personal account`;
+let subTitle = `ᴋɴꫝɢʜᴛʙᴏᴛ V1@${currentVersion} - A simple Bot chat messenger use personal account`;
 const subTitleArray = [];
 if (subTitle.length > maxWidth) {
 	while (subTitle.length > maxWidth) {
@@ -113,8 +117,8 @@ if (subTitle.length > maxWidth) {
 else {
 	subTitleArray.push(subTitle);
 }
-const author = ("Created by 0x_mrking_tanin-islam ♡");
-const srcUrl = ("Source code: https://github.com/mrking-svg/Aliya-Bot");
+const author = ("ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ ♡");
+const srcUrl = ("ᴋɴꫝɢʜᴛʙᴏᴛ V1 source: https://github.com/mrking-svg/Aliya-Bot");
 const fakeRelease = ("ALL VERSIONS NOT RELEASED HERE ARE FAKE");
 for (const t of subTitleArray) {
 	const textColor2 = gradient("#9F98E8", "#AFF6CF")(t);
@@ -198,8 +202,8 @@ qr.readQrCode = async function (filePath) {
 };
 
 const { dirAccount } = global.client;
-// const { config, configCommands } = global.GoatBot;
-const { facebookAccount } = global.GoatBot.config;
+// const { config, configCommands } = global.KnightBot;
+const { facebookAccount } = global.KnightBot.config;
 
 function responseUptimeSuccess(req, res) {
 	res.type('json').send({
@@ -241,13 +245,17 @@ let listenRetryAttempt = 0;
 
 
 async function getAppStateFromEmail(spin = { _start: () => { }, _stop: () => { } }, facebookAccount) {
+	const withTimeout = (promise, ms, label) => Promise.race([
+		promise,
+		new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timed out after ${ms / 1000}s`)), ms))
+	]);
 	const { email, password, userAgent, proxy } = facebookAccount;
-	const getFbstate = require(process.env.NODE_ENV === 'development' ? "./getFbstate1.dev.js" : "./getFbstate1.js");
+	const getFbstate = devRequire("./getFbstate1.js");
 	let code2FATemp;
 	let appState;
 	try {
 		try {
-			appState = await getFbstate(checkAndTrimString(email), checkAndTrimString(password), userAgent, proxy);
+			appState = await withTimeout(getFbstate(checkAndTrimString(email), checkAndTrimString(password), userAgent, proxy), 45000, "Email login (getFbstate)");
 			spin._stop();
 		}
 		catch (err) {
@@ -279,6 +287,8 @@ async function getAppStateFromEmail(spin = { _start: () => { }, _stop: () => { }
 					}
 					else {
 						spin._stop();
+						if (!process.stdin.isTTY)
+							throw new Error(message || "2FA code required but stdin is not a TTY (pm2/supervisor run)");
 						code2FATemp = await input("> Enter 2FA code or secret: ");
 						readline.moveCursor(process.stderr, 0, -1);
 						readline.clearScreenDown(process.stderr);
@@ -321,7 +331,7 @@ async function getAppStateFromEmail(spin = { _start: () => { }, _stop: () => { }
 		}
 	}
 	catch (err) {
-		const loginMbasic = require(process.env.NODE_ENV === 'development' ? "./loginMbasic.dev.js" : "./loginMbasic.js");
+		const loginMbasic = devRequire("./loginMbasic.js");
 		if (facebookAccount["2FASecret"]) {
 			switch (['.png', '.jpg', '.jpeg'].some(i => facebookAccount["2FASecret"].endsWith(i))) {
 				case true:
@@ -333,13 +343,13 @@ async function getAppStateFromEmail(spin = { _start: () => { }, _stop: () => { }
 			}
 		}
 
-		appState = await loginMbasic({
+		appState = await withTimeout(loginMbasic({
 			email,
 			pass: password,
 			twoFactorSecretOrCode: code2FATemp,
 			userAgent,
 			proxy
-		});
+		}), 45000, "Email login (mbasic)");
 
 		appState = appState.map(item => {
 			item.key = item.name;
@@ -349,8 +359,8 @@ async function getAppStateFromEmail(spin = { _start: () => { }, _stop: () => { }
 		appState = filterKeysAppState(appState);
 	}
 
-	global.GoatBot.config.facebookAccount['2FASecret'] = code2FATemp || "";
-	writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
+	global.KnightBot.config.facebookAccount['2FASecret'] = code2FATemp || "";
+	writeFileSync(global.client.dirConfig, JSON.stringify(global.KnightBot.config, null, 2));
 	return appState;
 }
 
@@ -453,13 +463,13 @@ async function getAppStateToLogin(loginWithEmail) {
 				!splitAccountText.slice(0, 2).map(i => i.trim()).some(i => i.includes(' '))
 			) {
 				// bug if account.txt is "[]"
-				global.GoatBot.config.facebookAccount.email = splitAccountText[0]; // bug here=> email is "["
-				global.GoatBot.config.facebookAccount.password = splitAccountText[1]; // bug here=> password is "]"
+				global.KnightBot.config.facebookAccount.email = splitAccountText[0]; // bug here=> email is "["
+				global.KnightBot.config.facebookAccount.password = splitAccountText[1]; // bug here=> password is "]"
 				if (splitAccountText[2]) {
 					const code2FATemp = splitAccountText[2].replace(/ /g, "");
-					global.GoatBot.config.facebookAccount['2FASecret'] = code2FATemp;
+					global.KnightBot.config.facebookAccount['2FASecret'] = code2FATemp;
 				}
-				writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
+				writeFileSync(global.client.dirConfig, JSON.stringify(global.KnightBot.config, null, 2));
 			}
 			// is json (cookies or appstate)
 			else {
@@ -573,7 +583,7 @@ async function getAppStateToLogin(loginWithEmail) {
 				facebookAccount.email = email || '';
 				facebookAccount.password = password || '';
 				facebookAccount['2FASecret'] = twoFactorAuth || '';
-				writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
+				writeFileSync(global.client.dirConfig, JSON.stringify(global.KnightBot.config, null, 2));
 			}
 			else if (currentOption == 1) {
 				const token = await input(getText('login', 'inputToken') + " ");
@@ -611,7 +621,7 @@ async function getAppStateToLogin(loginWithEmail) {
 function stopListening(keyListen) {
 	keyListen = keyListen || Object.keys(callbackListenTime).pop();
 	return new Promise((resolve) => {
-		global.GoatBot.fcaApi.stopListening?.(() => {
+		global.KnightBot.fcaApi.stopListening?.(() => {
 			if (callbackListenTime[keyListen]) {
 				// callbackListenTime[keyListen || Object.keys(callbackListenTime).pop()]("Connection closed by user.");
 				callbackListenTime[keyListen] = () => { };
@@ -628,12 +638,12 @@ function stopListening(keyListen) {
 // }
 
 async function startBot(loginWithEmail) {
-	console.log(colors.hex("#f5ab00")(createLine("START LOGGING IN", true)));
+	console.log(colors.hex("#f5ab00")(createLine("Logging in to account.txt", true)));
 	const currentVersion = require("../../package.json").version;
 	// No remote version-list check: it must never block or exit a working bot.
 	/* { CHECK ORIGIN CODE } */
 
-	if (global.GoatBot.Listening)
+	if (global.KnightBot.Listening)
 		await stopListening();
 
 	log.info("LOGIN FACEBOOK", getText('login', 'currentlyLogged'));
@@ -645,13 +655,13 @@ async function startBot(loginWithEmail) {
 	setTimeout(() => changeFbStateByCode = false, 1000);
 	// ——————————————————— LOGIN ———————————————————— //
 	(function loginBot(appState) {
-		global.GoatBot.commands = new Map();
-		global.GoatBot.eventCommands = new Map();
-		global.GoatBot.aliases = new Map();
-		global.GoatBot.onChat = [];
-		global.GoatBot.onEvent = [];
-		global.GoatBot.onReply = new Map();
-		global.GoatBot.onReaction = new Map();
+		global.KnightBot.commands = new Map();
+		global.KnightBot.eventCommands = new Map();
+		global.KnightBot.aliases = new Map();
+		global.KnightBot.onChat = [];
+		global.KnightBot.onEvent = [];
+		global.KnightBot.onReply = new Map();
+		global.KnightBot.onReaction = new Map();
 		clearInterval(global.intervalRestartListenMqtt);
 		delete global.intervalRestartListenMqtt;
 
@@ -660,7 +670,7 @@ async function startBot(loginWithEmail) {
 
 		let isSendNotiErrorMessage = false;
 
-		login({ appState }, global.GoatBot.config.optionsFca, async function (error, api) {
+		login({ appState }, global.KnightBot.config.optionsFca, async function (error, api) {
 			if (!isNaN(facebookAccount.intervalGetNewCookie) && facebookAccount.intervalGetNewCookie > 0)
 				if (facebookAccount.email && facebookAccount.password) {
 					spin?._stop();
@@ -694,11 +704,12 @@ async function startBot(loginWithEmail) {
 				log.err("LOGIN FACEBOOK", getText('login', 'loginError'), error);
 				global.statusAccountBot = 'can\'t login';
 				if (process.send) { try { process.send({ type: "ALL_ACCOUNTS_FAILED", reason: "state rejected" }); } catch (_e) { /* no supervisor */ } }
-				if (facebookAccount.email && facebookAccount.password) {
+				const hadSession = Array.isArray(appState) && appState.some(i => i.key === "c_user");
+				if (!loginWithEmail && !hadSession && facebookAccount.email && facebookAccount.password) {
 					return startBot(true);
 				}
 				// —————————— CHECK DASHBOARD —————————— //
-				if (global.GoatBot.config.dashBoard?.enable == true) {
+				if (global.KnightBot.config.dashBoard?.enable == true) {
 					try {
 						await require("../../dashboard/app.js")(null);
 						log.info("DASHBOARD", getText('login', 'openDashboardSuccess'));
@@ -717,8 +728,8 @@ async function startBot(loginWithEmail) {
 				}
 			}
 
-			global.GoatBot.fcaApi = api;
-			global.GoatBot.botID = api.getCurrentUserID();
+			global.KnightBot.fcaApi = api;
+			global.KnightBot.botID = api.getCurrentUserID();
 			// Outgoing messages go through the rate-limit/typing gate, and
 			// getThreadInfo results are cached for 5 minutes so busy groups do
 			// not burn the account's GraphQL read quota into a 1357001 block.
@@ -780,9 +791,9 @@ async function startBot(loginWithEmail) {
 			log.info("NODE VERSION", process.version);
 			log.info("PROJECT VERSION", currentVersion);
 			log.info("BOT ID", `${global.botID} - ${await getName(global.botID)}`);
-			log.info("PREFIX", global.GoatBot.config.prefix);
-			log.info("LANGUAGE", global.GoatBot.config.language);
-			log.info("BOT NICK NAME", global.GoatBot.config.nickNameBot || "GOAT BOT");
+			log.info("PREFIX", global.KnightBot.config.prefix);
+			log.info("LANGUAGE", global.KnightBot.config.language);
+			log.info("BOT NICK NAME", global.KnightBot.config.nickNameBot || "KNIGHTBOT");
 			// ———————————————————— GBAN ————————————————————— //
 			let dataGban = {};
 
@@ -807,7 +818,7 @@ async function startBot(loginWithEmail) {
 					}
 				}
 				// ———————————————— CHECK ADMIN ———————————————— //
-				for (const idad of global.GoatBot.config.adminBot) {
+				for (const idad of global.KnightBot.config.adminBot) {
 					if (dataGban.hasOwnProperty(idad)) {
 						if (!dataGban[idad].toDate) {
 							log.err('GBAN', getText('login', 'gbanMessage', dataGban[idad].date, dataGban[idad].reason, dataGban[idad].date));
@@ -840,7 +851,7 @@ async function startBot(loginWithEmail) {
 				log.warn("NOTIFICATION", "Notification feed unavailable; continuing without it.");
 				notification = "";
 			}
-			if (global.GoatBot.config.autoRefreshFbstate == true) {
+			if (global.KnightBot.config.autoRefreshFbstate == true) {
 				changeFbStateByCode = true;
 				try {
 					writeFileSync(dirAccount, JSON.stringify(filterKeysAppState(api.getAppState()), null, 2));
@@ -856,17 +867,17 @@ async function startBot(loginWithEmail) {
 				// No exit: the flag above already suppresses command handling.
 			}
 			// ——————————————————— LOAD DATA ——————————————————— //
-			const { threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, sequelize } = await require(process.env.NODE_ENV === 'development' ? "./loadData.dev.js" : "./loadData.js")(api, createLine);
+			const { threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, sequelize } = await devRequire("./loadData.js")(api, createLine);
 			// ————————————————— CUSTOM SCRIPTS ————————————————— //
 			await require("../custom.js")({ api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, getText });
 			// —————————————————— LOAD SCRIPTS —————————————————— //
-			await require(process.env.NODE_ENV === 'development' ? "./loadScripts.dev.js" : "./loadScripts.js")(api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, createLine);
+			await devRequire("./loadScripts.js")(api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, createLine);
 			// Commands/events are loaded: a broken command is now a runtime problem, never a startup crash.
-			try { if (global.GoatBot) global.GoatBot.startupDone = true; } catch (_e) { /* ignore */ }
+			try { if (global.KnightBot) global.KnightBot.startupDone = true; } catch (_e) { /* ignore */ }
 			// ———————————— CHECK AUTO LOAD SCRIPTS ———————————— //
-			if (global.GoatBot.config.autoLoadScripts?.enable == true) {
-				const ignoreCmds = global.GoatBot.config.autoLoadScripts.ignoreCmds?.replace(/[ ,]+/g, ' ').trim().split(' ') || [];
-				const ignoreEvents = global.GoatBot.config.autoLoadScripts.ignoreEvents?.replace(/[ ,]+/g, ' ').trim().split(' ') || [];
+			if (global.KnightBot.config.autoLoadScripts?.enable == true) {
+				const ignoreCmds = global.KnightBot.config.autoLoadScripts.ignoreCmds?.replace(/[ ,]+/g, ' ').trim().split(' ') || [];
+				const ignoreEvents = global.KnightBot.config.autoLoadScripts.ignoreEvents?.replace(/[ ,]+/g, ' ').trim().split(' ') || [];
 
 				watch(`${process.cwd()}/scripts/cmds`, async (event, filename) => {
 					if (filename.endsWith('.js')) {
@@ -881,7 +892,7 @@ async function startBot(loginWithEmail) {
 								global.temp.contentScripts.cmds[filename] = currentContent;
 								filename = filename.replace('.js', '');
 
-								const infoLoad = global.utils.loadScripts("cmds", filename, log, global.GoatBot.configCommands, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData);
+								const infoLoad = global.utils.loadScripts("cmds", filename, log, global.KnightBot.configCommands, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData);
 								if (infoLoad.status == "success")
 									log.master("AUTO LOAD SCRIPTS", `Command ${filename}.js (${infoLoad.command.config.name}) has been reloaded`);
 								else
@@ -907,7 +918,7 @@ async function startBot(loginWithEmail) {
 								global.temp.contentScripts.events[filename] = currentContent;
 								filename = filename.replace('.js', '');
 
-								const infoLoad = global.utils.loadScripts("events", filename, log, global.GoatBot.configCommands, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData);
+								const infoLoad = global.utils.loadScripts("events", filename, log, global.KnightBot.configCommands, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData);
 								if (infoLoad.status == "success")
 									log.master("AUTO LOAD SCRIPTS", `Event ${filename}.js (${infoLoad.command.config.name}) has been reloaded`);
 								else
@@ -921,7 +932,7 @@ async function startBot(loginWithEmail) {
 				});
 			}
 			// ——————————————————— DASHBOARD ——————————————————— //
-			if (global.GoatBot.config.dashBoard?.enable == true && dashBoardIsRunning == false) {
+			if (global.KnightBot.config.dashBoard?.enable == true && dashBoardIsRunning == false) {
 				logColor('#f5ab00', createLine('DASHBOARD'));
 				try {
 					await require("../../dashboard/app.js")(api);
@@ -935,7 +946,7 @@ async function startBot(loginWithEmail) {
 			// ———————————————————— ADMIN BOT ———————————————————— //
 			logColor('#f5ab00', character);
 			let i = 0;
-			const adminBot = global.GoatBot.config.adminBot
+			const adminBot = global.KnightBot.config.adminBot
 				.filter(item => !isNaN(item))
 				.map(item => item = item.toString());
 			for (const uid of adminBot) {
@@ -949,17 +960,17 @@ async function startBot(loginWithEmail) {
 			}
 			log.master("NOTIFICATION", (notification || "").trim());
 			log.master("SUCCESS", getText('login', 'runBot'));
-			log.master("LOAD TIME", `${convertTime(Date.now() - global.GoatBot.startTime)}`);
+			log.master("LOAD TIME", `${convertTime(Date.now() - global.KnightBot.startTime)}`);
 			logColor("#f5ab00", createLine("COPYRIGHT"));
 			// —————————————————— COPYRIGHT INFO —————————————————— //
-			console.log(`\x1b[1m\x1b[33m${("ALIYA OFFICIAL:")}\x1b[0m\x1b[1m\x1b[33mProject Aliya Bot created by 0x_mrking_tanin-islam. Please do not sell this source code or claim it as your own. Thank you!\x1b[0m`);
+			console.log(`\x1b[1m\x1b[33m${("ᴋɴꫝɢʜᴛʙᴏᴛ:")}\x1b[0m\x1b[1m\x1b[33mProject ᴋɴꫝɢʜᴛʙᴏᴛ created by 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ. Please do not sell this source code or claim it as your own. Thank you!\x1b[0m`);
 			logColor("#f5ab00", character);
-			global.GoatBot.config.adminBot = adminBot;
-			writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
-			writeFileSync(global.client.dirConfigCommands, JSON.stringify(global.GoatBot.configCommands, null, 2));
+			global.KnightBot.config.adminBot = adminBot;
+			writeFileSync(global.client.dirConfig, JSON.stringify(global.KnightBot.config, null, 2));
+			writeFileSync(global.client.dirConfigCommands, JSON.stringify(global.KnightBot.configCommands, null, 2));
 
 			// ——————————————————————————————————————————————————— //
-			const { restartListenMqtt } = global.GoatBot.config;
+			const { restartListenMqtt } = global.KnightBot.config;
 			let intervalCheckLiveCookieAndRelogin = false;
 			// —————————————————— CALLBACK LISTEN —————————————————— //
 			async function callBackListen(error, event) {
@@ -977,7 +988,7 @@ async function startBot(loginWithEmail) {
 								waitMs = Math.max(60000, (blockGuard.remainingMs ? blockGuard.remainingMs() : 0) + 60000);
 							}
 							else {
-								const steps = [30000, 60000, 120000, 300000, 600000, 1800000];
+								const steps = [30000, 60000, 120000, 300000, 600000];
 								waitMs = steps[Math.min(listenRetryAttempt, steps.length - 1)];
 								listenRetryAttempt++;
 							}
@@ -986,7 +997,7 @@ async function startBot(loginWithEmail) {
 								listenRetryTimer = null;
 								try {
 									await stopListening();
-									global.GoatBot.Listening = api.listenMqtt(createCallBackListen());
+									global.KnightBot.Listening = api.listenMqtt(createCallBackListen());
 								}
 								catch (e) {
 									log.err("LISTEN_MQTT", "Listener recreate failed", e && (e.message || e));
@@ -1009,7 +1020,7 @@ async function startBot(loginWithEmail) {
 							isSendNotiErrorMessage = true;
 						}
 
-						if (global.GoatBot.config.autoRestartWhenListenMqttError)
+						if (global.KnightBot.config.autoRestartWhenListenMqttError)
 							process.exit(2);
 						else {
 							// log.dev("ACCOUNT LOCKED, start relogin...");
@@ -1042,7 +1053,7 @@ async function startBot(loginWithEmail) {
 										intervalCheckLiveCookieAndRelogin = false;
 										const keyListen = Date.now();
 										isSendNotiErrorMessage = false;
-										global.GoatBot.Listening = api.listenMqtt(createCallBackListen(keyListen));
+										global.KnightBot.Listening = api.listenMqtt(createCallBackListen(keyListen));
 									}
 								}, 5000);
 							}
@@ -1060,12 +1071,12 @@ async function startBot(loginWithEmail) {
 				global.responseUptimeCurrent = responseUptimeSuccess;
 				global.statusAccountBot = 'good';
 				listenRetryAttempt = 0;
-				if (event && (event.type == "ready" || event.type == "message") && !global.__aliyaReadySent) {
-					global.__aliyaReadySent = true;
+				if (event && (event.type == "ready" || event.type == "message") && !global.__knightbotReadySent) {
+					global.__knightbotReadySent = true;
 					if (process.send) { try { process.send({ type: "READY" }); } catch (_e) { /* no supervisor */ } }
 				}
 				if (event && event.type == "ready") return;
-				const configLog = global.GoatBot.config.logEvents;
+				const configLog = global.KnightBot.config.logEvents;
 				if (isSendNotiErrorMessage == true)
 					isSendNotiErrorMessage = false;
 
@@ -1096,31 +1107,31 @@ async function startBot(loginWithEmail) {
 				// }
 
 				if (
-					global.GoatBot.config.whiteListMode?.enable == true
-					&& global.GoatBot.config.whiteListModeThread?.enable == true
+					global.KnightBot.config.whiteListMode?.enable == true
+					&& global.KnightBot.config.whiteListModeThread?.enable == true
 					// admin
-					&& !global.GoatBot.config.adminBot.includes(event.senderID)
+					&& !global.KnightBot.config.adminBot.includes(event.senderID)
 				) {
 					if (
-						!global.GoatBot.config.whiteListMode.whiteListIds.includes(event.senderID)
-						&& !global.GoatBot.config.whiteListModeThread.whiteListThreadIds.includes(event.threadID)
+						!global.KnightBot.config.whiteListMode.whiteListIds.includes(event.senderID)
+						&& !global.KnightBot.config.whiteListModeThread.whiteListThreadIds.includes(event.threadID)
 						// admin
-						&& !global.GoatBot.config.adminBot.includes(event.senderID)
+						&& !global.KnightBot.config.adminBot.includes(event.senderID)
 					)
 						return;
 				}
 				else if (
-					global.GoatBot.config.whiteListMode?.enable == true
-					&& !global.GoatBot.config.whiteListMode.whiteListIds.includes(event.senderID)
+					global.KnightBot.config.whiteListMode?.enable == true
+					&& !global.KnightBot.config.whiteListMode.whiteListIds.includes(event.senderID)
 					// admin
-					&& !global.GoatBot.config.adminBot.includes(event.senderID)
+					&& !global.KnightBot.config.adminBot.includes(event.senderID)
 				)
 					return;
 				else if (
-					global.GoatBot.config.whiteListModeThread?.enable == true
-					&& !global.GoatBot.config.whiteListModeThread.whiteListThreadIds.includes(event.threadID)
+					global.KnightBot.config.whiteListModeThread?.enable == true
+					&& !global.KnightBot.config.whiteListModeThread.whiteListThreadIds.includes(event.threadID)
 					// admin
-					&& !global.GoatBot.config.adminBot.includes(event.senderID)
+					&& !global.KnightBot.config.adminBot.includes(event.senderID)
 				)
 					return;
 
@@ -1176,16 +1187,16 @@ async function startBot(loginWithEmail) {
 			}
 			// ———————————————————— START BOT ———————————————————— //
 			await stopListening();
-			global.GoatBot.Listening = api.listenMqtt(createCallBackListen());
-			global.GoatBot.callBackListen = callBackListen;
+			global.KnightBot.Listening = api.listenMqtt(createCallBackListen());
+			global.KnightBot.callBackListen = callBackListen;
 			// ——————————————————— UPTIME ——————————————————— //
-			if (global.GoatBot.config.serverUptime.enable == true && !global.GoatBot.config.dashBoard?.enable && !global.serverUptimeRunning) {
+			if (global.KnightBot.config.serverUptime.enable == true && !global.KnightBot.config.dashBoard?.enable && !global.serverUptimeRunning) {
 				const http = require('http');
 				const express = require('express');
 				const app = express();
 				const server = http.createServer(app);
-				const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aliya Official</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d131f;color:#e2e8f0;font-family:Segoe UI,Arial,sans-serif;text-align:center}h1{color:#f472b6;font-size:42px;margin:0 0 8px}p{color:#94a3b8;margin:4px 0}a{color:#22d3ee}</style></head><body><div><h1>Aliya Official</h1><p>Bot is running.</p><p><a href="/uptime">/uptime</a></p><p>Made by 0x_mrking_tanin-islam</p></div></body></html>`;
-				const PORT = global.GoatBot.config.dashBoard?.port || (!isNaN(global.GoatBot.config.serverUptime.port) && global.GoatBot.config.serverUptime.port) || 3001;
+				const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ᴋɴꫝɢʜᴛʙᴏᴛ</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d131f;color:#e2e8f0;font-family:Segoe UI,Arial,sans-serif;text-align:center}h1{color:#f472b6;font-size:42px;margin:0 0 8px}p{color:#94a3b8;margin:4px 0}a{color:#22d3ee}</style></head><body><div><h1>ᴋɴꫝɢʜᴛʙᴏᴛ</h1><p>Bot is running.</p><p><a href="/uptime">/uptime</a></p><p>ᴋɴꫝɢʜᴛʙᴏᴛ ᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ</p></div></body></html>`;
+				const PORT = global.KnightBot.config.dashBoard?.port || (!isNaN(global.KnightBot.config.serverUptime.port) && global.KnightBot.config.serverUptime.port) || 3001;
 				app.get('/', (req, res) => res.send(html));
 				app.get('/uptime', global.responseUptimeCurrent);
 				let nameUpTime;
@@ -1198,7 +1209,7 @@ async function startBot(loginWithEmail) {
 					nameUpTime.includes('localhost') && (nameUpTime = nameUpTime.replace('https', 'http'));
 					await server.listen(PORT);
 					log.info("UPTIME", getText('login', 'openServerUptimeSuccess', nameUpTime));
-					if (global.GoatBot.config.serverUptime.socket?.enable == true)
+					if (global.KnightBot.config.serverUptime.socket?.enable == true)
 						require('./socketIO.js')(server);
 					global.serverUptimeRunning = true;
 				}
@@ -1224,7 +1235,7 @@ async function startBot(loginWithEmail) {
 					try {
 						await stopListening();
 						await sleep(1000);
-						global.GoatBot.Listening = api.listenMqtt(createCallBackListen());
+						global.KnightBot.Listening = api.listenMqtt(createCallBackListen());
 						log.info("LISTEN_MQTT", getText('login', 'restartListenMessage2'));
 					}
 					catch (e) {
@@ -1237,7 +1248,7 @@ async function startBot(loginWithEmail) {
 		});
 	})(appState);
 
-	if (global.GoatBot.config.autoReloginWhenChangeAccount) {
+	if (global.KnightBot.config.autoReloginWhenChangeAccount) {
 		setTimeout(function () {
 			watch(dirAccount, async (type) => {
 				if (type == 'change' && changeFbStateByCode == false && latestChangeContentAccount != fs.statSync(dirAccount).mtimeMs) {
@@ -1253,7 +1264,7 @@ async function startBot(loginWithEmail) {
 	}
 }
 
-global.GoatBot.reLoginBot = startBot;
+global.KnightBot.reLoginBot = startBot;
 startBot().catch(err => {
 	log.err("LOGIN FACEBOOK", "Startup failed", err && (err.message || err));
 	// No retry loop with the same state: the supervisor's account poll

@@ -103,9 +103,9 @@ function nameOf(userID, usersData) {
 
 function registerReply(game, messageID) {
 	if (game.messageID && game.messageID !== messageID)
-		global.GoatBot.onReply.delete(game.messageID);
+		global.KnightBot.onReply.delete(game.messageID);
 	game.messageID = messageID;
-	global.GoatBot.onReply.set(messageID, {
+	global.KnightBot.onReply.set(messageID, {
 		commandName: "tictactoe",
 		messageID,
 		author: game.mode === "bot" ? game.playerID : game.challengerID,
@@ -118,7 +118,7 @@ function registerReply(game, messageID) {
 }
 
 function endGame(game) {
-	if (game.messageID) global.GoatBot.onReply.delete(game.messageID);
+	if (game.messageID) global.KnightBot.onReply.delete(game.messageID);
 	activeGames.delete(`${game.threadID}:${game.mode === "bot" ? game.playerID : game.challengerID}`);
 	if (game.mode === "pvp") activeGames.delete(`${game.threadID}:${game.opponentID}`);
 }
@@ -271,7 +271,7 @@ module.exports = {
 		name: "tictactoe",
 		aliases: ["ttt"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 3,
 		role: 0,
 		category: "game",

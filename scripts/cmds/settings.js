@@ -5,12 +5,12 @@ module.exports.config = {
     shortDescription: "Bot settings panel",
     longDescription: "Bot settings panel",
     guide: "{pn} ",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "settings",
-  version: "2.0.0",
+  version: "1.0.0",
   hasPermssion: 2,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Bot settings panel",
   commandCategory: "admin",
   usages: "",
@@ -26,7 +26,7 @@ const _24hours = 86400000;
 
 // ================== CONFIG ==================
 const TIMEZONE = "Asia/Dhaka";
-const CREDIT = "0x_mrking_tanin-islam";
+const CREDIT = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const URLS = {
   profile: (id) => `https://www.facebook.com/${id}`,
   messenger: (id) => `https://m.me/${id}`

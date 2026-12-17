@@ -268,8 +268,8 @@ module.exports = {
   config: {
     name: "fakechat",
     aliases: ["fc", "fchat", "facechat", "fakemsg"],
-    version: "3.0.1",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Realistic fake Messenger chat with group theme",
@@ -384,7 +384,7 @@ module.exports = {
         log("FAKECHAT", `Using per-group hash theme: ${requestedTheme}`);
       }
 
-      const cfg = (global.GoatBot && global.GoatBot.config) || {};
+      const cfg = (global.KnightBot && global.KnightBot.config) || {};
       const T = { ...THEMES[requestedTheme.toLowerCase()], name: requestedTheme };
 
       /* ---- assets ---- */

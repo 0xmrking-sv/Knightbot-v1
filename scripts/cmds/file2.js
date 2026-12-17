@@ -69,8 +69,8 @@ module.exports = {
   config: {
     name: "file2",
     aliases: ["files2", "fm"],
-    version: "2.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 2,
     shortDescription: "Browse/manage command files",
@@ -127,7 +127,7 @@ module.exports = {
         const parentEntries = listDir(parentAbs);
         return api.sendMessage(renderList(parent, parentEntries), event.threadID, (e, info) => {
             if (e || !info) return;
-            global.GoatBot.onReply.set(info.messageID, {
+            global.KnightBot.onReply.set(info.messageID, {
                 commandName: "file2",
                 messageID: info.messageID,
                 author: event.senderID,
@@ -200,7 +200,7 @@ module.exports = {
         const subEntries = listDir(entryAbs);
         return api.sendMessage(renderList(newRelDir, subEntries), event.threadID, (e, info) => {
             if (e || !info) return;
-            global.GoatBot.onReply.set(info.messageID, {
+            global.KnightBot.onReply.set(info.messageID, {
                 commandName: "file2",
                 messageID: info.messageID,
                 author: event.senderID,
@@ -228,7 +228,7 @@ module.exports = {
         event.threadID,
         (e, info) => {
             if (e || !info) return;
-            global.GoatBot.onReply.set(info.messageID, {
+            global.KnightBot.onReply.set(info.messageID, {
                 commandName: "file2",
                 messageID: info.messageID,
                 author: event.senderID,
@@ -277,7 +277,7 @@ module.exports = {
 
     return api.sendMessage({ body: `${key}\n\n${renderList(COMMANDS_RELDIR, entries)}` }, event.threadID, (e, info) => {
         if (e || !info) return;
-        global.GoatBot.onReply.set(info.messageID, {
+        global.KnightBot.onReply.set(info.messageID, {
             commandName: "file2",
             messageID: info.messageID,
             author: event.senderID,

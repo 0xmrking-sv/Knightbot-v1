@@ -1,13 +1,13 @@
 const fs = require("fs-extra");
-const { config } = global.GoatBot;
+const { config } = global.KnightBot;
 const { client } = global;
 
 module.exports = {
 	config: {
 		name: "adminonly",
 		aliases: ["adonly", "onlyad", "onlyadmin"],
-		version: "4.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 3,
 		description: {

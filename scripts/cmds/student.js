@@ -4,7 +4,7 @@ const { loadImage, createCanvas } = require("canvas");
 const { tempFile, safeUnlink } = require("../../func/temp-file");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "student", version: "2.0", author: "0x_mrking_tanin-islam", countDown: 5, role: 0, category: "Memes", guide: { en: "{pn} [text]" } },
+  config: { name: "student", version: "1.0.0", author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", countDown: 5, role: 0, category: "Memes", guide: { en: "{pn} [text]" } },
   wrapText: async (ctx, text, maxWidth) => {
     return new Promise(r => {
       if (ctx.measureText(text).width < maxWidth) return r([text]);

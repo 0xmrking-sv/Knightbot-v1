@@ -190,7 +190,7 @@ module.exports = {
 		name: "groupmemberpic",
 		aliases: ["gmpic", "grouppic"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 15,
 		role: 0,
 		category: "Group",
@@ -215,7 +215,7 @@ module.exports = {
 			if (!participants.length) return send("❌ | Ei group-er member list pawa jayni.");
 
 			const botID = (() => { try { return String(api.getCurrentUserID()); } catch (e) { return null; } })();
-			const cfg = global.GoatBot?.config || {};
+			const cfg = global.KnightBot?.config || {};
 			const ownerID = String((cfg.developer && cfg.developer[0]) || (cfg.adminBot && cfg.adminBot[0]) || "");
 
 			const adminIDs = [...new Set((threadInfo.adminIDs || []).map(a => String((a && a.id) || a)))];
@@ -437,7 +437,7 @@ module.exports = {
 			// footer
 			ctx.font = FONT_SUB(32);
 			ctx.fillStyle = "rgba(221,214,254,0.75)";
-			ctx.fillText("Made with love by Aliya Official", W / 2, cursor + 42);
+			ctx.fillText("Made with love by KNIGHTBOT", W / 2, cursor + 42);
 
 			const cacheDir = path.join(__dirname, "cache");
 			fs.ensureDirSync(cacheDir);
@@ -445,7 +445,7 @@ module.exports = {
 			fs.writeFileSync(filePath, canvas.toBuffer("image/png"));
 
 			return api.sendMessage({
-				body: `👥 GROUP MEMBERS • ${threadInfo.threadName || "Facebook Group"}\n👑 Bot Owner + ${adminIDs.length} Admins • ${totalMembers} Members\nMade with 🤍 by Aliya Official`,
+				body: `👥 GROUP MEMBERS • ${threadInfo.threadName || "Facebook Group"}\n👑 Bot Owner + ${adminIDs.length} Admins • ${totalMembers} Members\nMade with 🤍 by ᴋɴꫝɢʜᴛʙᴏᴛ`,
 				attachment: fs.createReadStream(filePath)
 			}, threadID, () => {
 				try { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch (e) { /* ignore */ }

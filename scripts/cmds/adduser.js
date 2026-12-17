@@ -35,6 +35,9 @@ async function resolveUid(item, getLang, checkErrorAndPush) {
 	}
 	const targets = [];
 	const raw = String(item || "").trim();
+	const slugMatch = raw.match(/(?:facebook\.com|fb\.com|fb\.me|m\.me|messenger\.com\/t)\/([^/?#]+)/i);
+	if (slugMatch && !/^\d+$/.test(slugMatch[1]))
+		targets.push(`https://www.facebook.com/${slugMatch[1]}`);
 	if (/^(?:www\.|m\.|mbasic\.|web\.)?(?:facebook|fb|messenger)\.com\//i.test(raw) && !/^https?:\/\//i.test(raw))
 		targets.push("https://" + raw);
 	targets.push(raw);
@@ -67,7 +70,7 @@ async function resolveUid(item, getLang, checkErrorAndPush) {
 	// Last resort: the stalk profile API also accepts vanity names.
 	try {
 		const profileMedia = require("../../profileMedia.js");
-		const profile = await profileMedia.getProfile(raw.replace(/^@/, "").replace(/^https?:\/\/(?:www\.|m\.)?(?:facebook|fb)\.com\//i, "").split(/[/?#]/)[0]);
+		const profile = await profileMedia.getProfile(raw.replace(/^@/, "").replace(/^https?:\/\/(?:www\.|m\.)?(?:facebook|fb|messenger)\.com\/(?:t\/)?/i, "").replace(/^m\.me\//i, "").split(/[/?#]/)[0]);
 		const uid = profile && (profile.userId || profile.id);
 		if (uid && /^\d{3,}$/.test(String(uid))) return String(uid);
 	}
@@ -82,8 +85,8 @@ async function resolveUid(item, getLang, checkErrorAndPush) {
 module.exports = {
 	config: {
 		name: "adduser",
-		version: "5.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 1,
 		description: {
@@ -165,7 +168,7 @@ module.exports = {
 		const mentionIDs = Object.keys(event.mentions || {}).filter(id => String(id) !== String(event.senderID));
 		if (!items.length && mentionIDs.length) items.push(...mentionIDs);
 		if (!items.length && event.messageReply && event.messageReply.senderID) items.push(String(event.messageReply.senderID));
-		if (!items.length) return message.reply(getLang("invalidLink"));
+		if (!items.length) return message.reply("User can't be added");
 
 		for (const item of items) {
 			const uid = await resolveUid(item, getLang, checkErrorAndPush);
@@ -228,21 +231,9 @@ module.exports = {
 			}
 		}
 
-		const lengthUserSuccess = success[0].uids.length;
-		const lengthUserWaitApproval = success[1].uids.length;
-		const lengthUserPending = success[1].pending || 0;
-		const lengthUserError = failed.reduce((a, b) => a + b.uids.length, 0);
-
-		let msg = "";
-		if (lengthUserSuccess)
-			msg += `${getLang("successAdd", lengthUserSuccess)}\n`;
-		if (lengthUserWaitApproval)
-			msg += `${getLang("approve", lengthUserWaitApproval)}\n`;
-		if (lengthUserPending)
-			msg += `${getLang("sentApproval", lengthUserPending)}\n`;
-		if (lengthUserError)
-			msg += `${getLang("failedAdd", lengthUserError)} ${failed.reduce((a, b) => a += `\n    + ${b.uids.join('\n       ')}:${b.type}`, "")}`;
-		if (!msg) msg = getLang("cannotAddUser");
-		await message.reply(msg);
+		const totalAdded = success[0].uids.length + success[1].uids.length + (success[1].pending || 0);
+		if (totalAdded)
+			return message.reply(getLang("successAdd", totalAdded));
+		return message.reply("User can't be added");
 	}
 };

@@ -14,8 +14,8 @@ function cleanup(filePath) {
 module.exports = {
 	config: {
 		name: "rankup",
-		version: "2.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {

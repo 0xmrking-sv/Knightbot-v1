@@ -6,8 +6,8 @@ const Photo360 = require("abir-photo360-apis");
 module.exports = {
   config: {
     name: "photo",
-    version: "2.0.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Ephoto360 text maker",

@@ -3,19 +3,19 @@ const fs = require("fs");
 const path = require("path");
 
 const BASE_URL = "https://aliya-album.vercel.app";
-const REQUIRED_AUTHOR = "0x_mrking_tanin-islam";
+const REQUIRED_AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 // The album API validates this fixed key; display credit stays REQUIRED_AUTHOR.
 const API_AUTHOR = "Mr.king";
 
 module.exports = {
   config: {
     name: "album",
-    version: "4.5.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: {
-      en: "Get media or list categories from Aliya Album"
+      en: "Get media or list categories from ᴋɴꫝɢʜᴛʙᴏᴛ Album"
     },
     longDescription: {
       en: "Fetch categories from site and send video attachments on reply"
@@ -56,7 +56,7 @@ module.exports = {
       const endIndex = startIndex + itemsPerPage;
       const displayedCategories = categories.slice(startIndex, endIndex);
 
-      let message = `—͞Aliya_ᥫ᭡—͞🌷\n` +
+      let message = `—͞ᴋɴꫝɢʜᴛʙᴏᴛ_ᥫ᭡—͞🌷\n` +
         `𝐀𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞 𝐀𝐥𝐛𝐮𝐦 𝐕𝐢𝐝𝐞𝐨 𝐋𝐢𝐬𝐭 🎀\n` +
         `𐙚━━━━━━━━━━━━━━━━━━━━ᡣ𐭩\n` +
         displayedCategories.map((cat, index) => `${index + 1}. ${cat.categoryName}`).join("\n") +
@@ -78,8 +78,8 @@ module.exports = {
           displayedCategories: displayedCategories
         };
 
-        if (global.GoatBot && global.GoatBot.onReply) {
-          global.GoatBot.onReply.set(info.messageID, replyData);
+        if (global.KnightBot && global.KnightBot.onReply) {
+          global.KnightBot.onReply.set(info.messageID, replyData);
         } else if (global.client && global.client.handleReply) {
           global.client.handleReply.push({
             messageID: info.messageID,

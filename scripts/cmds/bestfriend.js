@@ -9,12 +9,12 @@ module.exports.config = {
     shortDescription: "Generate a best friend banner image using sender and target Facebook UID via Avatar Canvas API",
     longDescription: "Generate a best friend banner image using sender and target Facebook UID via Avatar Canvas API",
     guide: "{pn} [@mention | reply]",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   
   name: "bestfriend",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam", //please don't change credit
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", //please don't change credit
   description: "Generate a best friend banner image using sender and target Facebook UID via Avatar Canvas API",
   commandCategory: "banner",
   usePrefix: true,

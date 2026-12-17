@@ -2,7 +2,7 @@ const { spawn } = require("child_process");
 const path = require("path");
 const fs = require("fs");
 
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const MAX_OUTPUT = 3800;
 const PROCESS_TIMEOUT_MS = 30 * 60 * 1000;
 
@@ -18,17 +18,17 @@ const CONFIG_PATH = () => path.join(ROOT(), "config.json");
 function prefixOf(event) {
 	try {
 		if (global.utils && typeof global.utils.getPrefix === "function")
-			return global.utils.getPrefix(event && event.threadID) || (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(";
+			return global.utils.getPrefix(event && event.threadID) || (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "(";
 	}
 	catch (e) { /* ignore */ }
-	return (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(";
+	return (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "(";
 }
 
 function restartSoon() {
 	setTimeout(() => {
 		try {
 			if (process.send) process.exit(7);
-			else if (global.GoatBot && typeof global.GoatBot.reLoginBot === "function") global.GoatBot.reLoginBot();
+			else if (global.KnightBot && typeof global.KnightBot.reLoginBot === "function") global.KnightBot.reLoginBot();
 			else process.exit(0);
 		}
 		catch (e) { /* supervisor restarts us anyway */ }
@@ -173,7 +173,7 @@ function walkTextFiles(dir, out = []) {
 function orderedCmdMatches(query) {
 	const q = String(query || "").toLowerCase();
 	const results = [];
-	const registry = global.GoatBot && global.GoatBot.commands;
+	const registry = global.KnightBot && global.KnightBot.commands;
 	if (!registry || typeof registry.forEach !== "function") return results;
 	for (const [name, cmd] of registry.entries()) {
 		const aliases = (cmd && cmd.config && Array.isArray(cmd.config.aliases)) ? cmd.config.aliases : [];
@@ -224,7 +224,7 @@ function runShell(api, event, commandText, label) {
 		api.sendMessage({ body: `${header}\n\n\`\`\`bash\n${startLine}${cleanText}\n\`\`\`` }, threadID, (err, info) => {
 			if (!err && info && !isFinal) {
 				activeProcesses.set(info.messageID, procObj);
-				global.GoatBot?.onReply?.set(info.messageID, {
+				global.KnightBot?.onReply?.set(info.messageID, {
 					commandName: module.exports.config.name,
 					messageID: info.messageID,
 					author: senderID
@@ -284,7 +284,7 @@ module.exports = {
 	config: {
 		name: "shell",
 		aliases: ["terminal", "bash", "$", "sh", "sys", "control"],
-		version: "19.1.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 0,
 		role: 2,
@@ -367,14 +367,14 @@ module.exports = {
 			const mb = Math.round(process.memoryUsage().rss / 1048576);
 			const jobs = [...activeProcesses.values()].filter(p => !p.isFinished).length;
 			const statusText =
-				`ALIYA CONTROL STATUS\n` +
+				`ᴋɴꫝɢʜᴛʙᴏᴛ CONTROL STATUS\n` +
 				`Node      : ${process.version} (${process.platform}/${process.arch})\n` +
 				`Memory    : ${mb} MB\n` +
 				`Uptime    : ${global.utils.formatDuration(process.uptime())}\n` +
 				`Directory : ${currentCwd}\n` +
-				`Engine    : Aliya main\n` +
+				`Engine    : ᴋɴꫝɢʜᴛʙᴏᴛ main\n` +
 				`Account   : account.txt (single-account mode)\n` +
-				`Bot UID   : ${global.GoatBot?.botID || "unknown"}\n` +
+				`Bot UID   : ${global.KnightBot?.botID || "unknown"}\n` +
 				`Language  : ${cfg.language || "en"}\n` +
 				`Database  : ${(cfg.database && cfg.database.type) || "sqlite"}\n` +
 				`JSON fallback: ${cfg.database && cfg.database.fallbackToJson !== false ? "enabled" : "disabled"}\n` +
@@ -384,21 +384,21 @@ module.exports = {
 		}
 
 		if (first === "account" || first === "acc") {
-			const accCmd = (global.GoatBot && global.GoatBot.commands && global.GoatBot.commands.get("account")) || require("./account.js");
+			const accCmd = (global.KnightBot && global.KnightBot.commands && global.KnightBot.commands.get("account")) || require("./account.js");
 			if (!accCmd || typeof accCmd.onStart !== "function")
 				return api.sendMessage({ body: "Account command is not available." }, threadID, messageID);
 			return accCmd.onStart({ api, event, args: args.slice(1), message, role });
 		}
 
 		if (first === "typing" || first === "typingindicator") {
-			const typingCmd = (global.GoatBot && global.GoatBot.commands && global.GoatBot.commands.get("typing")) || require("./typing.js");
+			const typingCmd = (global.KnightBot && global.KnightBot.commands && global.KnightBot.commands.get("typing")) || require("./typing.js");
 			if (!typingCmd || typeof typingCmd.onStart !== "function")
 				return api.sendMessage({ body: "Typing command is not available." }, threadID, messageID);
 			return typingCmd.onStart({ api, event, args: args.slice(1), message, role, usersData: (global.db || {}).usersData });
 		}
 
 		if (first === "eval") {
-			const evalCmd = (global.GoatBot && global.GoatBot.commands && global.GoatBot.commands.get("eval")) || require("./eval.js");
+			const evalCmd = (global.KnightBot && global.KnightBot.commands && global.KnightBot.commands.get("eval")) || require("./eval.js");
 			if (!evalCmd || typeof evalCmd.onStart !== "function")
 				return api.sendMessage({ body: "Eval command is not available." }, threadID, messageID);
 			const dbNow = global.db || {};
@@ -508,9 +508,9 @@ module.exports = {
 		}
 
 		const shorthands = {
-			deps: "node scripts/check-dependencies.js",
-			checkdeps: "node scripts/check-dependencies.js",
-			dependencies: "node scripts/check-dependencies.js",
+			deps: "node scripts/cli/check-dependencies.js",
+			checkdeps: "node scripts/cli/check-dependencies.js",
+			dependencies: "node scripts/cli/check-dependencies.js",
 			install: "npm install --omit=dev --no-audit --no-fund",
 			fix: "npm install --omit=dev --no-audit --no-fund",
 			npmfix: "npm install --omit=dev --no-audit --no-fund"
@@ -606,7 +606,7 @@ module.exports = {
 
 		if (["cmds", "commands", "cmd"].includes(first)) {
 			const query = args.slice(1).join(" ").trim().toLowerCase();
-			const registry = global.GoatBot && global.GoatBot.commands;
+			const registry = global.KnightBot && global.KnightBot.commands;
 			if (!registry || typeof registry.forEach !== "function")
 				return api.sendMessage({ body: "Command registry is not ready yet." }, threadID, messageID);
 			const rows = [];

@@ -8,7 +8,7 @@ module.exports = {
     name: "toilet",
     aliases: ["hagu", "commode", "toiletfun"],
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     role: 0,
     cooldown: 5,
     shortDescription: "Toilet sitting meme with user profile picture overlay",

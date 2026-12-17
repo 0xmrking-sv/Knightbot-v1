@@ -4,7 +4,7 @@ const path = require("path");
 const { Readable } = require("stream");
 
 const ownerInfo = {
-  name: "Aliya Official V4",
+  name: "ᴋɴꫝɢʜᴛʙᴏᴛ V1",
   supportGroup: "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t"
 };
 
@@ -22,9 +22,9 @@ function getBotID(api) {
 function getPrefix(threadID) {
   try {
     if (global.utils && typeof global.utils.getPrefix === "function")
-      return global.utils.getPrefix(threadID) || (global.GoatBot?.config?.prefix || "!");
+      return global.utils.getPrefix(threadID) || (global.KnightBot?.config?.prefix || "!");
   } catch (_) {}
-  return (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "!";
+  return (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "!";
 }
 
 async function getRemoteImageStream(url) {
@@ -56,7 +56,7 @@ async function getConnectImage(botID, prefix) {
 
 function buildConnectText(threadID) {
   const prefix = getPrefix(threadID);
-  const botName = (global.GoatBot && global.GoatBot.config && global.GoatBot.config.nickNameBot) || "Aliya Official V4";
+  const botName = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.nickNameBot) || "ᴋɴꫝɢʜᴛʙᴏᴛ V1";
 
   return [
     "𓍢ִ໋🌸✧ ── ͟͟͞͞Group Connected Successfully ── ✧🌸𓍢ִ໋🌷͙֒",
@@ -78,7 +78,7 @@ async function sendConnect(api, threadID) {
   const botID = getBotID(api);
   if (botID) {
     try {
-      await api.changeNickname((global.GoatBot.config.nickNameBot || "Aliya Official V4"), threadID, botID);
+      await api.changeNickname((global.KnightBot.config.nickNameBot || "ᴋɴꫝɢʜᴛʙᴏᴛ V1"), threadID, botID);
     } catch (_) {}
   }
 
@@ -172,8 +172,8 @@ module.exports = {
   config: {
     name: "pending",
     aliases: ["pen", "পেন্ডিং"],
-    version: "6.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 2,
     shortDescription: { en: "Approve or refuse pending threads" },
@@ -190,7 +190,7 @@ module.exports = {
       cancelPartial: "Refused %1 thread(s). Failed %2: %3",
       cantGetPendingList: "Can't get the pending list!",
       returnListPending:
-        "𓍢ִ໋🌸✧ ── ͟͟͞͞Aliya v4 Pending List ── ✧🌸𓍢ִ໋🌷͙֒\n\nᥫ᭡ Total Pending Threads: %1\n\n%2\n\n💡 Guide:\n- Approve: reply with numbers (e.g. 1 2 3)\n- Refuse: reply with c1 / cancel 1",
+        "𓍢ִ໋🌸✧ ── ͟͟͞͞ᴋɴꫝɢʜᴛʙᴏᴛ V1 Pending List ── ✧🌸𓍢ִ໋🌷͙֒\n\nᥫ᭡ Total Pending Threads: %1\n\n%2\n\n💡 Guide:\n- Approve: reply with numbers (e.g. 1 2 3)\n- Refuse: reply with c1 / cancel 1",
       returnListClean: "𓍢ִ໋🌸✧ Pending list is completely clean! ✧🌸"
     }
   },
@@ -224,7 +224,16 @@ module.exports = {
     const botID = getBotID(api);
     const done = [];
     const failed = [];
-    const joinedIDs = isCancel ? null : await getJoinedThreadIDs(api);
+
+    if (!isCancel) {
+      for (const index of valid) {
+        try {
+          await api.handleMessageRequest(String(Reply.pending[index - 1].threadID), true);
+        } catch (_e) {}
+        await new Promise(resolve => setTimeout(resolve, 500));
+      }
+      await new Promise(resolve => setTimeout(resolve, 1500));
+    }
 
     for (const index of valid) {
       const item = Reply.pending[index - 1];
@@ -240,12 +249,12 @@ module.exports = {
         continue;
       }
 
-      if (joinedIDs && !joinedIDs.has(targetThread)) {
-        failed.push(`${label(item, index)} (still pending - accept it in Messenger first)`);
-        continue;
+      let connected = await sendConnect(api, targetThread);
+      if (!connected) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        connected = await sendConnect(api, targetThread);
       }
-
-      if (await sendConnect(api, targetThread)) done.push(index);
+      if (connected) done.push(index);
       else failed.push(`${label(item, index)} (bot could not message this group)`);
       // Avoid a burst of group messages that looks like spam to Facebook.
       await new Promise(resolve => setTimeout(resolve, 2000));
@@ -287,7 +296,7 @@ module.exports = {
 
       return api.sendMessage(getLang("returnListPending", list.length, body), event.threadID, (err, info) => {
         if (err || !info || !info.messageID) return;
-        const onReply = global.GoatBot && global.GoatBot.onReply;
+        const onReply = global.KnightBot && global.KnightBot.onReply;
         if (!onReply || typeof onReply.set !== "function") return;
         onReply.set(info.messageID, {
           commandName,

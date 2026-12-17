@@ -6,9 +6,9 @@ const activeMurgi = new Map();
 module.exports = {
   config: {
     name: "murgi2",
-    version: "1.1.0",
+    version: "1.0.0",
     role: 2,
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     description: "Loop bad word messages until stopped",
     category: "fun",
     usages: "{pn} @mention | {pn} off",

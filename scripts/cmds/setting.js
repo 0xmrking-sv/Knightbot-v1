@@ -170,8 +170,8 @@ module.exports = {
 	config: {
 		name: "setting",
 		aliases: ["settings-base"],
-		version: "4.0.0",
-		author: "0x_mrking_tanin-islam",
+		version: "1.0.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 2,
 		shortDescription: "Bot settings",
@@ -182,7 +182,7 @@ module.exports = {
 
 	onStart: async function ({ event, message }) {
 		const sent = await message.reply(renderCategoryList());
-		global.GoatBot.onReply.set(sent.messageID, {
+		global.KnightBot.onReply.set(sent.messageID, {
 			commandName: "setting",
 			messageID: sent.messageID,
 			author: event.senderID,
@@ -205,7 +205,7 @@ module.exports = {
 
 		async function sendAndListen(text, newState, extra = {}) {
 			const sent = await message.reply(text);
-			global.GoatBot.onReply.set(sent.messageID, {
+			global.KnightBot.onReply.set(sent.messageID, {
 				commandName: "setting",
 				messageID: sent.messageID,
 				author,

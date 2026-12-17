@@ -4,7 +4,7 @@ const path = require("path");
 const { execFile } = require("child_process");
 const { Readable } = require("stream");
 
-const AUTHOR = "0x_mrking_tanin-islam";
+const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const TEST_TIMEOUT = 12000;
 const CHUNK_SIZE = 4200;
 // These two execute arbitrary code / shell commands. They get config + syntax
@@ -57,7 +57,7 @@ async function sendReport(message, text) {
 }
 
 function findCommand(name) {
-	const bot = global.GoatBot || {};
+	const bot = global.KnightBot || {};
 	const key = cleanArg(name).toLowerCase();
 	const direct = bot.commands && bot.commands.get(key);
 	if (direct) return { command: direct, realName: direct.config.name, via: "name" };
@@ -70,7 +70,7 @@ function findCommand(name) {
 }
 
 function suggestCommands(name) {
-	const bot = global.GoatBot || {};
+	const bot = global.KnightBot || {};
 	const all = bot.commands ? Array.from(bot.commands.keys()) : [];
 	const key = cleanArg(name).toLowerCase();
 	return all.filter(n => n.includes(key) || key.includes(n)).slice(0, 12);
@@ -83,7 +83,7 @@ function resolveLocation(command) {
 		if (command.config.name) names.add(String(command.config.name).toLowerCase());
 		for (const alias of (command.config.aliases || [])) names.add(String(alias).toLowerCase());
 	}
-	const entries = (global.GoatBot && global.GoatBot.commandFilesPath) || [];
+	const entries = (global.KnightBot && global.KnightBot.commandFilesPath) || [];
 	for (const entry of entries) {
 		if ((entry.commandName || []).some(name => names.has(String(name).toLowerCase())) && fs.existsSync(entry.filePath))
 			return entry.filePath;
@@ -137,7 +137,7 @@ function makeDataStore(kind, calls) {
 			if (name === "getAll") return async () => readList().slice();
 			if (name === "getName") return async id => String(id);
 			if (name === "getPrefix") return async () => {
-				try { return (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "("; }
+				try { return (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "("; }
 				catch (e) { return "("; }
 			};
 			return async (...args) => note(...args);
@@ -165,7 +165,7 @@ function dryRun(command, options) {
 		error: async (...parts) => { capture("error", parts.join(" ")); }
 	};
 
-	const botID = (global.GoatBot && global.GoatBot.botID) || "dryrun-bot";
+	const botID = (global.KnightBot && global.KnightBot.botID) || "dryrun-bot";
 	const dryUser = {
 		userID: botID,
 		fullName: "APITest",
@@ -223,7 +223,7 @@ function dryRun(command, options) {
 		messageID: `dryrun-${Date.now()}`
 	});
 
-	const core = (global.GoatBot && global.GoatBot.config) || {};
+	const core = (global.KnightBot && global.KnightBot.config) || {};
 	const makeEntityStore = (kind) => ({
 		getData: async (id, keyPath, defaultValue) => {
 			const list = (global.db && global.db[kind === "Threads" ? "allThreadData" : "allUserData"]) || [];
@@ -284,7 +284,7 @@ async function testWeb(rawUrl) {
 			responseType: "text",
 			validateStatus: () => true,
 			maxContentLength: 4 * 1024 * 1024,
-			headers: { "User-Agent": "Mozilla/5.0 (compatible; Aliya-APITest/4.0)" }
+			headers: { "User-Agent": "Mozilla/5.0 (compatible; KnightBot-APITest/1.0)" }
 		});
 		const ms = Date.now() - started;
 		const headers = response.headers || {};
@@ -331,7 +331,7 @@ async function testWeb(rawUrl) {
 }
 
 function listCommands(filter) {
-	const bot = global.GoatBot || {};
+	const bot = global.KnightBot || {};
 	if (!bot.commands) return "Command registry is not ready yet. Try again after the bot is online.";
 	const key = cleanArg(filter).toLowerCase();
 	const groups = new Map();
@@ -371,7 +371,7 @@ async function testApiBase() {
 			const response = await axios.get(base + endpoint, {
 				timeout: TEST_TIMEOUT,
 				validateStatus: () => true,
-				headers: { "User-Agent": "Mozilla/5.0 (compatible; Aliya-APITest/4.0)" }
+				headers: { "User-Agent": "Mozilla/5.0 (compatible; KnightBot-APITest/1.0)" }
 			});
 			const ok = response.status >= 200 && response.status < 400;
 			lines.push(`${endpoint} : ${ok ? "OK" : "HTTP ERROR"} ${response.status} (${Date.now() - started} ms)`);
@@ -386,7 +386,7 @@ async function testApiBase() {
 }
 
 function listDuplicates() {
-	const bot = global.GoatBot || {};
+	const bot = global.KnightBot || {};
 	const owners = new Map();
 	for (const [name, command] of (bot.commands || new Map())) {
 		const labels = [name, ...((command && command.config && command.config.aliases) || [])];
@@ -810,7 +810,7 @@ async function runFileTest({ api, event, message, args, usersData, threadsData, 
 				forwarded++;
 				// Re-key reply flows registered under the fake message id.
 				try {
-					const map = global.GoatBot && global.GoatBot.onReply;
+					const map = global.KnightBot && global.KnightBot.onReply;
 					if (map && info && info.messageID && map.has(item.info.messageID)) {
 						const entry = map.get(item.info.messageID);
 						map.delete(item.info.messageID);
@@ -863,7 +863,7 @@ module.exports = {
 	config: {
 		name: "apitest",
 		aliases: ["apicheck", "testapi"],
-		version: "2.0.0",
+		version: "1.0.0",
 		author: AUTHOR,
 		countDown: 3,
 		role: 0,
@@ -882,7 +882,7 @@ module.exports = {
 			return runFileTest({ api, event, message, args, usersData, threadsData, globalData, dashBoardData, role, prefix });
 
 		if (mode === "text")
-			return sendReport(message, textTest(args.slice(1), prefix || ((global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(")));
+			return sendReport(message, textTest(args.slice(1), prefix || ((global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "(")));
 
 		if (["list", "ls", "all"].includes(mode))
 			return sendReport(message, listCommands(args.slice(1).join(" ")));
@@ -922,7 +922,7 @@ module.exports = {
 				requested,
 				name: found.realName,
 				args: args.slice(2).map(cleanArg),
-				prefix: prefix || ((global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "("),
+				prefix: prefix || ((global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "("),
 				event
 			};
 			return sendReport(message, await commandReport(found, options, syntax));

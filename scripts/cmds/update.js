@@ -5,11 +5,11 @@ const updaterPath = path.resolve(__dirname, "../../updater.js");
 module.exports = {
   config: {
     name: "update",
-    version: "4.1.0",
-    author: "0x_mrking_tanin-islam",
+    version: "1.0.0",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
-    shortDescription: "Check Aliya Official V4 for updates (read-only)",
+    shortDescription: "Check ᴋɴꫝɢʜᴛʙᴏᴛ V1 for updates (read-only)",
     category: "info",
     guide: { en: "{p}update" }
   },

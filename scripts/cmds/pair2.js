@@ -19,8 +19,8 @@ module.exports = {
 	config: {
 		name: "pair2",
 		aliases: ["lovepair2", "match2"],
-		author: "0x_mrking_tanin-islam",
-		version: "2.1",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+		version: "1.0.0",
 		role: 0,
 		category: "love",
 		shortDescription: { en: "💘 Generate a love match with boxed profile pictures" },

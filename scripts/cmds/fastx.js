@@ -23,7 +23,7 @@ module.exports = {
  config: {
  name: "fastx",
  author: "Vincenzo",
- version: "1.2",
+ version: "1.0.0",
  cooldowns: 5,
  role: 0,
  shortDescription: "Generate AI images",
@@ -107,7 +107,7 @@ module.exports = {
  attachment: fs.createReadStream(combinedImagePath)
  });
 
- global.GoatBot.onReply.set(reply.messageID, {
+ global.KnightBot.onReply.set(reply.messageID, {
  commandName: this.config.name,
  messageID: reply.messageID,
  images,

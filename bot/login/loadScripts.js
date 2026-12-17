@@ -8,8 +8,8 @@ const exec = (cmd, options) => new Promise((resolve, reject) => {
 	});
 });
 const { log, loading, getText, colors, removeHomeDir } = global.utils;
-const { GoatBot } = global;
-const { configCommands } = GoatBot;
+const { KnightBot } = global;
+const { configCommands } = KnightBot;
 const regExpCheckPackage = /require(\s+|)\((\s+|)[`'"]([^`'"]+)[`'"](\s+|)\)/g;
 const packageAlready = [];
 const { builtinModules } = require("module");
@@ -52,10 +52,10 @@ module.exports = async function (api, threadModel, userModel, dashBoardModel, gl
 		for (const data of aliasesData) {
 			const { aliases, commandName } = data;
 			for (const alias of aliases)
-				if (GoatBot.aliases.has(alias))
+				if (KnightBot.aliases.has(alias))
 					throw new Error(`Alias "${alias}" already exists in command "${commandName}"`);
 				else
-					GoatBot.aliases.set(alias, commandName);
+					KnightBot.aliases.set(alias, commandName);
 		}
 	}
 	const folders = ["cmds", "events"];
@@ -100,13 +100,14 @@ module.exports = async function (api, threadModel, userModel, dashBoardModel, gl
 					allPackage = allPackage.map(p => p.match(/[`'"]([^`'"]+)[`'"]/)[1])
 						.filter(p => p.indexOf("/") !== 0 && p.indexOf("./") !== 0 && p.indexOf("../") !== 0 && p.indexOf(__dirname) !== 0);
 					for (let packageName of allPackage) {
-						// @user/abc => @user/abc
-						// @user/abc/dist/xyz.js => @user/abc
-						// @user/abc/dist/xyz => @user/abc
 						if (packageName.startsWith('@'))
 							packageName = packageName.split('/').slice(0, 2).join('/');
 						else
 							packageName = packageName.split('/')[0];
+						if (!/^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(packageName)) {
+							console.log(`${colors.red('✖')} skipped invalid package name "${packageName}" from ${file}`);
+							continue;
+						}
 
 						if (!packageAlready.includes(packageName)) {
 							packageAlready.push(packageName);
@@ -157,8 +158,8 @@ module.exports = async function (api, threadModel, userModel, dashBoardModel, gl
 					throw new Error(`onStart of ${text} undefined`);
 				if (typeof command.onStart !== "function")
 					throw new Error(`onStart of ${text} must be a function`);
-				if (GoatBot[setMap].has(commandName))
-					throw new Error(`${text} "${commandName}" already exists with file "${removeHomeDir(GoatBot[setMap].get(commandName).location || "")}"`);
+				if (KnightBot[setMap].has(commandName.toLowerCase()))
+					throw new Error(`${text} "${commandName}" already exists with file "${removeHomeDir(KnightBot[setMap].get(commandName.toLowerCase()).location || "")}"`);
 				const { onFirstChat, onChat, onLoad, onEvent, onAnyEvent } = command;
 				const { envGlobal, envConfig } = configCommand;
 				const { aliases } = configCommand;
@@ -170,25 +171,22 @@ module.exports = async function (api, threadModel, userModel, dashBoardModel, gl
 					for (const alias of aliases) {
 						if (aliases.filter(item => item == alias).length > 1)
 							throw new Error(`alias "${alias}" duplicate in ${text} "${commandName}" with file "${removeHomeDir(pathCommand)}"`);
-						if (GoatBot.aliases.has(alias))
-							throw new Error(`alias "${alias}" already exists in ${text} "${GoatBot.aliases.get(alias)}" with file "${removeHomeDir(GoatBot[setMap].get(GoatBot.aliases.get(alias))?.location || "")}"`);
+						if (KnightBot[setMap].has(String(alias).toLowerCase()))
+							throw new Error(`alias "${alias}" shadows existing ${text} "${alias}" in file "${removeHomeDir(pathCommand)}"`);
+						if (KnightBot.aliases.has(alias))
+							throw new Error(`alias "${alias}" already exists in ${text} "${KnightBot.aliases.get(alias)}" with file "${removeHomeDir(KnightBot[setMap].get(KnightBot.aliases.get(alias))?.location || "")}"`);
 						validAliases.push(alias);
 					}
 					for (const alias of validAliases)
-						GoatBot.aliases.set(alias, commandName);
+						KnightBot.aliases.set(alias, commandName);
 				}
 				// ——————————————— CHECK ENV GLOBAL ——————————————— //
 				if (envGlobal) {
 					if (typeof envGlobal != "object" || typeof envGlobal == "object" && Array.isArray(envGlobal))
 						throw new Error("the value of \"envGlobal\" must be object");
 					for (const i in envGlobal) {
-						if (!configCommands.envGlobal[i]) {
+						if (configCommands.envGlobal[i] === undefined)
 							configCommands.envGlobal[i] = envGlobal[i];
-						}
-						else {
-							const readCommand = readFileSync(pathCommand, "utf-8").replace(envGlobal[i], configCommands.envGlobal[i]);
-							writeFileSync(pathCommand, readCommand);
-						}
 					}
 				}
 				// ———————————————— CHECK CONFIG CMD ——————————————— //
@@ -200,12 +198,8 @@ module.exports = async function (api, threadModel, userModel, dashBoardModel, gl
 					if (!configCommands[typeEnvCommand][commandName])
 						configCommands[typeEnvCommand][commandName] = {};
 					for (const [key, value] of Object.entries(envConfig)) {
-						if (!configCommands[typeEnvCommand][commandName][key])
+						if (configCommands[typeEnvCommand][commandName][key] === undefined)
 							configCommands[typeEnvCommand][commandName][key] = value;
-						else {
-							const readCommand = readFileSync(pathCommand, "utf-8").replace(value, configCommands[typeEnvCommand][commandName][key]);
-							writeFileSync(pathCommand, readCommand);
-						}
 					}
 				}
 				// ————————————————— CHECK ONLOAD ————————————————— //
@@ -216,22 +210,22 @@ module.exports = async function (api, threadModel, userModel, dashBoardModel, gl
 				}
 				// ——————————————— CHECK RUN ANYTIME ——————————————— //
 				if (onChat)
-					GoatBot.onChat.push(commandName);
+					KnightBot.onChat.push(commandName);
 				// ——————————————— CHECK ONFIRSTCHAT ——————————————— //
 				if (onFirstChat)
-					GoatBot.onFirstChat.push({ commandName, threadIDsChattedFirstTime: [] });
+					KnightBot.onFirstChat.push({ commandName, threadIDsChattedFirstTime: [] });
 				// ————————————————— CHECK ONEVENT ————————————————— //
 				if (onEvent)
-					GoatBot.onEvent.push(commandName);
+					KnightBot.onEvent.push(commandName);
 				// ———————————————— CHECK ONANYEVENT ———————————————— //
 				if (onAnyEvent)
-					GoatBot.onAnyEvent.push(commandName);
+					KnightBot.onAnyEvent.push(commandName);
 				// —————————————— IMPORT TO GLOBAL —————————————— //
-				GoatBot[setMap].set(commandName.toLowerCase(), command);
+				KnightBot[setMap].set(commandName.toLowerCase(), command);
 				commandLoadSuccess++;
 				// ————————————————— COMPARE COMMAND (removed in open source) ————————————————— //
 
-				global.GoatBot[folderModules == "cmds" ? "commandFilesPath" : "eventCommandsFilesPath"].push({
+				global.KnightBot[folderModules == "cmds" ? "commandFilesPath" : "eventCommandsFilesPath"].push({
 					// filePath: pathCommand,
 					filePath: path.normalize(pathCommand),
 					commandName: [commandName, ...validAliases]

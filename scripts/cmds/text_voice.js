@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "text_voice",
     version: "1.0.0",
-    author: "0x_mrking_tanin-islam",
+    author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     countDown: 5,
     role: 0,
     shortDescription: "Tᴇxᴛ Tᴏ Vᴏɪᴄᴇ Rᴇᴘʟʏ",

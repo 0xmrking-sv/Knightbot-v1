@@ -6,7 +6,7 @@ module.exports = {
 		name: "cachefile",
 		aliases: ["clearcache", "cacheclean"],
 		version: "1.0.0",
-		author: "0x_mrking_tanin-islam",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 4, // Developer Only
 		description: {

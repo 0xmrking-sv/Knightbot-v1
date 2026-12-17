@@ -1,82 +1,32 @@
-const fs = require("fs");
-const path = require("path");
+const core = require("../../pairCore.js");
 
-const PAIR_DIR = path.join(__dirname, "..", "..", "pair", "cmds");
+const STYLE = {
+	width: 800,
+	height: 450,
+	background: null,
+	imageName: "pair",
+	from: "#ff9a9e",
+	to: "#fad0c4",
+	drawAvatars(ctx, one, two, w) {
+		core.drawAvatar(ctx, one, w - 210, 60, 150, "#ff80ab", "circle", "A");
+		core.drawAvatar(ctx, two, w - 210, 240, 150, "#ff80ab", "circle", "B");
+	},
+	message(a, b, p) {
+		return `𝐂𝐎𝐍𝐆𝐑𝐀𝐓𝐔𝐋𝐀𝐓𝐈𝐎𝐍𝐒\n━━━━━━━━━━━━━━━━\n${a}\n❤️ LOVE WITH ❤️\n${b}\n\nLove Match: ${p}% ❤️`;
+	}
+};
 
-/**
- * Aliya V4 Pair auto-loader.
- *
- * Usage:
- *   pair        -> loads pair/cmds/pair.js
- *   pair 2      -> loads pair/cmds/2.js
- *   pair N      -> loads pair/cmds/N.js
- *
- * Any new file dropped into pair/cmds/ is auto-loaded — no aliases or
- * names needed in scripts/cmds/. Pair commands only.
- */
 module.exports = {
 	config: {
 		name: "pair",
-		aliases: ["pair"],
-		author: "0x_mrking_tanin-islam",
-		version: "2.0",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+		version: "1.0.0",
 		role: 0,
 		category: "love",
-		shortDescription: { en: "💘 Auto-load pair commands from pair/cmds/" },
-		longDescription: { en: "Dynamic pair loader. `pair` runs pair/cmds/pair.js, `pair 2` runs pair/cmds/2.js, etc." },
-		guide: { en: "{p}pair — default pair\n{p}pair 2 — runs pair/cmds/2.js" }
+		countDown: 5,
+		shortDescription: { en: "Pair sender with a random user from the group" },
+		longDescription: { en: "Pair sender with a random group member with a love percentage and avatar image" },
+		guide: { en: "{p}pair — Pair with a random group member" }
 	},
-
-	async onStart({ api, event, args, usersData, threadData, global }) {
-		// Determine which pair file to load
-		let target = "pair";
-		if (args && args.length > 0) {
-			target = String(args[0]).toLowerCase();
-		}
-
-		const filePath = path.join(PAIR_DIR, `${target}.js`);
-
-		if (!fs.existsSync(filePath)) {
-			// List available pair cmds for helpful error
-			let available = [];
-			try {
-				available = fs.readdirSync(PAIR_DIR)
-					.filter(f => f.endsWith(".js"))
-					.map(f => f.replace(/\.js$/, ""));
-			} catch (_) {}
-			return api.sendMessage(
-				`❌ Pair command not found: "${target}"\n\n` +
-				`Available pair cmds: ${available.length ? available.join(", ") : "none"}\n` +
-				`Usage: (pair | pair 2 | pair N)`,
-				event.threadID,
-				event.messageID
-			);
-		}
-
-		let pairModule;
-		try {
-			// Clear require cache so updates to pair/cmds/*.js take effect without restart
-			delete require.cache[require.resolve(filePath)];
-			pairModule = require(filePath);
-		} catch (err) {
-			console.error("[PAIR-LOADER] Failed to load", filePath, err.message);
-			return api.sendMessage(
-				`❌ Failed to load pair command "${target}".`,
-				event.threadID,
-				event.messageID
-			);
-		}
-
-		// The loaded module must export { config, onStart } like a normal cmd
-		if (typeof pairModule.onStart !== "function") {
-			return api.sendMessage(
-				`❌ Pair command "${target}" has no onStart handler.`,
-				event.threadID,
-				event.messageID
-			);
-		}
-
-		// Run the loaded pair module's onStart with the same context
-		return pairModule.onStart({ api, event, args, usersData, threadData, global });
-	}
+	onStart: ({ api, event, usersData }) => core.run({ api, event, usersData, style: STYLE })
 };

@@ -5,7 +5,7 @@ const path = require("path");
 module.exports = {
   config: {
     name: "gptgen",
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x (Api by Renz)",
     countDown: 5,
     role: 0,

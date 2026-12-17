@@ -4,7 +4,7 @@ const path = require("path");
 const axios = require("axios");
 const API_BASE = "https://hridoy-api.vercel.app";
 module.exports = {
-  config: { name: "kidnap", aliases: ["kdnp"], version: "2.0", author: "0x_mrking_tanin-islam", role: 0, countDown: 5, shortDescription: "Make a kidnap-style image", category: "Tag Fun", guide: { en: "{pn} @mention | reply" } },
+  config: { name: "kidnap", aliases: ["kdnp"], version: "1.0.0", author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ", role: 0, countDown: 5, shortDescription: "Make a kidnap-style image", category: "Tag Fun", guide: { en: "{pn} @mention | reply" } },
   onStart: async function ({ api, event, message, usersData }) {
     api.setMessageReaction("🕜", event.messageID, () => {}, true);
     const senderID = event.senderID;

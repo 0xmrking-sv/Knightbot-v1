@@ -11,9 +11,9 @@ module.exports.config = {
     guide: "{pn} <prompt>",
   
   name: "theme",
-  version: "3.4.0",
+  version: "1.0.0",
   hasPermssion: 0,
-  credits: "0x_mrking_tanin-islam",
+  credits: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
   description: "Search AI/custom themes with preview and apply by reply (minimal message)",
   commandCategory: "system",
   usages: "{pn} <prompt>",
@@ -38,7 +38,7 @@ async function downloadImage(url, filename) {
 module.exports.onStart = async function({ api, event, args }) {
   const { threadID, senderID } = event;
   if (!args.length) {
-    const prefix = (global.GoatBot && global.GoatBot.config && global.GoatBot.config.prefix) || "(";
+    const prefix = (global.KnightBot && global.KnightBot.config && global.KnightBot.config.prefix) || "(";
     return api.sendMessage({ body: `❌ Usage: ${prefix}theme <prompt>` }, threadID);
   }
 

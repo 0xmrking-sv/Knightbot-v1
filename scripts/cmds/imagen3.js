@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "imagen3",
     aliases: [],
-    version: "1.0",
+    version: "1.0.0",
     author: "Saimx69x (API by Renz)",
     countDown: 5,
     role: 0,
@@ -25,7 +25,7 @@ module.exports = {
     
     const prefix = global.utils?.getPrefix
       ? global.utils.getPrefix(event.threadID)
-      : global.GoatBot?.config?.prefix || "/";
+      : global.KnightBot?.config?.prefix || "/";
 
     const prompt = args.join(" ");
 
