@@ -2,6 +2,15 @@ function sleep(time) {
 	return new Promise((resolve) => setTimeout(resolve, time));
 }
 
+function adminIdOf(entry) {
+	if (entry == null) return "";
+	if (typeof entry === "object") return String(entry.id ?? entry.userID ?? entry.userFbId ?? "");
+	return String(entry);
+}
+function normalizeAdmins(list) {
+	return Array.isArray(list) ? list.map(adminIdOf).filter(Boolean) : [];
+}
+
 module.exports = {
 	config: {
 		name: "filteruser",
@@ -42,20 +51,28 @@ module.exports = {
 	},
 
 	onStart: async function ({ api, args, threadsData, message, event, commandName, getLang }) {
-		const threadData = (await threadsData.get(event.threadID)) || {};
-		threadData.adminIDs = Array.isArray(threadData.adminIDs) ? threadData.adminIDs : [];
-		if (!threadData.adminIDs.map(String).includes(String(api.getCurrentUserID())))
+		const botID = String(api.getCurrentUserID());
+		let botIsAdmin = false;
+		try {
+			const freshInfo = await api.getThreadInfo(event.threadID);
+			botIsAdmin = normalizeAdmins(freshInfo && freshInfo.adminIDs).includes(botID);
+		} catch (_) {}
+		if (!botIsAdmin) {
+			const cached = (await threadsData.get(event.threadID)) || {};
+			botIsAdmin = normalizeAdmins(cached.adminIDs).includes(botID);
+		}
+		if (!botIsAdmin)
 			return message.reply(getLang("needAdmin"));
 
 		if (!isNaN(args[0])) {
-			message.reply(getLang("confirm", args[0]), (err, info) => {
+			const info = await message.reply(getLang("confirm", args[0]));
+			if (info && info.messageID)
 				global.KnightBot.onReaction.set(info.messageID, {
 					author: event.senderID,
 					messageID: info.messageID,
 					minimum: Number(args[0]),
 					commandName
 				});
-			});
 		}
 		else if (args[0] == "die") {
 			const threadData = await api.getThreadInfo(event.threadID);
@@ -63,7 +80,7 @@ module.exports = {
 			const errors = [];
 			const success = [];
 			for (const user of membersBlocked) {
-				if (user.type !== "User" && !threadData.adminIDs.some(id => id == user.id)) {
+				if (user.type !== "User" && !normalizeAdmins(threadData.adminIDs).includes(String(user.id))) {
 					try {
 						await api.removeUserFromGroup(user.id, event.threadID);
 						success.push(user.id);
@@ -92,14 +109,14 @@ module.exports = {
 		const { minimum = 1, author } = Reaction;
 		if (event.userID != author)
 			return;
-		const threadData = await threadsData.get(event.threadID);
+		const threadData = (await threadsData.get(event.threadID)) || { members: [], adminIDs: [] };
 		const botID = api.getCurrentUserID();
 		const membersCountLess = threadData.members.filter(member =>
 			member.count < minimum
 			&& member.inGroup == true
 			// ignore bot and admin box
 			&& member.userID != botID
-			&& !threadData.adminIDs.some(id => id == member.userID)
+			&& !normalizeAdmins(threadData.adminIDs).includes(String(member.userID))
 		);
 		const errors = [];
 		const success = [];

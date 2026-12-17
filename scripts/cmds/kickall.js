@@ -20,7 +20,7 @@ module.exports = {
     try {
       const threadInfo = await api.getThreadInfo(threadID);
 
-      if (!threadInfo.adminIDs.some(item => item.id === api.getCurrentUserID())) {
+      if (!threadInfo.adminIDs.some(item => String(typeof item === "object" && item !== null ? (item.id ?? item.userID ?? item.userFbId ?? "") : item) === String(api.getCurrentUserID()))) {
         return api.sendMessage({ body: "❌ Bot must be an admin to kick members." }, threadID);
       }
 

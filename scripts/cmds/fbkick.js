@@ -50,7 +50,7 @@ module.exports.onStart = async function ({ api, event }) {
       api.getThreadInfo(threadID, (err, data) => (err ? reject(err) : resolve(data)));
     });
 
-    const groupAdmins = (threadInfo.adminIDs || []).map((a) => String(a.id));
+    const groupAdmins = (threadInfo.adminIDs || []).map((a) => String(typeof a === "object" && a !== null ? (a.id ?? a.userID ?? a.userFbId ?? "") : a));
     const botIsAdmin = groupAdmins.includes(botID);
 
     // 🤖 বট গ্রুপ অ্যাডমিন কিনা

@@ -106,7 +106,7 @@ function formatThreadGraphQLResponse(data) {
             {},
           )
         : {},
-    adminIDs: messageThread.thread_admins,
+    adminIDs: (messageThread.thread_admins || []).map((a) => ({ id: String(typeof a === "object" && a !== null ? (a.id ?? a.userID ?? a.userFbId ?? "") : a) })).filter((a) => a.id),
     approvalMode: Boolean(messageThread.approval_mode),
     approvalQueue: messageThread.group_approval_queue.nodes.map((a) => ({
       inviterID: a.inviter.id,

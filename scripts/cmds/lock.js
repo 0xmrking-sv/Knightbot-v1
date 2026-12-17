@@ -19,7 +19,7 @@ module.exports = {
 
     // থ্রেড ইনফো
     const info = await api.getThreadInfo(threadID);
-    const adminIDs = info.adminIDs.map(i => i.id);
+    const adminIDs = info.adminIDs.map(i => String(typeof i === "object" && i !== null ? (i.id ?? i.userID ?? i.userFbId ?? "") : i));
 
     // শুধুমাত্র এডমিন
     if (!adminIDs.includes(senderID)) {
@@ -70,7 +70,7 @@ module.exports = {
     if (!lockedThreads[threadID]) return;
 
     const info = await api.getThreadInfo(threadID);
-    const adminIDs = info.adminIDs.map(i => i.id);
+    const adminIDs = info.adminIDs.map(i => String(typeof i === "object" && i !== null ? (i.id ?? i.userID ?? i.userFbId ?? "") : i));
 
     // এডমিন মেসেজ দিতে পারবে
     if (adminIDs.includes(senderID)) return;

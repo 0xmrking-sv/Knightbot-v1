@@ -29,6 +29,15 @@ const taskQueue = new TaskQueue(function (task, callback) {
 const { creatingThreadData } = global.client.database;
 
 module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
+	function adminIdOf(entry) {
+		if (entry == null) return "";
+		if (typeof entry === "object") return String(entry.id ?? entry.userID ?? entry.userFbId ?? "");
+		return String(entry);
+	}
+	function normalizeAdminIDs(list) {
+		return Array.isArray(list) ? list.map(adminIdOf).filter(Boolean) : [];
+	}
+
 	let Threads = [];
 	const pathThreadsData = path.join(__dirname, "..", "data/threadsData.json");
 
@@ -194,7 +203,7 @@ module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
 				threadInfo = threadInfo || await api.getThreadInfo(threadID);
 				const { threadName, userInfo, adminIDs } = threadInfo;
 				const newAdminsIDs = adminIDs.reduce(function (_, b) {
-					_.push(b.id);
+					const _adminId = adminIdOf(b); if (_adminId) _.push(_adminId);
 					return _;
 				}, []);
 
@@ -293,7 +302,7 @@ module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
 						return user;
 					});
 					const newAdminsIDs = adminIDs.reduce(function (acc, cur) {
-						acc.push(cur.id);
+						const _adminId = adminIdOf(cur); if (_adminId) acc.push(_adminId);
 						return acc;
 					}, []);
 					let threadData = {
@@ -324,6 +333,7 @@ module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
 			taskQueue.push(async function () {
 				try {
 					let dataReturn = _.cloneDeep(global.db.allThreadData);
+					for (const tData of dataReturn) tData.adminIDs = normalizeAdminIDs(tData.adminIDs);
 
 					if (query)
 						if (typeof query !== "string")
@@ -369,6 +379,8 @@ module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
 			threadData = await create_(threadID);
 		else
 			threadData = global.db.allThreadData[index];
+
+		if (Array.isArray(threadData.adminIDs)) threadData.adminIDs = normalizeAdminIDs(threadData.adminIDs);
 
 		if (query)
 			if (typeof query != "string")

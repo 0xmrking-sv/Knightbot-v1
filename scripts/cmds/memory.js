@@ -32,12 +32,12 @@ async function pay(usersData, id, delta) {
 }
 
 function newSequence(level) {
-	const len = 3 + level;
+	const len = 4 + level;
 	return Array.from({ length: len }, () => 1 + Math.floor(Math.random() * 6));
 }
 
 function multiplierFor(completedLevel) {
-	return 1.5 + (completedLevel - 1) * 0.5;
+	return 1.4 + (completedLevel - 1) * 0.3;
 }
 
 function promptText(game) {
@@ -108,7 +108,7 @@ module.exports = {
 			if (["cash", "cashout", "out", "collect"].includes(raw)) {
 				if (game.completed < 1)
 					return message.reply("Complete level 1 first, then you can cash out.");
-				const payout = Math.floor(game.bet * multiplierFor(game.completed));
+				const payout = Math.min(5000000, Math.floor(game.bet * multiplierFor(game.completed)));
 				endSession(Reply.messageID);
 				await pay(usersData, event.senderID, payout);
 				return message.reply(`💰 Cashed out $${compact(payout)} coins at level ${game.completed} (${multiplierFor(game.completed).toFixed(1)}x)!\n\n${OWNER_LINE}`);
@@ -130,7 +130,7 @@ module.exports = {
 
 			game.completed = game.level;
 			if (game.level >= MAX_LEVEL) {
-				const payout = Math.floor(game.bet * multiplierFor(MAX_LEVEL));
+				const payout = Math.min(5000000, Math.floor(game.bet * multiplierFor(MAX_LEVEL)));
 				await pay(usersData, event.senderID, payout);
 				return message.reply(`🏆 PERFECT MEMORY! Level ${MAX_LEVEL} complete!\n🎉 You won $${compact(payout)} coins (${multiplierFor(MAX_LEVEL).toFixed(1)}x)!\n\n${OWNER_LINE}`);
 			}

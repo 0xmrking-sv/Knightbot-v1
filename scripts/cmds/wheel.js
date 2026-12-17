@@ -3,11 +3,11 @@
 
 const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const SEGMENTS = [
-	{ mult: 0, weight: 0.38, label: "0x" },
-	{ mult: 0.5, weight: 0.27, label: "0.5x" },
-	{ mult: 1.2, weight: 0.18, label: "1.2x" },
+	{ mult: 0, weight: 0.42, label: "0x" },
+	{ mult: 0.5, weight: 0.25, label: "0.5x" },
+	{ mult: 1.2, weight: 0.17, label: "1.2x" },
 	{ mult: 2, weight: 0.10, label: "2x" },
-	{ mult: 4, weight: 0.055, label: "4x" },
+	{ mult: 4, weight: 0.045, label: "4x" },
 	{ mult: 12, weight: 0.015, label: "12x" }
 ];
 
@@ -95,7 +95,7 @@ module.exports = {
 				}
 			} catch (_) {}
 
-			const payout = Math.floor(bet * seg.mult);
+			const payout = Math.min(5000000, Math.floor(bet * seg.mult));
 			if (payout > 0) await pay(usersData, senderID, payout);
 			const newBalance = await moneyOf(usersData, senderID);
 

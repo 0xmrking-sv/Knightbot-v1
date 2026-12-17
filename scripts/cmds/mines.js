@@ -3,7 +3,8 @@
 
 const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const SIZE = 25;
-const EDGE = 0.97;
+const EDGE = 0.92;
+const WIN_CAP = 5000000;
 const EXPIRE_MS = 180000;
 
 function comb(n, k) {
@@ -61,7 +62,7 @@ function renderGrid(game, revealMines) {
 
 function promptText(game) {
 	const mult = multiplierOf(game);
-	const payout = Math.floor(game.bet * mult);
+	const payout = Math.min(WIN_CAP, Math.floor(game.bet * mult));
 	return `${renderGrid(game, false)}\n\n💎 Safe: ${game.revealed.size} • Multiplier: ${mult.toFixed(2)}x • Cashout: $${compact(payout)}\nReply a tile number (1-25) or "cash"`;
 }
 
@@ -136,7 +137,7 @@ module.exports = {
 			if (["cash", "cashout", "out", "collect"].includes(input)) {
 				if (!game.revealed.size)
 					return message.reply("Reveal at least one tile first.");
-				const payout = Math.floor(game.bet * multiplierOf(game));
+				const payout = Math.min(WIN_CAP, Math.floor(game.bet * multiplierOf(game)));
 				endSession(Reply.messageID);
 				await pay(usersData, event.senderID, payout);
 				return message.reply(`💰 Cashed out $${compact(payout)} coins (${game.revealed.size} safe tiles)!\n\n${renderGrid(game, true)}\n\n${OWNER_LINE}`);

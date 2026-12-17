@@ -5,11 +5,7 @@ const parseBet = v => (global.utils && typeof global.utils.parseMoney === "funct
   ? global.utils.parseMoney(v)
   : parseInt(v, 10);
 
-const multipliers = [
-  1.10, 1.25, 1.50, 1.75, 2.00,
-  2.50, 3.00, 4.00, 5.00, 7.00,
-  10.00
-];
+const WIN_CAP = 5000000;
 
 module.exports = {
   config: {
@@ -22,28 +18,32 @@ module.exports = {
     longDescription: "Bet coins and test your luck.",
     category: "game",
     guide: {
-      en: "{pn} <bet>"
+      en: "{pn} <bet> [cashout 1.1-10] — e.g. {pn} 1000 2.5"
     }
   },
 
   onStart: async function ({ message, event, args, usersData }) {
     const bet = parseBet(args[0]);
+    const target = args[1] === undefined ? 2 : Number(args[1]);
 
-    if (isNaN(bet) || bet < 100)
-      return message.reply({ body: "❌ Minimum bet is 100 coins." });
+    if (isNaN(bet) || bet < 100 || bet > 1000000)
+      return message.reply({ body: "❌ Bet must be 100 to 1,000,000 coins." });
+    if (!Number.isFinite(target) || target < 1.1 || target > 10)
+      return message.reply({ body: "❌ Cashout multiplier must be 1.1x to 10x." });
 
     const userData = await usersData.get(event.senderID);
 
     if (!userData || (userData.money || 0) < bet)
       return message.reply({ body: "❌ You don't have enough coins." });
 
-    const crashPoint = Number((Math.random() * 9 + 1).toFixed(2));
-    const cashOut = multipliers[Math.floor(Math.random() * multipliers.length)];
+    const roll = Math.random();
+    const crashPoint = roll < 0.01 ? 1 : Math.min(100, Math.floor((0.99 / (1 - roll)) * 100) / 100);
+    const cashOut = Math.round(target * 100) / 100;
 
     let money = userData.money || 0;
 
     if (cashOut <= crashPoint) {
-      const reward = Math.floor(bet * cashOut);
+      const reward = Math.min(WIN_CAP, Math.floor(bet * cashOut));
       const profit = reward - bet;
       money += profit;
 
