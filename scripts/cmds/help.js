@@ -164,7 +164,7 @@ function buildMenuMessage(list, page, prefix) {
 
 	const pageCats = catNames.slice((page - 1) * CATEGORIES_PER_PAGE, page * CATEGORIES_PER_PAGE);
 
-	let helpText = `*ੈ✩‧₊˚ 𝐀𝐥𝐢𝐲𝐚 𝐇𝐞𝐥𝐩 *ੈ✩‧₊˚  \n\n`;
+	let helpText = `*ੈ✩‧₊˚ ᴋɴꫝɢʜᴛʙᴏᴛ 𝐇𝐞𝐥𝐩 *ੈ✩‧₊˚  \n\n`;
 	helpText += `🌸 Pᴀɢᴇ : ${page}/${totalPages} ✧ Tᴏᴛᴀʟ : ${totalCmds} Cᴍᴅs\n`;
 	helpText += `🌸 Pʀᴇғɪx : ${prefix}\n\n`;
 

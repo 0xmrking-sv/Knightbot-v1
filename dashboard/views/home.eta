@@ -190,7 +190,7 @@
   </div>
   <div class="lily-stat">
     <span class="label">Uptime</span>
-    <div class="value" id="aUptime"><%= uptime %>s</div>
+    <div class="value" id="aUptime"><%= typeof uptimeText !== "undefined" ? uptimeText : uptime + "s" %></div>
   </div>
   <div class="lily-stat">
     <span class="label">Memory</span>
@@ -242,15 +242,21 @@
   const v = document.getElementById('lilyVideo');
   if (v) { v.play().catch(() => {}); }
 
+  function fmtUptime(sec){
+    sec = Math.floor(Number(sec) || 0);
+    if (sec < 60) return sec + "s";
+    const d = Math.floor(sec/86400), h = Math.floor(sec%86400/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    return (d ? d+"d " : "") + (h ? h+"h " : "") + (m ? m+"m " : "") + s + "s";
+  }
   async function refresh(){
     try{
       const r = await fetch("/api/status");
       const d = await r.json();
-      const st=document.getElementById("aStatus"); if(st) st.textContent=d.online?"ONLINE":"OFFLINE";
-      const up=document.getElementById("aUptime"); if(up) up.textContent=Math.floor(d.uptime)+"s";
-      const mm=document.getElementById("aMem"); if(mm) mm.textContent=d.memoryMB+" MB";
-      const us=document.getElementById("aUsers"); if(us) us.textContent=d.totalUser;
-      const th=document.getElementById("aThreads"); if(th) th.textContent=d.totalThread;
+      const st=document.getElementById("aStatus"); if(st && typeof d.online === "boolean") st.textContent=d.online?"ONLINE":"OFFLINE";
+      const up=document.getElementById("aUptime"); if(up && typeof d.uptime === "number") up.textContent=fmtUptime(d.uptime);
+      const mm=document.getElementById("aMem"); if(mm && (typeof d.memoryMB === "number" || typeof d.memoryMB === "string")) mm.textContent=d.memoryMB+" MB";
+      const us=document.getElementById("aUsers"); if(us && typeof d.totalUser === "number") us.textContent=d.totalUser;
+      const th=document.getElementById("aThreads"); if(th && typeof d.totalThread === "number") th.textContent=d.totalThread;
     }catch(e){}
   }
   refresh(); setInterval(refresh, 5000);

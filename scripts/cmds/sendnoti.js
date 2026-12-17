@@ -4,7 +4,7 @@ module.exports = {
 	config: {
 		name: "sendnoti",
 		version: "1.0.0",
-		author: "NTKhang",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,
 		role: 0,
 		description: {

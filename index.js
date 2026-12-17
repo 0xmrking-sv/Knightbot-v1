@@ -508,7 +508,7 @@ function listenOn(server, port) {
 async function openPublicServer() {
 	publicServer = http.createServer((req, res) => {
 		const cleanUrl = String(req.url || "").split("?")[0];
-		if (["/health", "/healthz", "/status.json", "/api/status"].includes(cleanUrl)) return handleHealth(res);
+		if (["/health", "/healthz", "/status.json"].includes(cleanUrl)) return handleHealth(res);
 		// Static assets first: they must load even while the bot child is
 		// starting or its listener is reconnecting (see serveDashboardAsset).
 		if (serveDashboardAsset(req, res, cleanUrl)) return;

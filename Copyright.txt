@@ -1,13 +1,7 @@
 ᴋɴꫝɢʜᴛʙᴏᴛ V1
 ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
 
-ᴋɴꫝɢʜᴛʙᴏᴛ is an independently branded Messenger bot built by
-0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ. Its structure, engine entry (KnightBot.js),
-supervisor (index.js) and knight/ core are maintained under the
-ᴋɴꫝɢʜᴛʙᴏᴛ name.
-
-Upstream credit (retained as required by the license):
-This project is based on the open-source Goat-Bot-V2 code by NTKhang
-(https://github.com/ntkhang03/Goat-Bot-V2), distributed under the terms
-in LICENSE. The original copyright notice is preserved in LICENSE and
-remains in effect for the upstream portions.
+ᴋɴꫝɢʜᴛʙᴏᴛ is a Messenger bot built and maintained by
+0x_mrking_tanin-islam under the ᴋɴꫝɢʜᴛʙᴏᴛ name.
+All bot structure, branding and features are KnightBot's own.
+See LICENSE for terms.

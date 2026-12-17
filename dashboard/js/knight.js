@@ -76,6 +76,12 @@ if (monitor) {
 		ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 2; ctx.stroke();
 	};
 	var setText = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+	var fmtUp = function (sec) {
+		sec = Math.floor(Number(sec) || 0);
+		if (sec < 60) return sec + "s";
+		var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+		return (d ? d + "d " : "") + (h ? h + "h " : "") + (m ? m + "m " : "") + s + "s";
+	};
 	var tickMonitor = async function () {
 		try {
 			var r = await fetch("/api/healthz?light=1");
@@ -83,7 +89,7 @@ if (monitor) {
 			setText("km-platform", d.platform || "-");
 			setText("km-db", (d.db && (d.db.activeType || d.db.type)) || "-");
 			setText("km-mem", d.memoryMB + " MB");
-			setText("km-up", Math.floor(d.uptimeSec || 0) + "s");
+			setText("km-up", fmtUp(d.uptimeSec || 0));
 			if (d.memoryMB) { history.push(d.memoryMB); if (history.length > 40) history.shift(); drawSpark(); }
 		} catch (e) {}
 	};

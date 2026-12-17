@@ -49,7 +49,7 @@ module.exports = {
         return api.sendMessage(doneMsg, event.threadID, event.messageID);
       }
 
-      let msg = "🌸 𝐀𝐋𝐈𝐘𝐀 𝐀𝐂𝐓𝐈𝐕𝐄 𝐆𝐂 𝐋𝐈𝐒𝐓 🦢\n\n";
+      let msg = "🌸 ᴋɴꫝɢʜᴛʙᴏᴛ 𝐀𝐂𝐓𝐈𝐕𝐄 𝐆𝐂 𝐋𝐈𝐒𝐓 🦢\n\n";
       list.forEach((gc, i) => {
         msg += `${i + 1}. ${gc.name || "Unnamed GC"}\nID: ${gc.threadID}\n\n`;
       });

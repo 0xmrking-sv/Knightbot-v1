@@ -220,7 +220,27 @@ async function startDashboard(api) {
         const verifyFbidRoute = require("../routes/verifyfbid.js")(paramsForRoutes);
         const apiRouter = require("../routes/api.js")(paramsForRoutes);
 
-        async function gatherHomeStats() {
+        function formatUptime(totalSec) {
+	let sec = Math.max(0, Math.floor(Number(totalSec) || 0));
+	const d = Math.floor(sec / 86400); sec %= 86400;
+	const h = Math.floor(sec / 3600); sec %= 3600;
+	const m = Math.floor(sec / 60); const s = sec % 60;
+	const parts = [];
+	if (d) parts.push(d + "d");
+	if (h || d) parts.push(h + "h");
+	if (m || h || d) parts.push(m + "m");
+	parts.push(s + "s");
+	return parts.join(" ");
+}
+
+function countJsonData(file) {
+	try {
+		const arr = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..", "database", "data", file), "utf8"));
+		return Array.isArray(arr) ? arr.length : 0;
+	} catch (_) { return 0; }
+}
+
+async function gatherHomeStats() {
                 let totalThread = 0;
                 let totalUser = 0;
                 try {
@@ -229,6 +249,8 @@ async function startDashboard(api) {
                 try {
                         totalUser = (await global.db.usersData.getAll()).length;
                 } catch (_) {}
+                if (!totalThread) totalThread = countJsonData("threadsData.json");
+                if (!totalUser) totalUser = countJsonData("usersData.json");
                 return {
                         online: Boolean(global.botID),
                         uptime: Math.floor(process.uptime()),
@@ -241,7 +263,7 @@ async function startDashboard(api) {
 
         app.get(["/", "/home"], async (req, res) => {
                 const stats = await gatherHomeStats();
-                res.render("home", stats);
+                res.render("home", { ...stats, uptimeText: formatUptime(stats.uptime) });
         });
 
         app.get("/api/status", async (req, res) => {

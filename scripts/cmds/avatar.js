@@ -4,7 +4,7 @@ const { getStreamFromURL } = global.utils;
 module.exports = {
 	config: {
 		name: "avatar",
-		author: "NTKhang",
+		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		version: "1.0.0",
 		cooldowns: 5,
 		role: 0,
@@ -80,7 +80,7 @@ module.exports = {
 			id: idNhanVat,
 			chu_Nen,
 			chu_Ky,
-			apikey: "ntkhangknightbot"
+			apikey: "ntkhangGoatBot"
 		};
 		if (colorBg)
 			params.colorBg = colorBg;
