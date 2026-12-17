@@ -53,7 +53,7 @@ function endSession(messageID) {
 module.exports = {
 	config: {
 		name: "penalty",
-		aliases: ["pen", "shootout"],
+		aliases: ["shootout"],
 		version: "1.0.0",
 		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
 		countDown: 5,

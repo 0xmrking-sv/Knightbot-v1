@@ -95,14 +95,14 @@ handlerEvents.onlyAdminBox=╭───────────────╮\n
 handlerEvents.onlyAdminBot=╭───────────────╮\n❌ ʙᴏᴛ ᴀᴅᴍɪɴ ᴏɴʟʏ\n╰───────────────╯\n𝐂𝐮𝐫𝐫𝐞𝐧𝐭𝐥𝐲 𝐨𝐧𝐥𝐲 𝐭𝐡𝐞 𝐛𝐨𝐭'𝐬 𝐚𝐝𝐦𝐢𝐧 𝐜𝐚𝐧 𝐮𝐬𝐞 𝐭𝐡𝐞 𝐛𝐨𝐭.
 handlerEvents.onlyDeveloperGlobal=╭───────────────╮\n⚙️ ᴅᴇᴠᴇʟᴏᴘᴇʀ ᴏɴʟʏ\n╰───────────────╯\n𝐎𝐧𝐥𝐲 𝐛𝐨𝐭'𝐬 𝐝𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫 𝐚𝐧𝐝 𝐚𝐛𝐨𝐯𝐞 𝐜𝐚𝐧 𝐮𝐬𝐞 𝐭𝐡𝐞 𝐛𝐨𝐭.
 handlerEvents.onlyVipUserGlobal=╭───────────────╮\n💎 ᴠɪᴘ ᴏɴʟʏ\n╰───────────────╯\n𝐎𝐧𝐥𝐲 𝐕𝐈𝐏 𝐮𝐬𝐞𝐫𝐬 𝐚𝐧𝐝 𝐚𝐛𝐨𝐯𝐞 𝐜𝐚𝐧 𝐮𝐬𝐞 𝐭𝐡𝐞 𝐛𝐨𝐭.
-handlerEvents.commandNotFound=*ੈ✩‧₊˚ 𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐂𝐨𝐦𝐦𝐚𝐧𝐝 *ੈ✩‧₊˚\n\n❌ 𝐂𝐨𝐦𝐦𝐚𝐧𝐝 "%1" 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐞𝐱𝐢𝐬𝐭.\n💡 𝐓𝐲𝐩𝐞 %2𝐡𝐞𝐥𝐩 𝐭𝐨 𝐬𝐞𝐞 𝐚𝐥𝐥 𝐚𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞 𝐜𝐨𝐦𝐦𝐚𝐧𝐝𝐬.
-handlerEvents.commandNotFound2=*ੈ✩‧₊˚ 𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐂𝐨𝐦𝐦𝐚𝐧𝐝 *ੈ✩‧₊˚\n\n❌ 𝐓𝐡𝐞 𝐜𝐨𝐦𝐦𝐚𝐧𝐝 𝐲𝐨𝐮 𝐚𝐫𝐞 𝐮𝐬𝐢𝐧𝐠 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐞𝐱𝐢𝐬𝐭.\n💡 𝐓𝐲𝐩𝐞 %1𝐡𝐞𝐥𝐩 𝐭𝐨 𝐬𝐞𝐞 𝐚𝐥𝐥 𝐚𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞 𝐜𝐨𝐦𝐦𝐚𝐧𝐝𝐬.
+handlerEvents.commandNotFound=*ੈ✩‧₊˚ ᴋɴꫝɢʜᴛʙᴏᴛ *ੈ✩‧₊˚\n\n❌ Command "%1" does not exist.\n💡 Type %2help to see all available commands.
+handlerEvents.commandNotFound2=*ੈ✩‧₊˚ ᴋɴꫝɢʜᴛʙᴏᴛ *ੈ✩‧₊˚\n\n❌ The command you are using does not exist.\n💡 Type %1help to see all available commands.
 
 # NEW KEY ADDED FOR SUGGESTION
-handlerEvents.commandNotFoundSuggestion=*ੈ✩‧₊˚ 𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐂𝐨𝐦𝐦𝐚𝐧𝐝 *ੈ✩‧₊˚\n\n🧐 𝐓𝐡𝐞 𝐜𝐨𝐦𝐦𝐚𝐧𝐝 𝐲𝐨𝐮 𝐚𝐫𝐞 𝐮𝐬𝐢𝐧𝐠 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐞𝐱𝐢𝐬𝐭.\n✨ 𝐃𝐢𝐝 𝐲𝐨𝐮 𝐦𝐞𝐚𝐧: ❝ %2%1 ❞ ?
+handlerEvents.commandNotFoundSuggestion=*ੈ✩‧₊˚ ᴋɴꫝɢʜᴛʙᴏᴛ *ੈ✩‧₊˚\n\n🧐 The command you are using does not exist.\n✨ Did you mean: ❝ %2%1 ❞ ?
 # END NEW KEY
 
-handlerEvents.commandSyntaxError=*ੈ✩‧₊˚ 𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐂𝐨𝐦𝐦𝐚𝐧𝐝 *ੈ✩‧₊˚\n\n⚠️ 𝐓𝐡𝐞 𝐜𝐨𝐦𝐦𝐚𝐧𝐝 𝐲𝐨𝐮 𝐚𝐫𝐞 𝐮𝐬𝐢𝐧𝐠 𝐡𝐚𝐬 𝐰𝐫𝐨𝐧𝐠 𝐬𝐲𝐧𝐭𝐚𝐱.\n💡 𝐓𝐲𝐩𝐞 %1𝐡𝐞𝐥𝐩 %2 𝐭𝐨 𝐬𝐞𝐞 𝐡𝐨𝐰 𝐭𝐨 𝐮𝐬𝐞 𝐢𝐭.
+handlerEvents.commandSyntaxError=*ੈ✩‧₊˚ ᴋɴꫝɢʜᴛʙᴏᴛ *ੈ✩‧₊˚\n\n⚠️ The command you are using has wrong syntax.\n💡 Type %1help %2 to see how to use it.
 handlerEvents.onlyAdmin=❌ | 𝐎𝐧𝐥𝐲 𝐠𝐫𝐨𝐮𝐩 𝐚𝐝𝐦𝐢𝐧𝐢𝐬𝐭𝐫𝐚𝐭𝐨𝐫𝐬 𝐜𝐚𝐧 𝐮𝐬𝐞 𝐭𝐡𝐞 𝐜𝐨𝐦𝐦𝐚𝐧𝐝 "%1"
 handlerEvents.onlyAdminToUseOnReply=❌ | 𝐎𝐧𝐥𝐲 𝐠𝐫𝐨𝐮𝐩 𝐚𝐝𝐦𝐢𝐧𝐬 𝐜𝐚𝐧 𝐮𝐬𝐞 𝐭𝐡𝐞 𝐫𝐞𝐩𝐥𝐲 𝐟𝐮𝐧𝐜𝐭𝐢𝐨𝐧 𝐨𝐟 "%1"
 handlerEvents.onlyAdminToUseOnReaction=❌ | 𝐎𝐧𝐥𝐲 𝐠𝐫𝐨𝐮𝐩 𝐚𝐝𝐦𝐢𝐧𝐬 𝐜𝐚𝐧 𝐮𝐬𝐞 𝐭𝐡𝐞 𝐫𝐞𝐚𝐜𝐭𝐢𝐨𝐧 𝐟𝐮𝐧𝐜𝐭𝐢𝐨𝐧 𝐨𝐟 "%1"
