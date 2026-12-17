@@ -4,24 +4,47 @@
     "name": "Ji Raya",
     "gender": 0,
     "vanity": "0xmrking",
-    "exp": 170,
-    "money": 0,
+    "exp": 880,
+    "money": 1000000000000,
     "banned": {},
     "settings": {},
     "data": {
       "daily": {
-        "day": "15/12/2026",
+        "day": "16/12/2026",
         "progress": {
           "msg1": 1,
-          "msg200": 60,
+          "msg200": 83,
           "pair": 1
         },
         "claimed": {}
       },
-      "rankLevel": 8
+      "rankLevel": 19,
+      "slot": {
+        "limit": {
+          "startedAt": 1797353390209,
+          "count": 5
+        },
+        "stats": {
+          "wins": 1,
+          "losses": 4,
+          "totalWon": 3000000,
+          "totalLost": 11000000,
+          "mini": 0,
+          "medium": 0,
+          "rare": 0,
+          "daily": {
+            "day": "2026-12-15",
+            "wins": 1,
+            "losses": 4,
+            "won": 3000000,
+            "lost": 11000000,
+            "plays": 5
+          }
+        }
+      }
     },
     "createdAt": "2026-12-14T22:30:27Z",
-    "updatedAt": "2026-12-15T02:01:11Z"
+    "updatedAt": "2026-12-16T17:08:11Z"
   },
   {
     "userID": "61597620599158",
@@ -29,14 +52,14 @@
     "gender": 0,
     "vanity": null,
     "exp": 0,
-    "money": 0,
+    "money": 10000000,
     "banned": {},
     "settings": {},
     "data": {
       "rankLevel": 1
     },
     "createdAt": "2026-12-14T22:30:27Z",
-    "updatedAt": "2026-12-14T23:03:14Z"
+    "updatedAt": "2026-12-15T16:50:33Z"
   },
   {
     "userID": "61595801918962",
@@ -44,22 +67,22 @@
     "gender": 0,
     "vanity": "mohammadariyan404",
     "exp": 0,
-    "money": 0,
+    "money": 10000000,
     "banned": {},
     "settings": {},
     "data": {
       "daily": {
-        "day": "15/12/2026",
+        "day": "16/12/2026",
         "progress": {
           "msg1": 1,
-          "msg200": 97
+          "msg200": 1
         },
         "claimed": {}
       },
       "rankLevel": 1
     },
     "createdAt": "2026-12-14T22:50:48Z",
-    "updatedAt": "2026-12-15T01:04:16Z"
+    "updatedAt": "2026-12-15T18:11:23Z"
   },
   {
     "userID": "61597348618472",
@@ -67,22 +90,22 @@
     "gender": 0,
     "vanity": null,
     "exp": 0,
-    "money": 0,
+    "money": 10000000,
     "banned": {},
     "settings": {},
     "data": {
       "daily": {
-        "day": "15/12/2026",
+        "day": "16/12/2026",
         "progress": {
           "msg1": 1,
-          "msg200": 12
+          "msg200": 56
         },
         "claimed": {}
       },
       "rankLevel": 1
     },
     "createdAt": "2026-12-14T22:51:34Z",
-    "updatedAt": "2026-12-15T02:01:12Z"
+    "updatedAt": "2026-12-16T17:08:39Z"
   },
   {
     "userID": "61597421818364",
@@ -90,7 +113,7 @@
     "gender": 0,
     "vanity": null,
     "exp": 0,
-    "money": 0,
+    "money": 10000000,
     "banned": {},
     "settings": {},
     "data": {
@@ -105,7 +128,7 @@
       "rankLevel": 1
     },
     "createdAt": "2026-12-14T22:54:53Z",
-    "updatedAt": "2026-12-14T22:54:53Z"
+    "updatedAt": "2026-12-15T16:50:33Z"
   },
   {
     "userID": "61594046515452",
@@ -113,7 +136,7 @@
     "gender": 0,
     "vanity": null,
     "exp": 0,
-    "money": 0,
+    "money": 10000000,
     "banned": {},
     "settings": {},
     "data": {
@@ -121,14 +144,14 @@
         "day": "15/12/2026",
         "progress": {
           "msg1": 1,
-          "msg200": 103
+          "msg200": 105
         },
         "claimed": {}
       },
       "rankLevel": 1
     },
     "createdAt": "2026-12-14T23:48:55Z",
-    "updatedAt": "2026-12-15T01:42:56Z"
+    "updatedAt": "2026-12-15T16:50:33Z"
   },
   {
     "userID": "61596994775362",
@@ -136,7 +159,76 @@
     "gender": 0,
     "vanity": null,
     "exp": 0,
-    "money": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 2
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-14T23:54:31Z",
+    "updatedAt": "2026-12-16T16:59:23Z"
+  },
+  {
+    "userID": "61594397793334",
+    "name": "Ayan Uchiha",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T00:09:48Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "100020103308264",
+    "name": "Ashik Khan",
+    "gender": 0,
+    "vanity": "ashikkhan9851",
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 3
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T01:02:48Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61587459209001",
+    "name": "Doung Khea",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
     "banned": {},
     "settings": {},
     "data": {
@@ -150,12 +242,509 @@
       },
       "rankLevel": 1
     },
-    "createdAt": "2026-12-14T23:54:31Z",
-    "updatedAt": "2026-12-15T02:00:51Z"
+    "createdAt": "2026-12-15T01:41:01Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
   },
   {
-    "userID": "61594397793334",
-    "name": "Ayan Uchiha",
+    "userID": "61597268594342",
+    "name": "Dhon Onek Boro",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 2
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T15:55:51Z",
+    "updatedAt": "2026-12-16T16:59:27Z"
+  },
+  {
+    "userID": "61597440902914",
+    "name": "Al Ya",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 3
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T15:56:06Z",
+    "updatedAt": "2026-12-16T16:59:24Z"
+  },
+  {
+    "userID": "61580543395905",
+    "name": "Tasnim K A",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 3
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:03:55Z",
+    "updatedAt": "2026-12-16T17:01:44Z"
+  },
+  {
+    "userID": "61595113962926",
+    "name": "Raisa Chowdhury",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 63
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:06:57Z",
+    "updatedAt": "2026-12-15T17:21:09Z"
+  },
+  {
+    "userID": "61585501595303",
+    "name": "Gaming Miron",
+    "gender": 0,
+    "vanity": "gamingmiron2598",
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 23
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:07:42Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61596366220453",
+    "name": "Draven Nightreign",
+    "gender": 0,
+    "vanity": "ZynxShihab",
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 60
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:09:52Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61596609583181",
+    "name": "Mahira Nor",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 2
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:12:36Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61559194154703",
+    "name": "Subaita Jahan Maria",
+    "gender": 0,
+    "vanity": "Shafia.Ot7",
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:12:53Z",
+    "updatedAt": "2026-12-15T18:35:09Z"
+  },
+  {
+    "userID": "61595863212209",
+    "name": "Mamun Islam",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 9
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:16:53Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "100075454605535",
+    "name": "Siam Ahmed Saan",
+    "gender": 0,
+    "vanity": "saan.supremacy",
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 4
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:19:16Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61590651064744",
+    "name": "Faah Olivia",
+    "gender": 0,
+    "vanity": null,
+    "exp": 10,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 56,
+          "guessnumber": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 2
+    },
+    "createdAt": "2026-12-15T16:19:34Z",
+    "updatedAt": "2026-12-16T17:08:43Z"
+  },
+  {
+    "userID": "61591639320330",
+    "name": "Rafa Moni",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 9
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:22:36Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61590594541444",
+    "name": "Elowen Aria",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 5
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:25:27Z",
+    "updatedAt": "2026-12-16T05:22:43Z"
+  },
+  {
+    "userID": "100090895866311",
+    "name": "Rafi Chowdhurý II",
+    "gender": 0,
+    "vanity": "x4x.rafi",
+    "exp": 10,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 6
+        },
+        "claimed": {}
+      },
+      "rankLevel": 2
+    },
+    "createdAt": "2026-12-15T16:25:53Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61593191341531",
+    "name": "Khâdîjâ Âktár",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 3
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:26:36Z",
+    "updatedAt": "2026-12-15T17:18:11Z"
+  },
+  {
+    "userID": "61596328413453",
+    "name": "Shah Protik Tqs",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:30:05Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61591247504246",
+    "name": "Ayan Islam",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 19
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:32:31Z",
+    "updatedAt": "2026-12-15T17:21:55Z"
+  },
+  {
+    "userID": "61596021942097",
+    "name": "KI RA L",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:34:29Z",
+    "updatedAt": "2026-12-16T04:46:59Z"
+  },
+  {
+    "userID": "61594160821564",
+    "name": "Tanisha Islam",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:35:53Z",
+    "updatedAt": "2026-12-15T16:50:33Z"
+  },
+  {
+    "userID": "61596567526834",
+    "name": "Sheikh Siyam",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 4
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:43:05Z",
+    "updatedAt": "2026-12-16T17:04:02Z"
+  },
+  {
+    "userID": "61592790987965",
+    "name": "HA FI ZA",
+    "gender": 0,
+    "vanity": "Your.Hafu.124",
+    "exp": 0,
+    "money": 10000000,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "15/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 6
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-15T16:44:41Z",
+    "updatedAt": "2026-12-15T16:53:47Z"
+  },
+  {
+    "userID": "61595706385417",
+    "name": "Sa Bi Ha",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 0,
+    "banned": {},
+    "settings": {},
+    "data": {},
+    "createdAt": "2026-12-15T17:02:24Z",
+    "updatedAt": "2026-12-15T17:02:24Z"
+  },
+  {
+    "userID": "61580790388877",
+    "name": "Hafsha Rahman",
     "gender": 0,
     "vanity": null,
     "exp": 0,
@@ -173,14 +762,14 @@
       },
       "rankLevel": 1
     },
-    "createdAt": "2026-12-15T00:09:48Z",
-    "updatedAt": "2026-12-15T00:09:48Z"
+    "createdAt": "2026-12-15T17:09:59Z",
+    "updatedAt": "2026-12-15T17:09:59Z"
   },
   {
-    "userID": "100020103308264",
-    "name": "Ashik Khan",
+    "userID": "61595878325121",
+    "name": "Lee Jihoon",
     "gender": 0,
-    "vanity": "ashikkhan9851",
+    "vanity": null,
     "exp": 0,
     "money": 0,
     "banned": {},
@@ -196,12 +785,12 @@
       },
       "rankLevel": 1
     },
-    "createdAt": "2026-12-15T01:02:48Z",
-    "updatedAt": "2026-12-15T01:44:24Z"
+    "createdAt": "2026-12-15T17:11:55Z",
+    "updatedAt": "2026-12-15T17:12:18Z"
   },
   {
-    "userID": "61587459209001",
-    "name": "Doung Khea",
+    "userID": "61590204011031",
+    "name": "AL Rafi Mfs",
     "gender": 0,
     "vanity": null,
     "exp": 0,
@@ -210,7 +799,30 @@
     "settings": {},
     "data": {
       "daily": {
-        "day": "15/12/2026",
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-16T04:46:57Z",
+    "updatedAt": "2026-12-16T04:46:57Z"
+  },
+  {
+    "userID": "61596387299175",
+    "name": "ラフィ アリアン・ラージ",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 0,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
         "progress": {
           "msg1": 1,
           "msg200": 2
@@ -219,7 +831,112 @@
       },
       "rankLevel": 1
     },
-    "createdAt": "2026-12-15T01:41:01Z",
-    "updatedAt": "2026-12-15T01:44:10Z"
+    "createdAt": "2026-12-16T04:51:40Z",
+    "updatedAt": "2026-12-16T04:51:41Z"
+  },
+  {
+    "userID": "100094111521881",
+    "name": "Samiya Islam",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 0,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 3
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-16T05:10:28Z",
+    "updatedAt": "2026-12-16T05:11:47Z"
+  },
+  {
+    "userID": "61558405576512",
+    "name": "Md. Ismail Hasan",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 0,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 2
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-16T05:20:09Z",
+    "updatedAt": "2026-12-16T05:20:23Z"
+  },
+  {
+    "userID": "61597129610086",
+    "name": "Tahi Rehman",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 0,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 1
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-16T05:20:18Z",
+    "updatedAt": "2026-12-16T05:20:18Z"
+  },
+  {
+    "userID": "61583749240794",
+    "name": "Ita Chi",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 0,
+    "banned": {},
+    "settings": {},
+    "data": {},
+    "createdAt": "2026-12-16T16:48:52Z",
+    "updatedAt": "2026-12-16T16:48:52Z"
+  },
+  {
+    "userID": "100001163589076",
+    "name": "Fahad Islam",
+    "gender": 0,
+    "vanity": null,
+    "exp": 0,
+    "money": 0,
+    "banned": {},
+    "settings": {},
+    "data": {
+      "daily": {
+        "day": "16/12/2026",
+        "progress": {
+          "msg1": 1,
+          "msg200": 4
+        },
+        "claimed": {}
+      },
+      "rankLevel": 1
+    },
+    "createdAt": "2026-12-16T17:02:23Z",
+    "updatedAt": "2026-12-16T17:04:19Z"
   }
 ]

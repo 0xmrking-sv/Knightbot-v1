@@ -7,7 +7,7 @@
     "adminIDs": [
       "61593801485340"
     ],
-    "imageSrc": "https://scontent.fdac185-1.fna.fbcdn.net/v/t1.15752-9/926935230_2189890284931206_2100675178685558023_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=935a9d&_nc_ohc=I3khJknRrHgQ7kNvwFwF5jI&_nc_oc=AdoNE1xNp0bQYaZ4Fk_M66lax9Hz3SXXZ65XZd_jp4XPVfJ35vMZiXq_qKCxO1vzZzM&_nc_zt=23&_nc_ht=scontent.fdac185-1.fna&_nc_ss=703a8&oh=03_Q7cD7AEGWPUOA2FI8z0fqTmLc-TwqAdQE1FTnIkpkiuR2cV_Wg&oe=6B47EA0D",
+    "imageSrc": "https://scontent.fdac185-1.fna.fbcdn.net/v/t1.15752-9/926935230_2189890284931206_2100675178685558023_n.jpg?_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=935a9d&_nc_ohc=h3qg57Bb9GAQ7kNvwHj8JFZ&_nc_oc=AdokOGarHIwN-jqQwcR3eixvEVDqFDm_YDrdNVvUqe7iaubceuFQNJuA2onWc1b8EFw&_nc_zt=23&_nc_ht=scontent.fdac185-1.fna&_nc_ss=703a8&oh=03_Q7cD7AFfYs4Lk6K7KqZUi-YZt4mZWAlKN-q3nWu79KbxlbjG0g&oe=6B48CB0D",
     "approvalMode": false,
     "members": [
       {
@@ -32,7 +32,7 @@
         "userID": "61597620599158",
         "name": "Ro Ni",
         "gender": "MALE",
-        "nickname": "Aliya Official",
+        "nickname": "ᴋɴꫝɢʜᴛʙᴏᴛ",
         "inGroup": true,
         "count": 0,
         "permissionConfigDashboard": false
@@ -48,7 +48,7 @@
     "data": {},
     "isGroup": true,
     "createdAt": "2026-12-14T22:30:26Z",
-    "updatedAt": "2026-12-14T23:01:19Z"
+    "updatedAt": "2026-12-15T16:05:05Z"
   },
   {
     "threadID": "1109764538632697",
@@ -63,11 +63,29 @@
       "61595801918962",
       "61596328413453",
       "61596387299175",
-      "61596994775362"
+      "61597129610086"
     ],
-    "imageSrc": "https://scontent.fdac185-1.fna.fbcdn.net/v/t1.15752-9/859289759_1135156752263833_3499390383514777303_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=935a9d&_nc_ohc=MbNUf76t8VYQ7kNvwEgsxxN&_nc_oc=Adoa9LdyxKvcwNOT6LQMJ45DAbJs77G_xXSFgjRtT3aGckjZKw6KrW3jFk1dNxKAgcg&_nc_zt=23&_nc_ht=scontent.fdac185-1.fna&_nc_ss=703a8&oh=03_Q7cD7AEndNb7e4aLOjFWBuwC7fobwbEmkIAuNL_5HsAVaI_cpA&oe=6B47E5ED",
+    "imageSrc": "https://scontent.fdac185-1.fna.fbcdn.net/v/t1.15752-9/859289759_1135156752263833_3499390383514777303_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=935a9d&_nc_ohc=cNJH2MOPaa4Q7kNvwFffvKe&_nc_oc=Adrz0RVdhFNmjgsX9IKCictLfvRwref9I1jELep6juVZHHyYdNQDb09ijcJpsgvDIf4&_nc_zt=23&_nc_ht=scontent.fdac185-1.fna&_nc_ss=703a8&oh=03_Q7cD7AFqjZI4KxAqaczknz0LiRjCgPutaEdMKrdugewU5ve4Rg&oe=6B4A186D",
     "approvalMode": false,
     "members": [
+      {
+        "userID": "61578640776510",
+        "name": "Labuni Khan Pinky",
+        "gender": "FEMALE",
+        "nickname": "Aj keo nai bole🥺😌🤌",
+        "inGroup": false,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597377183027",
+        "name": "Orewa L",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": false,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
       {
         "userID": "61550250143973",
         "name": "Niha Islam",
@@ -132,6 +150,15 @@
         "permissionConfigDashboard": false
       },
       {
+        "userID": "61556278945412",
+        "name": "Mushfiq Ahmed Tamim",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
         "userID": "61556823797355",
         "name": "Arisha Afrin",
         "gender": "FEMALE",
@@ -178,8 +205,7 @@
       },
       {
         "userID": "61560427005407",
-        "name": "Md Hridoy",
-        "gender": "MALE",
+        "name": "Facebook user",
         "nickname": null,
         "inGroup": true,
         "count": 0,
@@ -357,6 +383,15 @@
         "permissionConfigDashboard": false
       },
       {
+        "userID": "61573486260469",
+        "name": "ʚ Tʌhʋ",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
         "userID": "61573671160864",
         "name": "Satoru Gojo",
         "gender": "MALE",
@@ -438,15 +473,6 @@
         "permissionConfigDashboard": false
       },
       {
-        "userID": "61578640776510",
-        "name": "Labuni Khan Pinky",
-        "gender": "FEMALE",
-        "nickname": "Aj keo nai bole🥺😌🤌",
-        "inGroup": true,
-        "count": 0,
-        "permissionConfigDashboard": false
-      },
-      {
         "userID": "61578842423734",
         "name": "RI M ON",
         "gender": "MALE",
@@ -488,7 +514,7 @@
         "gender": "FEMALE",
         "nickname": "99+ New messages..............",
         "inGroup": true,
-        "count": 0,
+        "count": 22,
         "permissionConfigDashboard": false
       },
       {
@@ -587,7 +613,7 @@
         "gender": "MALE",
         "nickname": "good boy",
         "inGroup": true,
-        "count": 0,
+        "count": 22,
         "permissionConfigDashboard": false
       },
       {
@@ -765,7 +791,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 1,
         "permissionConfigDashboard": false
       },
       {
@@ -853,7 +879,7 @@
         "userID": "61590560488192",
         "name": "Mohammad Shamsuddin",
         "gender": "MALE",
-        "nickname": "কুওা করে ঘেউ আমার নাই কেউ",
+        "nickname": "চিনি কম, দুধ বেশি আমি তোমায় ভালোবাসি ( 😉 )",
         "inGroup": true,
         "count": 0,
         "permissionConfigDashboard": false
@@ -864,7 +890,7 @@
         "gender": "FEMALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 12,
         "permissionConfigDashboard": false
       },
       {
@@ -945,7 +971,7 @@
         "gender": "MALE",
         "nickname": "アヤン・イスラム",
         "inGroup": true,
-        "count": 0,
+        "count": 19,
         "permissionConfigDashboard": false
       },
       {
@@ -1035,7 +1061,7 @@
         "gender": "FEMALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 9,
         "permissionConfigDashboard": false
       },
       {
@@ -1052,6 +1078,15 @@
         "name": "ʚGgukie's Nusuɞ",
         "gender": "FEMALE",
         "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61592012693287",
+        "name": "An Ya",
+        "gender": "FEMALE",
+        "nickname": "ᴀɴʏᴀ...🫶🌹",
         "inGroup": true,
         "count": 0,
         "permissionConfigDashboard": false
@@ -1259,7 +1294,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 52,
+        "count": 181,
         "permissionConfigDashboard": false
       },
       {
@@ -1295,7 +1330,7 @@
         "gender": "FEMALE",
         "nickname": "-𝑷𝒓𝒐 𝑴𝒂𝒌𝒊𝒎𝒂 !",
         "inGroup": true,
-        "count": 103,
+        "count": 105,
         "permissionConfigDashboard": false
       },
       {
@@ -1331,7 +1366,7 @@
         "gender": "FEMALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 1,
         "permissionConfigDashboard": false
       },
       {
@@ -1425,8 +1460,7 @@
       },
       {
         "userID": "61595333696926",
-        "name": "kāwaīīx Mim 愛",
-        "gender": "FEMALE",
+        "name": "Facebook user",
         "nickname": null,
         "inGroup": true,
         "count": 0,
@@ -1487,11 +1521,10 @@
       },
       {
         "userID": "61595801918962",
-        "name": "Lɔɼd Miiɕʞɣ ʌ-ɭɭ",
-        "gender": "FEMALE",
+        "name": "Facebook user",
         "nickname": "🍬Cᴀɴᴅʏ Sᴇʟʟᴇʀ ➝ 🌷🍒💋",
         "inGroup": true,
-        "count": 97,
+        "count": 107,
         "permissionConfigDashboard": false
       },
       {
@@ -1500,7 +1533,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 9,
         "permissionConfigDashboard": false
       },
       {
@@ -1518,7 +1551,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 3,
         "permissionConfigDashboard": false
       },
       {
@@ -1660,7 +1693,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 1,
         "permissionConfigDashboard": false
       },
       {
@@ -1678,7 +1711,7 @@
         "gender": "MALE",
         "nickname": "Zynx Shihab",
         "inGroup": true,
-        "count": 0,
+        "count": 55,
         "permissionConfigDashboard": false
       },
       {
@@ -1705,7 +1738,7 @@
         "gender": "MALE",
         "nickname": "🍬Cᴀɴᴅʏ Sᴇʟʟᴇʀ ➝ 🌷🍒💋",
         "inGroup": true,
-        "count": 0,
+        "count": 2,
         "permissionConfigDashboard": false
       },
       {
@@ -1750,7 +1783,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 6,
         "permissionConfigDashboard": false
       },
       {
@@ -1759,7 +1792,7 @@
         "gender": "FEMALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 2,
         "permissionConfigDashboard": false
       },
       {
@@ -1856,7 +1889,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 2,
+        "count": 9,
         "permissionConfigDashboard": false
       },
       {
@@ -1916,13 +1949,13 @@
         "gender": "FEMALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 1,
         "permissionConfigDashboard": false
       },
       {
         "userID": "61597141081656",
         "name": "Facebook user",
-        "nickname": "Aliya Official",
+        "nickname": "ᴋɴꫝɢʜᴛʙᴏᴛ",
         "inGroup": true,
         "count": 0,
         "permissionConfigDashboard": false
@@ -1955,6 +1988,15 @@
         "permissionConfigDashboard": false
       },
       {
+        "userID": "61597268594342",
+        "name": "Dhon Onek Boro",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 26,
+        "permissionConfigDashboard": false
+      },
+      {
         "userID": "61597294598202",
         "name": "Keisuke Baji",
         "gender": "MALE",
@@ -1967,9 +2009,9 @@
         "userID": "61597348618472",
         "name": "Ro Ni",
         "gender": "MALE",
-        "nickname": "Aliya Official",
+        "nickname": "ᴋɴꫝɢʜᴛʙᴏᴛ",
         "inGroup": true,
-        "count": 13,
+        "count": 60,
         "permissionConfigDashboard": false
       },
       {
@@ -1982,21 +2024,20 @@
         "permissionConfigDashboard": false
       },
       {
-        "userID": "61597377183027",
-        "name": "Orewa L",
-        "gender": "MALE",
-        "nickname": null,
-        "inGroup": true,
-        "count": 0,
-        "permissionConfigDashboard": false
-      },
-      {
         "userID": "61597421818364",
-        "name": "Lɔɼd Noah",
-        "gender": "MALE",
+        "name": "Facebook user",
         "nickname": null,
         "inGroup": true,
         "count": 1,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597440902914",
+        "name": "Al Ya",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 27,
         "permissionConfigDashboard": false
       },
       {
@@ -2014,7 +2055,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 4,
+        "count": 19,
         "permissionConfigDashboard": false
       },
       {
@@ -2023,7 +2064,7 @@
         "gender": "MALE",
         "nickname": null,
         "inGroup": true,
-        "count": 0,
+        "count": 4,
         "permissionConfigDashboard": false
       },
       {
@@ -2046,8 +2087,7 @@
       },
       {
         "userID": "100077581579943",
-        "name": "Yer Shuu Here",
-        "gender": "FEMALE",
+        "name": "Facebook user",
         "nickname": null,
         "inGroup": true,
         "count": 0,
@@ -2055,11 +2095,12 @@
       },
       {
         "userID": "100081230740763",
-        "name": "Facebook user",
+        "name": "Caracter Less",
         "nickname": null,
         "inGroup": true,
         "count": 0,
-        "permissionConfigDashboard": false
+        "permissionConfigDashboard": false,
+        "gender": "MALE"
       },
       {
         "userID": "100081823230789",
@@ -2115,10 +2156,993 @@
       "customCommand": true
     },
     "data": {
-      "prefix": "!"
+      "prefix": "!",
+      "warn": [
+        {
+          "userID": "61596366220453",
+          "list": [
+            {
+              "reason": "Sticker spam",
+              "dateTime": "15/12/2026, 22:30:45",
+              "by": "61596366220453"
+            }
+          ]
+        }
+      ],
+      "npxConfig": {
+        "all": false,
+        "commands": [],
+        "roles": [
+          4
+        ]
+      }
     },
     "isGroup": true,
     "createdAt": "2026-12-14T22:50:48Z",
-    "updatedAt": "2026-12-15T02:01:12Z"
+    "updatedAt": "2026-12-16T17:08:20Z"
+  },
+  {
+    "threadID": "1790059385622188",
+    "threadName": "Your ᴋɴꫝɢʜᴛʙᴏᴛ World 🤍🐇🥕",
+    "threadThemeID": "2315594039001537",
+    "emoji": "🤍",
+    "adminIDs": [
+      "61580499091934",
+      "61592422092604",
+      "61593801485340",
+      "61596021942097",
+      "61597564761172",
+      "100090895866311"
+    ],
+    "imageSrc": "https://scontent.fdac185-1.fna.fbcdn.net/v/t1.15752-9/918088116_4677631945807563_7073730987036802453_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=935a9d&_nc_ohc=YeZsrT3bySgQ7kNvwGE7E7Y&_nc_oc=AdrnkFA2SFLXApkT5inyXGlFxhF7XsQal9SjnHWkfea9A4AISIxzPmj1kpmpIdJhMhs&_nc_zt=23&_nc_ht=scontent.fdac185-1.fna&_nc_ss=703a8&oh=03_Q7cD7AHpPMns5B72xYzUmA9seSRKLy8l1VAecUkDHMrabAfTCg&oe=6B4A3162",
+    "approvalMode": true,
+    "members": [
+      {
+        "userID": "1371282921",
+        "name": "Sumaiya Naaz Sinthia",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61550714666370",
+        "name": "Tahasin Saba",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61550913934340",
+        "name": "Sumaiya Akter",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61551811224071",
+        "name": "UR SA N JU",
+        "gender": "MALE",
+        "nickname": "🥢ʙᴀʙʏ ғᴀᴄᴇ💋",
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61556119292060",
+        "name": "Mohammed Maruf Hasan",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61558405576512",
+        "name": "Md. Ismail Hasan",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 2,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61559194154703",
+        "name": "Subaita Jahan Maria",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": false,
+        "count": 4,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61559299962512",
+        "name": "Mehe Zabin",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61560215874579",
+        "name": "Leonid Nexorim",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61568795931776",
+        "name": "Safat AHmed",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61568866881607",
+        "name": "Musfika Rahman Jerin",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61572670061961",
+        "name": "Runa Akhtar Tōňńî",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61574639023283",
+        "name": "বান্ধবীর অপেক্ষায়",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61577250351047",
+        "name": "Swity Akter",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61577479563510",
+        "name": "Mar Monowar Hosain",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61577714644176",
+        "name": "Chilox P. Oblivix",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61578338285370",
+        "name": "Tanha Ahamed",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61578521348293",
+        "name": "Butter Fly",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61580499091934",
+        "name": "日向 ヒナタ",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61580543395905",
+        "name": "Tasnim K A",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61580790388877",
+        "name": "Hafsha Rahman",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 1,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61581600892153",
+        "name": "Explosions X Sanjida",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61581997977214",
+        "name": "Vrn Mugdho",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61583618123324",
+        "name": "Eshita Khan",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61583829733585",
+        "name": "Whô's Jîñîà",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61584443751399",
+        "name": "Swity Barman",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61585821241855",
+        "name": "Tiger Boss",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61586057756198",
+        "name": "মা' 'য়া' ব'তী",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61586966348702",
+        "name": "Raisa Moni",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61587394358260",
+        "name": "Sasha Rahman",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61588133363937",
+        "name": "Mahin Rayaz",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61588460521963",
+        "name": "PE TE R D-costa",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61588656597760",
+        "name": "Mariya Akter",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61589591233031",
+        "name": "Mah M UD",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61590252433805",
+        "name": "Sherry Moon",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61590284352509",
+        "name": "Taha Khan",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61590297851680",
+        "name": "Nirva Jahan",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61590356256635",
+        "name": "Sam Sa Di",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61590651064744",
+        "name": "Faah Olivia",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 66,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61590656167098",
+        "name": "JK's Yn",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61591120569303",
+        "name": "Sakura Chan",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61591795090725",
+        "name": "Ayan Mirage",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61592092927031",
+        "name": "Mst Tasniya Akter",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61592422092604",
+        "name": "Su Baru",
+        "gender": "MALE",
+        "nickname": "Nepali🇳🇵-momo 😋",
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61592790987965",
+        "name": "HA FI ZA",
+        "gender": "FEMALE",
+        "nickname": "𝐁𝐚𝐝 𝐠𝐢𝐫𝐥",
+        "inGroup": true,
+        "count": 6,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61592845173198",
+        "name": "Tahomina Islam",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61593062354916",
+        "name": "Samaira Bb'z",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61593191341531",
+        "name": "Khâdîjâ Âktár",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 3,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61593278609031",
+        "name": "Hafsa Jannat",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61593626873476",
+        "name": "Tasniya Islam",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61593801485340",
+        "name": "Ji Raya",
+        "gender": "MALE",
+        "nickname": "Mr.king 🌸🐇",
+        "inGroup": true,
+        "count": 141,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61593814494780",
+        "name": "SA MI",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61593868564470",
+        "name": "Ifran Newaz Sadman",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61594257270925",
+        "name": "Raihan Elio",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61594925012625",
+        "name": "Satono Diamond",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595104674841",
+        "name": "Inaya Ariba Alvi",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595109163367",
+        "name": "Saira Nur",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595113962926",
+        "name": "Raisa Chowdhury",
+        "gender": "FEMALE",
+        "nickname": "You",
+        "inGroup": true,
+        "count": 62,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595128785124",
+        "name": "Jayan Chowdhury",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595146540962",
+        "name": "Inciyat Arfuu",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595288992561",
+        "name": "Rosa Chowdhury",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595583686776",
+        "name": "Sai Ra",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595625864957",
+        "name": "Ra Mon",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595706385417",
+        "name": "Sa Bi Ha",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595737877442",
+        "name": "Sajjadul Khan Abir",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61595770893021",
+        "name": "Shanto Islam",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596009097379",
+        "name": "Idk Maybe Mahmud",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596021942097",
+        "name": "KI RA L",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 12,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596112649931",
+        "name": "SU RO VI",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596139776365",
+        "name": "Alu Chan",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596319110396",
+        "name": "Labiba Akter Samiya",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596328413453",
+        "name": "Shah Protik Tqs",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596366220453",
+        "name": "Draven Nightreign",
+        "gender": "MALE",
+        "nickname": "Zynx Shihab",
+        "inGroup": true,
+        "count": 4,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596383220140",
+        "name": "Idk Maybe Hinata",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "gender": "FEMALE",
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596394721823",
+        "name": "Priya Rai",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596412812497",
+        "name": "Ani Limbu",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596428480870",
+        "name": "SF Inaya",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596609583181",
+        "name": "Mahira Nor",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596647136751",
+        "name": "Inaya Kaynath",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596706626910",
+        "name": "Nayem Hasan",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596838811796",
+        "name": "Tae Jōøn Emu",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61596940359862",
+        "name": "সৈয়দ নুসরাত নাসির",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597050811742",
+        "name": "Ri Di Ta",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597120105247",
+        "name": "Zack Synder",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597129610086",
+        "name": "Tahi Rehman",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597348618472",
+        "name": "Ro Ni",
+        "gender": "MALE",
+        "nickname": "ᴋɴꫝɢʜᴛʙᴏᴛ",
+        "inGroup": true,
+        "count": 72,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597564761172",
+        "name": "Ro Ni",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597620599158",
+        "name": "Ro Ni",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 9,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "61597675797949",
+        "name": "Tanin Islam",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100001739560389",
+        "name": "Tanvir Hasan",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100045644423035",
+        "name": "SH AN",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100046176975640",
+        "name": "Rai Islam",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100070915436866",
+        "name": "Tahmi Jannat",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100075454605535",
+        "name": "Siam Ahmed Saan",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 4,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100077110110432",
+        "name": "Sayra Silvi",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100081458364587",
+        "name": "Hi Na Ta",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100082298237435",
+        "name": "Eyamin Islam Jisan",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100083904537475",
+        "name": "Sanjida Islam",
+        "gender": "FEMALE",
+        "nickname": "Sanjida🌚🔪",
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100087797169417",
+        "name": "Surovi Ahmed",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100089337311652",
+        "name": "MD Burhan Uddin",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100090895866311",
+        "name": "Rafi Chowdhurý II",
+        "gender": "MALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 6,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100094111521881",
+        "name": "Samiya Islam",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 3,
+        "permissionConfigDashboard": false
+      },
+      {
+        "userID": "100094417330830",
+        "name": "Hinata Hyouga",
+        "gender": "FEMALE",
+        "nickname": null,
+        "inGroup": true,
+        "count": 0,
+        "permissionConfigDashboard": false
+      }
+    ],
+    "banned": {},
+    "settings": {
+      "sendWelcomeMessage": false,
+      "sendLeaveMessage": false,
+      "sendRankupMessage": false,
+      "customCommand": true
+    },
+    "data": {
+      "npxConfig": {
+        "all": false,
+        "commands": [],
+        "roles": [
+          4
+        ]
+      }
+    },
+    "isGroup": true,
+    "createdAt": "2026-12-15T16:04:13Z",
+    "updatedAt": "2026-12-16T17:08:43Z"
   }
 ]

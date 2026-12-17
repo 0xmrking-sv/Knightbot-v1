@@ -1,7 +1,7 @@
 - Connecting a SQLITE database
-[90m07:26:59 15/12/2026[0m [93m SQLITE:[0m Native sqlite3 driver is not usable (Could not locate the bindings file. Tried:
+[90m00:24:47 16/12/2026[0m [93m SQLITE:[0m Native sqlite3 driver is not usable (Could not locate the bindings file. Tried:
  → /data/data/com.termux/files/home/gu/Aliya-Bot/node_modules/sqlite3/build/node_sqlite3.node
  → ). Switching to the built-in JSON database so the bot can start. Repair later with: npm rebuild sqlite3 --build-from-source
-[90m07:27:00 15/12/2026[0m [92m DASHBOARD:[0m Dashboard is running: http://localhost:3001
-[90m07:27:00 15/12/2026[0m [92m SOCKET IO:[0m Connected to socket.io server
+[90m00:24:48 16/12/2026[0m [92m DASHBOARD:[0m Dashboard is running: http://localhost:3001
+[90m00:24:49 16/12/2026[0m [92m SOCKET IO:[0m Connected to socket.io server
 DASHBOARD_STARTED_ON_3001
