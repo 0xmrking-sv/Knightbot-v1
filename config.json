@@ -89,7 +89,7 @@
     "notes": "if you enable this feature, only the ids in the whiteListIds section can use the bot"
   },
   "nickNameBot": "ᴋɴꫝɢʜᴛʙᴏᴛ",
-  "prefix": "!",
+  "prefix": "(",
   "typingIndicator": {
     "enable": true,
     "onReply": false,
@@ -104,7 +104,7 @@
     "notes": "global per-user command throttle; blocks another command until seconds pass and shows a wait message"
   },
   "database": {
-    "type": "sqlite",
+    "type": "mongodb",
     "uriMongodb": "mongodb+srv://auraaliya7_db_user:96ZkUtxKnp9QReWx@cluster0.p8ostkr.mongodb.net/",
     "fallbackToJson": true,
     "notes": "MongoDB is the primary store. Set MONGODB_URI in the environment to override uriMongodb. If MongoDB is unreachable, the bot falls back to the built-in JSON database instead of stopping.",
