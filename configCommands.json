@@ -44,7 +44,6 @@
     "autosticker.js",
     "autodl.js",
     "account.js",
-    "typing.js",
-    "eval.js"
+    "typing.js"
   ]
 }
