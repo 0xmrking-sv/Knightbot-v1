@@ -8,7 +8,7 @@ const DIRECT_IMAGE_URL = "https://i.imgur.com/q1CYPUA.jpeg";
 
 const ownerInfo = {
   name: "ᴋɴꫝɢʜᴛʙᴏᴛ V1",
-  supportGroup: "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t"
+  supportGroup: "https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t"
 };
 
 function getPrefix(threadID) {

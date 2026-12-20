@@ -43,7 +43,7 @@ module.exports = {
 			`🟢 Node: ${info.node}`,
 			`🗄️ Database: ${info.database}`,
 			`🌐 Dashboard port: ${info.dashboardPort || "n/a"}`,
-			`💬 Support GC: https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t`,
+			`💬 Support GC: https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t`,
 			"",
 			OWNER_LINE
 		];

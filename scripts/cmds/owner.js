@@ -28,7 +28,7 @@ const STATIC_CAPTION =
 ⚔️ 𝖬𝖺𝗍𝖼𝗁𝖾𝗌 : Played for fun 
 👍 𝖫𝗂𝗄𝖾𝗌 : Day by day Up and Uping
 🏅 𝖧𝖾𝗋𝗈𝖾𝗌 : no need for others; 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ is a legend 🗿
-🛡️ MesengerGc :https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t 
+🛡️ MesengerGc :https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t 
 
 🪽••••••••••••••🪽`;
 

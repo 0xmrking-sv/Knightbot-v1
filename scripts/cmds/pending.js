@@ -10,7 +10,7 @@ const brand = require("../../knight/brand");
 const OWNER_LINE = brand.OWNER_LINE;
 const IMAGE_ENDPOINT = "https://xsaim8x-xxx-api.onrender.com/api/botconnect";
 const DIRECT_IMAGE_URL = "https://i.imgur.com/q1CYPUA.jpeg";
-const FALLBACK_SUPPORT_LINK = "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t";
+const FALLBACK_SUPPORT_LINK = "https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t";
 
 function supportLink() {
 	const cfg = (global.KnightBot && global.KnightBot.config) || {};

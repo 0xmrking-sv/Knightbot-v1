@@ -58,7 +58,7 @@ module.exports = {
 				`🌐 Global prefix: ${globalPrefix}\n` +
 				`💬 This group prefix: ${current}\n` +
 				`Only bot developer can change the prefix.\n` +
-				`💬 Support GC: https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t\n` +
+				`💬 Support GC: https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t\n` +
 				`${OWNER_LINE}`
 			);
 		}
@@ -104,7 +104,7 @@ module.exports = {
 ᥫ᭡ Group : "${groupName}"
 ᥫ᭡ System Prefix : ${globalPrefix}
 ᥫ᭡ Group Prefix : ${threadPrefix}
-ᥫ᭡ Support GC: https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t
+ᥫ᭡ Support GC: https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t
 ᥫ᭡ ${OWNER_LINE}`;
 
 				return message.reply(statusMessage);

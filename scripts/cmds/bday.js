@@ -11,7 +11,7 @@ const OWNER = {
     messenger: "https://m.me/0xmrking",
     mlbbIgn: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
     mlbbId: "2251640751 (19633)",
-    gc: "https://m.me/j/Zn54g9nr6FhhDAqC/?send_source=gc%3Acopy_invite_link_t",
+    gc: "https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t",
     // Birthday: 01-03-2003 (1 March). Month is 0-based in Date().
     birthMonth: 2,
     birthDay: 1,
