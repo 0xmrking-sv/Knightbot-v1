@@ -3,6 +3,9 @@ const { config } = KnightBot;
 const { log, getText } = utils;
 const { creatingThreadData, creatingUserData } = global.client.database;
 
+const threadRetryAt = new Map();
+const THREAD_RETRY_MS = 5 * 60 * 1000;
+
 module.exports = async function (usersData, threadsData, event) {
 	const { threadID } = event;
 	const senderID = event.senderID || event.author || event.userID;
@@ -10,24 +13,24 @@ module.exports = async function (usersData, threadsData, event) {
 	// ———————————— CHECK THREAD DATA ———————————— //
 	if (threadID) {
 		try {
-			if (global.temp.createThreadDataError.includes(threadID))
-				return;
-
-			const findInCreatingThreadData = creatingThreadData.find(t => t.threadID == threadID);
-			if (!findInCreatingThreadData) {
-				if (global.db.allThreadData.some(t => t.threadID == threadID))
-					return;
-
-				const threadData = await threadsData.create(threadID);
-				log.info("DATABASE", `New Thread: ${threadID} | ${threadData.threadName} | ${config.database.type}`);
-			}
-			else {
-				await findInCreatingThreadData.promise;
+			const retryAt = threadRetryAt.get(String(threadID)) || 0;
+			if (Date.now() >= retryAt) {
+				const findInCreatingThreadData = creatingThreadData.find(t => t.threadID == threadID);
+				if (findInCreatingThreadData) {
+					await findInCreatingThreadData.promise;
+				}
+				else if (!(global.db.allThreadData || []).some(t => t.threadID == threadID)) {
+					const threadData = await threadsData.create(threadID);
+					threadRetryAt.delete(String(threadID));
+					log.info("DATABASE", `New Thread: ${threadID} | ${threadData.threadName} | ${config.database.type}`);
+				}
 			}
 		}
 		catch (err) {
 			if (err.name != "DATA_ALREADY_EXISTS") {
-				global.temp.createThreadDataError.push(threadID);
+				threadRetryAt.set(String(threadID), Date.now() + THREAD_RETRY_MS);
+				if (!global.temp.createThreadDataError.includes(threadID))
+					global.temp.createThreadDataError.push(threadID);
 				log.err("DATABASE", getText("handlerCheckData", "cantCreateThread", threadID), err);
 			}
 		}
@@ -39,7 +42,7 @@ module.exports = async function (usersData, threadsData, event) {
 		try {
 			const findInCreatingUserData = creatingUserData.find(u => u.userID == senderID);
 			if (!findInCreatingUserData) {
-				if (db.allUserData.some(u => u.userID == senderID))
+				if ((db.allUserData || []).some(u => u.userID == senderID))
 					return;
 
 				const userData = await usersData.create(senderID);

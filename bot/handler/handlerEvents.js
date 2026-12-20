@@ -10,6 +10,8 @@ const cmdControl = require("../../knight/cmdControl");
 const globalCommandTimestamps = new Map();
 const suspensionNoticeAt = new Map();
 const lastThreadRefreshAt = new Map();
+const threadCreateRetryAt = new Map();
+const THREAD_CREATE_RETRY_MS = 5 * 60 * 1000;
 
 // Emoji-trigger guard: 7s per user, then a 30min bot-wide suspension for spam.
 const EMOJI_COOLDOWN_MS = 7000;
@@ -417,14 +419,21 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 		}
 
 		if (!threadData && !isNaN(threadID)) {
-			if (global.temp.createThreadDataError.includes(threadID)) return;
-			try {
-				threadData = await createOnce(pendingThreadCreate, threadID, () => threadsData.create(threadID));
-			} catch (_e) {
-				threadData = global.db.allThreadData.find(t => t.threadID == threadID);
-				if (!threadData) {
-					global.temp.createThreadDataError.push(threadID);
-					return;
+			// A failed create used to black out this group forever. Retry every
+			// few minutes and keep serving commands with threadData undefined.
+			const retryAt = threadCreateRetryAt.get(String(threadID)) || 0;
+			if (Date.now() >= retryAt) {
+				try {
+					threadData = await createOnce(pendingThreadCreate, threadID, () => threadsData.create(threadID));
+					threadCreateRetryAt.delete(String(threadID));
+				} catch (_e) {
+					threadData = global.db.allThreadData.find(t => t.threadID == threadID);
+					if (!threadData) {
+						threadCreateRetryAt.set(String(threadID), Date.now() + THREAD_CREATE_RETRY_MS);
+						if (!global.temp.createThreadDataError.includes(threadID))
+							global.temp.createThreadDataError.push(threadID);
+						console.error(`[KNIGHTBOT HANDLER] thread data for ${threadID} could not be created; commands still run, retrying in 5 min`);
+					}
 				}
 			}
 			global.db.receivedTheFirstMessage[threadID] = true;

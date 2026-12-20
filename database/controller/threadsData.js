@@ -201,19 +201,24 @@ module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
 					});
 				}
 				threadInfo = threadInfo || await api.getThreadInfo(threadID);
-				const { threadName, userInfo, adminIDs } = threadInfo;
-				const newAdminsIDs = adminIDs.reduce(function (_, b) {
+				// A failed/partial Facebook lookup must not kill the whole group:
+				// create with a minimal record and let refreshInfo fill it later.
+				if (!threadInfo || typeof threadInfo !== "object") threadInfo = {};
+				const { userInfo = [], adminIDs = [], nicknames = {} } = threadInfo;
+				const threadName = threadInfo.threadName || String(threadID);
+				const newAdminsIDs = (Array.isArray(adminIDs) ? adminIDs : []).reduce(function (_, b) {
 					const _adminId = adminIdOf(b); if (_adminId) _.push(_adminId);
 					return _;
 				}, []);
 
-				const newMembers = userInfo.reduce(function (arr, user) {
-					const userID = user.id;
+				const newMembers = (Array.isArray(userInfo) ? userInfo : []).reduce(function (arr, user) {
+					const userID = user && user.id;
+					if (!userID) return arr;
 					arr.push({
 						userID,
 						name: user.name,
 						gender: user.gender,
-						nickname: threadInfo.nicknames[userID] || null,
+						nickname: nicknames[userID] || null,
 						inGroup: true,
 						count: 0,
 						permissionConfigDashboard: false
@@ -277,7 +282,10 @@ module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
 					}
 					const threadInfo = await get_(threadID);
 					newThreadInfo = newThreadInfo || await api.getThreadInfo(threadID);
-					const { userInfo, adminIDs, nicknames } = newThreadInfo;
+					if (!newThreadInfo || typeof newThreadInfo !== "object") newThreadInfo = {};
+					const userInfo = Array.isArray(newThreadInfo.userInfo) ? newThreadInfo.userInfo : [];
+					const adminIDs = Array.isArray(newThreadInfo.adminIDs) ? newThreadInfo.adminIDs : [];
+					const nicknames = newThreadInfo.nicknames || {};
 					let oldMembers = threadInfo.members;
 					const newMembers = [];
 					for (const user of userInfo) {
@@ -307,7 +315,7 @@ module.exports = async function (databaseType, threadModel, api, fakeGraphql) {
 					}, []);
 					let threadData = {
 						...threadInfo,
-						threadName: newThreadInfo.threadName,
+						threadName: newThreadInfo.threadName || threadInfo.threadName || String(threadID),
 						threadThemeID: newThreadInfo.threadTheme?.id || null,
 						emoji: newThreadInfo.emoji,
 						adminIDs: newAdminsIDs,

@@ -263,7 +263,6 @@ module.exports = {
 			const seen = new Set();
 			const list = [...pending, ...spam].filter((group) => {
 				if (!group || !group.threadID || group.isGroup === false) return false;
-				if (group.isSubscribed === false) return false;
 				const id = String(group.threadID);
 				if (seen.has(id)) return false;
 				seen.add(id);
