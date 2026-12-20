@@ -65,7 +65,7 @@ async function getRemoteImageStream(url) {
 			headers: { "User-Agent": "Mozilla/5.0" }
 		});
 		const buffer = Buffer.from(res.data || []);
-		if (buffer.length) return Readable.from(buffer);
+		if (buffer.length) return Readable.from([buffer]);
 	} catch (_) {}
 	return null;
 }

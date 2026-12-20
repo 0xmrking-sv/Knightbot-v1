@@ -17,10 +17,7 @@ function readGames() {
 			const head = fs.readFileSync(path.join(GAMES_DIR, file), "utf8");
 			const name = (head.match(/name:\s*["']([^"']+)["']/) || [])[1];
 			if (!name || name === "gamelist") continue;
-			const aliases = (head.match(/aliases:\s*\[([^\]]*)\]/) || [])[1] || "";
-			const aliasList = [...aliases.matchAll(/["']([^"']+)["']/g)].map((m) => m[1]).slice(0, 3);
-			const desc = (head.match(/shortDescription:\s*\{\s*en:\s*["']([^"']+)["']/) || head.match(/shortDescription:\s*["']([^"']+)["']/) || [])[1] || "";
-			games.push({ name, aliases: aliasList, desc: desc.slice(0, 90) });
+			games.push({ name });
 		} catch (_) { /* skip unreadable game */ }
 	}
 	return games;
@@ -43,12 +40,10 @@ module.exports = {
 		const p = prefix || "!";
 		const keyword = String(args.join(" ")).toLowerCase().trim();
 		const all = readGames();
-		const games = keyword
-			? all.filter((g) => g.name.includes(keyword) || g.aliases.some((a) => a.toLowerCase().includes(keyword)) || g.desc.toLowerCase().includes(keyword))
-			: all;
+		const games = keyword ? all.filter((g) => g.name.includes(keyword)) : all;
 		if (!games.length) return message.reply(`🎮 No game found${keyword ? ` for "${keyword}"` : ""}.`);
 
-		const lines = games.map((g, i) => `${i + 1}. ${p}${g.name}${g.aliases.length ? ` (${g.aliases.join(", ")})` : ""}${g.desc ? `\n    ${g.desc}` : ""}`);
+		const lines = games.map((g, i) => `${i + 1}. ${p}${g.name}`);
 		const header = `🎮 ᴋɴꫝɢʜᴛʙᴏᴛ GAMES (${games.length}/${all.length})${keyword ? ` matching "${keyword}"` : ""}\n━━━━━━━━━━━━━━━━━━\n`;
 		const body = header + lines.join("\n");
 		if (body.length <= 3500) return message.reply(body);

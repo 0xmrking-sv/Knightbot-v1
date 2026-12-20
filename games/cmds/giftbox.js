@@ -145,7 +145,9 @@ function statusText(game) {
 async function sendBoard(api, message, event, game, replyTo) {
 	const png = renderBoard(game);
 	if (png && api && typeof api.sendMessage === "function") {
-		const sent = await api.sendMessage({ body: statusText(game), attachment: Readable.from(png) }, event.threadID, replyTo);
+		const stream = Readable.from([png]);
+		stream.path = "giftbox.png";
+		const sent = await api.sendMessage({ body: statusText(game), attachment: stream }, event.threadID, replyTo);
 		return sent && sent.messageID ? sent.messageID : null;
 	}
 	const sent = await message.reply(statusText(game).replace(/\n/g, " | "));

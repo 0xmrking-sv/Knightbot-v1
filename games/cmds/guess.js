@@ -38,7 +38,7 @@ function pickGossip(used) {
 
 function prompt(game) {
 	const target = game.gossip.match(/Bolo to ke\?|ke\?/i) ? "" : "\n👉 Bolo to ke?";
-	return `🗯️ ${game.gossip}${target}\n\n🎯 Chance: ${game.chances}/${MAX_CHANCES} • Bet: $${eco.compact(game.bet)} • Win = 2x\nReply mentioning someone in the group.`;
+	return `🗯️ ${game.gossip}${target}\n\n🎯 Chance: ${game.chances}/${MAX_CHANCES} • Bet: $${eco.compact(game.bet)} • Win = 2x\nReply with a name (@ mention, @name, or reply to their message).`;
 }
 
 function endSession(messageID) {
@@ -82,7 +82,7 @@ module.exports = {
 		return info;
 	},
 
-	onReply: async function ({ api, event, Reply, message, usersData }) {
+	onReply: async function ({ api, event, Reply, message, usersData, threadsData }) {
 		const game = Reply && Reply.game;
 		if (!game || game.processing) return;
 		if (String(event.senderID) !== String(game.author)) return;
@@ -94,12 +94,34 @@ module.exports = {
 				return message.reply("⏰ Gossip time over — bet refunded.");
 			}
 
-			const mentions = Object.keys(event.mentions || {});
-			if (!mentions.length)
-				return message.reply("👉 Someone ke mention koro reply te, tarpor guess hobe!");
+			// A target can be a real @mention, a typed @name, or a replied message.
+			let targetID = Object.keys(event.mentions || {})[0] || null;
+			let targetName = targetID ? event.mentions[targetID] : null;
 
-			const targetID = mentions[0];
-			const targetName = (event.mentions && event.mentions[targetID]) || targetID;
+			if (!targetID && event.messageReply && event.messageReply.senderID) {
+				targetID = String(event.messageReply.senderID);
+				targetName = event.messageReply.senderName || targetID;
+			}
+
+			if (!targetID) {
+				const text = String(event.body || "").toLowerCase();
+				let members = [];
+				try { const thread = await threadsData.get(event.threadID); members = (thread && thread.members) || []; } catch (_) {}
+				if (!members.length && api && typeof api.getThreadInfo === "function") {
+					try { const info = await api.getThreadInfo(event.threadID); members = (info.userInfo || []).map((u) => ({ userID: u.id, name: u.name })); } catch (_) {}
+				}
+				const hits = [];
+				for (const member of members) {
+					const name = String(member.name || "").toLowerCase();
+					if (name.length >= 2 && text.includes(name) && !hits.some((h) => String(h.id) === String(member.userID)))
+						hits.push({ id: member.userID, name: member.name });
+				}
+				if (hits.length === 1) { targetID = String(hits[0].id); targetName = hits[0].name; }
+				else if (hits.length > 1) return message.reply("👉 Ekadhik naam milechhe — @ mention koro (naam select kore).");
+			}
+
+			if (!targetID)
+				return message.reply("👉 Kake guess korcho? @ mention koro (nam select kore), @name likho, ba karo message e reply diye bolo.");
 			const won = Math.random() < WIN_CHANCE;
 
 			endSession(Reply.messageID);

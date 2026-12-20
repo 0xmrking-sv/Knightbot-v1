@@ -179,7 +179,9 @@ async function sendStats({ api, event, usersData, message, game, title, owner })
 	const text = gameStats.textSummary(title, name, stats, top);
 	if (png && api && typeof api.sendMessage === "function") {
 		try {
-			await api.sendMessage({ body: text, attachment: Readable.from(png) }, event.threadID, event.messageID);
+			const stream = Readable.from([png]);
+			stream.path = "knightstats.png";
+			await api.sendMessage({ body: text, attachment: stream }, event.threadID, event.messageID);
 			return true;
 		} catch (_) {}
 	}
