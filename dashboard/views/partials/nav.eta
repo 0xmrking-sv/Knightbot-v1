@@ -37,6 +37,11 @@
             <i class="fas fa-cog"></i> Dashboard
           </a>
         </li>
+        <li class="nav-item">
+          <a href="/master" class="nav-link px-2">
+            <i class="fas fa-shield-halved"></i> Master
+          </a>
+        </li>
 
         <li class="nav-item">
           <a href="/stats" class="nav-link px-2">

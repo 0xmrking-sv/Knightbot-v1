@@ -4,6 +4,7 @@ const leven = require('leven');
 const { createGetText2 } = require("./commandLanguage.js");
 const ringlog = require("../../knight/ringlog");
 const commandStats = require("../../knight/stats");
+const cmdControl = require("../../knight/cmdControl");
 
 // Global per-user command throttle — independent of each command's own cooldown.
 const globalCommandTimestamps = new Map();
@@ -295,6 +296,9 @@ function getRoleConfig(utils, command, isGroup, threadData, commandName) {
 	} else {
 		roleConfig = { onStart: 0 };
 	}
+
+	const _roleOverride = cmdControl.getRoleOverride(commandName);
+	if (_roleOverride !== null) roleConfig.onStart = _roleOverride;
 
 	if (isGroup)
 		roleConfig.onStart = threadData?.data?.setRole?.[commandName] ?? roleConfig.onStart;
@@ -642,6 +646,8 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				return true;
 			}
 
+			if (cmdControl.isLocked(commandName) && role < 3)
+				return await message.reply("🔒 This command is locked by the bot admin.");
 			const spamGuard = config.commandSpamGuard || { enable: true, seconds: 7, notify: false };
 			if (spamGuard.enable !== false) {
 				const guardSeconds = Number(spamGuard.seconds) > 0 ? Number(spamGuard.seconds) : 7;

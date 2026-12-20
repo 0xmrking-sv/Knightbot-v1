@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnightBot Master Login</title>
+  <link rel="icon" href="/images/knight-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/css/knight-v1.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 20px; margin: 0; }
+    .master-box { width: min(92vw, 380px); }
+    .master-logo { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; box-shadow: 0 0 30px rgba(123,47,247,.5); }
+  </style>
+</head>
+<body>
+  <div class="master-box card p-4 text-center">
+    <img class="master-logo mb-3" src="/images/knight-logo.jpg" alt="KnightBot">
+    <h1 class="h4 mb-1">ᴋɴꫝɢʜᴛʙᴏᴛ Master Control</h1>
+    <p class="text-muted small mb-3">Bot admin login</p>
+    <% if (err) { %><div class="alert alert-danger py-2"><%= err %></div><% } %>
+    <form method="post" action="/master/login">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input class="form-control mb-2" name="username" placeholder="Username" autocomplete="username" required>
+      <input class="form-control mb-3" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn btn-primary w-100" type="submit">Login</button>
+    </form>
+  </div>
+</body>
+</html>

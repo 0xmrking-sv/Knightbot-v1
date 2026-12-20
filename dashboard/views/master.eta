@@ -1,0 +1,176 @@
+<%~ includeFile("partials/header.eta", { user: user }) %>
+<%~ includeFile("partials/message.eta") %>
+
+<div class="container" style="max-width:1100px;">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 mb-3">
+    <div>
+      <h1 class="h3 mb-1">ᴋɴꫝɢʜᴛʙᴏᴛ Master Control</h1>
+      <p class="text-muted mb-0">Commands, groups and database — bot admins only.</p>
+    </div>
+    <a class="btn btn-outline-danger btn-sm" href="/master/logout">Logout</a>
+  </div>
+
+  <% if (msg) { %><div class="alert alert-success"><%= msg %></div><% } %>
+  <% if (err) { %><div class="alert alert-danger"><%= err %></div><% } %>
+
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="card p-3 text-center"><div class="h3 mb-0"><%= stats.commands %></div><small class="text-muted">COMMANDS</small></div></div>
+    <div class="col-6 col-md-3"><div class="card p-3 text-center"><div class="h3 mb-0"><%= stats.groups %></div><small class="text-muted">GROUPS</small></div></div>
+    <div class="col-6 col-md-3"><div class="card p-3 text-center"><div class="h3 mb-0"><%= stats.pending %></div><small class="text-muted">PENDING</small></div></div>
+    <div class="col-6 col-md-3"><div class="card p-3 text-center"><div class="h3 mb-0"><%= stats.approval %></div><small class="text-muted">APPROVAL GROUPS</small></div></div>
+  </div>
+
+  <div class="card p-3 mb-4">
+    <h2 class="h5">Database</h2>
+    <% if (dbStatus) { %>
+      <p class="mb-2">Type: <b><%= dbStatus.activeType || dbStatus.type %></b> • Status: <b><%= dbStatus.ok ? "OK" : "Problem" %></b> • Threads: <b><%= dbStatus.counts ? dbStatus.counts.threads : "-" %></b> • Users: <b><%= dbStatus.counts ? dbStatus.counts.users : "-" %></b></p>
+    <% } else { %>
+      <p class="text-muted">Database status unavailable.</p>
+    <% } %>
+    <div class="row g-2">
+      <div class="col-md-4">
+        <form method="post" action="/master/db/balance/set" class="border rounded p-2">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label class="form-label small">Set one user balance</label>
+          <input class="form-control mb-1" name="uid" placeholder="User ID" required>
+          <input class="form-control mb-1" name="amount" type="number" min="0" step="1" placeholder="Amount" required>
+          <button class="btn btn-primary btn-sm w-100" type="submit">Set balance</button>
+        </form>
+      </div>
+      <div class="col-md-4">
+        <form method="post" action="/master/db/balance/add" class="border rounded p-2">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label class="form-label small">Add / subtract balance</label>
+          <input class="form-control mb-1" name="uid" placeholder="User ID" required>
+          <input class="form-control mb-1" name="amount" type="number" step="1" placeholder="Amount (+ or -)" required>
+          <button class="btn btn-primary btn-sm w-100" type="submit">Update balance</button>
+        </form>
+      </div>
+      <div class="col-md-4">
+        <form method="post" action="/master/db/balance/set-all" class="border rounded p-2">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label class="form-label small">Set ALL user balances</label>
+          <input class="form-control mb-1" name="amount" type="number" min="0" step="1" placeholder="Amount for everyone" required>
+          <input class="form-control mb-1" name="confirm" placeholder="Type SETALL" required>
+          <button class="btn btn-warning btn-sm w-100" type="submit">Set all balances</button>
+        </form>
+      </div>
+    </div>
+    <form method="post" action="/master/db/clear" class="border border-danger rounded p-2 mt-3">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label class="form-label small text-danger">Clear FULL database (backup is created first)</label>
+      <div class="input-group">
+        <input class="form-control" name="confirm" placeholder="Type CLEARALL" required>
+        <button class="btn btn-danger" type="submit">Clear full data</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card p-3 mb-4">
+    <h2 class="h5">Add command</h2>
+    <form method="post" action="/master/cmd/add">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input class="form-control mb-2" name="name" placeholder="Command name (lowercase)" required>
+      <textarea class="form-control mb-2" name="code" rows="8" placeholder="module.exports = { config: { name: &quot;yourcmd&quot;, ... }, onStart: async function ({ message }) { ... } }" required></textarea>
+      <button class="btn btn-primary btn-sm" type="submit">Add command</button>
+    </form>
+  </div>
+
+  <div class="card p-3 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0">Commands (<%= stats.commands %>)</h2>
+      <input id="cmd-search" class="form-control form-control-sm" style="max-width:260px;" placeholder="Search commands...">
+    </div>
+    <div style="max-height:560px;overflow:auto;">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Command</th><th>Category</th><th>Role</th><th>Status</th><th style="min-width:280px;">Actions</th></tr></thead>
+        <tbody>
+          <% for (const c of commands) { %>
+          <tr class="cmd-row" data-name="<%= c.name %>">
+            <td><b><%= c.name %></b><% if (c.aliases && c.aliases.length) { %><br><small class="text-muted"><%= c.aliases.join(", ") %></small><% } %><br><small class="text-muted"><%= c.file || "" %> v<%= c.version || "1.0.0" %></small></td>
+            <td><%= c.category || "-" %></td>
+            <td>
+              <form method="post" action="/master/cmd/role" class="d-flex gap-1">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="name" value="<%= c.name %>">
+                <select name="role" class="form-select form-select-sm" style="width:150px;">
+                  <% for (const r of [0,1,2,3,4]) { %><option value="<%= r %>" <%= c.effectiveRole === r ? "selected" : "" %>><%= r %></option><% } %>
+                </select>
+                <button class="btn btn-outline-secondary btn-sm" type="submit">Set</button>
+              </form>
+              <% if (c.roleOverride !== null) { %><small class="text-muted">custom (file role <%= c.role %>)</small><% } %>
+            </td>
+            <td><% if (c.locked) { %><span class="badge bg-danger">LOCKED</span><% } else { %><span class="badge bg-success">OPEN</span><% } %></td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <form method="post" action="/master/cmd/lock">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="name" value="<%= c.name %>">
+                  <input type="hidden" name="locked" value="<%= c.locked ? "0" : "1" %>">
+                  <button class="btn <%= c.locked ? "btn-success" : "btn-warning" %> btn-sm" type="submit"><%= c.locked ? "Unlock" : "Lock" %></button>
+                </form>
+                <form method="post" action="/master/cmd/delete" class="d-flex gap-1" onsubmit="return confirm('Delete command <%= c.name %>?');">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="name" value="<%= c.name %>">
+                  <input class="form-control form-control-sm" name="confirm" placeholder="Type <%= c.name %>" required style="width:150px;">
+                  <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card p-3 mb-4">
+    <h2 class="h5">Pending threads (<%= pending.length %>)</h2>
+    <% if (pending.length) { %>
+      <ul class="mb-0"><% for (const p of pending) { %><li><%= p.name %> — <code><%= p.threadID %></code></li><% } %></ul>
+    <% } else { %>
+      <p class="text-muted mb-0"><%= pendingNote || "No pending threads." %></p>
+    <% } %>
+  </div>
+
+  <div class="card p-3 mb-4">
+    <h2 class="h5">Groups (<%= groups.length %>)</h2>
+    <div style="max-height:520px;overflow:auto;">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Group</th><th>Members</th><th>Admins</th><th>Approval</th><th style="min-width:240px;">Leave</th></tr></thead>
+        <tbody>
+          <% for (const g of groups) { %>
+          <tr>
+            <td><b><%= g.name %></b><br><small class="text-muted"><code><%= g.threadID %></code></small></td>
+            <td><%= g.members %></td>
+            <td><%= g.admins %></td>
+            <td><% if (g.approval) { %><span class="badge bg-warning text-dark">ON</span><% } else { %><span class="badge bg-secondary">OFF</span><% } %></td>
+            <td>
+              <form method="post" action="/master/group/leave" class="d-flex gap-1" onsubmit="return confirm('Bot will leave this group. Are you sure?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="threadID" value="<%= g.threadID %>">
+                <input class="form-control form-control-sm" name="confirm" placeholder="Type group ID" required>
+                <button class="btn btn-danger btn-sm" type="submit">Leave</button>
+              </form>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  var searchInput = document.getElementById("cmd-search");
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      var q = searchInput.value.toLowerCase();
+      document.querySelectorAll(".cmd-row").forEach(function (row) {
+        row.style.display = row.getAttribute("data-name").includes(q) ? "" : "none";
+      });
+    });
+  }
+</script>
+
+<%~ includeFile("partials/footer.eta") %>

@@ -128,6 +128,7 @@ async function startDashboard(api) {
                 saveUninitialized: false,
                 cookie: {
                         secure: dashCfg.secureCookie,
+					sameSite: "lax",
                         httpOnly: true,
                         maxAge: 1000 * 60 * 60 * 24 * 7 // 7 days
                 }
@@ -374,6 +375,7 @@ async function gatherHomeStats() {
         app.use("/dashboard", dashBoardRoute);
         app.use("/verifyfbid", verifyFbidRoute);
         app.use("/api", apiRouter);
+	app.use("/master", require("../routes/master.js")(paramsForRoutes));
 
         app.post("/api/db/backup", isAuthenticated, isAdmin, require("./health").createDbBackupHandler());
 

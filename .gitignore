@@ -14,3 +14,6 @@ database/data/login-guard.json
 
 # KnightBot V1 database backups (contain user data)
 database/backups/
+
+# KnightBot command control overrides (runtime)
+database/data/cmdControl.json
