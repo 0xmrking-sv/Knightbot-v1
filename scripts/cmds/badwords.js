@@ -1,5 +1,19 @@
 const AUTHOR = "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
+const SUSPEND_MS = 30 * 60 * 1000;
+const MAX_WARNINGS = 3;
+
+const DEFAULT_WORDS = [
+	"baler", "bal", "lawra", "lawda", "lauda", "loda", "lourra",
+	"madarchod", "madarchud", "mader chod", "benchud", "benchoda", "bhenchod", "bonchod",
+	"magi", "mgi", "manggi", "khanki", "khankir", "khankir pola",
+	"chuda", "chudi", "chudir", "chodon", "choddon", "choda", "chodo",
+	"randi", "rendi", "bessha", "beshya", "prostute", "prostha",
+	"harami", "haramjada", "haramzada", "bhadwa", "bhadua",
+	"gudmarani", "putki", "choti",
+	"fuck", "bitch", "slut", "whore", "motherfucker"
+];
+
 const lastWarning = new Map();
 
 function escapeRegex(text) {
@@ -29,8 +43,13 @@ async function ensure(threadsData, threadID) {
 	const data = await threadsData.get(threadID, "data.badWords", null);
 	const clean = data && typeof data === "object" ? data : {};
 	clean.words = Array.isArray(clean.words) ? clean.words : [];
+	if (!clean.seeded) {
+		for (const word of DEFAULT_WORDS)
+			if (!clean.words.includes(word)) clean.words.push(word);
+		clean.seeded = true;
+	}
 	clean.violations = clean.violations && typeof clean.violations === "object" ? clean.violations : {};
-	clean.enable = clean.enable === true;
+	clean.enable = clean.enable !== false;
 	return clean;
 }
 
@@ -126,7 +145,7 @@ module.exports = {
 		return message.reply({ body: `Unknown option "${mode}". Use ${prefix}badwords for the command list.` });
 	},
 
-	onChat: async function ({ api, event, threadsData, role }) {
+	onChat: async function ({ api, event, threadsData, role, usersData, message }) {
 		if (!event.body || typeof event.body !== "string") return;
 		if (Number(role || 0) >= 1) return;
 		if (event.senderID === api.getCurrentUserID()) return;
@@ -148,20 +167,44 @@ module.exports = {
 		const uid = String(event.senderID);
 		const count = Number(data.violations[uid] || 0) + 1;
 		data.violations[uid] = count;
+
+		if (count >= MAX_WARNINGS) {
+			delete data.violations[uid];
+			await threadsData.set(event.threadID, data, "data.badWords");
+			try {
+				await api.removeUserFromGroup(event.senderID, event.threadID);
+				return api.sendMessage({ body: `🚫 ${uid} was removed after ${MAX_WARNINGS} banned-word violations.\n${AUTHOR}` }, event.threadID);
+			}
+			catch (err) {
+				return api.sendMessage({ body: `Bot needs admin permission to remove repeat offenders (${MAX_WARNINGS} warnings reached).\n${AUTHOR}` }, event.threadID);
+			}
+		}
+
 		await threadsData.set(event.threadID, data, "data.badWords");
-
-		if (count < 2) {
-			warnThrottled(api, event.threadID,
-				`⚠️ Banned word detected: "${hit}". A second violation will remove you from the group.\nMade by ${AUTHOR}`);
-			return;
-		}
-
+		const until = Date.now() + SUSPEND_MS;
 		try {
-			await api.removeUserFromGroup(event.senderID, event.threadID);
-			api.sendMessage({ body: `🚫 ${uid} was removed after a second banned-word violation.\nMade by ${AUTHOR}` }, event.threadID);
+			await usersData.set(uid, { suspendedUntil: until, reason: `banned word "${hit}"` }, "data.emojiGuard");
 		}
-		catch (err) {
-			api.sendMessage({ body: "Bot needs admin permission to remove repeat offenders." }, event.threadID);
+		catch (_e) { /* suspension still shown in the message */ }
+
+		let info = null;
+		try {
+			info = await message.reply(
+				`⚠️ Banned word detected: "${hit}".\n` +
+				`Warning ${count}/${MAX_WARNINGS} — one more and you will be removed from the group.\n` +
+				`🚫 You are suspended from using the bot for 30 minutes.\n` +
+				`A group admin can reply to this message with "Unban" to restore your access.\n${AUTHOR}`
+			);
+		}
+		catch (_e) { /* user may have blocked the bot */ }
+		if (info && info.messageID && global.KnightBot && global.KnightBot.onReply) {
+			global.KnightBot.onReply.set(info.messageID, {
+				type: "emojiGuardUnban",
+				commandName: "emojiGuard",
+				targetID: uid,
+				reason: `banned word "${hit}"`,
+				createdAt: Date.now()
+			});
 		}
 	}
 };

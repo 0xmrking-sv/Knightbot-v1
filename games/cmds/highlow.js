@@ -3,6 +3,7 @@
 // Higher or Lower: the bot shows a number, you reply higher/lower.
 // Each correct guess pays $500 x streak. A wrong guess ends the round.
 
+const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const MIN = 1;
 const MAX = 100;
 const STEP = 500;
@@ -49,7 +50,8 @@ module.exports = {
 		guide: { en: "{pn} - start, then reply higher or lower. Each correct guess pays $500 x streak." }
 	},
 
-	onStart: async function ({ message, event }) {
+	onStart: async function ({ message, event, args, usersData, api }) {
+		if (await require("../../knight/gameCard").handleInfoCommand({ api, event, usersData, message, args, game: "highlow", title: "HIGHER OR LOWER", owner: OWNER_LINE })) return;
 		const game = { number: MIN + Math.floor(Math.random() * (MAX - MIN + 1)), streak: 0, author: String(event.senderID) };
 		const text = `🔢 HIGHER OR LOWER\n\nCurrent number: ${game.number}\nIs the next one higher or lower?\nReply: higher / lower`;
 		const info = await message.reply(text);
@@ -81,6 +83,7 @@ module.exports = {
 			game.streak++;
 			const reward = STEP * game.streak;
 			await pay(usersData, event.senderID, reward);
+			await require("../../knight/gameStats").record(usersData, event.senderID, "highlow", { bet: 0, payout: reward });
 			text = `✅ ${game.number} → ${next}\n🔥 Streak ${game.streak}  +$${compact(reward)}`;
 			game.number = next;
 		}

@@ -83,7 +83,8 @@ module.exports = {
 		guide: { en: "{pn} <bet> [mines 1-10] — e.g. {pn} 1000 3. Reply a tile 1-25, or cash to collect." }
 	},
 
-	onStart: async function ({ message, event, args, usersData }) {
+	onStart: async function ({ message, event, args, usersData, api }) {
+		if (await require("../../knight/gameCard").handleInfoCommand({ api, event, usersData, message, args, game: "mines", title: "MINES", owner: OWNER_LINE })) return;
 		const bet = Math.floor(parseBet(args[0]));
 		const mineCount = args[1] === undefined ? 3 : parseInt(args[1], 10);
 		if (!Number.isFinite(bet) || bet < 100 || bet > 1000000)
@@ -140,6 +141,7 @@ module.exports = {
 				const payout = Math.min(WIN_CAP, Math.floor(game.bet * multiplierOf(game)));
 				endSession(Reply.messageID);
 				await pay(usersData, event.senderID, payout);
+				await require("../../knight/gameStats").record(usersData, event.senderID, "mines", { bet: game.bet, payout });
 				return message.reply(`💰 Cashed out $${compact(payout)} coins (${game.revealed.size} safe tiles)!\n\n${renderGrid(game, true)}\n\n${OWNER_LINE}`);
 			}
 
@@ -151,6 +153,7 @@ module.exports = {
 
 			if (game.mines.has(pick)) {
 				endSession(Reply.messageID);
+				await require("../../knight/gameStats").record(usersData, event.senderID, "mines", { bet: game.bet, payout: 0 });
 				try { await api.unsendMessage(Reply.messageID); } catch (_) {}
 				return message.reply(`💥 BOOM! You hit a mine and lost $${compact(game.bet)}.\n\n${renderGrid(game, true)}\n\n${OWNER_LINE}`);
 			}

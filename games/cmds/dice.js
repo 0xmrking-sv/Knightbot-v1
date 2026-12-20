@@ -148,6 +148,7 @@ module.exports = {
 			if (isWin) {
 				return message.reply(
 					`${header}• 𝐁𝐚𝐛𝐲, 𝐘𝐨𝐮 𝐰𝐨𝐧 $${toBold(formatNumber(betAmount * PAYOUT))} (${toBold(PAYOUT)}x)\n` +
+					`• 𝐏𝐫𝐨𝐟𝐢𝐭 𝐚𝐝𝐝𝐞𝐝: +$${toBold(formatNumber(balanceChange))}\n` +
 					`${diceLine}\n` +
 					`${rollLine}${dailyLine}`
 				);

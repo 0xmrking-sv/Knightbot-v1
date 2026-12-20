@@ -537,6 +537,11 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 			}
 		};
 		const langCode = threadData?.data?.lang || config.language || "en";
+		// Dashboard (same process) can lift a suspension instantly too.
+		try {
+			global.knightUnban = (uid) => unsuspendUser(usersData, global.db.allUserData.find(u => String(u.userID) === String(uid)), uid);
+		}
+		catch (_e) { /* dashboard optional */ }
 
 		function createMessageSyntaxError(commandName) {
 			message.SyntaxError = async function () {
@@ -941,7 +946,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 
 			// Admin replies "Unban" to the suspension notice to restore that user.
 			if (Reply.type === "emojiGuardUnban") {
-				if (getRole(threadData, senderID) < 3) return;
+				if (getRole(threadData, senderID) < 1) return;
 				if (!/^\s*unban\b/i.test(String(body || ""))) return;
 
 				await unsuspendUser(usersData, global.db.allUserData.find(u => String(u.userID) === String(Reply.targetID)), Reply.targetID);

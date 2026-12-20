@@ -63,7 +63,8 @@ module.exports = {
 		guide: { en: "{pn} <bet> — then reply L/C/R each round. 3+ goals pays 1.5x, 2 goals pays 0.4x." }
 	},
 
-	onStart: async function ({ message, event, args, usersData }) {
+	onStart: async function ({ message, event, args, usersData, api }) {
+		if (await require("../../knight/gameCard").handleInfoCommand({ api, event, usersData, message, args, game: "penalty", title: "PENALTY SHOOTOUT", owner: OWNER_LINE })) return;
 		const bet = Math.floor(parseBet(args[0]));
 		if (!Number.isFinite(bet) || bet < 100 || bet > 1000000)
 			return message.reply("❌ Bet must be 100 to 1,000,000 coins.");
@@ -123,6 +124,7 @@ module.exports = {
 
 			const payout = game.goals >= 3 ? Math.min(5000000, Math.floor(game.bet * 1.5)) : game.goals === 2 ? Math.floor(game.bet * 0.4) : 0;
 			if (payout > 0) await pay(usersData, event.senderID, payout);
+			await require("../../knight/gameStats").record(usersData, event.senderID, "penalty", { bet: game.bet, payout });
 			return message.reply(
 				`🏁 FULL TIME — ${game.goals} goals\n${board(game)}\n\n` +
 				(payout > 0

@@ -65,7 +65,8 @@ module.exports = {
 		guide: { en: "{pn} <bet> — memorize the emojis (1🔴 2🔵 3🟢 4🟡 5🟣 6🟠), reply the digit sequence. Each level pays more." }
 	},
 
-	onStart: async function ({ message, event, args, usersData }) {
+	onStart: async function ({ message, event, args, usersData, api }) {
+		if (await require("../../knight/gameCard").handleInfoCommand({ api, event, usersData, message, args, game: "memory", title: "MEMORY", owner: OWNER_LINE })) return;
 		const bet = Math.floor(parseBet(args[0]));
 		if (!Number.isFinite(bet) || bet < 100 || bet > 1000000)
 			return message.reply("❌ Bet must be 100 to 1,000,000 coins.");
@@ -111,6 +112,7 @@ module.exports = {
 				const payout = Math.min(5000000, Math.floor(game.bet * multiplierFor(game.completed)));
 				endSession(Reply.messageID);
 				await pay(usersData, event.senderID, payout);
+				await require("../../knight/gameStats").record(usersData, event.senderID, "memory", { bet: game.bet, payout });
 				return message.reply(`💰 Cashed out $${compact(payout)} coins at level ${game.completed} (${multiplierFor(game.completed).toFixed(1)}x)!\n\n${OWNER_LINE}`);
 			}
 
@@ -125,6 +127,7 @@ module.exports = {
 			try { await api.unsendMessage(Reply.messageID); } catch (_) {}
 
 			if (!correct) {
+				await require("../../knight/gameStats").record(usersData, event.senderID, "memory", { bet: game.bet, payout: 0 });
 				return message.reply(`❌ Wrong! Correct was: ${game.seq.map((d) => SYMBOLS[d - 1]).join(" ")} (${game.seq.join("")})\nYou lost $${compact(game.bet)}.\n\n${OWNER_LINE}`);
 			}
 
@@ -132,6 +135,7 @@ module.exports = {
 			if (game.level >= MAX_LEVEL) {
 				const payout = Math.min(5000000, Math.floor(game.bet * multiplierFor(MAX_LEVEL)));
 				await pay(usersData, event.senderID, payout);
+				await require("../../knight/gameStats").record(usersData, event.senderID, "memory", { bet: game.bet, payout });
 				return message.reply(`🏆 PERFECT MEMORY! Level ${MAX_LEVEL} complete!\n🎉 You won $${compact(payout)} coins (${multiplierFor(MAX_LEVEL).toFixed(1)}x)!\n\n${OWNER_LINE}`);
 			}
 

@@ -91,7 +91,6 @@ const TASKS = [
 	{ key: "word", title: "Word Puzzle", detail: "Play word 20 times", target: 20, reward: 1000000, match: n => ["word", "wordle", "unscramble"].includes(n) },
 	{ key: "math", title: "Math Duel", detail: "Play math 10 times", target: 10, reward: 800000, match: n => n === "math" },
 	{ key: "wbquiz", title: "Weeb Quiz", detail: "Play wbquiz 10 times", target: 10, reward: 800000, match: n => n === "wbquiz" },
-	{ key: "flagquiz", title: "Flag Quiz", detail: "Play flagquiz 10 times", target: 10, reward: 800000, match: n => n === "flagquiz" },
 	{ key: "narutoquiz", title: "Naruto Quiz", detail: "Play narutoquiz 5 times", target: 5, reward: 600000, match: n => n === "narutoquiz" },
 	{ key: "guessnumber", title: "Guess Number", detail: "Play guessnumber 10 times", target: 10, reward: 500000, match: n => n === "guessnumber" },
 	{ key: "tictactoe", title: "Tic-Tac-Toe", detail: "Play tictactoe 10 times", target: 10, reward: 1000000, match: n => n === "tictactoe" },
@@ -317,17 +316,6 @@ function drawTaskIcon(ctx, key, cx, cy, color) {
 		ctx.font = font(16, "700", "BeVietnamPro-Bold");
 		ctx.textAlign = "center";
 		ctx.fillText("+ / =", cx, cy + 6);
-	} else if (key === "flagquiz") {
-		ctx.beginPath();
-		ctx.moveTo(cx - 8, cy - 13);
-		ctx.lineTo(cx - 8, cy + 14);
-		ctx.stroke();
-		ctx.beginPath();
-		ctx.moveTo(cx - 8, cy - 12);
-		ctx.lineTo(cx + 11, cy - 7);
-		ctx.lineTo(cx - 8, cy - 1);
-		ctx.closePath();
-		ctx.fill();
 	} else if (key === "narutoquiz") {
 		ctx.beginPath();
 		for (let a = 0; a < Math.PI * 3.4; a += 0.25) {

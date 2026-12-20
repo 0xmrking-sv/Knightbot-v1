@@ -23,7 +23,8 @@ module.exports = {
     api.setMessageReaction("⌛️", event.messageID, () => {}, true);
 
     try {
-      const apiURL = `https://aliyaanisr.vercel.app/api/tiktok?query=${encodeURIComponent(query)}`;
+      const API_BASE = String(process.env.KNIGHT_API_URL || process.env.API_BASE_URL || "https://aliyaanisr.vercel.app").replace(/\/+$/, "");
+      const apiURL = `${API_BASE}/api/tiktok?query=${encodeURIComponent(query)}`;
       const res = await axios.get(apiURL);
 
       if (!res.data || !res.data.data || !Array.isArray(res.data.data) || res.data.data.length === 0) {

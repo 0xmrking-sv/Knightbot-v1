@@ -1,3 +1,4 @@
+const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 const compact = n => (global.utils && typeof global.utils.formatCompact === "function")
   ? global.utils.formatCompact(n)
   : String(Math.round(Number(n) || 0));
@@ -22,7 +23,8 @@ module.exports = {
     }
   },
 
-  onStart: async function ({ message, event, args, usersData }) {
+  onStart: async function ({ message, event, args, usersData, api }) {
+		if (await require("../../knight/gameCard").handleInfoCommand({ api, event, usersData, message, args, game: "crash", title: "CRASH", owner: OWNER_LINE })) return;
     const bet = parseBet(args[0]);
     const target = args[1] === undefined ? 2 : Number(args[1]);
 
@@ -46,6 +48,7 @@ module.exports = {
       const reward = Math.min(WIN_CAP, Math.floor(bet * cashOut));
       const profit = reward - bet;
       money += profit;
+      await require("../../knight/gameStats").record(usersData, event.senderID, "crash", { bet, payout: reward });
 
       await usersData.set(event.senderID, {
         ...userData,
@@ -64,6 +67,7 @@ module.exports = {
       );
     } else {
       money -= bet;
+      await require("../../knight/gameStats").record(usersData, event.senderID, "crash", { bet, payout: 0 });
 
       await usersData.set(event.senderID, {
         ...userData,

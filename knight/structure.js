@@ -26,6 +26,7 @@ function buildStructure() {
 		{ layer: "login", dir: "bot/login/", files: countFiles("bot/login", ".js") },
 		{ layer: "handlers", dir: "bot/handler/", files: countFiles("bot/handler", ".js") },
 		{ layer: "commands", dir: "scripts/cmds/", files: countLoadable("scripts/cmds") },
+		{ layer: "games", dir: "games/cmds/", files: countLoadable("games/cmds") },
 		{ layer: "events", dir: "scripts/events/", files: countLoadable("scripts/events") },
 		{ layer: "pair", dir: "pair/" },
 		{ layer: "dashboard", dir: "dashboard/", serverFiles: countFiles("dashboard/server", ".js") },

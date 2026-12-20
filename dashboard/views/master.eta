@@ -67,6 +67,33 @@
   </div>
 
   <div class="card p-3 mb-4">
+    <h2 class="h5">Suspended users (<%= suspended.length %>)</h2>
+    <% if (suspended.length) { %>
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>User</th><th>Reason</th><th>Until</th><th>Action</th></tr></thead>
+        <tbody>
+          <% for (const s of suspended) { %>
+          <tr>
+            <td><b><%= s.name %></b><br><small class="text-muted"><code><%= s.userID %></code></small></td>
+            <td><%= s.reason %></td>
+            <td><%= s.minutesLeft %>m left</td>
+            <td>
+              <form method="post" action="/master/db/unban">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="hidden" name="uid" value="<%= s.userID %>">
+                <button class="btn btn-success btn-sm" type="submit">Unban</button>
+              </form>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p class="text-muted mb-0">No suspended users.</p>
+    <% } %>
+  </div>
+
+  <div class="card p-3 mb-4">
     <h2 class="h5">Add command</h2>
     <form method="post" action="/master/cmd/add">
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">

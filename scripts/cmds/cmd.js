@@ -123,7 +123,7 @@ module.exports = {
 		},
 		category: "owner",
 		guide: {
-			en: "   {pn} install <url> <file.js>\n   {pn} install <file.js> <code>\n   {pn} install [name] (reply to a script message)\n   {pn} load <file.js>\n   {pn} unload <file.js>"
+			en: "   {pn} install <url> <file.js>\n   {pn} install <file.js> <code>\n   {pn} install [name] (reply to a script message)\n   {pn} load <file.js> | {pn} load -all\n   {pn} unload <file.js> | {pn} unload -all"
 		}
 	},
 
@@ -143,7 +143,9 @@ module.exports = {
 			installedError: "Failed to install \"%1\"\n%2: %3",
 			needReplyCode: "Reply to the message containing the command script, then use {pn} install [name].",
 			replyNotCode: "The replied message does not look like a command script (no module.exports).",
-			missingNameFromReply: "No file name given and none found in the script config. Use {pn} install <file.js> as a reply."
+			missingNameFromReply: "No file name given and none found in the script config. Use {pn} install <file.js> as a reply.",
+			loadedAll: "Load all finished: %1 loaded, %2 already loaded, %3 failed.",
+			unloadedAll: "Unload all finished: %1 unloaded, %2 failed. The cmd command itself stays loaded."
 		}
 	},
 
@@ -152,7 +154,35 @@ module.exports = {
 		const configCommands = configStore();
 
 		// —──────────────── LOAD COMMAND —──────────────── //
-		if (action === "load" && args.length === 2) {
+		if (action === "load" && args.length === 2 && args[1] === "-all") {
+			const dir = path.join(process.cwd(), "scripts", "cmds");
+			const files = fs.readdirSync(dir).filter(f =>
+				f.endsWith(".js") && !f.endsWith("eg.js") &&
+				(process.env.NODE_ENV === "development" || !/dev\.js$/.test(f))
+			).sort();
+			let loaded = 0, skipped = 0;
+			const failed = [];
+			for (const file of files) {
+				let name = null;
+				try {
+					const head = fs.readFileSync(path.join(dir, file), "utf8").slice(0, 4000);
+					const match = head.match(/name:\s*["']([^"']+)["']/);
+					name = match ? match[1].toLowerCase() : null;
+				} catch (_e) { /* let loadScripts report it */ }
+				if (name && global.KnightBot.commands.has(name)) { skipped++; continue; }
+				try {
+					const info = await loadScripts("cmds", file, log, configCommands, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, getLang, null, api, event.messageID);
+					if (info.status === "success") loaded++;
+					else failed.push(`${file}: ${(info.error && info.error.message) || "failed"}`);
+				} catch (err) {
+					failed.push(`${file}: ${err.message || err}`);
+				}
+				await new Promise(resolve => setTimeout(resolve, 20));
+			}
+			return message.reply(getLang("loadedAll", loaded, skipped, failed.length) + (failed.length ? "\n" + failed.slice(0, 10).join("\n") : ""));
+		}
+
+		else if (action === "load" && args.length === 2) {
 			if (!args[1]) return message.reply(getLang("missingFileName"));
 			const infoLoad = await loadScripts("cmds", args[1], log, configCommands, api, threadModel, userModel, dashBoardModel, globalModel, threadsData, usersData, dashBoardData, globalData, getLang, null, api, event.messageID);
 			if (infoLoad.status === "success") return message.reply(getLang("loaded", infoLoad.name));
@@ -160,6 +190,33 @@ module.exports = {
 		}
 
 		// —──────────────── UNLOAD COMMAND —──────────────── //
+		else if (action === "unload" && args[1] === "-all") {
+			const store = configStore();
+			const unloadList = new Set(Array.isArray(store.commandUnload) ? store.commandUnload : []);
+			const names = [...global.KnightBot.commands.keys()].filter(name => name !== "cmd");
+			let unloaded = 0;
+			const failed = [];
+			for (const name of names) {
+				const command = global.KnightBot.commands.get(name);
+				const file = command && command.location ? path.basename(command.location) : null;
+				if (!file) { failed.push(name); continue; }
+				try {
+					unregisterRuntime(name, command.location);
+					unregisterRuntime(path.basename(file, ".js").toLowerCase(), command.location);
+					try { delete require.cache[require.resolve(command.location)]; } catch (_e) { /* not cached */ }
+					unloadList.add(file);
+					unloaded++;
+				}
+				catch (_e) { failed.push(name); }
+			}
+			// Aliases whose command no longer exists are removed too.
+			for (const [alias, target] of [...global.KnightBot.aliases])
+				if (!global.KnightBot.commands.has(String(target).toLowerCase())) global.KnightBot.aliases.delete(alias);
+			store.commandUnload = [...unloadList];
+			writeConfigStore(store);
+			return message.reply(getLang("unloadedAll", unloaded, failed.length) + (failed.length ? "\n" + failed.slice(0, 10).join(", ") : ""));
+		}
+
 		else if (action === "unload") {
 			if (!args[1]) return message.reply(getLang("missingCommandNameUnload"));
 			const fileName = safeFileName(args[1]);

@@ -203,12 +203,31 @@ module.exports = function ({ isAuthenticated, isAdmin, createLimiter, config, th
 			let dbStatus = null;
 			try { dbStatus = await dbAdmin.getDbStatus(); } catch (_) {}
 
+			let suspended = [];
+			try {
+				const now = Date.now();
+				const allUsers = await usersData.getAll();
+				suspended = (allUsers || [])
+					.filter((u) => u && Number(u?.data?.emojiGuard?.suspendedUntil || 0) > now)
+					.map((u) => {
+						const until = Number(u.data.emojiGuard.suspendedUntil);
+						return {
+							userID: String(u.userID),
+							name: u.name || String(u.userID),
+							reason: u.data.emojiGuard.reason || "suspended",
+							until: new Date(until).toISOString(),
+							minutesLeft: Math.ceil((until - now) / 60000)
+						};
+					});
+			} catch (_) {}
+
 			return res.render("master", {
 				commands,
 				groups,
 				pending,
 				pendingNote,
 				dbStatus,
+				suspended,
 				stats: {
 					commands: commands.length,
 					groups: groups.length,
@@ -350,6 +369,16 @@ module.exports = function ({ isAuthenticated, isAdmin, createLimiter, config, th
 				ringlog.record("warn", "master", `Set all balances to ${amount} (${result.total} users)`);
 				return redirectMsg(res, { msg: `Set ${result.total} user balances to $${amount.toLocaleString()}${result.skipped ? `, skipped ${result.skipped}` : ""}.` });
 			} catch (err) { return redirectMsg(res, { err: "Set all balances failed: " + err.message }); }
+		})
+		.post("/db/unban", guardPost, masterLimiter, async (req, res) => {
+			const uid = String(req.body.uid || "").trim();
+			if (!/^\d+$/.test(uid)) return redirectMsg(res, { err: "Invalid user ID." });
+			try {
+				await usersData.set(uid, { suspendedUntil: 0 }, "data.emojiGuard");
+				try { if (typeof global.knightUnban === "function") await global.knightUnban(uid); } catch (_) {}
+			} catch (err) { return redirectMsg(res, { err: "Unban failed: " + err.message }); }
+			ringlog.record("warn", "master", `User ${uid} unbanned`);
+			return redirectMsg(res, { msg: `User ${uid} unbanned. They can use the bot again.` });
 		})
 		.post("/db/clear", guardPost, masterLimiter, async (req, res) => {
 			if (String(req.body.confirm || "") !== "CLEARALL") return redirectMsg(res, { err: "Type CLEARALL to confirm." });

@@ -28,6 +28,8 @@ module.exports = {
 			reply: "Phản hồi tin nhắn này kèm số trang để xem tiếp",
 			result: "%1 hạng %2 với %3 tin nhắn",
 			yourResult: "Bạn đứng hạng %1 và đã gửi %2 tin nhắn trong nhóm này",
+			yourGlobalResult: "🌎• %1 tổng số tin nhắn Rank %2 với %3 tin nhắn",
+			globalCount: "Tổng số tin nhắn toàn cầu của thành viên:",
 			invalidPage: "Số trang không hợp lệ"
 		},
 		en: {
@@ -37,25 +39,47 @@ module.exports = {
 			reply: "Reply to this message with the page number to view more",
 			result: "%1 rank %2 with %3 messages",
 			yourResult: "You are ranked %1 and have sent %2 messages in this group",
+			yourGlobalResult: "🌎• %1 your global count Rank %2 with %3 messages",
+			globalCount: "Global message count of members:",
 			invalidPage: "Invalid page number"
 		}
 	},
 
 	onStart: async function ({ args, threadsData, message, event, api, commandName, getLang }) {
 		const { threadID, senderID } = event;
-		const threadData = await threadsData.get(threadID);
-		const { members } = threadData;
-		const usersInGroup = (await api.getThreadInfo(threadID)).participantIDs;
+		const charac = "️️️️️️️️️️️️️️️️️"; // This character is banned from facebook chat (it is not an empty string)
+		const cleanName = (name, uid) => (name && name.includes(charac) ? `Uid: ${uid}` : (name || `Uid: ${uid}`));
+		let isGlobal = String(args[0] || "").toLowerCase() === "global";
 		let arraySort = [];
-		for (const user of members) {
-			if (!usersInGroup.includes(user.userID))
-				continue;
-			const charac = "️️️️️️️️️️️️️️️️️"; // This character is banned from facebook chat (it is not an empty string)
-			arraySort.push({
-				name: user.name.includes(charac) ? `Uid: ${user.userID}` : user.name,
-				count: user.count,
-				uid: user.userID
-			});
+		if (isGlobal) {
+			args = args.slice(1);
+			const allThreads = await threadsData.getAll();
+			const acc = new Map();
+			for (const thread of allThreads || []) {
+				for (const member of (thread && thread.members) || []) {
+					if (member.userID == null) continue;
+					const uid = String(member.userID);
+					const row = acc.get(uid) || { name: cleanName(member.name, uid), count: 0, uid };
+					row.count += Number(member.count) || 0;
+					if (member.name) row.name = cleanName(member.name, uid);
+					acc.set(uid, row);
+				}
+			}
+			arraySort = [...acc.values()].filter(row => row.count > 0);
+		}
+		else {
+			const threadData = await threadsData.get(threadID);
+			const { members } = threadData;
+			const usersInGroup = (await api.getThreadInfo(threadID)).participantIDs;
+			for (const user of members) {
+				if (!usersInGroup.includes(user.userID))
+					continue;
+				arraySort.push({
+					name: cleanName(user.name, user.userID),
+					count: user.count,
+					uid: user.userID
+				});
+			}
 		}
 		let stt = 1;
 		arraySort.sort((a, b) => b.count - a.count);
@@ -63,7 +87,7 @@ module.exports = {
 
 		if (args[0]) {
 			if (args[0].toLowerCase() == "all") {
-				let msg = getLang("count");
+				let msg = getLang(isGlobal ? "globalCount" : "count");
 				const endMessage = getLang("endMessage");
 				for (const item of arraySort) {
 					if (item.count > 0)
@@ -101,15 +125,16 @@ module.exports = {
 			else if (event.mentions) {
 				let msg = "";
 				for (const id in event.mentions) {
-					const findUser = arraySort.find(item => item.uid == id);
-					msg += `\n${getLang("result", findUser.name, findUser.stt, findUser.count)}`;
+					const findUser = arraySort.find(item => String(item.uid) == String(id));
+					if (findUser) msg += `\n${getLang("result", findUser.name, findUser.stt, findUser.count)}`;
 				}
-				message.reply(msg);
+				message.reply(msg || "No tagged member has messages recorded.");
 			}
 		}
 		else {
-			const findUser = arraySort.find(item => item.uid == senderID);
-			return message.reply(getLang("yourResult", findUser.stt, findUser.count));
+			const findUser = arraySort.find(item => String(item.uid) == String(senderID));
+			if (!findUser) return message.reply(isGlobal ? "You have no messages recorded in any group yet." : "You have no messages recorded in this group yet.");
+			return message.reply(isGlobal ? getLang("yourGlobalResult", findUser.name, findUser.stt, findUser.count) : getLang("yourResult", findUser.stt, findUser.count));
 		}
 	},
 

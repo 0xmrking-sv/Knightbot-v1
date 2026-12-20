@@ -68,6 +68,7 @@ module.exports = {
 	},
 
 	onStart: async function ({ message, event, args, usersData, api }) {
+		if (await require("../../knight/gameCard").handleInfoCommand({ api, event, usersData, message, args, game: "wheel", title: "WHEEL OF FORTUNE", owner: OWNER_LINE })) return;
 		const bet = Math.floor(parseBet(args[0]));
 		if (!Number.isFinite(bet) || bet < 100 || bet > 1000000)
 			return message.reply("❌ Bet must be 100 to 1,000,000 coins.");
@@ -97,6 +98,7 @@ module.exports = {
 
 			const payout = Math.min(5000000, Math.floor(bet * seg.mult));
 			if (payout > 0) await pay(usersData, senderID, payout);
+			await require("../../knight/gameStats").record(usersData, senderID, "wheel", { bet, payout });
 			const newBalance = await moneyOf(usersData, senderID);
 
 			return message.reply(

@@ -5,7 +5,7 @@ const TRIGGERS = [
 	"জান", "জানু", "বেবি", "wifey", "knightbot"
 ];
 
-const BASE_API_URL = "https://baby-one-zeta.vercel.app";
+const BASE_API_URL = String(process.env.KNIGHT_API_URL || process.env.API_BASE_URL || "https://baby-one-zeta.vercel.app").replace(/\/+$/, "");
 const BOT_TOKEN = process.env.BABY_BOT_TOKEN || "aliya-bot-token-2026";
 const TEACH_REWARD = 2000;
 const TEACH_WAIT_MS = 2 * 60 * 1000;

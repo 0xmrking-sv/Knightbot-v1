@@ -77,7 +77,8 @@ module.exports = {
 
     let filePath = null;
     try {
-      const API = `https://xsaim8x-xxx-api.onrender.com/api/auto?url=${encodeURIComponent(url)}`;
+      const API_BASE = String(process.env.KNIGHT_API_URL || process.env.API_BASE_URL || "https://xsaim8x-xxx-api.onrender.com").replace(/\/+$/, "");
+      const API = `${API_BASE}/api/auto?url=${encodeURIComponent(url)}`;
       const res = await axios.get(API, { timeout: API_TIMEOUT });
 
       if (!res.data) throw new Error("No response from API");

@@ -1,3 +1,4 @@
+const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 "use strict";
 
 // Hangman: guess the hidden word letter by letter.
@@ -65,7 +66,7 @@ module.exports = {
 		guide: { en: "{pn} - start a game, then reply with one letter at a time" }
 	},
 
-	onStart: async function ({ api, event, message }) {
+	onStart: async function ({ api, event, message, args, usersData }) {
 		const game = {
 			word: WORDS[Math.floor(Math.random() * WORDS.length)],
 			guessed: [],
@@ -106,11 +107,13 @@ module.exports = {
 		if (solved) {
 			finished = true;
 			await pay(usersData, event.senderID, WIN_REWARD);
+			await require("../../knight/gameStats").record(usersData, event.senderID, "hangman", { bet: LOSE_PENALTY, payout: WIN_REWARD });
 			text = `🎉 You solved it: ${game.word}\n+$${compact(WIN_REWARD)}`;
 		}
 		else if (game.lives <= 0) {
 			finished = true;
 			await pay(usersData, event.senderID, -LOSE_PENALTY);
+			await require("../../knight/gameStats").record(usersData, event.senderID, "hangman", { bet: LOSE_PENALTY, payout: 0 });
 			text = `💀 Game over! The word was: ${game.word}\n-$${compact(LOSE_PENALTY)}`;
 		}
 		else {

@@ -57,7 +57,7 @@ module.exports = {
 				+ "\n   You have " + rows.map(item => `${item.row} times (${item.col} numbers)`).join(", ") + "."
 				+ "\n   After each guess, you will get additional hints of the number of correct digits (shown on the left) and the number of correct digits (shown on the right)."
 				+ "\n   Note: The number is formed with digits from 0 to 9, each digit appears only once and the number can start with 0."
-				+ "\n\n   {pn} rank <page>: view the ranking."
+				+ "\n\n   {pn} rank|top <page>: view the ranking."
 				+ "\n   {pn} info [<uid> | <@tag> | <reply> | <empty>]: view your or other's ranking information."
 				+ "\n   {pn} reset: reset the ranking (only admin bot)."
 		}
@@ -107,7 +107,7 @@ module.exports = {
 	},
 
 	onStart: async function ({ message, event, getLang, commandName, args, globalData, usersData, role }) {
-		if (args[0] == "rank") {
+		if (args[0] == "rank" || args[0] == "top" || args[0] == "leaderboard") {
 			const rankGuessNumber = await globalData.get("rankGuessNumber", "data", []);
 			if (!rankGuessNumber.length)
 				return message.reply(getLang("noScore"));
@@ -193,12 +193,10 @@ module.exports = {
 		const gameData = guessNumberGame(options);
 		gameData.mode = mode;
 
-		const messageData = message.reply({ body: `${getLang("created")}\n\n${getLang("gameGuide", row)}\n\n${getLang("gameNote")}\n\n${getLang("replyToPlayGame", col)}` });
-		gameData.messageData = messageData;
-
 		message.reply({
 			attachment: gameData.imageStream
 		}, (err, info) => {
+			if (err || !info) return;
 			global.KnightBot.onReply.set(info.messageID, {
 				commandName,
 				messageID: info.messageID,
@@ -225,6 +223,7 @@ module.exports = {
 			message.reply({
 				attachment: gameData.imageStream
 			}, (err, info) => {
+				if (err || !info) return;
 				message.unsend(Reply.messageID);
 				global.KnightBot.onReply.set(info.messageID, {
 					commandName,
@@ -240,7 +239,6 @@ module.exports = {
 			const messageText = gameData.isWin ?
 				getLang("win", gameData.answer, gameData.tryNumber - 1, rewardPoint) :
 				getLang("loss", gameData.answer);
-			message.unsend((await oldGameData.messageData).messageID);
 			message.unsend(Reply.messageID);
 			message.reply({
 				body: messageText,
