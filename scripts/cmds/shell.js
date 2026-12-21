@@ -364,12 +364,12 @@ module.exports = {
 
 		if (["status", "info", "health"].includes(first) && !args[1]) {
 			const cfg = readConfig() || {};
-			const mb = Math.round(process.memoryUsage().rss / 1048576);
+			const mb = Math.round(process.memoryUsage().rss / 1e6);
 			const jobs = [...activeProcesses.values()].filter(p => !p.isFinished).length;
 			const statusText =
 				`ᴋɴꫝɢʜᴛʙᴏᴛ CONTROL STATUS\n` +
 				`Node      : ${process.version} (${process.platform}/${process.arch})\n` +
-				`Memory    : ${mb} MB\n` +
+				`Memory    : ${mb >= 1000 ? (mb / 1000).toFixed(2) + " GB" : mb + " MB"} (RSS)\n` +
 				`Uptime    : ${global.utils.formatDuration(process.uptime())}\n` +
 				`Directory : ${currentCwd}\n` +
 				`Engine    : ᴋɴꫝɢʜᴛʙᴏᴛ main\n` +

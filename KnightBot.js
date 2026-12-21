@@ -9,6 +9,7 @@
  *   4 = engine cannot run at all -> index.js retries with back-off
  *   5 = state file changed -> quick restart with the same account
  *   6 = a npm package is missing -> index.js runs "npm install" and restarts
+ *   8 = shutdown requested -> the supervisor stops too (offbot)
  * ============================================================================
  */
 "use strict";

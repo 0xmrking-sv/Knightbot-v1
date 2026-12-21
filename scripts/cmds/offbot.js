@@ -28,8 +28,9 @@ module.exports = {
 			threadID
 		);
 
+		// Exit code 8 tells the supervisor to stop too, instead of restarting.
 		setTimeout(() => {
-			process.exit(0);
+			process.exit(8);
 		}, 1500);
 	}
 };

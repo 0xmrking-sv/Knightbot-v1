@@ -1,10 +1,20 @@
 "use strict";
 // KnightBot server info: where it runs, uptime, host specs, structure
 
+const fs = require("fs");
+const path = require("path");
 const { getSystemInfo, formatUptime } = require("../../knight/systemInfo");
 const { buildStructure } = require("../../knight/structure");
 
 const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
+const DCIM_PATH = path.join(__dirname, "..", "..", "func", "dcim.jpeg");
+
+function withDcim(body) {
+	try {
+		if (fs.existsSync(DCIM_PATH)) return { body, attachment: fs.createReadStream(DCIM_PATH) };
+	} catch (_) {}
+	return body;
+}
 
 module.exports = {
 	config: {
@@ -39,7 +49,7 @@ module.exports = {
 			`⏱️ Bot uptime: ${info.botUptimeSec != null ? formatUptime(info.botUptimeSec) : "n/a"}`,
 			`⏱️ Process uptime: ${formatUptime(info.uptimeSec)}`,
 			`🧠 CPU: ${info.cpuCount}x ${info.cpuModel}`,
-			`💾 RAM: ${info.memoryMB.rss} MB used / ${info.totalMemMB} MB total`,
+			`💾 RAM: ${info.memoryText}`,
 			`🟢 Node: ${info.node}`,
 			`🗄️ Database: ${info.database}`,
 			`🌐 Dashboard port: ${info.dashboardPort || "n/a"}`,
@@ -47,6 +57,6 @@ module.exports = {
 			"",
 			OWNER_LINE
 		];
-		return message.reply({ body: `🛰️ ᴋɴꫝɢʜᴛʙᴏᴛ V1 server info\n\n${lines.join("\n")}` });
+		return message.reply(withDcim(`🛰️ ᴋɴꫝɢʜᴛʙᴏᴛ V1 server info\n\n${lines.join("\n")}`));
 	}
 };

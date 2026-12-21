@@ -11,6 +11,17 @@
  */
 "use strict";
 
+const fs = require("fs");
+const path = require("path");
+const DCIM_PATH = path.join(__dirname, "..", "..", "func", "dcim.jpeg");
+
+function withDcim(body) {
+  try {
+    if (fs.existsSync(DCIM_PATH)) return { body, attachment: fs.createReadStream(DCIM_PATH) };
+  } catch (_) {}
+  return body;
+}
+
 const DEFAULT_THREAD_ID = "1153310267307090";
 const DEFAULT_INVITE_LINK = "https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t";
 
@@ -76,7 +87,7 @@ module.exports = {
     const userID = String(senderID || "");
 
     const reply = text => (message && typeof message.reply === "function")
-      ? message.reply(text)
+      ? message.reply(withDcim(text))
       : api.sendMessage(text, threadID, messageID);
 
     if (!userID || !/^\d+$/.test(userID))

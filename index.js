@@ -28,6 +28,7 @@
 //   5  state file changed      -> restart in 1s with the same account
 //   6  npm package missing     -> npm install, then restart
 //   7  fast restart requested  -> restart in 0.5s
+//   8  shutdown requested      -> stop the supervisor too (offbot)
 //
 // IPC messages from the bot: HEARTBEAT, READY, ACCOUNT_CONNECTED, ALL_ACCOUNTS_FAILED, ACCOUNT_SWITCH_REQUEST.
 //
@@ -739,6 +740,7 @@ function handleChildExit(targetFile, code, signal) {
 		case 5: return handleStateReload();
 		case 6: return handleMissingPackage(ranMs);
 		case 7: return handleQuickRestart(targetFile);
+		case 8: return handleShutdownRequest();
 		case 2:
 			if (ranMs >= 60000) {
 				failStreak = 0;
@@ -766,6 +768,17 @@ function handleCannotRun(targetFile) {
 	totalCrashes++;
 	failStreak++;
 	scheduleRestart(Math.min(MAX_BACKOFF_MS, BASE_BACKOFF_MS * 2 ** Math.min(failStreak, 8)));
+}
+
+// Code 8: offbot asked for a real shutdown, so the supervisor must not restart.
+function handleShutdownRequest() {
+	log("SHUTDOWN", "Bot was turned off with offbot. Stopping the supervisor too.");
+	shuttingDown = true;
+	if (restartTimer) clearTimeout(restartTimer);
+	nextRestartAt = 0;
+	stopOfflinePoll();
+	if (publicServer) try { publicServer.close(); } catch (e) { /* ignore */ }
+	setTimeout(() => process.exit(0), 300);
 }
 
 // Code 7: the child asked for a fast restart. It is a planned action, never a crash.

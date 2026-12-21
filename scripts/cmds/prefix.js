@@ -1,5 +1,16 @@
 const fs = require("fs-extra");
+const path = require("path");
 const { utils } = global;
+
+const DCIM_PATH = path.join(__dirname, "..", "..", "func", "dcim.jpeg");
+
+function replyWithDcim(message, form, ...rest) {
+	let payload = form;
+	try {
+		if (typeof form === "string" && fs.existsSync(DCIM_PATH)) payload = { body: form, attachment: fs.createReadStream(DCIM_PATH) };
+	} catch (_) {}
+	return message.reply(payload, ...rest);
+}
 
 const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
 
@@ -53,7 +64,7 @@ module.exports = {
 		const sub = String((args && args[0]) || "").toLowerCase();
 
 		if (!sub || ["show", "status", "current"].includes(sub)) {
-			return message.reply(
+			return replyWithDcim(message, 
 				`ᴋɴꫝɢʜᴛʙᴏᴛ V1 prefix\n` +
 				`🌐 Global prefix: ${globalPrefix}\n` +
 				`💬 This group prefix: ${current}\n` +
@@ -64,11 +75,11 @@ module.exports = {
 		}
 
 		if (!isDeveloper(event.senderID, role))
-			return message.reply(getLang("onlyDev", current));
+			return replyWithDcim(message, getLang("onlyDev", current));
 
 		const newPrefix = ["reset", "default"].includes(sub) ? "!" : String(args[0]);
 		if (newPrefix.length > 5 || /\s/.test(newPrefix))
-			return message.reply(getLang("invalid"));
+			return replyWithDcim(message, getLang("invalid"));
 
 		const oldPrefix = global.KnightBot.config.prefix;
 		global.KnightBot.config.prefix = newPrefix;
@@ -76,7 +87,7 @@ module.exports = {
 			fs.writeFileSync(global.client.dirConfig, JSON.stringify(global.KnightBot.config, null, 2) + "\n", "utf8");
 		} catch (err) {
 			global.KnightBot.config.prefix = oldPrefix;
-			return message.reply("❌ Could not save config.json: " + err.message);
+			return replyWithDcim(message, "❌ Could not save config.json: " + err.message);
 		}
 
 		try {
@@ -87,7 +98,7 @@ module.exports = {
 			}
 		} catch (_) {}
 
-		return message.reply(getLang(["reset", "default"].includes(sub) ? "resetDone" : "successGlobal", newPrefix));
+		return replyWithDcim(message, getLang(["reset", "default"].includes(sub) ? "resetDone" : "successGlobal", newPrefix));
 	},
 
 	onChat: async function ({ event, message, api }) {
@@ -107,7 +118,7 @@ module.exports = {
 ᥫ᭡ Support GC: https://m.me/j/jrTU6ndVrSI-4HL3/?send_source=gc%3Acopy_invite_link_t
 ᥫ᭡ ${OWNER_LINE}`;
 
-				return message.reply(statusMessage);
+				return replyWithDcim(message, statusMessage);
 			};
 		}
 	}

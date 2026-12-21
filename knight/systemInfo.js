@@ -28,6 +28,15 @@ function platformLabel(code) {
 	}[code] || code;
 }
 
+function formatSize(bytes) {
+	const n = Math.max(0, Number(bytes) || 0);
+	const units = ["B", "KB", "MB", "GB", "TB"];
+	let i = 0;
+	while (n >= 1000 && i < units.length - 1) { i++; }
+	const value = n / Math.pow(1000, i);
+	return (i === 0 ? Math.round(value) : Number(value.toFixed(i >= 2 ? 1 : 0))) + " " + units[i];
+}
+
 function formatUptime(totalSec) {
 	let sec = Math.max(0, Math.floor(Number(totalSec) || 0));
 	const d = Math.floor(sec / 86400); sec %= 86400;
@@ -62,15 +71,16 @@ function getSystemInfo() {
 		uptimeSec: Math.floor(process.uptime()),
 		botUptimeSec: kb.startTime ? Math.floor((Date.now() - kb.startTime) / 1000) : null,
 		memoryMB: {
-			rss: Math.round(mem.rss / 1048576),
-			heapUsed: Math.round(mem.heapUsed / 1048576),
-			heapTotal: Math.round(mem.heapTotal / 1048576)
+			rss: Math.round(mem.rss / 1e6),
+			heapUsed: Math.round(mem.heapUsed / 1e6),
+			heapTotal: Math.round(mem.heapTotal / 1e6)
 		},
-		freeMemMB: Math.round(os.freemem() / 1048576),
-		totalMemMB: Math.round(os.totalmem() / 1048576),
+		memoryText: `${formatSize(mem.rss)} used / ${formatSize(os.totalmem())} total`,
+		freeMemMB: Math.round(os.freemem() / 1e6),
+		totalMemMB: Math.round(os.totalmem() / 1e6),
 		database: (global.db && global.db.databaseType) || (cfg.database && cfg.database.type) || "unknown",
 		dashboardPort: (cfg.dashBoard && cfg.dashBoard.port) || null
 	};
 }
 
-module.exports = { detectPlatform, platformLabel, formatUptime, getSystemInfo };
+module.exports = { detectPlatform, platformLabel, formatUptime, formatSize, getSystemInfo };

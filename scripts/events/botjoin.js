@@ -81,8 +81,17 @@ module.exports = {
 💬 𝐂𝐨𝐧𝐭𝐚𝐜𝐭 : ${contactLink()}
 🤖 𝐒𝐮𝐩𝐩𝐨𝐫𝐭 𝐆𝐂 : ${ownerInfo.supportGroup}`;
 
-    // Send the image as a real downloaded attachment. Using { url } only makes
-    // a link preview, so the imgur link used to show as plain text.
+    // Local dcim image first, remote only as fallback.
+    const dcimPath = path.join(__dirname, "..", "..", "func", "dcim.jpeg");
+    if (fs.existsSync(dcimPath)) {
+      try {
+        const attachment = fs.createReadStream(dcimPath);
+        attachment.on("error", () => {});
+        await api.sendMessage({ body: textMsg, attachment }, threadID);
+        return;
+      } catch (_) {}
+    }
+
     try {
       const stream = await getRemoteImageStream(DIRECT_IMAGE_URL);
       if (stream) {
