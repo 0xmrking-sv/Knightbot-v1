@@ -27,19 +27,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      if (utils.getType(type) === "Function" || utils.getType(type) === "AsyncFunction") {
-        callback = type;
-        type = 0;
-      } else {
-        callback = function (err, data) {
-          if (err) {
-            return rejectFunc(err);
-          }
-          resolveFunc(data);
-        };
-      }
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     const map = {
       unlike: 0,

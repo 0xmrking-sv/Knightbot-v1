@@ -72,14 +72,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      callback = function (err) {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc();
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     const messageAndOTID = utils.generateOfflineThreadingID();
     const form = {

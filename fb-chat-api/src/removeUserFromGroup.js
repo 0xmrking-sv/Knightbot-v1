@@ -42,14 +42,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      callback = function (err, friendList) {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc(friendList);
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     const form = {
       uid: userID,

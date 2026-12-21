@@ -82,14 +82,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      callback = function (err, info) {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc(info);
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     if (utils.getType(attachments) !== "Array") attachments = [attachments];
 

@@ -147,6 +147,54 @@ function formatThreadGraphQLResponse(data) {
   };
 }
 
+
+function emptyThreadInfo(id) {
+  return {
+    threadID: String(id || ""),
+    threadName: "",
+    participantIDs: [],
+    userInfo: [],
+    unreadCount: 0,
+    messageCount: 0,
+    timestamp: null,
+    muteUntil: null,
+    isGroup: false,
+    isSubscribed: false,
+    isArchived: false,
+    folder: null,
+    cannotReplyReason: null,
+    eventReminders: null,
+    emoji: null,
+    color: null,
+    threadTheme: null,
+    nicknames: {},
+    adminIDs: [],
+    approvalMode: false,
+    approvalQueue: [],
+    reactionsMuteMode: "",
+    mentionsMuteMode: "",
+    isPinProtected: false,
+    relatedPageThread: null,
+    name: "",
+    snippet: null,
+    snippetSender: null,
+    snippetAttachments: [],
+    serverTimestamp: null,
+    imageSrc: null,
+    isCanonicalUser: false,
+    isCanonical: true,
+    recipientsLoadable: false,
+    hasEmailParticipant: false,
+    readOnly: false,
+    canReply: false,
+    lastMessageTimestamp: null,
+    lastMessageType: "message",
+    lastReadTimestamp: null,
+    threadType: 1,
+    inviteLink: { enable: false, link: null }
+  };
+}
+
 module.exports = function (defaultFuncs, api, ctx) {
   return function getThreadInfoGraphQL(threadID, callback) {
     let resolveFunc = function () {};
@@ -156,17 +204,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (
-      utils.getType(callback) != "Function" &&
-      utils.getType(callback) != "AsyncFunction"
-    ) {
-      callback = function (err, data) {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc(data);
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     if (utils.getType(threadID) !== "Array") {
       threadID = [threadID];
@@ -213,13 +251,14 @@ module.exports = function (defaultFuncs, api, ctx) {
 
         if (Object.values(threadInfos).length == 1) {
           callback(null, Object.values(threadInfos)[0]);
+        } else if (Object.values(threadInfos).length == 0 && threadID.length == 1) {
+          callback(null, emptyThreadInfo(threadID[0]));
         } else {
           callback(null, threadInfos);
         }
       })
       .catch(function () {
-        // Do nothing on error
-        callback(null, null);
+        callback(null, emptyThreadInfo(threadID[threadID.length - 1]));
       });
 
     return returnPromise;

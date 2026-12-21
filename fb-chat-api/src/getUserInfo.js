@@ -11,14 +11,7 @@ module.exports = (defaultFuncs, api, ctx) => {
       resolveFunc = resolve;
       rejectFunc = reject;
     });
-    if (!callback) {
-      callback = (err, data) => {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc(data);
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
     if (utils.getType(id) !== "Array") {
       id = [id];
     }

@@ -244,12 +244,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      callback = function (err, info) {
-        if (err) return rejectFunc(err);
-        resolveFunc(info);
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     if (!threadID || !messageID) {
       return callback({ error: "getMessage: need threadID and messageID" });

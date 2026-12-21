@@ -12,12 +12,7 @@ module.exports = function (defaultFuncs, api, ctx) {
 			resolveFunc = resolve;
 			rejectFunc = reject;
 		});
-		if (!callback) {
-			callback = function (err, data) {
-				if (err) return rejectFunc(err);
-				resolveFunc(data);
-			};
-		}
+		callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 		ctx.mqttClient.publish('/ls_req',
 			JSON.stringify({
 				"app_id": "2220391788200892",

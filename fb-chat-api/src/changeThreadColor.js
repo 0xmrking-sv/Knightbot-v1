@@ -12,14 +12,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      callback = function (err) {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc(err);
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     if (!isNaN(color)) {
       color = color.toString();

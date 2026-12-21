@@ -476,7 +476,7 @@ async function sendEditedImage(env, result) {
 	return new Promise(resolve => {
 		try {
 			if (typeof message.reply === 'function') message.reply(payload, () => { cleanup(); resolve(); });
-			else api.sendMessage(payload, event.threadID, event.messageID, () => { cleanup(); resolve(); });
+			else api.sendMessage(payload, event.threadID, () => { cleanup(); resolve(); }, event.messageID);
 		}
 		catch (_e) { cleanup(); resolve(); }
 	});
@@ -511,7 +511,7 @@ async function sendAnswer(env, answer, context) {
 					});
 				}
 				else {
-					api.sendMessage(chunks[i], event.threadID, event.messageID, (err, info) => {
+					message.reply(chunks[i], (err, info) => {
 						if (!err && info && info.messageID && global.KnightBot && global.KnightBot.onReply) {
 							global.KnightBot.onReply.set(info.messageID, { commandName, author, context: context || [] });
 						}

@@ -26,7 +26,7 @@ module.exports = {
       mentions
     } = event;
 
-    api.setMessageReaction(messageID, "🔍", () => {}, true);
+    api.setMessageReaction("🔍", messageID, () => {}, true);
 
     try {
       let targetID;
@@ -200,12 +200,12 @@ module.exports = {
         await message.reply(card);
       }
 
-      api.setMessageReaction(messageID, "✅", () => {}, true);
+      api.setMessageReaction("✅", messageID, () => {}, true);
 
     } catch (err) {
       console.error("[spy] Error:", err);
 
-      api.setMessageReaction(messageID, "❌", () => {}, true);
+      api.setMessageReaction("❌", messageID, () => {}, true);
 
       return message.reply(
         { body: "⚠️ User information পাওয়া যায়নি। UID সঠিক কি না যাচাই করে আবার চেষ্টা করো।" }

@@ -31,12 +31,7 @@ module.exports = function (defaultFuncs, api, ctx) {
 
     customHeader = customHeader || {};
 
-    callback =
-      callback ||
-      function (err, data) {
-        if (err) return rejectFunc(err);
-        resolveFunc(data);
-      };
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     if (notAPI) {
       utils

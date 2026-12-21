@@ -12,21 +12,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      if (
-        utils.getType(publish) == "Function" ||
-        utils.getType(publish) == "AsyncFunction"
-      ) {
-        callback = publish;
-      } else {
-        callback = function (err) {
-          if (err) {
-            return rejectFunc(err);
-          }
-          resolveFunc();
-        };
-      }
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     if (utils.getType(publish) != "Boolean") {
       publish = false;

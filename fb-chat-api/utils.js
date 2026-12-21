@@ -1180,6 +1180,20 @@ function getAccessFromBusiness(jar, Options) {
 
 const meta = prop => new RegExp(`<meta property="${prop}" content="([^"]*)"`);
 
+
+function dualCallback(userCallback, resolveFunc, rejectFunc) {
+  return function (err, data) {
+    if (err) {
+      try { rejectFunc(err); } catch (_e) { /* already settled */ }
+    } else {
+      try { resolveFunc(data); } catch (_e) { /* already settled */ }
+    }
+    if (typeof userCallback === "function") {
+      try { userCallback(err, data); } catch (_e) { /* user callback errors must not break the chain */ }
+    }
+  };
+}
+
 module.exports = {
     log(...args) { console.log(ws, chalk.green.bold("[LOG]"), ...args); },
     error(...args) { console.error(ws, chalk.red.bold("[ERROR]"), ...args); },
@@ -1202,6 +1216,7 @@ module.exports = {
     parseAndCheckLogin,
     saveCookies,
     getType,
+    dualCallback,
     _formatAttachment,
     formatHistoryMessage,
     formatID,

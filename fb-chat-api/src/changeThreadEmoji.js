@@ -12,14 +12,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      callback = function (err) {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc();
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
     const form = {
       emoji_choice: emoji,
       thread_or_other_fbid: threadID,

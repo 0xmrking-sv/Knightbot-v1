@@ -21,7 +21,7 @@ module.exports = {
       return api.sendMessage("🌀 | Type a keyword!\nExample: /tiktok sakura haruka", event.threadID, event.messageID);
 
     try {
-      api.setMessageReaction("⌛️", event.messageID, event.threadID, () => {});
+      api.setMessageReaction("⌛️", event.messageID, () => {}, true);
     } catch (e) {
       console.error("Reaction error (start):", e.message);
     }
@@ -31,17 +31,17 @@ module.exports = {
       const data = res.data?.results || res.data?.data || [];
 
       if (!data || data.length === 0) {
-        try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+        try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
         return api.sendMessage("❌ | No TikTok videos found!", event.threadID, event.messageID);
       }
 
       const allResults = Array.isArray(data) ? data.slice(0, 30) : [];
-      try { api.setMessageReaction("✅️", event.messageID, event.threadID, () => {}); } catch {}
+      try { api.setMessageReaction("✅️", event.messageID, () => {}, true); } catch {}
 
       await sendPage(api, event, allResults, 1, query);
     } catch (err) {
       console.error("Fetch error:", err?.message || err);
-      try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+      try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
       api.sendMessage("⚠️ | Failed to fetch TikTok results. Try again later.", event.threadID, event.messageID);
     }
   },
@@ -52,31 +52,31 @@ module.exports = {
 
       const body = event.body.trim().toLowerCase();
 
-      try { api.setMessageReaction("⌛️", event.messageID, event.threadID, () => {}); } catch {}
+      try { api.setMessageReaction("⌛️", event.messageID, () => {}, true); } catch {}
 
       if (body === "next") {
         const nextPage = Reply.page + 1;
         const maxPage = Math.ceil(Reply.results.length / 10);
         if (nextPage > maxPage) {
-          try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+          try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
           return api.sendMessage("⚠️ | No more results!", event.threadID, event.messageID);
         }
 
         try { api.unsendMessage(Reply.resultMsgID); } catch {}
-        try { api.setMessageReaction("✅️", event.messageID, event.threadID, () => {}); } catch {}
+        try { api.setMessageReaction("✅️", event.messageID, () => {}, true); } catch {}
         return await sendPage(api, event, Reply.results, nextPage, Reply.query);
       }
 
       const choice = parseInt(body);
       if (isNaN(choice) || choice < 1 || choice > 10) {
-        try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+        try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
         return api.sendMessage("⚠️ | Reply a number (1–10) or 'next'.", event.threadID, event.messageID);
       }
 
       const index = (Reply.page - 1) * 10 + (choice - 1);
       const selected = Reply.results[index];
       if (!selected) {
-        try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+        try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
         return api.sendMessage("❌ | Invalid choice!", event.threadID, event.messageID);
       }
 
@@ -87,7 +87,7 @@ module.exports = {
         const videoRes = await axios.get(selected.noWatermark, { responseType: "arraybuffer", timeout: 30000 });
         fs.writeFileSync(filePath, Buffer.from(videoRes.data, "binary"));
 
-        try { api.setMessageReaction("✅️", event.messageID, event.threadID, () => {}); } catch {}
+        try { api.setMessageReaction("✅️", event.messageID, () => {}, true); } catch {}
 
         api.sendMessage(
           {
@@ -99,7 +99,7 @@ module.exports = {
             try { fs.unlinkSync(filePath); } catch {}
             if (err) {
               console.error("Send video error:", err);
-              try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+              try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
               api.sendMessage("❌ | Failed to send video.", event.threadID, event.messageID);
             }
           },
@@ -107,12 +107,12 @@ module.exports = {
         );
       } catch (err2) {
         console.error("Download/send error:", err2?.message || err2);
-        try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+        try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
         api.sendMessage("❌ | Failed to download or send TikTok video.", event.threadID, event.messageID);
       }
     } catch (err) {
       console.error("onReply error:", err);
-      try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+      try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
       api.sendMessage("⚠️ | Something went wrong while replying!", event.threadID, event.messageID);
     }
   }
@@ -149,7 +149,7 @@ async function sendPage(api, event, allResults, page, query) {
       (err, info) => {
         if (err) {
           console.error("sendPage error:", err);
-          try { api.setMessageReaction("❌️", event.messageID, event.threadID, () => {}); } catch {}
+          try { api.setMessageReaction("❌️", event.messageID, () => {}, true); } catch {}
           api.sendMessage("⚠️ | Failed to send results.", event.threadID, event.messageID);
           attachments.forEach((att) => {
             try { fs.unlinkSync(att.path); } catch {}

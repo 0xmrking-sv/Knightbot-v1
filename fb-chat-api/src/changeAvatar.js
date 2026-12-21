@@ -26,12 +26,7 @@ module.exports = function(defaultFuncs, api, ctx) {
             rejectFunc = reject;
         });
 
-        if (!callback) {
-            callback = function(err, data) {
-                if (err) return rejectFunc(err);
-                resolveFunc(data);
-            };
-        }
+        callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
         try {
             var Fetch = require('axios')
             Fetch.get(link, { responseType: "stream" }).then(data => { 

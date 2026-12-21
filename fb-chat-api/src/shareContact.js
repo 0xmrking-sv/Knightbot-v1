@@ -75,12 +75,7 @@ await utils.parseAndCheckLogin(ctx, defaultFuncs);
 			resolveFunc = resolve;
 			rejectFunc = reject;
 		});
-		if (!callback) {
-			callback = function (err, data) {
-				if (err) return rejectFunc(err);
-				resolveFunc(data);
-	data		};
-		}
+		callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 		let count_req = 0
 		var form = JSON.stringify({
 						"app_id": "2220391788200892",

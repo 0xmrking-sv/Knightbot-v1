@@ -27,14 +27,7 @@ module.exports = function (defaultFuncs, api, ctx) {
       rejectFunc = reject;
     });
 
-    if (!callback) {
-      callback = function (err, threadID) {
-        if (err) {
-          return rejectFunc(err);
-        }
-        resolveFunc(threadID);
-      };
-    }
+    callback = utils.dualCallback(callback, resolveFunc, rejectFunc);
 
     const pids = [];
     for (const n in participantIDs) {
