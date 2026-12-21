@@ -1,226 +1,105 @@
-const { config } = global.KnightBot;
+"use strict";
+// Whitelist mode per group: open to everyone or bot admins only.
+
+const fs = require("fs-extra");
+const wl = require("../../knight/wl");
+
+const OWNER_LINE = "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ";
+const DISP = "ᴋɴꫝɢʜᴛʙᴏᴛ";
+
+function saveConfig(config) {
+	const file = global.client && global.client.dirConfig;
+	if (!file) throw new Error("config.json path is not available");
+	fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n", "utf8");
+}
 
 module.exports = {
-
 	config: {
-
 		name: "wl",
-
+		aliases: ["whitelistmode"],
 		version: "1.0.0",
-
 		author: "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
-
 		countDown: 5,
-
-		role: 2,
-
-		longDescription: {
-
-			en: "Add, remove, edit whiteListIds"
-
-		},
-
-		category: "owner",
-
+		role: 0,
+		category: "admin",
+		shortDescription: { en: "Open or restrict the bot per group (whitelist mode)" },
 		guide: {
-
-			en: '   {pn} [add | -a] <uid | @tag>: Add admin role for user'
-
-				+ '\n   {pn} [remove | -r] <uid | @tag>: Remove admin role of user'
-
-				+ '\n   {pn} [list | -l]: List all admins'
-
-        + '\n   {pn} [ on | off ]: enable and disable whiteList mode'
-
+			en: "{pn} — status of this group\n" +
+				"{pn} on | off — group admin: allow everyone / bot admins only in this group\n" +
+				"{pn} reset — group admin: follow the all-groups default again\n" +
+				"{pn} on all | off all — bot admin: apply to every group"
 		}
-
 	},
 
+	onStart: async function ({ message, args, event, threadsData, role, prefix }) {
+		const p = prefix || "!";
+		const config = global.KnightBot.config;
+		const threadID = String(event.threadID);
+		const threadData = await threadsData.get(threadID) || {};
+		const action = String(args[0] || "").toLowerCase();
+		const scope = String(args[1] || "").toLowerCase();
+		const threadMode = threadData?.data?.wlMode;
+		const effective = wl.modeOf(threadData, config);
+		const isGroupAdmin = Number(role || 0) >= 1;
+		const isBotAdmin = Number(role || 0) >= 3;
 
-	langs: {
-
-		en: {
-
-			added: "✅ | Added whiteList role for %1 users:\n%2",
-
-			alreadyAdmin: "\n⚠ | %1 users already have whiteList role:\n%2",
-
-			missingIdAdd: "⚠ | Please enter ID or tag user to add in whiteListIds",
-
-			removed: "✅ | Removed whiteList role of %1 users:\n%2",
-
-			notAdmin: "⚠ | %1 users don't have whiteListIds role:\n%2",
-
-			missingIdRemove: "⚠ | Please enter ID or tag user to remove whiteListIds",
-
-			listAdmin: "👑 | List of whiteListIds:\n%1",
-
-      enable: "✅ Turned on",
-
-      disable: "✅ Turned off"
-
+		if (!action || ["status", "info", "show"].includes(action)) {
+			return message.reply(
+				`🌐 ${DISP} WHITELIST MODE\n` +
+				`━━━━━━━━━━━━━━━━━━\n` +
+				`📍 This group : ${wl.modeLabel(effective)}${threadMode === undefined ? " (following all-groups default)" : " (group override)"}\n` +
+				`🌍 All groups : ${wl.modeLabel(config.wlModeAll !== false)}\n` +
+				`🧵 Group ID   : ${threadID}\n` +
+				`👤 Your role  : ${role}\n` +
+				`━━━━━━━━━━━━━━━━━━\n` +
+				`${p}wl on | off  — change this group (group admin)\n` +
+				`${p}wl reset     — follow all-groups default (group admin)\n` +
+				`${p}wl on all | off all  — every group (bot admin)\n\n` +
+				OWNER_LINE
+			);
 		}
 
-	},
+		if (!["on", "off", "reset"].includes(action))
+			return message.reply(`Unknown option "${action}". Use ${p}wl for usage.`);
 
+		if (scope === "all") {
+			if (!isBotAdmin)
+				return message.reply("⛔ Only bot admins can change the mode for all groups.");
+			config.wlModeAll = action !== "off";
+			try { saveConfig(config); }
+			catch (err) { return message.reply("❌ Could not save config.json: " + err.message); }
 
-	onStart: async function ({ message, args, usersData, event, getLang, api }) {
-
-    const { writeFileSync } = require("fs-extra");
-
-		switch (args[0]) {
-
-			case "add":
-
-			case "-a": {
-
-				if (args[1]) {
-
-					let uids = [];
-
-					if (Object.keys(event.mentions).length > 0)
-
-						uids = Object.keys(event.mentions);
-
-					else if (event.messageReply)
-
-						uids.push(event.messageReply.senderID);
-
-					else
-
-						uids = args.filter(arg => !isNaN(arg));
-
-					const notAdminIds = [];
-
-					const adminIds = [];
-
-					for (const uid of uids) {
-
-						if (config.whiteListMode.whiteListIds.includes(uid))
-
-							adminIds.push(uid);
-
-						else
-
-							notAdminIds.push(uid);
-
+			// "all" applies everywhere: drop per-group overrides.
+			let cleared = 0;
+			try {
+				const all = await threadsData.getAll();
+				for (const thread of all || []) {
+					if (thread && thread.data && thread.data.wlMode !== undefined) {
+						await threadsData.set(thread.threadID, null, "data.wlMode");
+						cleared++;
 					}
-
-
-					config.whiteListMode.whiteListIds.push(...notAdminIds);
-
-					const getNames = await Promise.all(uids.map(uid => usersData.getName(uid).then(name => ({ uid, name }))));
-
-					writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
-
-					return message.reply(
-
-						(notAdminIds.length > 0 ? getLang("added", notAdminIds.length, getNames.map(({ uid, name }) => `• ${name} (${uid})`).join("\n")) : "")
-
-						+ (adminIds.length > 0 ? getLang("alreadyAdmin", adminIds.length, adminIds.map(uid => `• ${uid}`).join("\n")) : "")
-
-					);
-
 				}
+			} catch (_) {}
 
-				else
+			return message.reply(
+				`✅ All groups are now ${wl.modeLabel(action !== "off")}.\n` +
+				`🧹 Cleared ${cleared} group override(s).\n\n${OWNER_LINE}`
+			);
+		}
 
-					return message.reply(getLang("missingIdAdd"));
+		if (!isGroupAdmin)
+			return message.reply("⛔ Only group admins (or bot admins) can change the mode in this group.");
 
-			}
+		if (action === "reset") {
+			await threadsData.set(threadID, null, "data.wlMode");
+			const after = await threadsData.get(threadID) || {};
+			return message.reply(`✅ This group now follows the all-groups default: ${wl.modeLabel(wl.modeOf(after, config))}.\n\n${OWNER_LINE}`);
+		}
 
-			case "remove":
-
-			case "-r": {
-
-				if (args[1]) {
-
-					let uids = [];
-
-					if (Object.keys(event.mentions).length > 0)
-
-						uids = Object.keys(event.mentions)[0];
-
-					else
-
-						uids = args.filter(arg => !isNaN(arg));
-
-					const notAdminIds = [];
-
-					const adminIds = [];
-
-					for (const uid of uids) {
-
-						if (config.whiteListMode.whiteListIds.includes(uid))
-
-							adminIds.push(uid);
-
-						else
-
-							notAdminIds.push(uid);
-
-					}
-
-					for (const uid of adminIds)
-
-						config.whiteListMode.whiteListIds.splice(config.whiteListMode.whiteListIds.indexOf(uid), 1);
-
-					const getNames = await Promise.all(adminIds.map(uid => usersData.getName(uid).then(name => ({ uid, name }))));
-
-					writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
-
-					return message.reply(
-
-						(adminIds.length > 0 ? getLang("removed", adminIds.length, getNames.map(({ uid, name }) => `• ${name} (${uid})`).join("\n")) : "")
-
-						+ (notAdminIds.length > 0 ? getLang("notAdmin", notAdminIds.length, notAdminIds.map(uid => `• ${uid}`).join("\n")) : "")
-
-					);
-
-				}
-
-				else
-
-					return message.reply(getLang("missingIdRemove"));
-
-			}
-
-			case "list":
-
-			case "-l": {
-
-				const getNames = await Promise.all(config.whiteListMode.whiteListIds.map(uid => usersData.getName(uid).then(name => ({ uid, name }))));
-
-				return message.reply(getLang("listAdmin", getNames.map(({ uid, name }) => `• ${name} (${uid})`).join("\n")));
-
-			}
-
-        case "on": {              
-
-   config.whiteListMode.enable = true;
-
-                writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
-
-                return message.reply(getLang("enable"))
-
-            }
-
-            case "off": {
-
-   config.whiteListMode.enable = false;
-
-                writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
-
-                return message.reply(getLang("disable"))
-
-            }
-
-            default:
-
-                return message.SyntaxError();
-
-        }
-
-    }
-
+		await threadsData.set(threadID, action === "on", "data.wlMode");
+		return message.reply(
+			`✅ This group is now ${wl.modeLabel(action === "on")}.\n` +
+			`Other groups are not affected.\n\n${OWNER_LINE}`
+		);
+	}
 };

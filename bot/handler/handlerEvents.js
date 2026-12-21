@@ -5,12 +5,14 @@ const { createGetText2 } = require("./commandLanguage.js");
 const ringlog = require("../../knight/ringlog");
 const commandStats = require("../../knight/stats");
 const cmdControl = require("../../knight/cmdControl");
+const wlMode = require("../../knight/wl");
 
 // Global per-user command throttle — independent of each command's own cooldown.
 const globalCommandTimestamps = new Map();
 const suspensionNoticeAt = new Map();
 const lastThreadRefreshAt = new Map();
 const threadCreateRetryAt = new Map();
+const wlNoticeAt = new Map();
 const THREAD_CREATE_RETRY_MS = 5 * 60 * 1000;
 
 // Emoji-trigger guard: 7s per user, then a 30min bot-wide suspension for spam.
@@ -359,6 +361,20 @@ function isBannedOrOnlyAdmin(userData, threadData, senderID, threadID, isGroup, 
 	}
 
 	if (isGroup == true) {
+		// Per-group whitelist mode: restricted groups only serve bot admins.
+		if (!wlMode.isAllowed(threadData, config, role) && String(commandName).toLowerCase() !== "wl") {
+			const key = String(threadID);
+			if (Date.now() - (wlNoticeAt.get(key) || 0) > 5 * 60 * 1000) {
+				wlNoticeAt.set(key, Date.now());
+				safeReply(message,
+					`🔒 Whitelist mode: this group is RESTRICTED.\n` +
+					`Only bot admins can use the bot here.\n` +
+					`A group admin can reply: ${config.prefix}wl on\n\n` +
+					`ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ`
+				);
+			}
+			return true;
+		}
 		if (
 			threadData?.data?.onlyAdminBox === true
 			&& !(threadData?.adminIDs || []).includes(senderID)
@@ -799,6 +815,9 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				if (!command) continue;
 				const commandName = command.config.name;
 
+				// wl off: onChat commands (autodl, baby, ...) are bot-admin only.
+				if (isGroup && !wlMode.isAllowed(threadData, config, role) && role < 3) continue;
+
 				if (emojiCommands.has(String(commandName).toLowerCase()) && !emojiAllowed) continue;
 
 				const roleConfig = getRoleConfig(utils, command, isGroup, threadData, commandName);
@@ -845,6 +864,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				const command = KnightBot.commands.get(key);
 				if (!command) continue;
 				const commandName = command.config.name;
+				if (isGroup && !wlMode.isAllowed(threadData, config, role) && role < 3) continue;
 				const time = getTime("DD/MM/YYYY HH:mm:ss");
 				createMessageSyntaxError(commandName);
 
@@ -881,6 +901,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 				if (threadIDsChattedFirstTime.includes(threadID)) continue;
 				const command = KnightBot.commands.get(commandName);
 				if (!command) continue;
+				if (isGroup && !wlMode.isAllowed(threadData, config, role) && role < 3) continue;
 
 				itemOnFirstChat.threadIDsChattedFirstTime.push(threadID);
 				const getText2 = createGetText2(langCode, `${process.cwd()}/languages/cmds/${langCode}.js`, prefix, command);

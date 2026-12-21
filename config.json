@@ -223,5 +223,6 @@
     "limitPerUser": 5,
     "cooldownSeconds": 10,
     "groupOnly": true
-  }
+  },
+  "wlModeAll": true
 }
