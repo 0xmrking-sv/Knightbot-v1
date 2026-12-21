@@ -49,6 +49,7 @@ module.exports = {
 				await getStreamFromURL(image2)
 			]
 		}, (err, info) => {
+			if (err || !info) return;
 			global.KnightBot.onReply.set(info.messageID, {
 				commandName,
 				messageID: info.messageID,

@@ -180,6 +180,7 @@ module.exports = {
 				return message.reply(getLang("invalidUrlOrCode"));
 			if (fs.existsSync(path.join(__dirname, "..", "events", fileName)))
 				return message.reply(getLang("alreadExist"), (err, info) => {
+					if (err || !info) return;
 					global.KnightBot.onReaction.set(info.messageID, {
 						commandName,
 						messageID: info.messageID,

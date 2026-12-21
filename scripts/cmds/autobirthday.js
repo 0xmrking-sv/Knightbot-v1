@@ -165,6 +165,7 @@ async function checkBirthday(api) {
 function startLoop(api) {
   if (global.birthdayLoop) return;
   global.birthdayLoop = setInterval(() => checkBirthday(api), 20 * 1000);
+  if (global.birthdayLoop && typeof global.birthdayLoop.unref === "function") global.birthdayLoop.unref();
   checkBirthday(api);
 }
 

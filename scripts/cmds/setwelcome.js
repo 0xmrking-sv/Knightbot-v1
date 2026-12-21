@@ -111,6 +111,7 @@ module.exports = {
 				}
 				else if (event.attachments.length == 0 && (!event.messageReply || event.messageReply.attachments.length == 0))
 					return message.reply(getLang("missingFile"), (err, info) => {
+						if (err || !info) return;
 						global.KnightBot.onReply.set(info.messageID, {
 							messageID: info.messageID,
 							author: senderID,

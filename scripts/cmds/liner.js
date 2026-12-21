@@ -12,6 +12,7 @@ async function liner(api, event, args, message) {
 
     if (response && response.answer) {
       message.reply(response.answer, (r, s) => {
+        if (r || !s) return;
         global.KnightBot.onReply.set(s.messageID, {
           commandName: module.exports.config.name,
           uid: event.senderID 

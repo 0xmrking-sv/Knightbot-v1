@@ -110,7 +110,7 @@ module.exports = {
 						+ `\n\n${endMessage}`;
 
 					return message.reply(msg, (err, info) => {
-						if (err)
+						if (err || !info)
 							return message.err(err);
 						global.KnightBot.onReply.set(info.messageID, {
 							commandName,
@@ -157,7 +157,7 @@ module.exports = {
 			+ "\n" + getLang("reply")
 			+ "\n\n" + endMessage;
 		message.reply(msg, (err, info) => {
-			if (err)
+			if (err || !info)
 				return message.err(err);
 			message.unsend(Reply.messageID);
 			global.KnightBot.onReply.set(info.messageID, {

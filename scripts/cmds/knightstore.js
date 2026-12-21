@@ -892,13 +892,15 @@ module.exports = {
 
     setTimeout(() => {
       maybeAutoUpdate(null, null).catch(() => {});
-      setInterval(() => maybeAutoUpdate(null, null).catch(() => {}), CONFIG.UPDATE_CHECK_INTERVAL);
+      const _updateTimer = setInterval(() => maybeAutoUpdate(null, null).catch(() => {}), CONFIG.UPDATE_CHECK_INTERVAL);
+      if (_updateTimer && typeof _updateTimer.unref === "function") _updateTimer.unref();
     }, 6000);
 
     if (module.exports.config.autoSync) {
       setTimeout(() => {
         runAutoSync().catch(() => {});
-        setInterval(() => runAutoSync().catch(() => {}), CONFIG.AUTO_SYNC_INTERVAL);
+        const _syncTimer = setInterval(() => runAutoSync().catch(() => {}), CONFIG.AUTO_SYNC_INTERVAL);
+        if (_syncTimer && typeof _syncTimer.unref === "function") _syncTimer.unref();
       }, 10000);
 
       if (CONFIG.AUTO_SYNC_WATCH) startAutoSyncWatcher();

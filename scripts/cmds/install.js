@@ -120,6 +120,7 @@ module.exports = {
       return message.reply(
         { body: `⚠ ${fileName} already exists.\nReact 👍 to overwrite.` },
         (err, info) => {
+          if (err || !info) return;
           global.KnightBot.onReaction.set(info.messageID, {
             commandName: "install",
             author: event.senderID,

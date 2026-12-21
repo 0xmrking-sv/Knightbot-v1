@@ -137,6 +137,7 @@ module.exports = {
                         msg += getLang("replyGuide");
 
                         return message.reply(msg, (e, info) => {
+                                if (e || !info) return;
                                 global.KnightBot.onReply.set(info.messageID, { commandName, listRequest, author: event.senderID });
                         });
 

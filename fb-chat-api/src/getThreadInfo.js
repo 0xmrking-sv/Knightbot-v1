@@ -251,8 +251,8 @@ module.exports = function (defaultFuncs, api, ctx) {
 
         if (Object.values(threadInfos).length == 1) {
           callback(null, Object.values(threadInfos)[0]);
-        } else if (Object.values(threadInfos).length == 0 && threadID.length == 1) {
-          callback(null, emptyThreadInfo(threadID[0]));
+        } else if (Object.values(threadInfos).length == 0) {
+          callback(null, emptyThreadInfo(threadID[threadID.length - 1]));
         } else {
           callback(null, threadInfos);
         }

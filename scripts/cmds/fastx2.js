@@ -63,7 +63,7 @@ module.exports = {
             attachment: fs.createReadStream(outputPath)
           };
           message.reply(msg, (err, info) => {
-            if (!err) {
+            if (!err && info) {
               global.KnightBot.onReply.set(info.messageID, {
                 commandName: this.config.name,
                 messageID: info.messageID,

@@ -179,7 +179,8 @@ module.exports = {
 			body: getLang("meaningOfEmoji", emoji, meaning, moreMeaning, wikiText ? getLang("meaningOfWikipedia", wikiText) : "", shortcode || getLang("notHave"), source),
 			attachment: fs.createReadStream(pahtSave)
 		}, (err, info) => {
-			fs.unlinkSync(pahtSave);
+			try { fs.unlinkSync(pahtSave); } catch (_e) {}
+			if (err || !info) return;
 			if (wikiText)
 				global.KnightBot.onReaction.set(info.messageID, {
 					commandName,
