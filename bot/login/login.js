@@ -652,7 +652,7 @@ async function startBot(loginWithEmail) {
 	changeFbStateByCode = true;
 	appState = filterKeysAppState(appState);
 	writeFileSync(dirAccount, JSON.stringify(appState, null, 2));
-	setTimeout(() => changeFbStateByCode = false, 1000);
+	setTimeout(() => changeFbStateByCode = false, 5000);
 	// ——————————————————— LOGIN ———————————————————— //
 	(function loginBot(appState) {
 		global.KnightBot.commands = new Map();
@@ -683,7 +683,7 @@ async function startBot(loginWithEmail) {
 								pushI_user(appState, facebookAccount.i_user);
 							changeFbStateByCode = true;
 							writeFileSync(dirAccount, JSON.stringify(filterKeysAppState(appState), null, 2));
-							setTimeout(() => changeFbStateByCode = false, 1000);
+							setTimeout(() => changeFbStateByCode = false, 5000);
 							log.info("REFRESH COOKIE", getText('login', 'refreshCookieSuccess'));
 							return startBot(appState);
 						}
@@ -750,7 +750,7 @@ async function startBot(loginWithEmail) {
 						if (current === raw) return;
 						changeFbStateByCode = true;
 						try { writeFileSync(dirAccount, raw); }
-						finally { setTimeout(() => { changeFbStateByCode = false; }, 1000); }
+						finally { setTimeout(() => { changeFbStateByCode = false; }, 5000); }
 					}
 					catch (_e) { /* best effort */ }
 				}, 10 * 60 * 1000);
@@ -860,7 +860,7 @@ async function startBot(loginWithEmail) {
 				catch (err) {
 					log.warn("REFRESH FBSTATE", getText('login', 'refreshFbstateError', path.basename(dirAccount)), err);
 				}
-				setTimeout(() => changeFbStateByCode = false, 1000);
+				setTimeout(() => changeFbStateByCode = false, 5000);
 			}
 			if (hasBanned == true) {
 				log.err('GBAN', getText('login', 'youAreBanned'));
@@ -1249,9 +1249,12 @@ async function startBot(loginWithEmail) {
 	})(appState);
 
 	if (global.KnightBot.config.autoReloginWhenChangeAccount) {
+		let lastAutoReloginAt = 0;
 		setTimeout(function () {
 			watch(dirAccount, async (type) => {
 				if (type == 'change' && changeFbStateByCode == false && latestChangeContentAccount != fs.statSync(dirAccount).mtimeMs) {
+					if (Date.now() - lastAutoReloginAt < 60000) return;
+					lastAutoReloginAt = Date.now();
 					clearInterval(global.intervalRestartListenMqtt);
 					global.compulsoryStopLisening = true;
 					// await stopListening();

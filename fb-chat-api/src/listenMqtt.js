@@ -261,11 +261,11 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
       transportTimer = null;
       if (reconnecting || failureReported) return;
       if (mqttClient && mqttClient.__knightbotAbandoned) return;
-      utils.warn("MQTT socket did not resume within 30s; requesting a fresh listener.");
+      utils.warn("MQTT socket did not resume within 2m; requesting a fresh listener.");
       reportFailure(message);
       try { stopListening(true); }
       catch (e) { utils.error("listenMqtt stopListening", e); }
-    }, 30000);
+    }, 120000);
     if (typeof transportTimer.unref === "function") transportTimer.unref();
   }
   function reportFailure(message) {

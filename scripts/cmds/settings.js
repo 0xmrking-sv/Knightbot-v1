@@ -153,8 +153,11 @@ module.exports.handleReply = async function ({ event, Users, Threads, api, handl
 
     // ---------- 2: Reload config ----------
     case "2": {
-      delete require.cache[require.resolve(global.client.configPath)];
-      global.config = require(global.client.configPath);
+      const cfgPath = (global.client && (global.client.dirConfig || global.client.configPath)) || require("path").join(process.cwd(), "config.json");
+      delete require.cache[require.resolve(cfgPath)];
+      const freshCfg = require(cfgPath);
+      if (global.KnightBot) global.KnightBot.config = freshCfg;
+      global.config = freshCfg;
       return api.sendMessage(
         frame("CONFIG", [`✅ ${bold("config.json reloaded successfully")}`]),
         threadID,

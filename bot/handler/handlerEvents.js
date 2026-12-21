@@ -366,6 +366,7 @@ function isBannedOrOnlyAdmin(userData, threadData, senderID, threadID, isGroup, 
 			const key = String(threadID);
 			if (Date.now() - (wlNoticeAt.get(key) || 0) > 5 * 60 * 1000) {
 				wlNoticeAt.set(key, Date.now());
+				if (wlNoticeAt.size > 5000) wlNoticeAt.clear();
 				safeReply(message,
 					`🔒 Whitelist mode: this group is RESTRICTED.\n` +
 					`Only bot admins can use the bot here.\n` +
@@ -446,6 +447,7 @@ module.exports = function (api, threadModel, userModel, dashBoardModel, globalMo
 					threadData = global.db.allThreadData.find(t => t.threadID == threadID);
 					if (!threadData) {
 						threadCreateRetryAt.set(String(threadID), Date.now() + THREAD_CREATE_RETRY_MS);
+						if (threadCreateRetryAt.size > 5000) threadCreateRetryAt.clear();
 						if (!global.temp.createThreadDataError.includes(threadID))
 							global.temp.createThreadDataError.push(threadID);
 						console.error(`[KNIGHTBOT HANDLER] thread data for ${threadID} could not be created; commands still run, retrying in 5 min`);

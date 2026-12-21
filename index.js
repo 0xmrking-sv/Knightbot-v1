@@ -39,7 +39,7 @@
 //   KNIGHTBOT_MAX_MEM_MB         Node heap cap (auto: 384MB on <4GB hosts, else 60% of the limit)
 //   KNIGHTBOT_RSS_LIMIT_MB       bot restarts itself above this RSS (auto: 600MB on <4GB hosts, else 85%)
 //   KNIGHTBOT_OFFLINE_DELAYS_S   retry delays when the single account is unavailable (default 1800,3600,7200,21600)
-//   KNIGHTBOT_HEARTBEAT_TIMEOUT_MS  freeze limit (default 120000)
+//   KNIGHTBOT_HEARTBEAT_TIMEOUT_MS  freeze limit (default 600000)
 //   KNIGHTBOT_SELF_URL           public URL used for the keep-awake ping (auto-detected on Render/Railway/Replit)
 //   KNIGHTBOT_SELF_PING=0        disable the keep-awake ping
 // =============================================================================
@@ -99,7 +99,7 @@ const QUICK_RESTART_MS = envMs("KNIGHTBOT_QUICK_RESTART_MS", 5000);
 const BASE_BACKOFF_MS = envMs("KNIGHTBOT_BASE_BACKOFF_MS", 2000);
 const MAX_BACKOFF_MS = envMs("KNIGHTBOT_MAX_BACKOFF_MS", 300000);
 const STABLE_AFTER_MS = envMs("KNIGHTBOT_STABLE_AFTER_MS", 120000);
-const HEARTBEAT_TIMEOUT_MS = envMs("KNIGHTBOT_HEARTBEAT_TIMEOUT_MS", 300000);
+const HEARTBEAT_TIMEOUT_MS = envMs("KNIGHTBOT_HEARTBEAT_TIMEOUT_MS", 600000);
 // A child that is alive but never sends READY is stuck in login/loading. Kill it
 // instead of leaving the server in "starting" forever.
 const STARTUP_TIMEOUT_MS = envMs("KNIGHTBOT_STARTUP_TIMEOUT_MS", 6 * 60 * 1000);

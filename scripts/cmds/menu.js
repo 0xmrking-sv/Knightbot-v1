@@ -150,7 +150,7 @@ module.exports.onStart = async function ({ api, event, Threads }) {
 };
 
 // ================= HANDLE REPLY =================
-module.exports.handleReply = async function ({ api, event, handleReply, Threads }) {
+module.exports.handleReply = async function ({ api, event, handleReply, Threads, role }) {
   if (event.senderID !== handleReply.author) return;
 
   const reply = (msg, cb) => api.sendMessage(msg, event.threadID, cb);
@@ -239,6 +239,10 @@ module.exports.handleReply = async function ({ api, event, handleReply, Threads 
 
       // ♻️ RESTART
       case "6": {
+        const _cfg = (global.KnightBot && global.KnightBot.config) || {};
+        const _ids = [...(_cfg.adminBot || []), ...(_cfg.developer || [])].map(String);
+        if (Number(role || 0) < 3 && !_ids.includes(String(event.senderID)))
+          return reply(`⛔ ${mono("Only bot admins can restart the bot")}`);
         return reply(`♻️ ${mono("Restarting...")}`, () => {
           // Code 2 = planned restart. Code 1 is the supervisor's crash path
           // (exponential back-off), which made a user-requested restart look
