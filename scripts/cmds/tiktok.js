@@ -2,6 +2,33 @@ const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
 
+
+// Download a real video file; TikTok CDNs often answer a block page to
+// bare axios requests, so send browser headers and verify the bytes.
+async function downloadVideo(selected) {
+  const urls = [selected.noWatermark, selected.video_url, selected.url, selected.download_url].filter(Boolean);
+  let lastErr = null;
+  for (const url of urls) {
+    try {
+      const res = await axios.get(url, {
+        responseType: "arraybuffer",
+        timeout: 30000,
+        maxRedirects: 5,
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 12; M2102J20SG) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.0.0 Mobile Safari/537.36",
+          "Referer": "https://www.tiktok.com/"
+        }
+      });
+      const buffer = Buffer.from(res.data);
+      const isMp4 = buffer.length > 8 && buffer.toString("ascii", 4, 8) === "ftyp";
+      const isWebm = buffer.length > 4 && buffer[0] === 0x1a && buffer[1] === 0x45 && buffer[2] === 0xdf && buffer[3] === 0xa3;
+      if (!isMp4 && !isWebm) { lastErr = new Error("downloaded bytes are not a video"); continue; }
+      return { buffer, ext: isMp4 ? "mp4" : "webm" };
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("no video url");
+}
+
 module.exports = {
   config: {
     name: "tiktok",
@@ -82,10 +109,11 @@ module.exports = {
 
       try { api.unsendMessage(Reply.resultMsgID); } catch {}
 
-      const filePath = path.join(__dirname, `cache_tt_video_${event.senderID}.mp4`);
+      let filePath = null;
       try {
-        const videoRes = await axios.get(selected.noWatermark, { responseType: "arraybuffer", timeout: 30000 });
-        fs.writeFileSync(filePath, Buffer.from(videoRes.data, "binary"));
+        const video = await downloadVideo(selected);
+        filePath = path.join(__dirname, `cache_tt_video_${event.senderID}.${video.ext}`);
+        fs.writeFileSync(filePath, video.buffer);
 
         try { api.setMessageReaction("✅️", event.messageID, () => {}, true); } catch {}
 
