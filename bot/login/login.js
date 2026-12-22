@@ -1045,17 +1045,22 @@ async function startBot(loginWithEmail) {
 
 							if (intervalCheckLiveCookieAndRelogin == false) {
 								intervalCheckLiveCookieAndRelogin = true;
-								const interval = setInterval(async () => {
+								let checkAttempt = 0;
+								const checkLoop = async () => {
 									const cookieIsLive = await checkLiveCookie(cookieString, facebookAccount.userAgent);
 									if (cookieIsLive) {
-										clearInterval(interval);
 										clearInterval(countTimes);
 										intervalCheckLiveCookieAndRelogin = false;
 										const keyListen = Date.now();
 										isSendNotiErrorMessage = false;
 										global.KnightBot.Listening = api.listenMqtt(createCallBackListen(keyListen));
+										return;
 									}
-								}, 5000);
+									checkAttempt++;
+									const waitMs = Math.min(300000, 5000 * Math.pow(2, Math.min(checkAttempt, 6)));
+									setTimeout(checkLoop, waitMs).unref?.();
+								};
+								setTimeout(checkLoop, 5000).unref?.();
 							}
 						}
 						return;
