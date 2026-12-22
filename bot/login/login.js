@@ -228,7 +228,15 @@ function checkAndTrimString(string) {
 }
 
 function filterKeysAppState(appState) {
-	return appState.filter(item => ["c_user", "xs", "datr", "fr", "sb", "i_user"].includes(item.key));
+	// Keep the full cookie jar. Stripping device cookies (pas, dbln, ...)
+	// makes the next login look like a brand-new device, and Facebook
+	// responds by deleting c_user/xs (session killed -> logout).
+	const byKey = new Map();
+	for (const item of appState || []) {
+		if (!item || !item.key || item.value === undefined) continue;
+		byKey.set(item.key, item);
+	}
+	return [...byKey.values()];
 }
 
 global.responseUptimeCurrent = responseUptimeSuccess;
@@ -749,7 +757,7 @@ async function startBot(loginWithEmail) {
 						try { current = readFileSync(dirAccount, "utf8"); } catch (_e) { /* ignore */ }
 						if (current === raw) return;
 						changeFbStateByCode = true;
-						try { writeFileSync(dirAccount, raw); }
+						try { writeFileSync(dirAccount, raw); try { require("./stateBackup").saveFromFile(); } catch (_e) { /* best effort */ } }
 						finally { setTimeout(() => { changeFbStateByCode = false; }, 5000); }
 					}
 					catch (_e) { /* best effort */ }
@@ -855,6 +863,7 @@ async function startBot(loginWithEmail) {
 				changeFbStateByCode = true;
 				try {
 					writeFileSync(dirAccount, JSON.stringify(filterKeysAppState(api.getAppState()), null, 2));
+					try { require("./stateBackup").saveFromFile(); } catch (_e) { /* best effort */ }
 					log.info("REFRESH FBSTATE", getText('login', 'refreshFbstateSuccess', path.basename(dirAccount)));
 				}
 				catch (err) {
