@@ -1,0 +1,25 @@
+{
+  "name": "fb-chat-api",
+  "version": "1.0.0",
+  "description": "ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ FB chat API",
+  "main": "index.js",
+  "author": "0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ",
+  "license": "MIT",
+  "keywords": [
+    "facebook",
+    "messenger",
+    "chat-api",
+    "mqtt"
+  ],
+  "dependencies": {
+    "axios": "^1.4.0",
+    "chalk": "^4.1.2",
+    "cheerio": "^1.0.0-rc.12",
+    "gradient-string": "^2.0.2",
+    "https-proxy-agent": "^5.0.1",
+    "mqtt": "^4.3.7",
+    "npmlog": "^7.0.1",
+    "request": "^2.88.2",
+    "websocket-stream": "^5.5.2"
+  }
+}

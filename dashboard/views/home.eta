@@ -1,0 +1,265 @@
+<%~ includeFile("partials/header.eta", { user: user }) %>
+<%~ includeFile("partials/message.eta") %>
+
+<style>
+  /* ᴋɴꫝɢʜᴛʙᴏᴛ V1 — Minimal Home */
+  :root {
+    --bg: #0c0312;
+    --card: rgba(18, 5, 32, 0.55);
+    --accent: #00f2ff;
+    --accent-2: #7b2ff7;
+    --text: #f3e8ff;
+    --muted: #b386ff;
+    --border: rgba(0, 242, 255, 0.18);
+    --success: #00d68f;
+    --danger: #ff5b5b;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Video ---------- */
+  .lily-stage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 9 / 16;
+    background: #120520;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 12px 0 20px 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    border: 1px solid var(--border);
+  }
+  .lily-stage video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+
+  /* ---------- Title ---------- */
+  h1.lily-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    margin: 8px 0 4px 0;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .lily-sub {
+    color: var(--muted);
+    font-size: .82rem;
+    margin: 0 0 22px 0;
+    text-align: center;
+  }
+
+  /* ---------- Stats ---------- */
+  .lily-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+    width: 100%;
+    max-width: 640px;
+  }
+  .lily-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .lily-stat .label {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: 5px;
+    display: block;
+  }
+  .lily-stat .value {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .lily-stat.online .value { color: var(--success); }
+  .lily-stat.offline .value { color: var(--danger); }
+
+  /* ---------- Buttons ---------- */
+  .lily-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 26px;
+  }
+  .lily-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: filter .15s;
+  }
+  .lily-btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(123,47,247,.35);
+  }
+  .lily-btn-primary:hover { filter: brightness(1.1); }
+  .lily-btn-outline {
+    background: rgba(255,255,255,.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .lily-btn-outline:hover { background: rgba(255,255,255,.12); border-color: var(--accent); }
+  .lily-btn-danger {
+    background: rgba(255,91,91,.12);
+    color: var(--danger);
+    border: 1px solid rgba(255,91,91,.35);
+  }
+  .lily-btn-danger:hover { background: rgba(255,91,91,.2); }
+
+  /* ---------- Footer ---------- */
+  .lily-footer {
+    margin-top: auto;
+    padding: 12px 0;
+    font-size: .75rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: .04em;
+    width: 100%;
+  }
+  .lily-footer b { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    body { padding: 12px; }
+    .lily-stage { max-width: 100%; border-radius: 12px; }
+    .lily-btns { max-width: 100%; }
+  }
+</style>
+
+<%~ includeFile("partials/title.eta", {
+	icon: "fas fa-home",
+	title: "Home"
+}); %>
+
+<!-- KnightBot hero -->
+<div class="knight-hero">
+    <div class="knight-home-cube"><div class="knight-cube"><div class="knight-cube-face knight-face-front"></div><div class="knight-cube-face knight-face-back"></div><div class="knight-cube-face knight-face-right"></div><div class="knight-cube-face knight-face-left"></div><div class="knight-cube-face knight-face-top"></div><div class="knight-cube-face knight-face-bottom"></div></div></div>
+    <video id="lilyVideo" class="knight-stage-video knight-lily-widget" src="/media/lily.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <img class="knight-hero-banner" src="/images/knight-banner.jpg" alt="ᴋɴꫝɢʜᴛʙᴏᴛ V1" loading="eager">
+  <div class="knight-hero-overlay">
+    <img class="knight-hero-logo" src="/images/knight-logo.jpg" alt="ᴋɴꫝɢʜᴛʙᴏᴛ logo">
+    <div>
+      <p class="knight-hero-title">ᴋɴꫝɢʜᴛʙᴏᴛ V1</p>
+      <p class="knight-hero-sub">ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ</p>
+    </div>
+  </div>
+</div>
+
+<!-- Video -->
+
+
+<h1 class="lily-title">LILIUM ORIENTALIS</h1>
+
+<p class="lily-sub">ᴋɴꫝɢʜᴛʙᴏᴛ V1 · Real-time stats</p>
+
+<!-- Stats -->
+<div class="lily-stats">
+  <div class="lily-stat <%= online ? 'online' : 'offline' %>">
+    <span class="label">Status</span>
+    <div class="value" id="aStatus"><%= online ? 'ONLINE' : 'OFFLINE' %></div>
+  </div>
+  <div class="lily-stat">
+    <span class="label">Uptime</span>
+    <div class="value" id="aUptime"><%= typeof uptimeText !== "undefined" ? uptimeText : uptime + "s" %></div>
+  </div>
+  <div class="lily-stat">
+    <span class="label">Memory</span>
+    <div class="value" id="aMem"><%= memoryMB %> MB</div>
+  </div>
+  <div class="lily-stat">
+    <span class="label">Users</span>
+    <div class="value" id="aUsers"><%= totalUser %></div>
+  </div>
+  <div class="lily-stat">
+    <span class="label">Threads</span>
+    <div class="value" id="aThreads"><%= totalThread %></div>
+  </div>
+</div>
+
+<div id="knight-monitor" class="knight-panel" style="width:100%;max-width:640px;padding:14px 16px;margin-bottom:20px;">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;">
+    <div><small style="color:var(--muted)">PLATFORM</small><div><b id="km-platform">-</b></div></div>
+    <div><small style="color:var(--muted)">DATABASE</small><div><b id="km-db">-</b></div></div>
+    <div><small style="color:var(--muted)">MEMORY</small><div><b id="km-mem">-</b></div></div>
+    <div><small style="color:var(--muted)">UPTIME</small><div><b id="km-up">-</b></div></div>
+  </div>
+  <canvas id="knight-spark" height="60" style="width:100%;height:60px;margin-top:8px;"></canvas>
+</div>
+
+<!-- Buttons -->
+<div class="lily-btns">
+  <% if (online) { %>
+  <a href="/dashboard" class="lily-btn lily-btn-primary">Dashboard</a>
+  <% } else { %>
+  <button class="lily-btn lily-btn-danger" disabled>Offline</button>
+  <% } %>
+  <a href="/stats" class="lily-btn lily-btn-outline">Stats</a>
+  <a href="https://www.facebook.com/youraliyaworld" target="_blank" rel="noopener" class="lily-btn lily-btn-outline">Official Page</a>
+  <% if (user) { %>
+  <a href="/profile" class="lily-btn lily-btn-outline">Profile</a>
+  <% } else { %>
+  <a href="/login" class="lily-btn lily-btn-outline">Login</a>
+  <a href="/register" class="lily-btn lily-btn-outline">Register</a>
+  <% } %>
+  <a href="/donate" class="lily-btn lily-btn-outline">Donate</a>
+</div>
+
+<div class="lily-footer">
+  <b>© <%= new Date().getFullYear() %> ᴋɴꫝɢʜᴛʙᴏᴛ V1</b> · Author: 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
+</div>
+
+<script>
+  const v = document.getElementById('lilyVideo');
+  if (v) { v.play().catch(() => {}); }
+
+  function fmtUptime(sec){
+    sec = Math.floor(Number(sec) || 0);
+    if (sec < 60) return sec + "s";
+    const d = Math.floor(sec/86400), h = Math.floor(sec%86400/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    return (d ? d+"d " : "") + (h ? h+"h " : "") + (m ? m+"m " : "") + s + "s";
+  }
+  async function refresh(){
+    try{
+      const r = await fetch("/api/status");
+      const d = await r.json();
+      const st=document.getElementById("aStatus"); if(st && typeof d.online === "boolean") st.textContent=d.online?"ONLINE":"OFFLINE";
+      const up=document.getElementById("aUptime"); if(up && typeof d.uptime === "number") up.textContent=fmtUptime(d.uptime);
+      const mm=document.getElementById("aMem"); if(mm && (typeof d.memoryMB === "number" || typeof d.memoryMB === "string")) mm.textContent=d.memoryMB+" MB";
+      const us=document.getElementById("aUsers"); if(us && typeof d.totalUser === "number") us.textContent=d.totalUser;
+      const th=document.getElementById("aThreads"); if(th && typeof d.totalThread === "number") th.textContent=d.totalThread;
+    }catch(e){}
+  }
+  refresh(); setInterval(refresh, 5000);
+</script>
+
+<%~ includeFile("partials/footer.eta") %>

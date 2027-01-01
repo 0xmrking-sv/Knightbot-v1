@@ -1,0 +1,46 @@
+<%~ includeFile("partials/header.eta", { user: user }) %>
+<%~ includeFile("partials/message.eta") %>
+
+<div class="container" style="max-width:960px;">
+  <div class="text-center mt-3">
+    <h1 class="knight-hero-title" style="font-size:clamp(1.4rem,5vw,2.4rem);">ᴋɴꫝɢʜᴛʙᴏᴛ 3D</h1>
+    <p class="text-muted">Mouse / touch ghurao — sob animation browser-e chole, server-e load nai</p>
+  </div>
+
+  <div class="knight-orb-field knight-3d-scene">
+    <span class="knight-orb" style="--x:8%;--y:18%;--d:5s;"></span>
+    <span class="knight-orb" style="--x:84%;--y:64%;--d:7s;"></span>
+    <span class="knight-orb" style="--x:70%;--y:10%;--d:6s;"></span>
+    <div class="knight-cube" aria-label="KnightBot 3D cube">
+      <div class="knight-cube-face knight-face-front"></div>
+      <div class="knight-cube-face knight-face-back"></div>
+      <div class="knight-cube-face knight-face-right"></div>
+      <div class="knight-cube-face knight-face-left"></div>
+      <div class="knight-cube-face knight-face-top"></div>
+      <div class="knight-cube-face knight-face-bottom"></div>
+    </div>
+  </div>
+
+  <div class="knight-tilt knight-hero" data-tilt style="margin:0 auto 22px;">
+    <img class="knight-hero-banner" src="/images/knight-banner.jpg" alt="ᴋɴꫝɢʜᴛʙᴏᴛ V1">
+    <div class="knight-hero-overlay knight-layer-1">
+      <img class="knight-hero-logo" src="/images/knight-logo.jpg" alt="ᴋɴꫝɢʜᴛʙᴏᴛ logo">
+      <div>
+        <p class="knight-hero-title">ᴋɴꫝɢʜᴛʙᴏᴛ V1</p>
+        <p class="knight-hero-sub">ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="knight-monitor" class="knight-panel p-3 mb-4">
+    <div class="d-flex flex-wrap gap-3 justify-content-between">
+      <div><small class="text-muted d-block">PLATFORM</small><b id="km-platform">-</b></div>
+      <div><small class="text-muted d-block">DATABASE</small><b id="km-db">-</b></div>
+      <div><small class="text-muted d-block">MEMORY</small><b id="km-mem">-</b></div>
+      <div><small class="text-muted d-block">UPTIME</small><b id="km-up">-</b></div>
+    </div>
+    <canvas id="knight-spark" height="60" style="width:100%;height:60px;margin-top:10px;"></canvas>
+  </div>
+</div>
+
+<%~ includeFile("partials/footer.eta") %>

@@ -1,0 +1,227 @@
+<%~ includeFile("partials/header.eta", { user: user }) %>
+<%~ includeFile("partials/message.eta") %>
+
+<div class="container" style="max-width:1100px;">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 mb-3">
+    <div>
+      <h1 class="h3 mb-1">ᴋɴꫝɢʜᴛʙᴏᴛ Tools</h1>
+      <p class="text-muted mb-0">Config, command/event files, cookie, logs and restart — bot admins only.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="/master">&larr; Master</a>
+      <a class="btn btn-outline-danger btn-sm" href="/master/logout">Logout</a>
+    </div>
+  </div>
+
+  <% if (msg) { %><div class="alert alert-success"><%= msg %></div><% } %>
+  <% if (err) { %><div class="alert alert-danger"><%= err %></div><% } %>
+
+  <ul class="nav nav-pills mb-3" id="tools-tabs" role="tablist">
+    <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-config" type="button">Config</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-files" type="button">Cmds / Events</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-cookie" type="button">Cookie</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-logs" type="button">Logs</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-restart" type="button">Restart</button></li>
+  </ul>
+
+  <div class="tab-content">
+    <!-- CONFIG -->
+    <div class="tab-pane fade show active" id="pane-config">
+      <div class="card p-3">
+        <h2 class="h5">config.json</h2>
+        <p class="text-muted small mb-2">A backup is saved before every write. Most changes apply after a restart.</p>
+        <form method="post" action="/master/tools/config">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <textarea class="form-control font-monospace" name="config" rows="24" spellcheck="false"><%= configText %></textarea>
+          <button class="btn btn-primary mt-2" type="submit" onclick="return confirm('Save config.json?');">Save config</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FILES -->
+    <div class="tab-pane fade" id="pane-files">
+      <div class="card p-3 mb-3">
+        <h2 class="h5">Cmds / Events editor</h2>
+        <div class="btn-group mb-2">
+          <a class="btn btn-sm <%= dir === 'events' ? 'btn-primary' : 'btn-outline-primary' %>" href="/master/tools?dir=events">Events (<%= dir === 'events' ? files.length : '' %>)</a>
+          <a class="btn btn-sm <%= dir === 'cmds' ? 'btn-primary' : 'btn-outline-primary' %>" href="/master/tools?dir=cmds">Commands</a>
+        </div>
+        <form method="get" action="/master/tools" class="d-flex gap-2 mb-3">
+          <input type="hidden" name="dir" value="<%= dir %>">
+          <input class="form-control" id="file-filter" placeholder="Filter files…" style="max-width:220px;">
+          <select class="form-select" name="file" id="file-select" onchange="this.form.submit()">
+            <option value="">-- choose a <%= dir %> file (<%= files.length %> total) --</option>
+            <% for (const f of files) { %>
+              <option value="<%= f %>" <%= f === file ? "selected" : "" %>><%= f %></option>
+            <% } %>
+          </select>
+        </form>
+
+        <% if (file) { %>
+          <form method="post" action="/master/tools/file">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="dir" value="<%= dir %>">
+            <input type="hidden" name="name" value="<%= file %>">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <b class="font-monospace"><%= dir %>/<%= file %></b>
+              <span class="small text-muted"><%= fileText.length %> chars</span>
+            </div>
+            <textarea class="form-control font-monospace" name="code" rows="22" spellcheck="false"><%= fileText %></textarea>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn btn-primary" type="submit" name="action" value="save">Save</button>
+              <input class="form-control form-control-sm w-auto" name="confirm" placeholder="Type <%= file %> to delete">
+              <button class="btn btn-outline-danger" type="submit" name="action" value="delete" onclick="return confirm('Delete <%= file %>?');">Delete</button>
+            </div>
+          </form>
+        <% } else { %>
+          <p class="text-muted mb-2">Select a file above to edit, or create a new one:</p>
+          <form method="post" action="/master/tools/file" class="row g-2">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="dir" value="<%= dir %>">
+            <input type="hidden" name="action" value="create">
+            <div class="col-md-4"><input class="form-control" name="name" placeholder="newFile.js" required></div>
+            <div class="col-md-8"><input class="form-control" name="code" placeholder='module.exports = { config: {}, onEvent: async function() {} };' required></div>
+            <div class="col-12"><button class="btn btn-success btn-sm" type="submit">Create file</button></div>
+          </form>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- COOKIE -->
+    <div class="tab-pane fade" id="pane-cookie">
+      <div class="card p-3">
+        <h2 class="h5">account.txt (cookie / appstate)</h2>
+        <p class="text-muted small mb-2">JSON array of <code>{ key, value, domain, path, ... }</code> cookie objects. A backup is saved before every write. Restart the bot after saving.</p>
+        <form method="post" action="/master/tools/cookie">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <textarea class="form-control font-monospace" name="cookie" rows="20" spellcheck="false"><%= cookieText %></textarea>
+          <button class="btn btn-primary mt-2" type="submit" onclick="return confirm('Replace the saved cookies?');">Save cookie</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- LOGS -->
+    <div class="tab-pane fade" id="pane-logs">
+      <div class="card p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2 class="h5 mb-0">Live log tail</h2>
+          <div class="d-flex align-items-center gap-2">
+            <div class="form-check form-switch mb-0">
+              <input class="form-check-input" type="checkbox" id="log-auto">
+              <label class="form-check-label small" for="log-auto">Auto refresh (5s)</label>
+            </div>
+            <button class="btn btn-outline-primary btn-sm" type="button" id="log-refresh">Refresh</button>
+          </div>
+        </div>
+        <p class="text-muted small mb-2">PM2 logs from <code><%= logs.dir %></code>, secrets redacted.</p>
+        <div class="row g-2">
+          <div class="col-md-6">
+            <div class="small mb-1"><b>stdout</b> <span class="text-muted"><%= logs.outFile ? "" : "(not found)" %></span></div>
+            <pre id="log-out" class="bg-dark text-light p-2 rounded small" style="max-height:320px;overflow:auto;"><%= logs.out || "(empty)" %></pre>
+          </div>
+          <div class="col-md-6">
+            <div class="small mb-1"><b>stderr</b> <span class="text-muted"><%= logs.errFile ? "" : "(not found)" %></span></div>
+            <pre id="log-err" class="bg-dark text-light p-2 rounded small" style="max-height:320px;overflow:auto;"><%= logs.err || "(empty)" %></pre>
+          </div>
+        </div>
+      </div>
+      <div class="card p-3">
+        <h2 class="h5">Dashboard actions (<%= ringEntries.length %>)</h2>
+        <% if (!ringEntries.length) { %><p class="text-muted mb-0">No entries this session.</p><% } else { %>
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>Time</th><th>Level</th><th>Source</th><th>Message</th></tr></thead>
+            <tbody>
+              <% for (const e of ringEntries) { %>
+                <tr>
+                  <td class="small text-muted"><%= e.time %></td>
+                  <td><span class="badge bg-<%= e.level === 'error' ? 'danger' : e.level === 'warn' ? 'warning text-dark' : 'secondary' %>"><%= e.level %></span></td>
+                  <td class="small"><%= e.source %></td>
+                  <td class="small"><%= e.message %></td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- RESTART -->
+    <div class="tab-pane fade" id="pane-restart">
+      <div class="card p-3">
+        <h2 class="h5">Restart the bot</h2>
+        <% if (underPm2) { %>
+          <p class="text-muted small">Runs <code>pm2 restart <%= pmName %></code>. The dashboard will disconnect for a few seconds while the bot restarts.</p>
+          <form method="post" action="/master/tools/restart" onsubmit="return confirm('Restart the bot now?');">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="input-group" style="max-width:420px;">
+              <input class="form-control" name="confirm" placeholder="Type RESTART" required>
+              <button class="btn btn-warning" type="submit">Restart</button>
+            </div>
+          </form>
+        <% } else { %>
+          <p class="text-muted mb-0">Bot is not running under pm2 in this session, so it cannot be restarted from here. Restart it from your host.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Filter the big file list without reloading the page.
+  (function () {
+    var input = document.getElementById("file-filter");
+    var select = document.getElementById("file-select");
+    if (!input || !select) return;
+    input.addEventListener("input", function () {
+      var q = input.value.toLowerCase();
+      Array.prototype.forEach.call(select.options, function (opt) {
+        if (!opt.value) return;
+        opt.hidden = q && !opt.text.toLowerCase().includes(q);
+      });
+    });
+  })();
+
+  // Live log refresh (only the two <pre> blocks, no page reload).
+  (function () {
+    var out = document.getElementById("log-out");
+    var err = document.getElementById("log-err");
+    var auto = document.getElementById("log-auto");
+    var btn = document.getElementById("log-refresh");
+    var timer = null;
+
+    function refresh() {
+      fetch("/master/tools/logs.json", { headers: { "Accept": "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok) return;
+          if (out) out.textContent = d.out || "(empty)";
+          if (err) err.textContent = d.err || "(empty)";
+        })
+        .catch(function () {});
+    }
+
+    if (btn) btn.addEventListener("click", refresh);
+    if (auto) auto.addEventListener("change", function () {
+      if (auto.checked) { refresh(); timer = setInterval(refresh, 5000); }
+      else if (timer) { clearInterval(timer); timer = null; }
+    });
+  })();
+
+  // One submit per form: prevents duplicate requests (double clicks) while a
+  // slow POST is running. Deferred so the clicked button's name/value is
+  // still included in the submitted form data.
+  document.querySelectorAll("form").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      if (e.defaultPrevented) return;
+      var btn = f.querySelector('button[type="submit"]');
+      if (!btn) return;
+      setTimeout(function () {
+        btn.disabled = true;
+        btn.dataset.oldLabel = btn.textContent;
+        btn.textContent = "Working…";
+      }, 0);
+    });
+  });
+</script>
+
+<%~ includeFile("partials/footer.eta") %>

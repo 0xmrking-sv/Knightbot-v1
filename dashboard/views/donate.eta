@@ -1,0 +1,26 @@
+<%~ includeFile("partials/header.eta", {
+	user: user
+}); %>
+<%~ includeFile("partials/message.eta"); %>
+<%~ includeFile("partials/title.eta", {
+	icon: "fa-solid fa-hand-holding-dollar",
+	title: "Donate"
+}); %>
+
+<div class="container">
+	<div class="row mt-5">
+		<div class="col-md-6 col-lg-4 mx-auto">
+			<div class="card">
+				<div class="card-header text-center">
+					<h5 class="card-title">MOMO</h5>
+				</div>
+				<div class="card-body text-center">
+					<p class="card-text fw-bold fs-5">01300171873</p>
+					<p class="card-text fw-bold fs-6 text-muted">0xmrking_Tanin-Islam</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<%~ includeFile("partials/footer.eta") %>

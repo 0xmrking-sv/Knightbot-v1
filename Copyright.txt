@@ -1,0 +1,7 @@
+ᴋɴꫝɢʜᴛʙᴏᴛ V1
+ᴋɴꫝɢʜᴛʙᴏᴛᴍᴀᴅᴇ ʙʏ 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
+
+ᴋɴꫝɢʜᴛʙᴏᴛ is a Messenger bot built and maintained by
+0x_mrking_tanin-islam under the ᴋɴꫝɢʜᴛʙᴏᴛ name.
+All bot structure, branding and features are KnightBot's own.
+See LICENSE for terms.

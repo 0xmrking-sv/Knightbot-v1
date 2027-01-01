@@ -1,0 +1,35 @@
+# Docker build context: keep the image clean and platform-correct.
+# Dependencies are installed inside the image (npm ci); never copy the
+# host's node_modules (wrong-arch native binaries from Termux/Windows).
+node_modules
+.git
+*.log
+dashboard.log
+account.backup.txt
+bin/
+
+# Runtime cache/tmp (keep only .gitkeep placeholders)
+cache/*
+!cache/.gitkeep
+tmp/*
+!tmp/.gitkeep
+scripts/cache/*
+!scripts/cache/.gitkeep
+scripts/cmds/cache/*
+!scripts/cmds/cache/.gitkeep
+scripts/cmds/tmp/*
+!scripts/cmds/tmp/.gitkeep
+scripts/cmds/temp/*
+!scripts/cmds/temp/.gitkeep
+scripts/events/cache/*
+!scripts/events/cache/.gitkeep
+!scripts/events/cache/joinGif/.gitkeep
+scripts/events/tmp/*
+!scripts/events/tmp/.gitkeep
+scripts/events/temp/*
+!scripts/events/temp/.gitkeep
+
+# Runtime database state (regenerated at boot; deployment seeds via env/DB)
+database/data/*
+!database/data/.gitkeep
+database/backups/*

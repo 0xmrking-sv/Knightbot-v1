@@ -1,0 +1,42 @@
+# KnightBot V1 - runtime secrets and data are never committed
+node_modules/
+
+# Facebook login state (NEVER commit real appstate)
+account.txt
+account.backup.txt
+appstate.json
+.env
+
+# Runtime cache/tmp written by commands (keep only .gitkeep in these dirs)
+cache/*
+!cache/.gitkeep
+tmp/*
+!tmp/.gitkeep
+scripts/cache/*
+!scripts/cache/.gitkeep
+scripts/cmds/cache/*
+!scripts/cmds/cache/.gitkeep
+scripts/cmds/tmp/*
+!scripts/cmds/tmp/.gitkeep
+scripts/cmds/temp/*
+!scripts/cmds/temp/.gitkeep
+scripts/events/cache/*
+!scripts/events/cache/.gitkeep
+!scripts/events/cache/joinGif/.gitkeep
+scripts/events/tmp/*
+!scripts/events/tmp/.gitkeep
+scripts/events/temp/*
+!scripts/events/temp/.gitkeep
+
+# yt-dlp helper downloaded by scripts/cli/install-ytdlp.js at build time
+bin/
+
+# Runtime database files (contain user data; keep only .gitkeep)
+database/data/*
+!database/data/.gitkeep
+database/backups/*
+!database/backups/.gitkeep
+
+# Logs
+*.log
+logs/
