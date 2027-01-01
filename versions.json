@@ -1,6 +1,6 @@
 [
   {
-    "version": "1.15.0",
+    "version": "1.16.0",
     "date": "2026-12-29T15:42:49.118Z",
     "bot": "ᴋɴꫝɢʜᴛʙᴏᴛ",
     "versionLabel": "V1",
@@ -22,7 +22,7 @@
       "ckbot: fixed startup crash (global.data does not exist in this bot), prefix from the handler, safe image download with text fallback and guaranteed temp cleanup, missing mentions/userInfo guards, usage reply for unknown options.",
       "cache cleaner: func/cache-cleaner.js sweeps scripts/cmds/cache, temp, tmp, scripts/events/tmp and root cache/tmp on boot and every 10 minutes, deleting only files older than 30 minutes and never touching state files (power/silent/sigmaboy data, canvas assets); hooked into KnightBot.js, env KNIGHTBOT_CACHE_MAX_AGE_MIN overrides the age.",
       "dashboard master Tools page (/master/tools): config.json editor, cmds/events file editor (create/edit/delete with node --check before save), cookie (account.txt) editor, redacted PM2 log viewer with auto-refresh, ring-log table, and a pm2 restart button - all writes backup first and go through atomic rename. Hang fixes: pending threads load async after render, double-submit guard on forms, file-list filter.",
-      "effects: standard Messenger message effects only (love, gift_wrap, celebration, fire, halloween, nom_nom_dash, new_years, valentines_day, anti_valentines). No avatar effects in KnightBot.",,
+      "effects: standard Messenger message effects only (love, gift_wrap, celebration, fire, halloween, nom_nom_dash, new_years, valentines_day, anti_valentines). No avatar effects in KnightBot.",
       "Branding: 'by Raihan' / author credits in 21 source files now read ᴋɴꫝɢʜᴛʙᴏᴛ / 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ with https://github.com/0xmrking-sv (runtime user data untouched).",
       "Cleanup: removed 62 stale *.oldapi.bak files under scripts/cmds/ and 15 adult/NSFW commands (anihot, animegirl, broken, chudi, fingering, hot, kanda, sex, squeeze, stalk, vuda, fuck, fuck2, fuck3, pussy); anti18 (protection) and shoti (short videos) kept.",
       "Manifests: version.json and versions.json regenerated fresh via knight/version syncManifests (single 1.1.0 entry, current structure counts and the real scripts/cmds file list), so the updater and serverinfo never see deleted files.",
