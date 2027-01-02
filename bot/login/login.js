@@ -300,7 +300,9 @@ function writeOwnAppState(state, why) {
 	changeFbStateByCode = true;
 	selfWriteUntil = Date.now() + 5000;
 	try {
-		writeFileSync(dirAccount, raw);
+		const __tmpState = dirAccount + ".tmp";
+		writeFileSync(__tmpState, raw);
+		fs.renameSync(__tmpState, dirAccount); // atomic: a kill mid-write can never truncate the only live state
 		lastWrittenStateRaw = raw;
 		latestChangeContentAccount = fs.statSync(dirAccount).mtimeMs;
 		// Durable Mongo copy too: on ephemeral hosts (Render) the local file
@@ -909,12 +911,6 @@ async function startBot(loginWithEmail) {
 		// exit IP for this account instead of the flagged VPS datacenter IP.
 		// Set FB_PROXY_URL env or "facebookProxy" in config.json; empty = direct.
 		const loginOptions = { ...(global.KnightBot.config.optionsFca || {}) };
-		// One fingerprint everywhere: present the SAME user-agent the
-		// account state was extracted with (phone browser), in HTTP and
-		// in the MQTT username. A different OS/browser mid-session reads
-		// as a stolen account.
-		if (facebookAccount && facebookAccount.userAgent && !loginOptions.userAgent)
-			loginOptions.userAgent = facebookAccount.userAgent;
 		const fbProxy = process.env.FB_PROXY_URL || global.KnightBot.config.facebookProxy;
 		if (typeof fbProxy === "string" && fbProxy.trim()) {
 			loginOptions.proxy = fbProxy.trim();

@@ -8,7 +8,7 @@ var logger = require("../../func/utils/log.js");
 var { cra, cv, cb, co } = getThemeColors();*/
 log.maxRecordSize = 100;
 var checkVerified = null;
-const Boolean_Option = ['online', 'selfListen', 'listenEvents', 'updatePresence', 'forceLogin', 'autoMarkDelivery', 'autoMarkRead', 'listenTyping', 'autoReconnect', 'emitReady'];
+const Boolean_Option = ['online', 'selfListen', 'listenEvents', 'updatePresence', 'forceLogin', 'autoMarkDelivery', 'autoMarkRead', 'listenTyping', 'autoReconnect', 'emitReady', 'liveConstants'];
 global.ditconmemay = false;
 
 function setOptions(globalOptions, options) {
@@ -51,6 +51,14 @@ function setOptions(globalOptions, options) {
                             globalOptions.proxy = options.proxy;
                             utils.setProxy(globalOptions.proxy);
                         }
+                        break;
+                    }
+                    case 'sendVia': {
+                        globalOptions.sendVia = String(options.sendVia);
+                        break;
+                    }
+                    case 'sendAckTimeout': {
+                        globalOptions.sendAckTimeout = Number(options.sendAckTimeout);
                         break;
                     }
                     default: {

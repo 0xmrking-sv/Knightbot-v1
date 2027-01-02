@@ -206,14 +206,15 @@
   "optionsFca": {
     "forceLogin": false,
     "listenEvents": true,
-    "updatePresence": false,
+    "updatePresence": true,
     "listenTyping": true,
     "logLevel": "error",
     "selfListen": false,
     "autoMarkDelivery": false,
     "autoReconnect": false,
     "emitReady": true,
-    "liveConstants": false
+    "liveConstants": false,
+    "sendVia": "http"
   },
   "pair": {
     "enable": true,

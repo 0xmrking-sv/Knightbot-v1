@@ -15,10 +15,13 @@
 //      must not be re-presented with the same sid - that sid stays refused
 //      ("Server unavailable") while a fresh sid on the next edge host is
 //      accepted as a new session slot.
-//   3. No mqtt.js auto-resume (reconnectPeriod 0): every drop is reported
-//      to the bot once and recreated after its backoff, serialized through
-//      rule 1. No GraphQL getSeqID knock on recreations - the last known
-//      sequence id is reused (getSeqID only on first connect).
+//   3. mqtt.js AUTO-RESUME for clean closes (reconnectPeriod 1000): same
+//      client/device/sid + kept sync token -> get_diffs resume, no GraphQL
+//      knock. A 30s grace (scheduleCloseGrace) reports to the bot only if
+//      the socket never comes back. CONNACK refusals end the client via
+//      the error handler at once, so resume can never hammer a refusal;
+//      manual recreations clear the sync token -> create_queue. No
+//      getSeqID knock on recreations (lastSeqId reused).
 //   4. The FCA never recreates a socket by itself after a refusal. A
 //      CONNACK refusal is reported once (stop_listen) and the bot's own
 //      backoff owns when to try again; a 5-minute floor in this module
@@ -78,13 +81,14 @@ function knightMqttSession() {
 // pinned edge, advance to the next edge host and persist it. A successful
 // connect resets the streak. Device GUID never changes here.
 let __knightMqttRefusalStreak = 0;
+let __knightMqttEdgeOverride = null; // set only after refusal-streak escape
 function knightMqttRefused() {
   __knightMqttRefusalStreak++;
   if (__knightMqttRefusalStreak < 3) return;
   __knightMqttRefusalStreak = 0;
   const session = knightMqttSession();
   const next = MQTT_HOSTS[(MQTT_HOSTS.indexOf(session.host) + 1) % MQTT_HOSTS.length];
-  if (next !== session.host) { session.host = next; knightMqttPersist(session); }
+  if (next !== session.host) { session.host = next; __knightMqttEdgeOverride = next; knightMqttPersist(session); }
 }
 function knightMqttConnected() { __knightMqttRefusalStreak = 0; }
 
@@ -198,10 +202,11 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
     php_override: ""
   };
 
-  // Rotate the edge host per recreation (keeping any region param the login
-  // endpoint carried); URL sid == username sid.
+  // Preserve the FB-issued endpoint host+region exactly; only the sid is
+  // set. The pinned/escaped edge host applies only when login issued no
+  // endpoint, or after a refusal-streak escape set the override.
   const endpoint = new URL(ctx.mqttEndpoint || `wss://${edgeHost}/chat`);
-  endpoint.hostname = edgeHost;
+  if (__knightMqttEdgeOverride) endpoint.hostname = __knightMqttEdgeOverride;
   endpoint.searchParams.set("sid", String(sessionID));
   const host = endpoint.toString();
 
@@ -228,10 +233,11 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
     keepalive: 10,
     reschedulePings: true,
     connectTimeout: 10 * 1000,
-    // No mqtt.js auto-resume (2nd-bot behaviour): every drop is reported to
-    // the bot once and recreated after its backoff. Auto-resume attempts
-    // only added refused knocks between the drop and the bot's retry.
-    reconnectPeriod: 0,
+    // Auto-resume the SAME client after clean closes (idle closes happen
+    // every few minutes and need no GraphQL knock). Refusals end this
+    // client via the error handler -> stopListening/end, which mqtt.js
+    // treats as terminal, so the 1s period never hammers a refusal.
+    reconnectPeriod: 1000,
   };
   if (typeof ctx.globalOptions.proxy != "undefined") {
     var agent = new HttpsProxyAgent(ctx.globalOptions.proxy);
@@ -247,6 +253,9 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
   let reconnecting = false;     // controlled stop in progress (our own end())
   let failureReported = false;  // stop_listen already sent to the bot
   let connectCount = 0;
+  let transportTimer = null; // close-grace timer (auto-resume watch)
+  let tmsTimer = null;       // first-connect zombie watch
+  let tmsSeen = false;       // /t_ms queue answer seen on this socket
 
   // ---- delta queue: sliced draining keeps the event loop alive ----------
   const DELTA_SLICE = 50;
@@ -308,6 +317,25 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
     } catch (e) { utils.error("listenMqtt callback", e); }
   }
 
+  // Clean close/disconnect grace: give mqtt.js auto-resume 30s (about
+  // three connect attempts at the 10s connectTimeout) to bring the SAME
+  // client back. Only a socket that never resumes is reported to the bot
+  // for a fresh listener. Refusals never enter here (error path ends the
+  // client immediately), so this cannot become a hammer loop.
+  function scheduleCloseGrace(message) {
+    if (mqttClient && mqttClient.__knightbotAbandoned) return;
+    if (transportTimer) clearTimeout(transportTimer);
+    transportTimer = setTimeout(() => {
+      transportTimer = null;
+      if (reconnecting || failureReported) return;
+      if (mqttClient && mqttClient.__knightbotAbandoned) return;
+      utils.warn("MQTT socket did not resume within 30s; requesting a fresh listener.");
+      reportFailure(message);
+      try { stopListening(true); } catch (e) { utils.error("listenMqtt stopListening", e); }
+    }, 30000);
+    if (typeof transportTimer.unref === "function") transportTimer.unref();
+  }
+
   function isRefusal(err) {
     return /server unavailable|connection refused/i.test(String((err && (err.message || err.code)) || err || ""));
   }
@@ -315,6 +343,8 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
   // Controlled close. The callback fires when the socket is really closed
   // (5s guard), so a caller awaiting it never overlaps the replacement.
   function stopListening(force = false, done) {
+    if (transportTimer) { clearTimeout(transportTimer); transportTimer = null; }
+    if (tmsTimer) { clearTimeout(tmsTimer); tmsTimer = null; }
     let finished = false;
     const finish = () => {
       if (finished) return;
@@ -381,6 +411,7 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
 
   mqttClient.on("connect", () => {
     knightMqttConnected();
+    if (transportTimer) { clearTimeout(transportTimer); transportTimer = null; }
     connectCount++;
     mqttClient.subscribe(topics);
 
@@ -410,16 +441,31 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
       mqttClient.publish("/set_client_settings", JSON.stringify({ make_user_available_when_in_foreground: true }), { qos: 1 });
     }
 
-    // Ready fires on the TCP connect itself (2nd-bot behaviour): a queue
-    // answer can legitimately take a while on a busy account, and tying
-    // readiness to it used to kill slow-but-healthy first connects. There is
-    // deliberately no /t_ms zombie timer: a socket Facebook accepted but
-    // never answers is rarer than a slow catch-up answer, and killing the
-    // slow case churned sockets into refusals.
+    // READY still fires on TCP connect (a slow queue answer on a busy
+    // account must not kill a healthy first connect), BUT a first-connect
+    // zombie watch now runs underneath: if Facebook accepts the socket
+    // yet never answers the queue publish with /t_ms within 12s, report
+    // failure so the bot recreates the listener instead of staying deaf.
+    // Resumed sockets (connectCount > 1) get no timer - FB may not answer
+    // a fresh /t_ms when nothing changed.
+    tmsSeen = false;
+    if (tmsTimer) clearTimeout(tmsTimer);
+    if (connectCount === 1) {
+      tmsTimer = setTimeout(() => {
+        tmsTimer = null;
+        if (tmsSeen || reconnecting || failureReported) return;
+        utils.warn("MQTT sync timeout: no /t_ms queue answer within 12s; requesting a fresh listener.");
+        reportFailure("MQTT sync timeout");
+        try { stopListening(true); } catch (e) { utils.error("listenMqtt stopListening", e); }
+      }, 12000);
+      if (typeof tmsTimer.unref === "function") tmsTimer.unref();
+    }
     emitReady();
 
     rTimeout = null;
     ctx.tmsWait = () => {
+      tmsSeen = true;
+      if (tmsTimer) { clearTimeout(tmsTimer); tmsTimer = null; }
       if (rTimeout) {
         clearTimeout(rTimeout);
         rTimeout = null;
@@ -468,26 +514,22 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
     }
   });
 
-  // Clean server-side close (Facebook closes idle sync sockets regularly):
-  // with reconnectPeriod 0 nothing would reopen it, so report to the bot at
-  // once and let its backoff recreate the listener - exactly one knock per
-  // cycle, no resume attempts in between (2nd-bot behaviour).
+  // Clean server-side close (Facebook closes idle sync sockets every few
+  // minutes): mqtt.js auto-resumes THIS client (same device/sid, kept
+  // sync token -> get_diffs, no GraphQL knock). Only if it never comes
+  // back within the grace window do we report to the bot.
   mqttClient.on("close", () => {
     if (reconnecting || failureReported) return;
     if (mqttClient && mqttClient.__knightbotAbandoned) return;
-    utils.warn("MQTT socket closed without an error; requesting a listener reconnect.");
-    reportFailure("Connection closed unexpectedly");
-    try { stopListening(true); }
-    catch (e) { utils.error("listenMqtt stopListening", e); }
+    utils.warn("MQTT socket closed without an error; resuming the same session.");
+    scheduleCloseGrace("Connection closed unexpectedly");
   });
 
   mqttClient.on("disconnect", () => {
     if (reconnecting || failureReported) return;
     if (mqttClient && mqttClient.__knightbotAbandoned) return;
-    utils.warn("MQTT broker sent DISCONNECT; requesting a listener reconnect.");
-    reportFailure("Connection closed unexpectedly");
-    try { stopListening(true); }
-    catch (e) { utils.error("listenMqtt stopListening", e); }
+    utils.warn("MQTT broker sent DISCONNECT; resuming the same session.");
+    scheduleCloseGrace("Connection closed unexpectedly");
   });
 
   return mqttClient;
@@ -997,10 +1039,11 @@ module.exports = function(defaultFuncs, api, ctx) {
     // that call with 1357001 while a send block is active. The result was an
     // endless reconnect loop even though the session was still valid. A
     // reconnect now resumes from the last known sequence.
-    // The sync token is KEPT across recreations: with the persisted
-    // device identity above, the new socket is the same device resuming
-    // its queue via get_diffs, instead of create_queue (a brand-new
-    // server-side queue presentation) on every drop.
+    // Manual recreation = new socket presentation: clear the sync token
+    // so it creates a fresh queue from lastSeqId. Auto-resume of the SAME
+    // client never reaches this entry function, so its kept token still
+    // resumes via get_diffs - exactly the Aliya distinction.
+    ctx.syncToken = undefined;
     ctx.t_mqttCalled = false;
     //Same request as getThreadList
     form = {
