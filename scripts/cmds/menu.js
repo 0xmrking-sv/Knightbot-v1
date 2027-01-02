@@ -60,7 +60,7 @@ function logAction(data) {
   }
 
   logs.push({
-    time: new Date().toLocaleString(),
+    time: new Date().toLocaleString("en-GB", { timeZone: (global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone) || "Asia/Dhaka" }),
     action: data.action,
     user: data.user,
     thread: data.thread

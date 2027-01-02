@@ -71,7 +71,7 @@ module.exports = async function (databaseType, dashBoardModel, fakeGraphql) {
 							return _.cloneDeep(dataCreated);
 						}
 						case "json": {
-							const timeCreation = moment.tz().format();
+							const timeCreation = moment.tz((global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone) || "Asia/Dhaka").format();
 							userData.createdAt = timeCreation;
 							userData.updatedAt = timeCreation;
 							global.db.allDashBoardData.push(userData);
@@ -116,7 +116,7 @@ module.exports = async function (databaseType, dashBoardModel, fakeGraphql) {
 							return _.cloneDeep(dataUpdated);
 						}
 						case "json": {
-							dataWillChange.updatedAt = moment.tz().format();
+							dataWillChange.updatedAt = moment.tz((global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone) || "Asia/Dhaka").format();
 							global.db.allDashBoardData[index] = {
 								...oldUserData,
 								...dataWillChange

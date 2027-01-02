@@ -151,7 +151,9 @@ const npmTries = [];
 // ───────────────────────────── helpers ───────────────────────────── //
 
 function now() {
-	return new Date().toTimeString().split(" ")[0];
+	let tz = "Asia/Dhaka";
+	try { const z = global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone; if (z) tz = String(z); } catch (_e) {}
+	return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
 }
 
 function log(tag, msg) {

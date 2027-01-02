@@ -94,7 +94,7 @@ module.exports = {
 		if (list.some(item => String(item.id) === String(uid))) return message.reply({ body: `${uid} is already banned.` });
 
 		const name = nameOf(members, uid) || await usersData.getName(uid).catch(() => uid);
-		const time = new Date().toLocaleString("en-GB");
+		const time = new Date().toLocaleString("en-GB", { timeZone: (global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone) || "Asia/Dhaka" });
 		const reason = args.slice(start).join(" ").replace(event.mentions ? Object.values(event.mentions)[0] || "" : "", "").trim() || "No reason given";
 		list.push({ id: String(uid), reason, time, by: event.senderID });
 		await save();

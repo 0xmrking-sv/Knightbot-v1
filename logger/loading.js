@@ -1,7 +1,11 @@
 const { colors } = require('../func/colors.js');
 const moment = require("moment-timezone");
 const characters = '';
-const getCurrentTime = () => colors.gray(moment().tz('Asia/Ho_Chi_Minh').format('HH:mm:ss DD/MM/YYYY'));
+const getCurrentTime = () => {
+	let tz = "Asia/Dhaka";
+	try { const z = global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone; if (z) tz = String(z); } catch (_e) {}
+	return colors.gray(moment().tz(tz).format("HH:mm:ss DD/MM/YYYY"));
+};
 
 function logError(prefix, message) {
 	if (message === undefined) {

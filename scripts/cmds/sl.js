@@ -43,7 +43,7 @@ module.exports = {
 
       const replyMsg = `✅ selfListen turned ${newValue ? "ON" : "OFF"}.`;
       message.reply(replyMsg);
-      console.log(`[SL COMMAND] selfListen changed to ${newValue} by ${event.senderID} at ${new Date().toLocaleString()}`);
+      console.log(`[SL COMMAND] selfListen changed to ${newValue} by ${event.senderID} at ${new Date().toLocaleString("en-GB", { timeZone: (global.KnightBot && global.KnightBot.config && global.KnightBot.config.timeZone) || "Asia/Dhaka" })}`);
     } catch (err) {
       console.error("[SL COMMAND ERROR]", err);
       message.reply({ body: "❌ Failed to update config." });
