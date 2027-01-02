@@ -260,7 +260,9 @@ if (config.whiteListMode && Array.isArray(config.whiteListMode.whiteListIds)) {
 const configCommands = require(dirConfigCommands);
 
 global.KnightBot = require("./knight/registry").createRegistry(config, configCommands);
-// KnightBot only: no third-party project aliases or branding.
+// Legacy alias (invisible, code-only): previously downloaded
+// GoatBot-style commands reference global.GoatBot and keep working.
+global.GoatBot = global.KnightBot;
 const knightBrand = require("./knight/brand");
 
 // Warn-only config check (see knight/validateConfig.js); never blocks boot.

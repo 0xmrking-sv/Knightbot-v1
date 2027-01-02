@@ -15,7 +15,8 @@ global.KnightBot = Object.assign(global.KnightBot || {}, {
 	config: require(dirConfig),
 	configCommands: require(dirConfigCommands)
 });
-// KnightBot only: no third-party project aliases.
+// Legacy alias for old downloaded commands (see KnightBot.js).
+global.GoatBot = global.KnightBot;
 global.utils = require("../utils.js");
 global.client = {
 	database: {
