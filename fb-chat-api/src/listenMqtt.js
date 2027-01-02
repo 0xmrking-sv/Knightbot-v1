@@ -37,9 +37,10 @@ const HttpsProxyAgent = require("https-proxy-agent");
 const dns = require("dns");
 const EventEmitter = require("events");
 
-// Edge hosts rotate per recreation (2nd-bot behaviour): if Facebook has
-// marked one edge/session slot as unavailable, the next attempt lands on a
-// different edge instead of knocking the same refused slot forever.
+// Edge hosts: ONE pinned host per account (persisted), escaping to the
+// next edge only after 3 consecutive CONNACK refusals (see
+// knightMqttRefused below) - a refused slot is escaped without minting
+// a new device identity on every drop.
 const MQTT_HOSTS = ["edge-chat.facebook.com", "edge-mqtt.facebook.com", "edge-mqtt-fallback.facebook.com"];
 
 // One stable DEVICE identity per account, persisted across recreations
@@ -51,6 +52,12 @@ const fs = require("fs");
 const path = require("path");
 const MQTT_SESSION_FILE = path.join(__dirname, "..", "..", "database", "data", "mqtt-session.json");
 let __knightMqttSession = null;
+function knightMqttPersist(session) {
+  try {
+    fs.mkdirSync(path.dirname(MQTT_SESSION_FILE), { recursive: true });
+    fs.writeFileSync(MQTT_SESSION_FILE, JSON.stringify(session, null, 2));
+  } catch (_e) { /* persistence is best effort */ }
+}
 function knightMqttSession() {
   if (__knightMqttSession) return __knightMqttSession;
   const picked = { guid: utils.getGUID(), host: MQTT_HOSTS[0] };
@@ -59,13 +66,27 @@ function knightMqttSession() {
     if (raw && typeof raw.guid === "string" && raw.guid) picked.guid = raw.guid;
     if (raw && MQTT_HOSTS.includes(raw.host)) picked.host = raw.host;
   } catch (_e) { /* first run: fall through with fresh picks */ }
+  // Ephemeral hosts (Render/Railway redeploys wipe the data dir): pin the
+  // device identity from the environment so a redeploy still presents
+  // the SAME device (documented since v1.1.0, implemented here).
+  if (process.env.KNIGHTBOT_MQTT_GUID) picked.guid = String(process.env.KNIGHTBOT_MQTT_GUID);
   __knightMqttSession = picked;
-  try {
-    fs.mkdirSync(path.dirname(MQTT_SESSION_FILE), { recursive: true });
-    fs.writeFileSync(MQTT_SESSION_FILE, JSON.stringify(picked, null, 2));
-  } catch (_e) { /* persistence is best effort */ }
+  knightMqttPersist(picked);
   return __knightMqttSession;
 }
+// Pinned-edge escape hatch: after 3 consecutive CONNACK refusals on the
+// pinned edge, advance to the next edge host and persist it. A successful
+// connect resets the streak. Device GUID never changes here.
+let __knightMqttRefusalStreak = 0;
+function knightMqttRefused() {
+  __knightMqttRefusalStreak++;
+  if (__knightMqttRefusalStreak < 3) return;
+  __knightMqttRefusalStreak = 0;
+  const session = knightMqttSession();
+  const next = MQTT_HOSTS[(MQTT_HOSTS.indexOf(session.host) + 1) % MQTT_HOSTS.length];
+  if (next !== session.host) { session.host = next; knightMqttPersist(session); }
+}
+function knightMqttConnected() { __knightMqttRefusalStreak = 0; }
 
 // Some hosts (Render included) have no usable IPv6 route. Facebook's DNS
 // returns AAAA first there, so the socket dies with ENETUNREACH before it
@@ -149,7 +170,8 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
   // device GUID + pinned edge host across all recreations/restarts:
   // a new device GUID + new edge per drop reads as a new device every
   // time, which is a classic checkpoint trigger on a young account.
-  const sessionID = Math.floor(Math.random() * Number.MAX_SAFE_INTEGER) + 1;
+  const envSid = Number(process.env.KNIGHTBOT_MQTT_SID);
+  const sessionID = Number.isFinite(envSid) && envSid > 0 ? Math.floor(envSid) : Math.floor(Math.random() * Number.MAX_SAFE_INTEGER) + 1;
   const persistedSession = knightMqttSession();
   const GUID = persistedSession.guid;
   const edgeHost = persistedSession.host;
@@ -339,8 +361,10 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
     // attempts in between - they only added refused knocks while Facebook
     // was already refusing this session.
     utils.warn("MQTT socket error: " + (err && (err.message || err.code) || err));
-    if (isRefusal(err))
+    if (isRefusal(err)) {
       ctx.__knightbotRefusedUntil = Date.now() + 5 * 60 * 1000;
+      knightMqttRefused();
+    }
     failureReported = true;
     ctx.__knightbotMqttFailures = Number(ctx.__knightbotMqttFailures || 0) + 1;
     const errorText = String((err && (err.message || err.code)) || "Connection refused: Server unavailable");
@@ -356,6 +380,7 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
   });
 
   mqttClient.on("connect", () => {
+    knightMqttConnected();
     connectCount++;
     mqttClient.subscribe(topics);
 
