@@ -99,13 +99,13 @@
     "enable": true,
     "onReply": false,
     "onReaction": false,
-    "onSend": true,
+    "onSend": false,
     "notes": "typing shows only while any text/image/video/audio/file response is being sent and stops as soon as delivery finishes"
   },
   "commandSpamGuard": {
     "enable": true,
     "seconds": 15,
-    "notify": true,
+    "notify": false,
     "notes": "global per-user command throttle; blocks another command until seconds pass and shows a wait message"
   },
   "database": {
@@ -115,7 +115,7 @@
     "notes": "Default: built-in SQLite with automatic JSON fallback (no setup needed). Optional: create a free MongoDB Atlas cluster, then set type to mongodb and put your connection string (mongodb+srv://...) in uriMongodb or the MONGODB_URI environment variable. If MongoDB is unreachable the bot falls back to JSON instead of stopping.",
     "autoSyncWhenStart": false,
     "autoSyncMinIntervalMs": 21600000,
-    "autoRefreshThreadInfoFirstTime": true
+    "autoRefreshThreadInfoFirstTime": false
   },
   "timeZone": "Asia/Dhaka",
   "credentials": {
@@ -181,7 +181,7 @@
     }
   },
   "hideNotiMessage": {
-    "commandNotFound": false,
+    "commandNotFound": true,
     "adminOnly": false,
     "threadBanned": false,
     "userBanned": false,
@@ -212,7 +212,8 @@
     "selfListen": false,
     "autoMarkDelivery": false,
     "autoReconnect": false,
-    "emitReady": true
+    "emitReady": true,
+    "liveConstants": false
   },
   "pair": {
     "enable": true,

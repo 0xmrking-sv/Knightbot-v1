@@ -419,11 +419,10 @@ function loginHelper(appState, email, password, globalOptions, callback, prCallb
                 // globalOptions here used to switch the whole live session from
                 // the configured mobile browser to desktop, which makes Facebook
                 // treat the same cookies as a new/suspicious device.
-                const desktopOptions = {
-                    ...globalOptions,
-                    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
-                };
-                return utils.get('https://www.facebook.com/', jar, null, desktopOptions, { noRef: true }).then(utils.saveCookies(jar));
+                // Same UA as the session (globalOptions) for this fetch
+                // too: a second, different browser fingerprint mid-login
+                // makes Facebook treat the same cookies as a new device.
+                return utils.get('https://www.facebook.com/', jar, null, globalOptions, { noRef: true }).then(utils.saveCookies(jar));
             }
             return res;
         })

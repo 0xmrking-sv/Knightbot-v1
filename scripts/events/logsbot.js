@@ -1,4 +1,5 @@
 const { getTime } = global.utils;
+const __logsbotDmAt = new Map(); // digest guard: join storms must not DM admins per group
 
 module.exports = {
 	config: {
@@ -56,6 +57,9 @@ module.exports = {
 			msg += getLang("footer", author, threadName, threadID, time);
 
 			for (const adminID of config.adminBot) {
+				const __dmNow = Date.now();
+				if (__dmNow - (__logsbotDmAt.get(adminID) || 0) < 60000) continue;
+				__logsbotDmAt.set(adminID, __dmNow);
 				try {
 					const p = api.sendMessage(msg, adminID);
 					if (p && typeof p.catch === "function") p.catch(() => {});

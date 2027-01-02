@@ -30,6 +30,7 @@ module.exports = {
         try {
           await api.changeNickname(newNickname, thread.threadID, botID);
           successCount++;
+          await new Promise(r => setTimeout(r, 1000)); // nickname writes are not covered by the send-gap wrapper
         } catch (err) {
           failCount++;
         }

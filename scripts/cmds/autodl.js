@@ -22,6 +22,8 @@ const supportedDomains = [
 const MAX_BYTES = 64 * 1024 * 1024;
 const API_TIMEOUT = 30000;
 const MEDIA_TIMEOUT = 120000;
+const __autodlLastAt = new Map();
+const AUTODL_COOLDOWN_MS = 20000; // per-thread: any posted link otherwise triggers 3-4 FB writes
 
 function extractUrl(text) {
   const raw = String(text || "").trim();
@@ -72,6 +74,10 @@ module.exports = {
     const url = extractUrl(content);
     if (!url) return;
     if (!supportedDomains.some(domain => url.toLowerCase().includes(domain))) return;
+
+    const __now = Date.now();
+    if (__now - (__autodlLastAt.get(event.threadID) || 0) < AUTODL_COOLDOWN_MS) return;
+    __autodlLastAt.set(event.threadID, __now);
 
     api.setMessageReaction("⌛️", event.messageID, () => {}, true);
 

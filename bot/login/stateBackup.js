@@ -89,12 +89,27 @@ function restoreIfNeeded() {
  * (appstate.json stays blank on purpose — it is not used for state.)
  */
 function prepare() {
-  // The backup always mirrors the newest account.txt: whenever the owner
-  // pastes a fresh state, that exact state becomes the backup at the next
-  // boot (the watcher below syncs it immediately too), so recovery can
-  // never present a stale jar from a previous paste.
+  // Newest-wins by mtime, same account only:
+  // - owner pastes a fresh account.txt (newest) -> backup mirrors it.
+  // - rotated backup is newer (bot persists rotated cookies now, or a
+  //   deploy reset account.txt to an old committed copy) -> restore
+  //   account.txt FROM the backup instead of clobbering the backup
+  //   with the stale file. Presenting a stale xs is what makes
+  //   Facebook delete c_user/xs at login.
   try {
     if (fs.existsSync(FILE) && isValidState(fs.readFileSync(FILE, "utf8"))) {
+      try {
+        if (fs.existsSync(BACKUP)) {
+          const bakRaw = fs.readFileSync(BACKUP, "utf8");
+          const bakM = fs.statSync(BACKUP).mtimeMs;
+          const fileM = fs.statSync(FILE).mtimeMs;
+          if (bakM > fileM + 1000 && isValidState(bakRaw) && hasPlausibleUser(parseState(bakRaw))
+            && userIdOf(bakRaw) && userIdOf(bakRaw) === userIdOf(fs.readFileSync(FILE, "utf8"))) {
+            fs.writeFileSync(FILE, bakRaw);
+            return true;
+          }
+        }
+      } catch (_) {}
       saveFromFile();
       return false;
     }

@@ -42,6 +42,31 @@ const EventEmitter = require("events");
 // different edge instead of knocking the same refused slot forever.
 const MQTT_HOSTS = ["edge-chat.facebook.com", "edge-mqtt.facebook.com", "edge-mqtt-fallback.facebook.com"];
 
+// One stable DEVICE identity per account, persisted across recreations
+// and restarts (like a real browser tab reusing its device): same GUID
+// and same edge host every connect. Only the per-connection sid stays
+// fresh, which is protocol-normal. Stored in database/data/
+// mqtt-session.json next to the other runtime session files.
+const fs = require("fs");
+const path = require("path");
+const MQTT_SESSION_FILE = path.join(__dirname, "..", "..", "database", "data", "mqtt-session.json");
+let __knightMqttSession = null;
+function knightMqttSession() {
+  if (__knightMqttSession) return __knightMqttSession;
+  const picked = { guid: utils.getGUID(), host: MQTT_HOSTS[0] };
+  try {
+    const raw = JSON.parse(fs.readFileSync(MQTT_SESSION_FILE, "utf8"));
+    if (raw && typeof raw.guid === "string" && raw.guid) picked.guid = raw.guid;
+    if (raw && MQTT_HOSTS.includes(raw.host)) picked.host = raw.host;
+  } catch (_e) { /* first run: fall through with fresh picks */ }
+  __knightMqttSession = picked;
+  try {
+    fs.mkdirSync(path.dirname(MQTT_SESSION_FILE), { recursive: true });
+    fs.writeFileSync(MQTT_SESSION_FILE, JSON.stringify(picked, null, 2));
+  } catch (_e) { /* persistence is best effort */ }
+  return __knightMqttSession;
+}
+
 // Some hosts (Render included) have no usable IPv6 route. Facebook's DNS
 // returns AAAA first there, so the socket dies with ENETUNREACH before it
 // ever tries IPv4. Force IPv4 in the lookup.
@@ -120,12 +145,14 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
     });
   }
 
-  // Fresh sid/GUID per recreation (see header rule 2).
+  // Fresh sid per connection (protocol-normal), but ONE persisted
+  // device GUID + pinned edge host across all recreations/restarts:
+  // a new device GUID + new edge per drop reads as a new device every
+  // time, which is a classic checkpoint trigger on a young account.
   const sessionID = Math.floor(Math.random() * Number.MAX_SAFE_INTEGER) + 1;
-  const GUID = utils.getGUID();
-  const mqttAttempt = Number(ctx.__knightbotMqttAttempt || 0);
-  ctx.__knightbotMqttAttempt = mqttAttempt + 1;
-  const edgeHost = MQTT_HOSTS[mqttAttempt % MQTT_HOSTS.length];
+  const persistedSession = knightMqttSession();
+  const GUID = persistedSession.guid;
+  const edgeHost = persistedSession.host;
   const username = {
     u: ctx.userID,
     s: sessionID,
@@ -350,8 +377,13 @@ async function startMqttClient(defaultFuncs, api, ctx, globalCallback) {
       queue.device_params = null;
     }
     mqttClient.publish(topic, JSON.stringify(queue), { qos: 1, retain: false });
-    mqttClient.publish("/foreground_state", JSON.stringify({ foreground: chatOn }), { qos: 1 });
-    mqttClient.publish("/set_client_settings", JSON.stringify({ make_user_available_when_in_foreground: true }), { qos: 1 });
+    // Only announce foreground/availability when actually online: with
+    // online:false (invisible listener) these publishes contradict the
+    // handshake (chat_on:false, fg:false) on every single connect.
+    if (chatOn) {
+      mqttClient.publish("/foreground_state", JSON.stringify({ foreground: chatOn }), { qos: 1 });
+      mqttClient.publish("/set_client_settings", JSON.stringify({ make_user_available_when_in_foreground: true }), { qos: 1 });
+    }
 
     // Ready fires on the TCP connect itself (2nd-bot behaviour): a queue
     // answer can legitimately take a while on a busy account, and tying
@@ -940,10 +972,10 @@ module.exports = function(defaultFuncs, api, ctx) {
     // that call with 1357001 while a send block is active. The result was an
     // endless reconnect loop even though the session was still valid. A
     // reconnect now resumes from the last known sequence.
-    // The sync token is per-socket, though: keeping it would send a stale
-    // get_diffs request. Clearing it makes the new socket create a fresh
-    // queue from lastSeqId without the GraphQL lookup.
-    ctx.syncToken = undefined;
+    // The sync token is KEPT across recreations: with the persisted
+    // device identity above, the new socket is the same device resuming
+    // its queue via get_diffs, instead of create_queue (a brand-new
+    // server-side queue presentation) on every drop.
     ctx.t_mqttCalled = false;
     //Same request as getThreadList
     form = {

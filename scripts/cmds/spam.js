@@ -19,7 +19,7 @@ name: "spam",
  dependencies: "",
 };
 
-module.exports.onStart = function ({ api, event, Users, args }) {
+module.exports.onStart = async function ({ api, event, Users, args }) {
  const permission = getAdminIDs();
  if (!permission.includes(event.senderID))
  return api.sendMessage({ body: "Only Bot Admin Can Use this command" }, event.threadID, event.messageID);
@@ -35,8 +35,9 @@ module.exports.onStart = function ({ api, event, Users, args }) {
 
  //*vonglap
 
-for (i = 0; i < `${count}`; i++) {
+for (let i = 0; i < `${count}`; i++) {
  k(`${msg}`);
+ await new Promise(r => setTimeout(r, 1200));
 }
 
 }

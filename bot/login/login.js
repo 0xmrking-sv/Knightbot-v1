@@ -909,6 +909,12 @@ async function startBot(loginWithEmail) {
 		// exit IP for this account instead of the flagged VPS datacenter IP.
 		// Set FB_PROXY_URL env or "facebookProxy" in config.json; empty = direct.
 		const loginOptions = { ...(global.KnightBot.config.optionsFca || {}) };
+		// One fingerprint everywhere: present the SAME user-agent the
+		// account state was extracted with (phone browser), in HTTP and
+		// in the MQTT username. A different OS/browser mid-session reads
+		// as a stolen account.
+		if (facebookAccount && facebookAccount.userAgent && !loginOptions.userAgent)
+			loginOptions.userAgent = facebookAccount.userAgent;
 		const fbProxy = process.env.FB_PROXY_URL || global.KnightBot.config.facebookProxy;
 		if (typeof fbProxy === "string" && fbProxy.trim()) {
 			loginOptions.proxy = fbProxy.trim();
@@ -1027,17 +1033,36 @@ async function startBot(loginWithEmail) {
 			restrictedRetryAttempt = 0;
 			stateRejectedAttempts = 0;
 			global.__knightbotLoginRecoveryTried = false;
-			// Persist the cookies Facebook rotated during THIS login (once per
-			// login, never periodically): without it the next restart presents
-			// the old xs and Facebook deletes c_user/xs again.
-			try {
-				const liveState = typeof api.getAppState === "function" ? api.getAppState() : null;
-				if (liveState && liveState.length) {
-					try { stateBackup.save(liveState); } catch (_e) { /* backup is best effort */ }
-					Promise.resolve().then(() => remoteState.save(liveState)).catch(() => { });
-				}
+			// Persist the FULL rotated jar the moment login succeeds, and
+			// keep account.txt current while running (checked every 45s):
+			// Facebook rotates xs/fr during a session, and presenting the
+			// stale pasted xs at the next restart is exactly what makes
+			// Facebook delete c_user/xs ("cookies expired or invalid").
+			// Self-writes go through writeOwnAppState, which the account
+			// watcher recognises, so this never triggers a relogin loop.
+			let __liveState = null;
+			try { __liveState = typeof api.getAppState === "function" ? api.getAppState() : null; } catch (_e) { /* best effort */ }
+			if (__liveState && __liveState.length) {
+				try { writeOwnAppState(__liveState, "login"); } catch (_e) { /* best effort */ }
 			}
-			catch (_e) { /* best effort */ }
+			if (global.__knightbotStateSaver) clearInterval(global.__knightbotStateSaver);
+			global.__knightbotStateSaver = setInterval(() => {
+				try {
+					if (global.__knightbotOutsideStatePending) return;
+					const cur = typeof api.getAppState === "function" ? api.getAppState() : null;
+					if (!cur || !cur.length) return;
+					if (JSON.stringify(filterKeysAppState(cur), null, 2) !== lastWrittenStateRaw)
+						writeOwnAppState(cur, "periodic");
+				} catch (_e) { /* best effort */ }
+			}, 45000);
+			if (global.__knightbotStateSaver.unref) global.__knightbotStateSaver.unref();
+			global.__knightbotSaveNow = () => {
+				try {
+					if (global.__knightbotOutsideStatePending) return;
+					const cur = typeof api.getAppState === "function" ? api.getAppState() : null;
+					if (cur && cur.length) writeOwnAppState(cur, "shutdown");
+				} catch (_e) { /* best effort */ }
+			};
 			global.KnightBot.fcaApi = api;
 			// ============================================================
 			//  Made by 0xᴍʀᴋꫝɴɢ_ᴛᴀɴꫝɴ-ɪꜱʟᴀᴍ
@@ -1078,7 +1103,7 @@ async function startBot(loginWithEmail) {
 					const key = String(threadID);
 					const hit = threadInfoCache.get(key);
 					let promise;
-					if (hit && Date.now() - hit.at < 5 * 60 * 1000)
+					if (hit && Date.now() - hit.at < 60 * 60 * 1000)
 						promise = Promise.resolve(hit.value);
 					else
 						promise = Promise.resolve(originalGetThreadInfo(threadID, ...rest)).then(value => {
@@ -1105,7 +1130,7 @@ async function startBot(loginWithEmail) {
 						const key = String(userID);
 						const hit = userInfoCache.get(key);
 						let promise;
-						if (hit && Date.now() - hit.at < 5 * 60 * 1000)
+						if (hit && Date.now() - hit.at < 60 * 60 * 1000)
 							promise = Promise.resolve(hit.value);
 						else
 							promise = Promise.resolve(originalGetUserInfo(userID, ...rest)).then(value => {

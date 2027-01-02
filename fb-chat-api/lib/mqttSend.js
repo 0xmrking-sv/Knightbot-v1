@@ -228,7 +228,7 @@ function canUseMqtt(msg, threadID) {
 	return true;
 }
 
-function buildContent(msg, threadID, replyToMessage, attachmentFbids, requestId, versionId, nativeIdentity) {
+function buildContent(msg, threadID, replyToMessage, attachmentFbids, requestId, versionId, nativeIdentity, markRead) {
 	const baseBody = msg.body != null ? String(msg.body) : "";
 	// (body is "") — the wire text is body, else caption (AssistantX way).
 	const wireText = baseBody === "" ? (msg.caption != null ? String(msg.caption) : "") : baseBody;
@@ -239,7 +239,7 @@ function buildContent(msg, threadID, replyToMessage, attachmentFbids, requestId,
 		source: 2097153,
 		send_type: 1,
 		sync_group: 1,
-		mark_thread_read: 1,
+		mark_thread_read: markRead ? 1 : 0,
 		text: wireText === "" ? null : wireText,
 		initiating_source: 0,
 		skip_url_preview_gen: 0,
@@ -336,10 +336,14 @@ function buildContent(msg, threadID, replyToMessage, attachmentFbids, requestId,
 		payload0.send_type = 3;
 		payload0.attachment_fbids = attachmentFbids;
 	}
-	const tasks = [
-		{ label: "46", payload: payload0, queue_name: String(threadID), task_id: 400, failure_count: null },
-		{ label: "21", payload: { thread_id: String(threadID), last_read_watermark_ts: Date.now(), sync_group: 1 }, queue_name: String(threadID), task_id: 401, failure_count: null }
-	].map(t => Object.assign({}, t, { payload: JSON.stringify(t.payload) }));
+	let tasks = [
+		{ label: "46", payload: payload0, queue_name: String(threadID), task_id: 400, failure_count: null }
+	];
+	// Label 21 (read watermark) only when read receipts are actually
+	// wanted: every reply silently marking the thread read is a bot tell
+	// no real client produces, and it bypasses autoMarkRead:false.
+	if (markRead) tasks.push({ label: "21", payload: { thread_id: String(threadID), last_read_watermark_ts: Date.now(), sync_group: 1 }, queue_name: String(threadID), task_id: 401, failure_count: null });
+	tasks = tasks.map(t => Object.assign({}, t, { payload: JSON.stringify(t.payload) }));
 	// by ᴋɴꫝɢʜᴛʙᴏᴛ: envelope app_id always 2220391788200892 (AssistantX way).
 	// The Orca app_id 256002347743983 got NO MQTT acknowledgement at all in
 	return {
@@ -392,8 +396,8 @@ function createSendRouter(api, ctx, httpSend) {
 		}
 
 		const requestId = nextRequestId(ctx);
-		if (!ctx.globalOptions || ctx.globalOptions.liveConstants !== false) live.touchLsVersion(ctx);
-		const content = buildContent(msg, threadID, replyToMessage, fbids, requestId, msg.musicCard ? "24804310205905615" : (ctx.globalOptions && ctx.globalOptions.liveConstants === false) ? undefined : live.lsVersionId(ctx), ctx._nativeIdentity || process.env.FCA_NATIVE_IDENTITY === "1");
+		if (ctx.globalOptions && ctx.globalOptions.liveConstants === true) live.touchLsVersion(ctx); // opt-in only: the authenticated page crawl is bursty bot-like traffic
+		const content = buildContent(msg, threadID, replyToMessage, fbids, requestId, msg.musicCard ? "24804310205905615" : (ctx.globalOptions && ctx.globalOptions.liveConstants === true) ? live.lsVersionId(ctx) : undefined, ctx._nativeIdentity || process.env.FCA_NATIVE_IDENTITY === "1", !!(ctx.globalOptions && ctx.globalOptions.autoMarkRead));
 		const timeout = (ctx.globalOptions && ctx.globalOptions.sendAckTimeout) || 15000;
 		const info = await publishLsRequestWithAck(mqttClient, content, requestId, timeout);
 		if (!info.threadID) info.threadID = String(threadID);
@@ -435,7 +439,7 @@ function createSendRouter(api, ctx, httpSend) {
 				// socket). In auto mode, fall back to the proven HTTP sender
 				// instead - exactly what 2nd-bot does for every send. Plain
 				// messages only: effects/stickers still require MQTT.
-				if (mode === "auto" && err && (err.fallbackOk || err.code === "MQTT_ACK_TIMEOUT") && !(msg && typeof msg === "object" && (msg.effect || msg.musicSticker || msg.forwardedMessageId))) {
+				if (mode === "auto" && err && (err.fallbackOk && err.code !== "MQTT_ACK_TIMEOUT") && !(msg && typeof msg === "object" && (msg.effect || msg.musicSticker || msg.forwardedMessageId))) {
 					log.warn("sendMessage", "MQTT send failed (" + err.message + "), using HTTP");
 					return viaHttp();
 				}

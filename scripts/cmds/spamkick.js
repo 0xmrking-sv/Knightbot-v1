@@ -13,6 +13,10 @@ module.exports.config = {
 };
 module.exports.onChat = async ({ api, event, usersData, commandName }) => {
   const { senderID, threadID } = event;
+  // Opt-in ONLY: track a thread solely after an admin ran "spamkick on"
+  // there. (Previously every thread was tracked from its first message,
+  // so spam-kicks fired in groups that never opted in.)
+  if (!global.antispamEnabled || !global.antispamEnabled.has(threadID)) return;
   if (!global.antispam) global.antispam = new Map();
 
   const threadInfo = global.antispam.has(threadID) ? global.antispam.get(threadID) : { users: {} };
@@ -81,12 +85,15 @@ module.exports.onStart = async ({ api, event, args }) => {
   switch (args[0]) {
       case "on":
 if (!global.antispam) global.antispam = new Map();
+        if (!global.antispamEnabled) global.antispamEnabled = new Set();
+        global.antispamEnabled.add(event.threadID);
         global.antispam.set(event.threadID, { users: {} });
         api.sendMessage({ body: "Spam kick has been turned on for this Group." }, event.threadID,event.messageID);
         break;
       case "off":
         if (global.antispam && global.antispam.has(event.threadID)) {
           global.antispam.delete(event.threadID);
+          if (global.antispamEnabled) global.antispamEnabled.delete(event.threadID);
           api.sendMessage({ body: "Spam kick has been turned off for this group" }, event.threadID,event.messageID);
         } else {
           api.sendMessage({ body: "Spam kick is not active on this group" }, event.threadID,event.messageID);

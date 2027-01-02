@@ -51,6 +51,7 @@ threadID: tid
 );
 
 			success++;
+			await new Promise(r => setTimeout(r, 1000)); // paced broadcast, not a same-tick blast
 		} catch (e) {}
 	}
 

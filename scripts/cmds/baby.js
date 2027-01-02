@@ -8,6 +8,8 @@ const TRIGGERS = [
 const BASE_API_URL = String(process.env.KNIGHT_API_URL || process.env.API_BASE_URL || "https://baby-one-zeta.vercel.app").replace(/\/+$/, "");
 const BOT_TOKEN = process.env.BABY_BOT_TOKEN || "aliya-bot-token-2026";
 const TEACH_REWARD = 2000;
+const __babyLastAt = new Map();
+const BABY_COOLDOWN_MS = 8000; // per-thread: trigger words like "bot" appear in normal chat
 const TEACH_WAIT_MS = 2 * 60 * 1000;
 const TEACH_PROMPT_GAP_MS = Math.max(0, Number(process.env.KNIGHTBOT_TEACH_PROMPT_GAP_MS ?? 1500));
 const TEACH_SAVE_TIMEOUT_MS = 8000;
@@ -599,6 +601,10 @@ module.exports.onChat = async ({ api, event }) => {
 		}
 
 		if (!matchedTrigger) return;
+
+		const __babyNow = Date.now();
+		if (__babyNow - (__babyLastAt.get(event.threadID) || 0) < BABY_COOLDOWN_MS) return;
+		__babyLastAt.set(event.threadID, __babyNow);
 
 
 		const mediaReply = handleMediaCheck(event.attachments);

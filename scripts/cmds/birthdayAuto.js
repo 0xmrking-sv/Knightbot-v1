@@ -3,7 +3,7 @@ const path = __dirname + "/birthdaySettings.json";
 const logFile = __dirname + "/birthday.log";
 
 module.exports.config = {
-    role: 0,
+    role: 2,
     countDown: 5,
     category: "system",
     shortDescription: "Fixed auto birthday system",
@@ -126,6 +126,9 @@ module.exports.onStart = async function ({ api, event, args }) {
   for (const t of threads) {
     if (data.ignore.includes(t.threadID)) continue;
 
+    // Paced mass-send (was: every thread in the same tick - a burst no
+    // human produces, and any role-0 user could trigger it).
+    await new Promise(r => setTimeout(r, 1500));
     api.sendMessage(
       attachment
         ? { body: msg, attachment: attachment }

@@ -31,6 +31,7 @@ module.exports = {
 		const leftIDs = Array.isArray(rawLeft) ? rawLeft : [rawLeft];
 		const botID = api.getCurrentUserID();
 
+		let __leaveFirst = true;
 		for (const rawID of leftIDs) {
 			const userID = typeof rawID === "object" ? (rawID.userFbId || rawID.id) : rawID;
 			if (!userID || String(userID) === String(botID)) continue;
@@ -51,6 +52,8 @@ module.exports = {
 				body = getLang("leaveMsg", name, threadInfo.threadName || "this group", new Date().toLocaleString());
 			}
 
+			if (!__leaveFirst) await new Promise(r => setTimeout(r, 1200));
+			__leaveFirst = false;
 			try {
 				await api.sendMessage({
 					body,

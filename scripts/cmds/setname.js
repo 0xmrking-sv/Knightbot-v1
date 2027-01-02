@@ -92,7 +92,9 @@ module.exports = {
 			return message.reply(getLang("error"));
 		}
 
-		for (const uid of uids)
+		for (const uid of uids) {
 			await api.changeNickname(await checkShortCut(nickname, uid, usersData), event.threadID, uid);
+			await new Promise(r => setTimeout(r, 1000)); // paced: one nickname write per second max
+		}
 	}
 };

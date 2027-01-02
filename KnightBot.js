@@ -83,8 +83,8 @@ process.on("uncaughtException", error => {
 	process.exit(1);
 });
 
-process.on("SIGTERM", () => process.exit(0));
-process.on("SIGINT", () => process.exit(0));
+process.on("SIGTERM", () => { try { if (typeof global.__knightbotSaveNow === "function") global.__knightbotSaveNow(); } catch (_e) {} process.exit(0); });
+process.on("SIGINT", () => { try { if (typeof global.__knightbotSaveNow === "function") global.__knightbotSaveNow(); } catch (_e) {} process.exit(0); });
 
 require("events").EventEmitter.defaultMaxListeners = 150;
 process.setMaxListeners(150);

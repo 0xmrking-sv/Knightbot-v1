@@ -1,3 +1,6 @@
+const __autostickerLastAt = new Map();
+const AUTOSTICKER_COOLDOWN_MS = 10000; // per-thread: sticker chains otherwise bounce 1:1 forever
+
 module.exports = {
   config: {
     name: "autosticker",
@@ -93,6 +96,10 @@ module.exports = {
       attachments[0] &&
       attachments[0].type === "sticker"
     ) {
+      const __now = Date.now();
+      if (__now - (__autostickerLastAt.get(threadID) || 0) < AUTOSTICKER_COOLDOWN_MS) return;
+      __autostickerLastAt.set(threadID, __now);
+
       const randomSticker =
         stickerList[Math.floor(Math.random() * stickerList.length)];
 

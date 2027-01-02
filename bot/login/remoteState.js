@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, "..", "..");
 const COLLECTION = "knightbot_session";
 const DOC_ID = "fbstate";
 const CONNECT_TIMEOUT_MS = 8000;
-const ALLOWED_KEYS = ["c_user", "xs", "datr", "fr", "sb", "i_user"];
+const ALLOWED_KEYS = null; // keep the FULL jar incl. device cookies (pas, dbln, ...): stripping them makes the next login look like a brand-new device and Facebook deletes c_user/xs
 
 let connectPromise = null;
 let warned = false;
@@ -58,7 +58,7 @@ function mongoUri() {
 function cleanState(state) {
 	if (!Array.isArray(state)) return [];
 	const clean = state
-		.filter(item => item && item.key && item.value !== undefined && ALLOWED_KEYS.includes(item.key))
+		.filter(item => item && item.key && item.value !== undefined && (!ALLOWED_KEYS || ALLOWED_KEYS.includes(item.key)))
 		.map(item => ({ key: item.key, value: String(item.value) }));
 	// A real c_user is numeric (modern 6159... IDs are 14 digits, older
 	// ones 15+). Anything else is a test/fake state and must never be
